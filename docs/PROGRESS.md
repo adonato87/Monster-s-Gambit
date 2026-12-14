@@ -40,7 +40,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-028 | Art: monster art spec + pixel-art generator, 3 boss cards, 4 trait icons, 3 overlays | COMPLETE | KAN-001 | https://github.com/adonato87/Monster-s-Gambit/pull/13 |
 | KAN-029 | Art: 52 monster cards (one per playing card) | COMPLETE | KAN-028 | https://github.com/adonato87/Monster-s-Gambit/pull/15 |
 | KAN-030 | First playable: Act 1 combat screen (vertical slice) | COMPLETE | KAN-009, KAN-010 | https://github.com/adonato87/Monster-s-Gambit/pull/21 |
-| KAN-031 | Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look | TESTING | KAN-030, KAN-024 | – |
+| KAN-031 | Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look | PR OPEN | KAN-030, KAN-024 | https://github.com/adonato87/Monster-s-Gambit/pull/41 |
 | KAN-032 | Ruleset card: in-game How to Play reference drawn as pixel-art cards in the deck style (turn steps, catching, Criticals, card powers, traits), opened from a ? button | TO DO | KAN-030 | – |
 | KAN-033 | Decision: Act 1 difficulty (2 catch attempts, deck 7, lineup 4) – see docs/BALANCE.md | BLOCKED | KAN-023 | – |
 <!-- TASKS:END -->
@@ -51,6 +51,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 - KAN-024 – Juice: dice roll animation, feedback, tooltips: https://github.com/adonato87/Monster-s-Gambit/pull/38 (branch `feature/KAN-024-juice-feedback`)
 - KAN-025 – Audio hooks & settings: https://github.com/adonato87/Monster-s-Gambit/pull/39 (branch `feature/KAN-025-audio-settings`)
 - KAN-026 – Export presets (Windows/Linux/Web): https://github.com/adonato87/Monster-s-Gambit/pull/40 (branch `feature/KAN-026-export-presets`)
+- KAN-031 – Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look: https://github.com/adonato87/Monster-s-Gambit/pull/41 (branch `feature/KAN-031-polish-shaders`)
 <!-- PRS:END -->
 
 ## Session log

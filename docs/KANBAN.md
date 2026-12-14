@@ -16,13 +16,11 @@ Depends on: KAN-030
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-031 – Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look**  
-Status: TESTING · Spec: -  
-Depends on: KAN-030, KAN-024  
+_empty_
 
-## PR OPEN (4)
+## PR OPEN (5)
 
 **KAN-023 – Balance tuning against §12.5 targets**  
 Status: PR OPEN · Spec: §12.5  
@@ -43,6 +41,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/39
 Status: PR OPEN · Spec: -  
 Depends on: KAN-022  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/40  
+
+**KAN-031 – Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look**  
+Status: PR OPEN · Spec: -  
+Depends on: KAN-030, KAN-024  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/41  
 
 ## COMPLETE (26)
 

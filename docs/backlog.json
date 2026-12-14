@@ -386,9 +386,9 @@
         "KAN-024"
       ],
       "spec": "-",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-031-polish-shaders",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/41",
       "blocker": ""
     },
     {
