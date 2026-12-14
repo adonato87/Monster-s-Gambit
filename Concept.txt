@@ -1,0 +1,426 @@
+# Dice Deck-Building Card Game – Single-Player Roguelike Rules
+
+## 1. Objective
+
+- The goal is to progress through a series of increasingly difficult monster encounters.
+- Players collect Monster cards, improve their personal deck, and acquire special rewards to become stronger.
+- Players must manage their health while attempting to defeat monsters.
+- The campaign consists of three acts, each containing multiple encounters and culminating in a boss battle.
+- The ultimate objective is to defeat the final boss in Act 3.
+- If the player's health reaches zero, the run ends.
+- Each new run starts with the original starting deck and resets all temporary progression.
+
+## 2. Players and Required Materials
+
+- Players: 1
+- Required materials:
+  - One standard deck of playing cards.
+  - Two six-sided dice.
+  - A player health tracker.
+  - A currency tracker.
+  - A Monster Trophy Collection.
+  - A Relic Collection.
+  - An encounter progression map.
+
+## 3. Game Setup
+
+1. The player begins with a personal starting deck containing:
+   - One 2
+   - One 3
+   - One 4
+
+2. Shuffle the starting deck.
+
+3. Set the player's starting health to 30.
+
+4. Set the player's starting currency to 0.
+
+5. Set up two shared card areas:
+   - Monster Lineup: The cards containing monsters the player can attempt to collect.
+   - Purchase Lineup: The cards the player can purchase to improve their personal deck.
+
+6. Set aside separate discard piles for the Monster Lineup and Purchase Lineup.
+
+7. The player also needs:
+   - A personal draw deck.
+   - A personal discard pile.
+   - A Monster Trophy Collection.
+   - A Relic Collection.
+   - A currency tracker.
+   - A health tracker.
+
+8. Generate the campaign map, beginning with Act 1.
+
+9. Each run begins with the player at the first encounter of Act 1.
+
+## 4. Card Values and Points
+
+Cards have different values depending on whether they are being purchased or collected as monsters.
+
+| Card | Purchase Value | Monster Points |
+|---|---:|---:|
+| 2–10 | Face value | 1 point |
+| Jack, Queen, King | 10 | 2 points |
+| Ace | 11 | 3 points |
+
+The same card values and scoring rules apply throughout the single-player campaign.
+
+## 5. Turn Structure
+
+Each player's turn consists of four phases:
+
+### Phase 1: Draw Phase
+
+1. Draw one card from your personal deck.
+2. The value of this card determines how many rolls you receive during your Achieve Phase.
+3. Keep the drawn card available for reference during your turn.
+4. If your personal draw deck is empty, shuffle your personal discard pile to create a new draw deck.
+
+### Phase 2: Purchase Phase
+
+1. Roll both dice.
+2. Add the results together.
+3. You may purchase one card from the Purchase Lineup with a value equal to or less than your combined dice total.
+4. You may only purchase one card per turn.
+5. Place the purchased card into your personal discard pile.
+6. Once the Purchase Phase is complete, move all remaining cards in the Purchase Lineup into its separate discard pile.
+
+Important purchase rules:
+- Number cards use their face value.
+- Jacks, Queens, and Kings each count as 10.
+- Aces count as 11.
+- You must roll a total of at least 11 to purchase an Ace.
+
+### Phase 3: Achieve Phase
+
+The goal of this phase is to collect Monster cards from the Monster Lineup.
+
+#### 1. Determine Your Available Rolls
+
+- The card drawn during your Draw Phase determines how many rolls you receive.
+- For example, drawing a 2 gives you two rolls.
+- Each available roll allows you to attempt to collect one Monster.
+- You may attempt to collect multiple Monsters during the same turn.
+
+#### 2. Select a Monster
+
+- Choose a Monster card from the lineup that you want to collect.
+- Indicate your target by selecting the card before rolling.
+
+#### 3. Roll the Dice to Achieve the Monster
+
+There are two ways to successfully collect a Monster.
+
+**Method A: Exact Number Match**
+
+- Roll the exact number displayed on the Monster card.
+- For example, if you target an 8, you must roll a combined total of 8 using both dice.
+- If successful, immediately add the Monster card to your Trophy Collection.
+
+**Method B: Critical Roll**
+
+You can automatically collect a Monster by rolling a critical result:
+
+- One die: Rolling a 6 automatically achieves a Monster.
+- Two dice: Rolling doubles automatically achieves a Monster.
+
+A critical roll allows you to collect your selected Monster regardless of its displayed number.
+
+**Special Ace Rule:**
+
+- Aces can only be collected through a Critical Roll.
+- You cannot collect an Ace by rolling an exact total of 11.
+- Aces are worth 3 points, making them the most valuable Monster cards.
+
+#### 4. Choose Your Dice
+
+- Before each achievement attempt, choose whether to roll one die or two dice.
+- Each attempt consumes one available roll.
+- When using one die, only a 6 results in a critical success.
+- When using two dice, doubles result in a critical success.
+- Exact number matches are determined using the combined total of both dice.
+- When using one die, an exact match is only possible if the Monster's displayed number matches the result.
+
+#### 5. Continue Rolling
+
+- Continue using your remaining rolls to attempt to collect additional Monsters.
+- Each successful attempt adds the collected Monster to your Trophy Collection.
+- Failed attempts do not collect the targeted Monster.
+- Once all available rolls have been used, proceed to the Enemy Response Phase.
+
+### Phase 4: Enemy Response
+
+After the Achieve Phase, any Monsters remaining in the Monster Lineup attack the player.
+
+1. Each remaining Monster deals damage according to its displayed card value.
+2. Number cards deal damage equal to their face value.
+3. Jacks, Queens, and Kings deal 10 damage.
+4. Aces deal 11 damage.
+5. Total the damage from all remaining Monsters and subtract it from the player's health.
+6. Collected Monsters do not deal damage.
+7. Once the Enemy Response Phase is complete, proceed to the Refill Phase.
+
+Important rules:
+- The player can lose health even if they successfully collect Monsters during their turn.
+- Collecting Monsters reduces the amount of incoming damage.
+- If the player's health reaches zero, the run immediately ends in defeat.
+
+## 6. Refilling the Card Lineups
+
+At the end of each player's turn:
+
+1. Refill the Monster Lineup first using cards from the Monster Deck.
+2. Refill the Purchase Lineup afterward.
+3. If either lineup cannot be fully replenished, use whatever cards remain available.
+4. Continue play until the encounter's completion condition is reached.
+
+The Monster Deck and Purchase Deck are separate decks.
+
+## 7. Deck and Discard Pile Rules
+
+### Personal Player Decks
+
+- When the personal draw deck runs out of cards, shuffle the personal discard pile.
+- Use the newly shuffled cards as the draw deck.
+- Purchased cards enter the discard pile and become available for future turns.
+- Cards drawn during the Draw Phase are placed into the personal discard pile at the end of the turn.
+
+### Shared Purchase Lineup
+
+- Cards removed from the Purchase Lineup are placed into its separate discard pile.
+- When the Purchase Deck runs out, shuffle its discard pile to create a new Purchase Deck.
+
+### Monster Deck
+
+- Collected Monsters are placed in the player's Trophy Collection.
+- Monster cards are not returned to the Monster Deck.
+- Uncollected Monsters remain in the encounter lineup and can attack the player.
+- When the Monster Deck is depleted and the lineup is empty, the encounter is complete, provided its completion requirements have been met.
+
+## 8. Campaign Progression
+
+The campaign consists of three acts.
+
+Each act contains a series of encounters that the player must complete before progressing.
+
+### Act 1: The Wilderness
+
+- Introduces the player to the single-player campaign.
+- Contains relatively weaker Monsters.
+- Provides opportunities to purchase cards and improve the starting deck.
+- Contains normal encounters, shops, and treasure encounters.
+- Ends with a boss encounter.
+
+### Act 2: The Cursed Forest
+
+- Introduces stronger Monsters and more difficult encounters.
+- Provides better rewards and stronger Relics.
+- Introduces Elite encounters.
+- Contains more challenging decisions involving health, currency, and deck management.
+- Ends with a boss encounter.
+
+### Act 3: The Monster Realm
+
+- Contains the strongest Monsters in the campaign.
+- Introduces powerful Elite encounters and difficult Monster combinations.
+- Provides the most valuable rewards.
+- Ends with the final boss encounter.
+
+After defeating an act's boss, the player advances to the next act.
+
+## 9. Encounter Types
+
+The campaign map contains different types of encounters.
+
+### Normal Encounters
+
+- Standard Monster encounters.
+- The player uses the regular turn structure.
+- Successfully completing the encounter provides currency and potentially additional rewards.
+
+### Elite Encounters
+
+- More difficult Monster encounters.
+- Elite Monsters have increased health or special abilities.
+- Elite encounters provide better rewards than normal encounters.
+
+### Shop Encounters
+
+Players can spend accumulated currency to obtain upgrades.
+
+Available purchases may include:
+- Additional playing cards.
+- Relics.
+- Health restoration.
+- Card upgrades.
+- Removal of unwanted cards from the personal deck.
+
+### Treasure Encounters
+
+- Provide rewards without requiring a standard Monster encounter.
+- May contain currency, Relics, special cards, or other bonuses.
+
+### Rest Encounters
+
+- Allow the player to restore health.
+- May also provide opportunities to upgrade an existing card.
+
+### Boss Encounters
+
+- Each act ends with a unique boss encounter.
+- Bosses have special abilities and increased difficulty.
+- Defeating a boss allows the player to progress to the next act.
+- Defeating the final boss completes the campaign.
+
+## 10. Health, Currency, and Rewards
+
+### Health
+
+- The player begins with 30 health.
+- Health decreases when Monsters attack during the Enemy Response Phase.
+- Health can be restored through shops, rewards, and rest encounters.
+- Health cannot exceed the player's maximum health unless a specific Relic modifies this rule.
+- If health reaches zero, the run ends.
+
+### Currency
+
+- Currency is earned by completing encounters and defeating Elite Monsters and bosses.
+- Currency is used to purchase items and improvements.
+- Currency carries over between encounters during the same run.
+- Currency resets when a new run begins.
+
+### Relics
+
+Relics provide passive bonuses throughout the run.
+
+Examples include:
+- Increased maximum health.
+- Improved critical roll bonuses.
+- Additional currency from encounters.
+- Bonus Monster points.
+- Improved purchasing abilities.
+- Reduced damage from enemy attacks.
+
+Relics remain active until the run ends unless their descriptions specify otherwise.
+
+## 11. End of Game and Scoring
+
+The campaign ends under one of two conditions.
+
+### Victory
+
+The player defeats the final boss in Act 3.
+
+Display a final run summary containing:
+- Total Monster points collected.
+- Number of Monsters collected.
+- Total currency earned.
+- Cards acquired.
+- Relics collected.
+- Bosses defeated.
+- Total encounters completed.
+
+### Defeat
+
+The player reaches zero health.
+
+The run immediately ends.
+
+Display a run summary containing:
+- Total Monster points collected.
+- Number of Monsters collected.
+- Highest act reached.
+- Number of encounters completed.
+- Cards acquired.
+- Relics collected.
+
+The player may then begin a new run.
+
+### New Runs
+
+When starting a new run:
+
+1. Reset the player's health to 30.
+2. Reset currency to 0.
+3. Restore the original starting deck containing one 2, one 3, and one 4.
+4. Remove all Relics acquired during the previous run.
+5. Clear the Monster Trophy Collection.
+6. Reset campaign progression to Act 1.
+7. Generate a new encounter map.
+
+Each run should provide a different experience through randomized encounters, rewards, and progression paths.
+
+## 12. Quick Reference
+
+### Turn Sequence
+
+1. **Draw Phase**
+
+   Draw one card. Its value determines your available Achieve Phase rolls.
+
+2. **Purchase Phase**
+
+   Roll two dice, add them together, and purchase one card worth that amount or less.
+
+3. **Achieve Phase**
+
+   Use your available rolls to collect Monsters through exact matches or critical rolls.
+
+4. **Enemy Response**
+
+   Remaining Monsters attack and reduce your health.
+
+5. **Refill**
+
+   Refill the Monster Lineup first, then the Purchase Lineup.
+
+### Critical Rolls
+
+- One die: 6.
+- Two dice: Doubles.
+- Aces: Critical rolls only.
+
+### Scoring
+
+- Number cards: 1 point.
+- Face cards: 2 points.
+- Aces: 3 points.
+
+### Campaign Structure
+
+- Act 1: The Wilderness.
+- Act 2: The Cursed Forest.
+- Act 3: The Monster Realm.
+- Final Boss: Defeat the final boss to win the campaign.
+
+### Run Conditions
+
+- Victory: Defeat the final boss.
+- Defeat: Player health reaches zero.
+- New runs reset temporary progression and begin with the original starting deck.
+
+## 13. Rules That May Need Clarification
+
+The following mechanics should be established during development and documented clearly:
+
+1. **Monster Health vs. Monster Damage:** The initial implementation treats Monster cards as having a damage value based on their card value. A future version may introduce individual Monster health and special abilities.
+
+2. **Encounter Completion:** Determine whether an encounter ends when all Monsters have been collected, when the Monster Deck is depleted, or when a specific number of turns has elapsed.
+
+3. **Enemy Attacks:** The initial implementation has all remaining Monsters attack at the end of each turn. Consider whether bosses and Elite Monsters should have unique attack patterns.
+
+4. **Monster Deck Between Encounters:** Determine whether the Monster Deck resets for each encounter or whether individual encounters use their own predefined Monster pools.
+
+5. **Purchase Deck Between Encounters:** Purchased cards should remain in the player's personal deck throughout the campaign. The shared Purchase Deck should be refreshed or replenished according to the encounter rules.
+
+6. **Card Upgrades:** Determine how upgraded cards work and whether they retain their original card identity or receive modified values.
+
+7. **Relic Stacking:** Determine whether multiple copies of the same Relic can be collected and whether their effects stack.
+
+8. **Boss Mechanics:** Bosses should have unique rules that distinguish them from normal Monster encounters.
+
+9. **Difficulty Scaling:** Establish how Monster strength, damage, and rewards increase between acts.
+
+10. **Encounter Rewards:** Establish the amount of currency and other rewards granted for normal, Elite, and boss encounters.
+
+These mechanics should be configurable and implemented in a way that allows future balancing without rewriting the core game systems.
