@@ -1,0 +1,128 @@
+# Kanban board
+
+> Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
+
+## BACKLOG (23)
+
+**KAN-004 – Card model & value tables**  
+Status: BACKLOG · Spec: §2.1 §2.2  
+Depends on: KAN-003  
+
+**KAN-005 – Dice & catch resolution + odds enumeration tests**  
+Status: BACKLOG · Spec: §3.1 §3.2  
+Depends on: KAN-004  
+
+**KAN-006 – Player deck piles (draw/discard/reshuffle)**  
+Status: BACKLOG · Spec: §3 §2.4  
+Depends on: KAN-002, KAN-004  
+
+**KAN-007 – Card play: Fix & suit powers**  
+Status: BACKLOG · Spec: §2.3  
+Depends on: KAN-005, KAN-006  
+
+**KAN-008 – Monster model, traits & intents**  
+Status: BACKLOG · Spec: §4  
+Depends on: KAN-004  
+
+**KAN-009 – Combat state machine**  
+Status: BACKLOG · Spec: §3 §7  
+Depends on: KAN-007, KAN-008  
+
+**KAN-010 – Encounter generation (normal/elite)**  
+Status: BACKLOG · Spec: §5.1 §5.3  
+Depends on: KAN-008, KAN-002  
+
+**KAN-011 – Relic system & 8 relics**  
+Status: BACKLOG · Spec: §10  
+Depends on: KAN-009  
+
+**KAN-012 – Bosses (King of Beasts, Witch Queen, Joker)**  
+Status: BACKLOG · Spec: §9  
+Depends on: KAN-009, KAN-010  
+
+**KAN-013 – Rewards & card draft**  
+Status: BACKLOG · Spec: §5.2 §6.1 §6.2  
+Depends on: KAN-009  
+
+**KAN-014 – Map generation**  
+Status: BACKLOG · Spec: §8  
+Depends on: KAN-002, KAN-003  
+
+**KAN-015 – Shop, Rest, Treasure nodes & card upgrades**  
+Status: BACKLOG · Spec: §6.3-§6.6  
+Depends on: KAN-011, KAN-013  
+
+**KAN-016 – Run lifecycle, act progression, summaries**  
+Status: BACKLOG · Spec: §11  
+Depends on: KAN-012, KAN-014, KAN-015  
+
+**KAN-017 – Headless simulator + simple & strong bots**  
+Status: BACKLOG · Spec: §12.4 §12.5  
+Depends on: KAN-016  
+
+**KAN-018 – UI foundation: theme, font, asset registry, scene flow**  
+Status: BACKLOG · Spec: §12.1  
+Depends on: KAN-016  
+
+**KAN-019 – Combat screen**  
+Status: BACKLOG · Spec: §3  
+Depends on: KAN-018  
+
+**KAN-020 – Map screen**  
+Status: BACKLOG · Spec: §8  
+Depends on: KAN-018  
+
+**KAN-021 – Reward / Shop / Rest / Treasure screens**  
+Status: BACKLOG · Spec: §5.2 §6  
+Depends on: KAN-018  
+
+**KAN-022 – Title, victory & defeat screens**  
+Status: BACKLOG · Spec: §11  
+Depends on: KAN-018  
+
+**KAN-023 – Balance tuning against §12.5 targets**  
+Status: BACKLOG · Spec: §12.5  
+Depends on: KAN-017  
+
+**KAN-024 – Juice: dice roll animation, feedback, tooltips**  
+Status: BACKLOG · Spec: -  
+Depends on: KAN-019  
+
+**KAN-025 – Audio hooks & settings**  
+Status: BACKLOG · Spec: -  
+Depends on: KAN-018  
+
+**KAN-026 – Export presets (Windows/Linux/Web)**  
+Status: BACKLOG · Spec: -  
+Depends on: KAN-022  
+
+## TO DO (2)
+
+**KAN-002 – Seeded RNG**  
+Status: TO DO · Spec: §12.2  
+Depends on: KAN-001  
+
+**KAN-003 – Config loader + data/balance.json**  
+Status: TO DO · Spec: §12.3  
+Depends on: KAN-001  
+
+## IN PROGRESS (0)
+
+_empty_
+
+## TESTING (1)
+
+**KAN-001 – Project structure, docs, Kanban, headless test runner**  
+Status: TESTING · Spec: §12  
+
+## PR OPEN (0)
+
+_empty_
+
+## COMPLETE (0)
+
+_empty_
+
+## BLOCKED (0)
+
+_none_

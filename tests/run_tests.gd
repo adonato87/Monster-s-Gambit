@@ -1,0 +1,54 @@
+## Headless test runner.
+## Usage: godot4 --headless --path . --script res://tests/run_tests.gd [-- filter]
+## Exits with code 0 when all tests pass, 1 otherwise.
+extends SceneTree
+
+const TEST_DIR := "res://tests/unit"
+
+func _initialize() -> void:
+	var filter := ""
+	var args := OS.get_cmdline_user_args()
+	if args.size() > 0:
+		filter = args[0]
+	var files := _collect(TEST_DIR)
+	files.sort()
+	var passed := 0
+	var failed := 0
+	var total_assertions := 0
+	for path in files:
+		if filter != "" and not path.contains(filter):
+			continue
+		var script: GDScript = load(path)
+		if script == null:
+			print("LOAD FAIL  ", path)
+			failed += 1
+			continue
+		for m in script.get_script_method_list():
+			var name: String = m["name"]
+			if not name.begins_with("test_"):
+				continue
+			var inst: TestCase = script.new()
+			inst.before_each()
+			inst.call(name)
+			total_assertions += inst.assertions
+			if inst.failures.is_empty():
+				passed += 1
+			else:
+				failed += 1
+				print("FAIL  %s::%s" % [path.get_file(), name])
+				for f in inst.failures:
+					print("      - ", f)
+	print("\n%d passed, %d failed, %d assertions" % [passed, failed, total_assertions])
+	quit(0 if failed == 0 else 1)
+
+func _collect(dir_path: String) -> Array[String]:
+	var out: Array[String] = []
+	var dir := DirAccess.open(dir_path)
+	if dir == null:
+		return out
+	for f in dir.get_files():
+		if f.begins_with("test_") and f.ends_with(".gd"):
+			out.append(dir_path.path_join(f))
+	for d in dir.get_directories():
+		out.append_array(_collect(dir_path.path_join(d)))
+	return out
