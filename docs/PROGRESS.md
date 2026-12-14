@@ -33,7 +33,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-021 | Reward / Shop / Rest / Treasure screens | COMPLETE | KAN-018 | https://github.com/adonato87/Monster-s-Gambit/pull/33 |
 | KAN-022 | Title, victory & defeat screens | COMPLETE | KAN-018 | https://github.com/adonato87/Monster-s-Gambit/pull/34 |
 | KAN-023 | Balance tuning against §12.5 targets | PR OPEN | KAN-017 | https://github.com/adonato87/Monster-s-Gambit/pull/37 |
-| KAN-024 | Juice: dice roll animation, feedback, tooltips | TO DO | KAN-019 | – |
+| KAN-024 | Juice: dice roll animation, feedback, tooltips | IN PROGRESS | KAN-019 | – |
 | KAN-025 | Audio hooks & settings | TO DO | KAN-018 | – |
 | KAN-026 | Export presets (Windows/Linux/Web) | TO DO | KAN-022 | – |
 | KAN-027 | Correct §3.2 odds table in GAME_DESIGN.md (A-25) | COMPLETE | KAN-005 | https://github.com/adonato87/Monster-s-Gambit/pull/10 |

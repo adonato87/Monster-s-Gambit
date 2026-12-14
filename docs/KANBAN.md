@@ -8,11 +8,7 @@
 Status: BACKLOG · Spec: -  
 Depends on: KAN-030, KAN-024  
 
-## TO DO (4)
-
-**KAN-024 – Juice: dice roll animation, feedback, tooltips**  
-Status: TO DO · Spec: -  
-Depends on: KAN-019  
+## TO DO (3)
 
 **KAN-025 – Audio hooks & settings**  
 Status: TO DO · Spec: -  
@@ -26,9 +22,11 @@ Depends on: KAN-022
 Status: TO DO · Spec: §2 §3 §4  
 Depends on: KAN-030  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-024 – Juice: dice roll animation, feedback, tooltips**  
+Status: IN PROGRESS · Spec: -  
+Depends on: KAN-019  
 
 ## TESTING (0)
 
