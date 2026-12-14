@@ -2,7 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (17)
+## BACKLOG (18)
 
 **KAN-009 – Combat state machine**  
 Status: BACKLOG · Spec: §3 §7  
@@ -72,7 +72,11 @@ Depends on: KAN-018
 Status: BACKLOG · Spec: -  
 Depends on: KAN-022  
 
-## TO DO (2)
+**KAN-029 – Art: 52 monster cards (one per playing card)**  
+Status: BACKLOG · Spec: §4 §5.1  
+Depends on: KAN-028  
+
+## TO DO (3)
 
 **KAN-008 – Monster model, traits & intents**  
 Status: TO DO · Spec: §4  
@@ -81,6 +85,10 @@ Depends on: KAN-004
 **KAN-014 – Map generation**  
 Status: TO DO · Spec: §8  
 Depends on: KAN-002, KAN-003  
+
+**KAN-028 – Art: monster art spec + pixel-art generator, 3 boss cards, 4 trait icons, 3 overlays**  
+Status: TO DO · Spec: §4.4 §5.3 §9  
+Depends on: KAN-001  
 
 ## IN PROGRESS (0)
 
