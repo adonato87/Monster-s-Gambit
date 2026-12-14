@@ -89,9 +89,9 @@
         "KAN-006"
       ],
       "spec": "§2.3",
-      "status": "COMPLETE",
+      "status": "IN PROGRESS",
       "branch": "feature/KAN-007-card-play",
-      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/9",
+      "pr": "",
       "blocker": ""
     },
     {

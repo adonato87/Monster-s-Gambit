@@ -82,9 +82,11 @@ Depends on: KAN-004
 Status: TO DO · Spec: §8  
 Depends on: KAN-002, KAN-003  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-007 – Card play: Fix & suit powers**  
+Status: IN PROGRESS · Spec: §2.3  
+Depends on: KAN-005, KAN-006  
 
 ## TESTING (0)
 
@@ -97,7 +99,7 @@ Status: PR OPEN · Spec: §3.2
 Depends on: KAN-005  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/10  
 
-## COMPLETE (7)
+## COMPLETE (6)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -127,11 +129,6 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/6
 Status: COMPLETE · Spec: §3 §2.4  
 Depends on: KAN-002, KAN-004  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/7  
-
-**KAN-007 – Card play: Fix & suit powers**  
-Status: COMPLETE · Spec: §2.3  
-Depends on: KAN-005, KAN-006  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/9  
 
 ## BLOCKED (0)
 
