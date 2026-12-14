@@ -16,14 +16,10 @@ Depends on: KAN-022
 Status: BACKLOG · Spec: -  
 Depends on: KAN-030, KAN-024  
 
-## TO DO (6)
+## TO DO (5)
 
 **KAN-019 – Combat screen**  
 Status: TO DO · Spec: §3  
-Depends on: KAN-018  
-
-**KAN-021 – Reward / Shop / Rest / Treasure screens**  
-Status: TO DO · Spec: §5.2 §6  
 Depends on: KAN-018  
 
 **KAN-022 – Title, victory & defeat screens**  
@@ -42,9 +38,11 @@ Depends on: KAN-018
 Status: TO DO · Spec: §2 §3 §4  
 Depends on: KAN-030  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-021 – Reward / Shop / Rest / Treasure screens**  
+Status: IN PROGRESS · Spec: §5.2 §6  
+Depends on: KAN-018  
 
 ## TESTING (0)
 
