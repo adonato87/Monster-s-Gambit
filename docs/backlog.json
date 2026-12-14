@@ -410,10 +410,10 @@
         "KAN-023"
       ],
       "spec": "§3 §12.5",
-      "status": "BLOCKED",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-033-act1-difficulty",
       "pr": "",
-      "blocker": "Awaiting user decision: changes the documented 3 catch attempts in Act 1"
+      "blocker": ""
     }
   ]
 }

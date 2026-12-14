@@ -10,9 +10,11 @@ _empty_
 
 _empty_
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-033 – Decision: Act 1 difficulty (2 catch attempts, deck 7, lineup 4) – see docs/BALANCE.md**  
+Status: IN PROGRESS · Spec: §3 §12.5  
+Depends on: KAN-023  
 
 ## TESTING (0)
 
@@ -181,9 +183,6 @@ Status: COMPLETE · Spec: §3 §12.1
 Depends on: KAN-009, KAN-010  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/21  
 
-## BLOCKED (1)
+## BLOCKED (0)
 
-**KAN-033 – Decision: Act 1 difficulty (2 catch attempts, deck 7, lineup 4) – see docs/BALANCE.md**  
-Status: BLOCKED · Spec: §3 §12.5  
-Depends on: KAN-023  
-⚠ Blocker: Awaiting user decision: changes the documented 3 catch attempts in Act 1
+_none_
