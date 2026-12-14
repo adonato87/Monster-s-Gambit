@@ -72,7 +72,7 @@ Depends on: KAN-018
 Status: BACKLOG · Spec: -  
 Depends on: KAN-022  
 
-## TO DO (3)
+## TO DO (2)
 
 **KAN-008 – Monster model, traits & intents**  
 Status: TO DO · Spec: §4  
@@ -82,13 +82,11 @@ Depends on: KAN-004
 Status: TO DO · Spec: §8  
 Depends on: KAN-002, KAN-003  
 
+## IN PROGRESS (1)
+
 **KAN-029 – Art: 52 monster cards (one per playing card)**  
-Status: TO DO · Spec: §4 §5.1  
+Status: IN PROGRESS · Spec: §4 §5.1  
 Depends on: KAN-028  
-
-## IN PROGRESS (0)
-
-_empty_
 
 ## TESTING (0)
 
