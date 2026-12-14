@@ -30,3 +30,4 @@ changing data or one well-marked function.
 | A-22 | Defeat timing | Health ≤ 0. | Checked right after Enemy response; the run ends immediately. |
 | A-23 | Sharpen nudge with 1 die | ±1 nudge on rank ≥ 7. | The player chooses reroll **or** nudge; nudge is clamped to 1–6. |
 | A-24 | King of Beasts minion | "adds a 2-rank minion". | A 2 with a random suit from Act 1 enabled traits, created fresh (not from the encounter deck). |
+| A-25 | §3.2 odds table | With 2 dice the table gives 19% (target 3) and 25% (target 5), but §3.1 rules give 8/36 = 22% (1+2, 2+1, six doubles) and 10/36 = 28%. | §3.1 rules are authoritative; tests assert the enumerated values and check every other table entry matches. **Suggest fixing the table in GAME_DESIGN.md.** |

@@ -2,11 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (22)
-
-**KAN-005 – Dice & catch resolution + odds enumeration tests**  
-Status: BACKLOG · Spec: §3.1 §3.2  
-Depends on: KAN-004  
+## BACKLOG (21)
 
 **KAN-006 – Player deck piles (draw/discard/reshuffle)**  
 Status: BACKLOG · Spec: §3 §2.4  
@@ -104,30 +100,33 @@ _empty_
 
 _empty_
 
-## PR OPEN (4)
-
-**KAN-001 – Project structure, docs, Kanban, headless test runner**  
-Status: PR OPEN · Spec: §12  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/1  
-
-**KAN-002 – Seeded RNG**  
-Status: PR OPEN · Spec: §12.2  
-Depends on: KAN-001  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/2  
-
-**KAN-003 – Config loader + data/balance.json**  
-Status: PR OPEN · Spec: §12.3  
-Depends on: KAN-001  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/3  
+## PR OPEN (2)
 
 **KAN-004 – Card model & value tables**  
 Status: PR OPEN · Spec: §2.1 §2.2  
 Depends on: KAN-003  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/5  
 
-## COMPLETE (0)
+**KAN-005 – Dice & catch resolution + odds enumeration tests**  
+Status: PR OPEN · Spec: §3.1 §3.2  
+Depends on: KAN-004  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/6  
 
-_empty_
+## COMPLETE (3)
+
+**KAN-001 – Project structure, docs, Kanban, headless test runner**  
+Status: COMPLETE · Spec: §12  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/1  
+
+**KAN-002 – Seeded RNG**  
+Status: COMPLETE · Spec: §12.2  
+Depends on: KAN-001  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/4  
+
+**KAN-003 – Config loader + data/balance.json**  
+Status: COMPLETE · Spec: §12.3  
+Depends on: KAN-001  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/3 (merged into KAN-002 branch; reaches main via #5)  
 
 ## BLOCKED (0)
 
