@@ -88,8 +88,8 @@ On success: the Monster is moved to the Trophy Collection (unless a trait says o
 | Target | 1 die | 2 dice |
 |---|---|---|
 | 2 | 33% | 17% |
-| 3 | 33% | 19% |
-| 5 | 33% | 25% |
+| 3 | 33% | 22% |
+| 5 | 33% | 28% |
 | 6 | 17% | 28% |
 | 7 | 17% | 33% |
 | 8 | 17% | 28% |

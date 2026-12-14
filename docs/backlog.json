@@ -76,7 +76,7 @@
         "KAN-004"
       ],
       "spec": "§3 §2.4",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-006-deck-piles",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/7",
       "blocker": ""
@@ -89,9 +89,9 @@
         "KAN-006"
       ],
       "spec": "§2.3",
-      "status": "IN PROGRESS",
+      "status": "COMPLETE",
       "branch": "feature/KAN-007-card-play",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/9",
       "blocker": ""
     },
     {
@@ -336,10 +336,10 @@
         "KAN-005"
       ],
       "spec": "§3.2",
-      "status": "BLOCKED",
-      "branch": "",
-      "pr": "",
-      "blocker": "Owner decision: GAME_DESIGN.md is the rules source; needs approval to change 19%→22% (target 3) and 25%→28% (target 5)"
+      "status": "PR OPEN",
+      "branch": "feature/KAN-027-odds-table",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/10",
+      "blocker": ""
     }
   ]
 }

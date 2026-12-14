@@ -82,11 +82,9 @@ Depends on: KAN-004
 Status: TO DO · Spec: §8  
 Depends on: KAN-002, KAN-003  
 
-## IN PROGRESS (1)
+## IN PROGRESS (0)
 
-**KAN-007 – Card play: Fix & suit powers**  
-Status: IN PROGRESS · Spec: §2.3  
-Depends on: KAN-005, KAN-006  
+_empty_
 
 ## TESTING (0)
 
@@ -94,12 +92,12 @@ _empty_
 
 ## PR OPEN (1)
 
-**KAN-006 – Player deck piles (draw/discard/reshuffle)**  
-Status: PR OPEN · Spec: §3 §2.4  
-Depends on: KAN-002, KAN-004  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/7  
+**KAN-027 – Correct §3.2 odds table in GAME_DESIGN.md (A-25)**  
+Status: PR OPEN · Spec: §3.2  
+Depends on: KAN-005  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/10  
 
-## COMPLETE (5)
+## COMPLETE (7)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -125,9 +123,16 @@ Status: COMPLETE · Spec: §3.1 §3.2
 Depends on: KAN-004  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/6  
 
-## BLOCKED (1)
+**KAN-006 – Player deck piles (draw/discard/reshuffle)**  
+Status: COMPLETE · Spec: §3 §2.4  
+Depends on: KAN-002, KAN-004  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/7  
 
-**KAN-027 – Correct §3.2 odds table in GAME_DESIGN.md (A-25)**  
-Status: BLOCKED · Spec: §3.2  
-Depends on: KAN-005  
-⚠ Blocker: Owner decision: GAME_DESIGN.md is the rules source; needs approval to change 19%→22% (target 3) and 25%→28% (target 5)
+**KAN-007 – Card play: Fix & suit powers**  
+Status: COMPLETE · Spec: §2.3  
+Depends on: KAN-005, KAN-006  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/9  
+
+## BLOCKED (0)
+
+_none_
