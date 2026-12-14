@@ -16,15 +16,15 @@ Depends on: KAN-030, KAN-024
 Status: TO DO · Spec: §2 §3 §4  
 Depends on: KAN-030  
 
-## IN PROGRESS (1)
-
-**KAN-026 – Export presets (Windows/Linux/Web)**  
-Status: IN PROGRESS · Spec: -  
-Depends on: KAN-022  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-026 – Export presets (Windows/Linux/Web)**  
+Status: TESTING · Spec: -  
+Depends on: KAN-022  
 
 ## PR OPEN (3)
 
