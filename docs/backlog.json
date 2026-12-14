@@ -152,8 +152,8 @@
         "KAN-010"
       ],
       "spec": "§9",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-012-bosses",
       "pr": "",
       "blocker": ""
     },
