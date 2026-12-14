@@ -68,11 +68,7 @@ Depends on: KAN-022
 Status: BACKLOG · Spec: §3 §12.1  
 Depends on: KAN-009, KAN-010  
 
-## TO DO (3)
-
-**KAN-009 – Combat state machine**  
-Status: TO DO · Spec: §3 §7  
-Depends on: KAN-007, KAN-008  
+## TO DO (2)
 
 **KAN-010 – Encounter generation (normal/elite)**  
 Status: TO DO · Spec: §5.1 §5.3  
@@ -82,9 +78,11 @@ Depends on: KAN-008, KAN-002
 Status: TO DO · Spec: §8  
 Depends on: KAN-002, KAN-003  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-009 – Combat state machine**  
+Status: IN PROGRESS · Spec: §3 §7  
+Depends on: KAN-007, KAN-008  
 
 ## TESTING (0)
 
