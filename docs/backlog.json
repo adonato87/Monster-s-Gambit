@@ -89,7 +89,7 @@
         "KAN-006"
       ],
       "spec": "§2.3",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-007-card-play",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/11",
       "blocker": ""
@@ -101,8 +101,8 @@
         "KAN-004"
       ],
       "spec": "§4",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-008-monsters-traits",
       "pr": "",
       "blocker": ""
     },
@@ -348,7 +348,7 @@
         "KAN-001"
       ],
       "spec": "§4.4 §5.3 §9",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-028-monster-art-spec",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/13",
       "blocker": ""
@@ -360,8 +360,21 @@
         "KAN-028"
       ],
       "spec": "§4 §5.1",
-      "status": "IN PROGRESS",
+      "status": "PR OPEN",
       "branch": "feature/KAN-029-monster-cards",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/15",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-030",
+      "title": "First playable: Act 1 combat screen (vertical slice)",
+      "depends_on": [
+        "KAN-009",
+        "KAN-010"
+      ],
+      "spec": "§3 §12.1",
+      "status": "BACKLOG",
+      "branch": "",
       "pr": "",
       "blocker": ""
     }

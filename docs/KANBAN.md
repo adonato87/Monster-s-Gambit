@@ -2,7 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (17)
+## BACKLOG (18)
 
 **KAN-009 – Combat state machine**  
 Status: BACKLOG · Spec: §3 §7  
@@ -72,11 +72,11 @@ Depends on: KAN-018
 Status: BACKLOG · Spec: -  
 Depends on: KAN-022  
 
-## TO DO (2)
+**KAN-030 – First playable: Act 1 combat screen (vertical slice)**  
+Status: BACKLOG · Spec: §3 §12.1  
+Depends on: KAN-009, KAN-010  
 
-**KAN-008 – Monster model, traits & intents**  
-Status: TO DO · Spec: §4  
-Depends on: KAN-004  
+## TO DO (1)
 
 **KAN-014 – Map generation**  
 Status: TO DO · Spec: §8  
@@ -84,27 +84,22 @@ Depends on: KAN-002, KAN-003
 
 ## IN PROGRESS (1)
 
-**KAN-029 – Art: 52 monster cards (one per playing card)**  
-Status: IN PROGRESS · Spec: §4 §5.1  
-Depends on: KAN-028  
+**KAN-008 – Monster model, traits & intents**  
+Status: IN PROGRESS · Spec: §4  
+Depends on: KAN-004  
 
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (2)
+## PR OPEN (1)
 
-**KAN-007 – Card play: Fix & suit powers**  
-Status: PR OPEN · Spec: §2.3  
-Depends on: KAN-005, KAN-006  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/11  
+**KAN-029 – Art: 52 monster cards (one per playing card)**  
+Status: PR OPEN · Spec: §4 §5.1  
+Depends on: KAN-028  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/15  
 
-**KAN-028 – Art: monster art spec + pixel-art generator, 3 boss cards, 4 trait icons, 3 overlays**  
-Status: PR OPEN · Spec: §4.4 §5.3 §9  
-Depends on: KAN-001  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/13  
-
-## COMPLETE (7)
+## COMPLETE (9)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -135,10 +130,20 @@ Status: COMPLETE · Spec: §3 §2.4
 Depends on: KAN-002, KAN-004  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/7  
 
+**KAN-007 – Card play: Fix & suit powers**  
+Status: COMPLETE · Spec: §2.3  
+Depends on: KAN-005, KAN-006  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/11  
+
 **KAN-027 – Correct §3.2 odds table in GAME_DESIGN.md (A-25)**  
 Status: COMPLETE · Spec: §3.2  
 Depends on: KAN-005  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/10  
+
+**KAN-028 – Art: monster art spec + pixel-art generator, 3 boss cards, 4 trait icons, 3 overlays**  
+Status: COMPLETE · Spec: §4.4 §5.3 §9  
+Depends on: KAN-001  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/13  
 
 ## BLOCKED (0)
 

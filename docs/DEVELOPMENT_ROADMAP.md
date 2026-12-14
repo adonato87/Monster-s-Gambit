@@ -32,6 +32,13 @@ Spec references (`§`) point to `GAME_DESIGN.md`.
 | KAN-009 | Combat state machine | KAN-007, KAN-008 | §3, §7 |
 | KAN-010 | Encounter generation (normal / elite) | KAN-008, KAN-002 | §5.1, §5.3 |
 
+### Phase 1b – First playable (owner request, 2026-12-14)
+| ID | Task | Depends on | Spec |
+|---|---|---|---|
+| KAN-030 | Playable Act 1 combat screen using real rules and generated art | KAN-009, KAN-010 | §3 |
+
+Built before Phase 2 so the core loop can be play-tested early; KAN-018/019 later grow it into the full UI.
+
 ### Phase 2 – Run structure
 | ID | Task | Depends on | Spec |
 |---|---|---|---|
