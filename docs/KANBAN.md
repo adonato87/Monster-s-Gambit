@@ -56,11 +56,7 @@ Depends on: KAN-022
 Status: BACKLOG · Spec: -  
 Depends on: KAN-030, KAN-024  
 
-## TO DO (4)
-
-**KAN-011 – Relic system & 8 relics**  
-Status: TO DO · Spec: §10  
-Depends on: KAN-009  
+## TO DO (3)
 
 **KAN-012 – Bosses (King of Beasts, Witch Queen, Joker)**  
 Status: TO DO · Spec: §9  
@@ -76,9 +72,9 @@ Depends on: KAN-002, KAN-003
 
 ## IN PROGRESS (1)
 
-**KAN-030 – First playable: Act 1 combat screen (vertical slice)**  
-Status: IN PROGRESS · Spec: §3 §12.1  
-Depends on: KAN-009, KAN-010  
+**KAN-011 – Relic system & 8 relics**  
+Status: IN PROGRESS · Spec: §10  
+Depends on: KAN-009  
 
 ## TESTING (0)
 
@@ -86,12 +82,12 @@ _empty_
 
 ## PR OPEN (1)
 
-**KAN-010 – Encounter generation (normal/elite)**  
-Status: PR OPEN · Spec: §5.1 §5.3  
-Depends on: KAN-008, KAN-002  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/19  
+**KAN-030 – First playable: Act 1 combat screen (vertical slice)**  
+Status: PR OPEN · Spec: §3 §12.1  
+Depends on: KAN-009, KAN-010  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/21  
 
-## COMPLETE (12)
+## COMPLETE (13)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -136,6 +132,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/17
 Status: COMPLETE · Spec: §3 §7  
 Depends on: KAN-007, KAN-008  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/18  
+
+**KAN-010 – Encounter generation (normal/elite)**  
+Status: COMPLETE · Spec: §5.1 §5.3  
+Depends on: KAN-008, KAN-002  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/19  
 
 **KAN-027 – Correct §3.2 odds table in GAME_DESIGN.md (A-25)**  
 Status: COMPLETE · Spec: §3.2  

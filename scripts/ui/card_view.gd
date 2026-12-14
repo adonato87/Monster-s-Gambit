@@ -1,0 +1,79 @@
+## A card on screen: pixel texture at an integer scale, hover lift, selection and dim states.
+class_name CardView
+extends Control
+
+signal clicked(view: CardView)
+
+var texture: Texture2D
+var scale_factor := 1.0
+var selected := false:
+	set(v):
+		selected = v
+		_update_lift()
+var dimmed := false:
+	set(v):
+		dimmed = v
+		modulate = Color(0.55, 0.5, 0.5) if v else Color.WHITE
+var payload  # Card or Monster
+var _lift := 0.0
+var _hover := false
+var _tex_rect: TextureRect
+
+func setup(tex: Texture2D, factor: float, data = null) -> CardView:
+	texture = tex
+	scale_factor = factor
+	payload = data
+	custom_minimum_size = Vector2(96, 144) * factor
+	size = custom_minimum_size
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	_tex_rect = TextureRect.new()
+	_tex_rect.texture = tex
+	_tex_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_tex_rect.stretch_mode = TextureRect.STRETCH_SCALE
+	_tex_rect.size = custom_minimum_size
+	_tex_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tex_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	add_child(_tex_rect)
+	mouse_entered.connect(func(): _hover = true; _update_lift())
+	mouse_exited.connect(func(): _hover = false; _update_lift())
+	return self
+
+func add_layer(tex: Texture2D) -> TextureRect:
+	var r := TextureRect.new()
+	r.texture = tex
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_SCALE
+	r.size = custom_minimum_size
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tex_rect.add_child(r)
+	return r
+
+func content() -> Control:
+	return _tex_rect
+
+func _update_lift() -> void:
+	var target := 0.0
+	if selected:
+		target = -18.0
+	elif _hover and not dimmed:
+		target = -8.0
+	var tw := create_tween()
+	tw.tween_property(_tex_rect, "position:y", target, 0.08)
+
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		clicked.emit(self)
+		accept_event()
+
+## Little squash-and-pop, used when something happens to this card.
+func pop(strength := 0.12) -> void:
+	_tex_rect.pivot_offset = custom_minimum_size / 2
+	var tw := create_tween()
+	tw.tween_property(_tex_rect, "scale", Vector2.ONE * (1.0 + strength), 0.07)
+	tw.tween_property(_tex_rect, "scale", Vector2.ONE, 0.12)
+
+func shake() -> void:
+	var tw := create_tween()
+	for i in 4:
+		tw.tween_property(_tex_rect, "position:x", 6.0 if i % 2 == 0 else -6.0, 0.04)
+	tw.tween_property(_tex_rect, "position:x", 0.0, 0.04)
