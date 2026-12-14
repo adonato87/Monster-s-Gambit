@@ -96,11 +96,7 @@ Depends on: KAN-018
 Status: BACKLOG · Spec: -  
 Depends on: KAN-022  
 
-## TO DO (2)
-
-**KAN-002 – Seeded RNG**  
-Status: TO DO · Spec: §12.2  
-Depends on: KAN-001  
+## TO DO (1)
 
 **KAN-003 – Config loader + data/balance.json**  
 Status: TO DO · Spec: §12.3  
@@ -110,9 +106,11 @@ Depends on: KAN-001
 
 _empty_
 
-## TESTING (0)
+## TESTING (1)
 
-_empty_
+**KAN-002 – Seeded RNG**  
+Status: TESTING · Spec: §12.2  
+Depends on: KAN-001  
 
 ## PR OPEN (1)
 

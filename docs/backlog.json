@@ -27,8 +27,8 @@
         "KAN-001"
       ],
       "spec": "§12.2",
-      "status": "TO DO",
-      "branch": "",
+      "status": "TESTING",
+      "branch": "feature/KAN-002-seeded-rng",
       "pr": "",
       "blocker": ""
     },
