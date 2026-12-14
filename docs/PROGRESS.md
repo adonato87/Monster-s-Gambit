@@ -15,7 +15,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-003 | Config loader + data/balance.json | COMPLETE | KAN-001 | https://github.com/adonato87/Monster-s-Gambit/pull/3 (merged into KAN-002 branch; reaches main via #5) |
 | KAN-004 | Card model & value tables | PR OPEN | KAN-003 | https://github.com/adonato87/Monster-s-Gambit/pull/5 |
 | KAN-005 | Dice & catch resolution + odds enumeration tests | PR OPEN | KAN-004 | https://github.com/adonato87/Monster-s-Gambit/pull/6 |
-| KAN-006 | Player deck piles (draw/discard/reshuffle) | BACKLOG | KAN-002, KAN-004 | – |
+| KAN-006 | Player deck piles (draw/discard/reshuffle) | PR OPEN | KAN-002, KAN-004 | https://github.com/adonato87/Monster-s-Gambit/pull/7 |
 | KAN-007 | Card play: Fix & suit powers | BACKLOG | KAN-005, KAN-006 | – |
 | KAN-008 | Monster model, traits & intents | BACKLOG | KAN-004 | – |
 | KAN-009 | Combat state machine | BACKLOG | KAN-007, KAN-008 | – |
@@ -42,6 +42,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 <!-- PRS:BEGIN -->
 - KAN-004 – Card model & value tables: https://github.com/adonato87/Monster-s-Gambit/pull/5 (branch `feature/KAN-004-card-model`)
 - KAN-005 – Dice & catch resolution + odds enumeration tests: https://github.com/adonato87/Monster-s-Gambit/pull/6 (branch `feature/KAN-005-catch-resolution`)
+- KAN-006 – Player deck piles (draw/discard/reshuffle): https://github.com/adonato87/Monster-s-Gambit/pull/7 (branch `feature/KAN-006-deck-piles`)
 <!-- PRS:END -->
 
 ## Session log
