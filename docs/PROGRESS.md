@@ -19,7 +19,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-007 | Card play: Fix & suit powers | COMPLETE | KAN-005, KAN-006 | https://github.com/adonato87/Monster-s-Gambit/pull/11 |
 | KAN-008 | Monster model, traits & intents | COMPLETE | KAN-004 | https://github.com/adonato87/Monster-s-Gambit/pull/17 |
 | KAN-009 | Combat state machine | COMPLETE | KAN-007, KAN-008 | https://github.com/adonato87/Monster-s-Gambit/pull/18 |
-| KAN-010 | Encounter generation (normal/elite) | PR OPEN | KAN-008, KAN-002 | https://github.com/adonato87/Monster-s-Gambit/pull/19 |
+| KAN-010 | Encounter generation (normal/elite) | COMPLETE | KAN-008, KAN-002 | https://github.com/adonato87/Monster-s-Gambit/pull/19 |
 | KAN-011 | Relic system & 8 relics | TO DO | KAN-009 | – |
 | KAN-012 | Bosses (King of Beasts, Witch Queen, Joker) | TO DO | KAN-009, KAN-010 | – |
 | KAN-013 | Rewards & card draft | TO DO | KAN-009 | – |
@@ -39,13 +39,13 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-027 | Correct §3.2 odds table in GAME_DESIGN.md (A-25) | COMPLETE | KAN-005 | https://github.com/adonato87/Monster-s-Gambit/pull/10 |
 | KAN-028 | Art: monster art spec + pixel-art generator, 3 boss cards, 4 trait icons, 3 overlays | COMPLETE | KAN-001 | https://github.com/adonato87/Monster-s-Gambit/pull/13 |
 | KAN-029 | Art: 52 monster cards (one per playing card) | COMPLETE | KAN-028 | https://github.com/adonato87/Monster-s-Gambit/pull/15 |
-| KAN-030 | First playable: Act 1 combat screen (vertical slice) | TESTING | KAN-009, KAN-010 | – |
+| KAN-030 | First playable: Act 1 combat screen (vertical slice) | PR OPEN | KAN-009, KAN-010 | https://github.com/adonato87/Monster-s-Gambit/pull/21 |
 | KAN-031 | Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look | BACKLOG | KAN-030, KAN-024 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-- KAN-010 – Encounter generation (normal/elite): https://github.com/adonato87/Monster-s-Gambit/pull/19 (branch `feature/KAN-010-encounter-generation`)
+- KAN-030 – First playable: Act 1 combat screen (vertical slice): https://github.com/adonato87/Monster-s-Gambit/pull/21 (branch `feature/KAN-030-first-playable`)
 <!-- PRS:END -->
 
 ## Session log
