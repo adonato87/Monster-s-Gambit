@@ -82,15 +82,15 @@ Depends on: KAN-004
 Status: TO DO · Spec: §8  
 Depends on: KAN-002, KAN-003  
 
-## IN PROGRESS (1)
-
-**KAN-007 – Card play: Fix & suit powers**  
-Status: IN PROGRESS · Spec: §2.3  
-Depends on: KAN-005, KAN-006  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-007 – Card play: Fix & suit powers**  
+Status: TESTING · Spec: §2.3  
+Depends on: KAN-005, KAN-006  
 
 ## PR OPEN (1)
 

@@ -89,7 +89,7 @@
         "KAN-006"
       ],
       "spec": "§2.3",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-007-card-play",
       "pr": "",
       "blocker": ""
