@@ -92,13 +92,11 @@ _empty_
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-006 – Player deck piles (draw/discard/reshuffle)**  
-Status: TESTING · Spec: §3 §2.4  
-Depends on: KAN-002, KAN-004  
+_empty_
 
-## PR OPEN (2)
+## PR OPEN (3)
 
 **KAN-004 – Card model & value tables**  
 Status: PR OPEN · Spec: §2.1 §2.2  
@@ -109,6 +107,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/5
 Status: PR OPEN · Spec: §3.1 §3.2  
 Depends on: KAN-004  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/6  
+
+**KAN-006 – Player deck piles (draw/discard/reshuffle)**  
+Status: PR OPEN · Spec: §3 §2.4  
+Depends on: KAN-002, KAN-004  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/7  
 
 ## COMPLETE (3)
 

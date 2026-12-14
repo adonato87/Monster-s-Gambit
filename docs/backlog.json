@@ -76,9 +76,9 @@
         "KAN-004"
       ],
       "spec": "§3 §2.4",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-006-deck-piles",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/7",
       "blocker": ""
     },
     {
