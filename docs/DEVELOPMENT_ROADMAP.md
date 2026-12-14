@@ -1,0 +1,67 @@
+# Development roadmap
+
+Dependency-aware plan. Task IDs are shared with `docs/KANBAN.md`, `docs/PROGRESS.md` and `docs/backlog.json`.
+Spec references (`§`) point to `GAME_DESIGN.md`.
+
+## Architecture
+- **Engine:** Godot 4.8, GDScript, GL Compatibility renderer, 1280×720 pixel-art (nearest filtering).
+- **`scripts/core/`** – pure rules. Only `RefCounted`/`Object` + built-in types; never `Node`, scenes, or UI.
+  Deterministic: `(state, action) → state + events`, all randomness from one seeded `Rng` (§12.1, §12.2).
+- **`data/`** – every tunable `[T]` number as JSON (§12.3).
+- **`scripts/ui/`, `scenes/`** – presentation only; read state, send actions.
+- **`tests/`** – dependency-free headless runner (`./run_tests.sh`).
+- **`tools/`** – headless simulator & bots (§12.4).
+
+## Phases & tasks
+
+### Phase 0 – Foundation
+| ID | Task | Depends on | Spec |
+|---|---|---|---|
+| KAN-001 | Project structure, docs, Kanban, headless test runner | – | §12 |
+| KAN-002 | Seeded RNG | KAN-001 | §12.2 |
+| KAN-003 | Config loader + `data/balance.json` | KAN-001 | §12.3 |
+
+### Phase 1 – Core rules
+| ID | Task | Depends on | Spec |
+|---|---|---|---|
+| KAN-004 | Card model & value tables | KAN-003 | §2.1, §2.2 |
+| KAN-005 | Dice & catch resolution + odds enumeration tests | KAN-004 | §3.1, §3.2 |
+| KAN-006 | Player deck piles (draw / discard / reshuffle) | KAN-002, KAN-004 | §3 step 2, §2.4 |
+| KAN-007 | Card play: Fix & suit powers | KAN-005, KAN-006 | §2.3 |
+| KAN-008 | Monster model, traits & intents | KAN-004 | §4 |
+| KAN-009 | Combat state machine | KAN-007, KAN-008 | §3, §7 |
+| KAN-010 | Encounter generation (normal / elite) | KAN-008, KAN-002 | §5.1, §5.3 |
+
+### Phase 2 – Run structure
+| ID | Task | Depends on | Spec |
+|---|---|---|---|
+| KAN-011 | Relic system & 8 relics | KAN-009 | §10 |
+| KAN-012 | Bosses (King of Beasts, Witch Queen, Joker) | KAN-009, KAN-010 | §9 |
+| KAN-013 | Rewards & card draft | KAN-009 | §5.2, §6.1, §6.2 |
+| KAN-014 | Map generation | KAN-002, KAN-003 | §8 |
+| KAN-015 | Shop, Rest, Treasure nodes & card upgrades | KAN-011, KAN-013 | §6.3–§6.6 |
+| KAN-016 | Run lifecycle, act progression, summaries | KAN-012, KAN-014, KAN-015 | §11 |
+| KAN-017 | Headless simulator + simple & strong bots | KAN-016 | §12.4, §12.5 |
+
+### Phase 3 – Playable game
+| ID | Task | Depends on | Spec |
+|---|---|---|---|
+| KAN-018 | UI foundation: theme, font, asset registry, scene flow | KAN-016 | §12.1 |
+| KAN-019 | Combat screen | KAN-018 | §3 |
+| KAN-020 | Map screen | KAN-018 | §8 |
+| KAN-021 | Reward / Shop / Rest / Treasure screens | KAN-018 | §5.2, §6 |
+| KAN-022 | Title, victory & defeat screens | KAN-018 | §11 |
+
+### Phase 4 – Polish & balance
+| ID | Task | Depends on | Spec |
+|---|---|---|---|
+| KAN-023 | Balance tuning against §12.5 targets | KAN-017 | §12.5 |
+| KAN-024 | Juice: dice roll animation, feedback, tooltips | KAN-019 | – |
+| KAN-025 | Audio hooks & settings | KAN-018 | – |
+| KAN-026 | Export presets (Windows / Linux / Web) | KAN-022 | – |
+
+## Branch / PR strategy
+Each task gets `feature/KAN-xxx-slug`. Because core tasks build on each other and nothing is merged
+yet, PRs are **stacked**: each PR targets the previous task's branch so its diff shows only that task.
+When a lower PR is merged into `main`, retarget the next PR to `main` (GitHub does this automatically if
+the merged branch is deleted).
