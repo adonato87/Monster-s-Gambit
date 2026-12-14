@@ -39,9 +39,9 @@
         "KAN-001"
       ],
       "spec": "§12.3",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-003-config",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/3",
       "blocker": ""
     },
     {
