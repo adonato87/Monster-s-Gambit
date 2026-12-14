@@ -23,7 +23,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-011 | Relic system & 8 relics | COMPLETE | KAN-009 | https://github.com/adonato87/Monster-s-Gambit/pull/23 |
 | KAN-012 | Bosses (King of Beasts, Witch Queen, Joker) | PR OPEN | KAN-009, KAN-010 | https://github.com/adonato87/Monster-s-Gambit/pull/25 |
 | KAN-013 | Rewards & card draft | PR OPEN | KAN-009 | https://github.com/adonato87/Monster-s-Gambit/pull/26 |
-| KAN-014 | Map generation | IN PROGRESS | KAN-002, KAN-003 | – |
+| KAN-014 | Map generation | TESTING | KAN-002, KAN-003 | – |
 | KAN-015 | Shop, Rest, Treasure nodes & card upgrades | TO DO | KAN-011, KAN-013 | – |
 | KAN-016 | Run lifecycle, act progression, summaries | BACKLOG | KAN-012, KAN-014, KAN-015 | – |
 | KAN-017 | Headless simulator + simple & strong bots | BACKLOG | KAN-016 | – |

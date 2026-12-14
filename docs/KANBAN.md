@@ -62,15 +62,15 @@ Depends on: KAN-011, KAN-013
 Status: TO DO · Spec: §2 §3 §4  
 Depends on: KAN-030  
 
-## IN PROGRESS (1)
-
-**KAN-014 – Map generation**  
-Status: IN PROGRESS · Spec: §8  
-Depends on: KAN-002, KAN-003  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-014 – Map generation**  
+Status: TESTING · Spec: §8  
+Depends on: KAN-002, KAN-003  
 
 ## PR OPEN (2)
 
