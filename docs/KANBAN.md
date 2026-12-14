@@ -22,15 +22,15 @@ Depends on: KAN-022
 Status: TO DO · Spec: §2 §3 §4  
 Depends on: KAN-030  
 
-## IN PROGRESS (1)
-
-**KAN-024 – Juice: dice roll animation, feedback, tooltips**  
-Status: IN PROGRESS · Spec: -  
-Depends on: KAN-019  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-024 – Juice: dice roll animation, feedback, tooltips**  
+Status: TESTING · Spec: -  
+Depends on: KAN-019  
 
 ## PR OPEN (1)
 

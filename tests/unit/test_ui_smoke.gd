@@ -161,3 +161,18 @@ func test_need_text_for_joker_is_critical_only() -> void:
 	var joker: Monster = run.combat.lineup.filter(func(m): return m.is_boss)[0]
 	assert_true(g.current.need_text(joker).begins_with("Critical"), g.current.need_text(joker))
 	g.queue_free()
+
+func test_juice_effects_spawn_and_clean_up() -> void:
+	var game = _game_at("combat")
+	var s = game.current
+	var c: Combat = s.combat
+	var m: Monster = c.lineup[0]
+	var before: int = s.fx_layer.get_child_count()
+	s._fly_to_score(m.id)
+	s._flash(Color.RED)
+	assert_eq(s.fx_layer.get_child_count(), before + 2, "ghost card + flash added")
+	assert_eq(s._seen_hand.size(), c.piles.hand.size(), "hand cards registered for deal-in")
+	c.select_target(c.lineup[0].id)
+	s._render_controls()
+	assert_true(s.btn_roll1.tooltip_text.contains("%"), "odds tooltip")
+	game.queue_free()

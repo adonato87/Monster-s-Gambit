@@ -300,7 +300,7 @@
         "KAN-019"
       ],
       "spec": "-",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-024-juice-feedback",
       "pr": "",
       "blocker": ""
