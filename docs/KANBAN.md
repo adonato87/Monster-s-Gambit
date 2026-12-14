@@ -86,15 +86,15 @@ Depends on: KAN-004
 Status: TO DO · Spec: §8  
 Depends on: KAN-002, KAN-003  
 
-## IN PROGRESS (1)
-
-**KAN-028 – Art: monster art spec + pixel-art generator, 3 boss cards, 4 trait icons, 3 overlays**  
-Status: IN PROGRESS · Spec: §4.4 §5.3 §9  
-Depends on: KAN-001  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-028 – Art: monster art spec + pixel-art generator, 3 boss cards, 4 trait icons, 3 overlays**  
+Status: TESTING · Spec: §4.4 §5.3 §9  
+Depends on: KAN-001  
 
 ## PR OPEN (1)
 

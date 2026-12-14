@@ -348,7 +348,7 @@
         "KAN-001"
       ],
       "spec": "§4.4 §5.3 §9",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-028-monster-art-spec",
       "pr": "",
       "blocker": ""
