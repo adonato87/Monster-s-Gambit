@@ -177,9 +177,9 @@
         "KAN-003"
       ],
       "spec": "§8",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-014-map-generation",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/27",
       "blocker": ""
     },
     {
