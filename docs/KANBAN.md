@@ -2,27 +2,11 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (18)
-
-**KAN-009 – Combat state machine**  
-Status: BACKLOG · Spec: §3 §7  
-Depends on: KAN-007, KAN-008  
-
-**KAN-010 – Encounter generation (normal/elite)**  
-Status: BACKLOG · Spec: §5.1 §5.3  
-Depends on: KAN-008, KAN-002  
-
-**KAN-011 – Relic system & 8 relics**  
-Status: BACKLOG · Spec: §10  
-Depends on: KAN-009  
+## BACKLOG (14)
 
 **KAN-012 – Bosses (King of Beasts, Witch Queen, Joker)**  
 Status: BACKLOG · Spec: §9  
 Depends on: KAN-009, KAN-010  
-
-**KAN-013 – Rewards & card draft**  
-Status: BACKLOG · Spec: §5.2 §6.1 §6.2  
-Depends on: KAN-009  
 
 **KAN-015 – Shop, Rest, Treasure nodes & card upgrades**  
 Status: BACKLOG · Spec: §6.3-§6.6  
@@ -76,30 +60,45 @@ Depends on: KAN-022
 Status: BACKLOG · Spec: §3 §12.1  
 Depends on: KAN-009, KAN-010  
 
-## TO DO (1)
+## TO DO (4)
+
+**KAN-010 – Encounter generation (normal/elite)**  
+Status: TO DO · Spec: §5.1 §5.3  
+Depends on: KAN-008, KAN-002  
+
+**KAN-011 – Relic system & 8 relics**  
+Status: TO DO · Spec: §10  
+Depends on: KAN-009  
+
+**KAN-013 – Rewards & card draft**  
+Status: TO DO · Spec: §5.2 §6.1 §6.2  
+Depends on: KAN-009  
 
 **KAN-014 – Map generation**  
 Status: TO DO · Spec: §8  
 Depends on: KAN-002, KAN-003  
 
-## IN PROGRESS (1)
+## IN PROGRESS (0)
 
-**KAN-008 – Monster model, traits & intents**  
-Status: IN PROGRESS · Spec: §4  
-Depends on: KAN-004  
+_empty_
 
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (1)
+## PR OPEN (2)
 
-**KAN-029 – Art: 52 monster cards (one per playing card)**  
-Status: PR OPEN · Spec: §4 §5.1  
-Depends on: KAN-028  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/15  
+**KAN-008 – Monster model, traits & intents**  
+Status: PR OPEN · Spec: §4  
+Depends on: KAN-004  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/17  
 
-## COMPLETE (9)
+**KAN-009 – Combat state machine**  
+Status: PR OPEN · Spec: §3 §7  
+Depends on: KAN-007, KAN-008  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/18  
+
+## COMPLETE (10)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -144,6 +143,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/10
 Status: COMPLETE · Spec: §4.4 §5.3 §9  
 Depends on: KAN-001  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/13  
+
+**KAN-029 – Art: 52 monster cards (one per playing card)**  
+Status: COMPLETE · Spec: §4 §5.1  
+Depends on: KAN-028  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/15  
 
 ## BLOCKED (0)
 

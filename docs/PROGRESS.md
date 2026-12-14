@@ -17,12 +17,12 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-005 | Dice & catch resolution + odds enumeration tests | COMPLETE | KAN-004 | https://github.com/adonato87/Monster-s-Gambit/pull/6 |
 | KAN-006 | Player deck piles (draw/discard/reshuffle) | COMPLETE | KAN-002, KAN-004 | https://github.com/adonato87/Monster-s-Gambit/pull/7 |
 | KAN-007 | Card play: Fix & suit powers | COMPLETE | KAN-005, KAN-006 | https://github.com/adonato87/Monster-s-Gambit/pull/11 |
-| KAN-008 | Monster model, traits & intents | IN PROGRESS | KAN-004 | – |
-| KAN-009 | Combat state machine | BACKLOG | KAN-007, KAN-008 | – |
-| KAN-010 | Encounter generation (normal/elite) | BACKLOG | KAN-008, KAN-002 | – |
-| KAN-011 | Relic system & 8 relics | BACKLOG | KAN-009 | – |
+| KAN-008 | Monster model, traits & intents | PR OPEN | KAN-004 | https://github.com/adonato87/Monster-s-Gambit/pull/17 |
+| KAN-009 | Combat state machine | PR OPEN | KAN-007, KAN-008 | https://github.com/adonato87/Monster-s-Gambit/pull/18 |
+| KAN-010 | Encounter generation (normal/elite) | TO DO | KAN-008, KAN-002 | – |
+| KAN-011 | Relic system & 8 relics | TO DO | KAN-009 | – |
 | KAN-012 | Bosses (King of Beasts, Witch Queen, Joker) | BACKLOG | KAN-009, KAN-010 | – |
-| KAN-013 | Rewards & card draft | BACKLOG | KAN-009 | – |
+| KAN-013 | Rewards & card draft | TO DO | KAN-009 | – |
 | KAN-014 | Map generation | TO DO | KAN-002, KAN-003 | – |
 | KAN-015 | Shop, Rest, Treasure nodes & card upgrades | BACKLOG | KAN-011, KAN-013 | – |
 | KAN-016 | Run lifecycle, act progression, summaries | BACKLOG | KAN-012, KAN-014, KAN-015 | – |
@@ -38,13 +38,14 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-026 | Export presets (Windows/Linux/Web) | BACKLOG | KAN-022 | – |
 | KAN-027 | Correct §3.2 odds table in GAME_DESIGN.md (A-25) | COMPLETE | KAN-005 | https://github.com/adonato87/Monster-s-Gambit/pull/10 |
 | KAN-028 | Art: monster art spec + pixel-art generator, 3 boss cards, 4 trait icons, 3 overlays | COMPLETE | KAN-001 | https://github.com/adonato87/Monster-s-Gambit/pull/13 |
-| KAN-029 | Art: 52 monster cards (one per playing card) | PR OPEN | KAN-028 | https://github.com/adonato87/Monster-s-Gambit/pull/15 |
+| KAN-029 | Art: 52 monster cards (one per playing card) | COMPLETE | KAN-028 | https://github.com/adonato87/Monster-s-Gambit/pull/15 |
 | KAN-030 | First playable: Act 1 combat screen (vertical slice) | BACKLOG | KAN-009, KAN-010 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-- KAN-029 – Art: 52 monster cards (one per playing card): https://github.com/adonato87/Monster-s-Gambit/pull/15 (branch `feature/KAN-029-monster-cards`)
+- KAN-008 – Monster model, traits & intents: https://github.com/adonato87/Monster-s-Gambit/pull/17 (branch `feature/KAN-008-monsters-traits`)
+- KAN-009 – Combat state machine: https://github.com/adonato87/Monster-s-Gambit/pull/18 (branch `feature/KAN-009-combat-state-machine`)
 <!-- PRS:END -->
 
 ## Session log

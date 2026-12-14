@@ -1,0 +1,38 @@
+## Run-level player state (§7, §6.2, §11): health, gold, permanent deck, relics.
+class_name PlayerState
+extends RefCounted
+
+var max_health: int
+var health: int
+var gold := 0
+var deck: Array[Card] = []
+var relics: Array[String] = []
+## Block only exists during combat; reset at Cleanup (§7).
+var block := 0
+
+static func new_run(cfg: GameConfig) -> PlayerState:
+	var p := PlayerState.new()
+	p.max_health = cfg.num("player.max_health")
+	p.health = p.max_health
+	p.deck = DeckPiles.starting_deck(cfg)
+	return p
+
+## Heals up to max health; returns the amount actually healed.
+func heal(amount: int) -> int:
+	var before := health
+	health = mini(max_health, health + maxi(amount, 0))
+	return health - before
+
+## Applies damage after Block. Returns {"blocked": n, "taken": n}.
+func take_damage(amount: int) -> Dictionary:
+	var blocked := mini(block, amount)
+	block -= blocked
+	var taken := amount - blocked
+	health -= taken
+	return {"blocked": blocked, "taken": taken}
+
+func is_dead() -> bool:
+	return health <= 0
+
+func has_relic(id: String) -> bool:
+	return relics.has(id)
