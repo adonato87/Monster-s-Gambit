@@ -101,7 +101,7 @@
         "KAN-004"
       ],
       "spec": "§4",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-008-monsters-traits",
       "pr": "",
       "blocker": ""

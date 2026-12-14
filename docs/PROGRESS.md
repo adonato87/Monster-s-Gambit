@@ -17,7 +17,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-005 | Dice & catch resolution + odds enumeration tests | COMPLETE | KAN-004 | https://github.com/adonato87/Monster-s-Gambit/pull/6 |
 | KAN-006 | Player deck piles (draw/discard/reshuffle) | COMPLETE | KAN-002, KAN-004 | https://github.com/adonato87/Monster-s-Gambit/pull/7 |
 | KAN-007 | Card play: Fix & suit powers | COMPLETE | KAN-005, KAN-006 | https://github.com/adonato87/Monster-s-Gambit/pull/11 |
-| KAN-008 | Monster model, traits & intents | IN PROGRESS | KAN-004 | – |
+| KAN-008 | Monster model, traits & intents | TESTING | KAN-004 | – |
 | KAN-009 | Combat state machine | BACKLOG | KAN-007, KAN-008 | – |
 | KAN-010 | Encounter generation (normal/elite) | BACKLOG | KAN-008, KAN-002 | – |
 | KAN-011 | Relic system & 8 relics | BACKLOG | KAN-009 | – |

@@ -82,15 +82,15 @@ Depends on: KAN-009, KAN-010
 Status: TO DO · Spec: §8  
 Depends on: KAN-002, KAN-003  
 
-## IN PROGRESS (1)
-
-**KAN-008 – Monster model, traits & intents**  
-Status: IN PROGRESS · Spec: §4  
-Depends on: KAN-004  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-008 – Monster model, traits & intents**  
+Status: TESTING · Spec: §4  
+Depends on: KAN-004  
 
 ## PR OPEN (1)
 
