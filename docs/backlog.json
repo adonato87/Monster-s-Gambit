@@ -228,8 +228,8 @@
         "KAN-016"
       ],
       "spec": "§12.1",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-018-ui-foundation",
       "pr": "",
       "blocker": ""
     },

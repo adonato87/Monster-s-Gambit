@@ -36,11 +36,7 @@ Depends on: KAN-022
 Status: BACKLOG · Spec: -  
 Depends on: KAN-030, KAN-024  
 
-## TO DO (3)
-
-**KAN-018 – UI foundation: theme, font, asset registry, scene flow**  
-Status: TO DO · Spec: §12.1  
-Depends on: KAN-016  
+## TO DO (2)
 
 **KAN-023 – Balance tuning against §12.5 targets**  
 Status: TO DO · Spec: §12.5  
@@ -50,9 +46,11 @@ Depends on: KAN-017
 Status: TO DO · Spec: §2 §3 §4  
 Depends on: KAN-030  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-018 – UI foundation: theme, font, asset registry, scene flow**  
+Status: IN PROGRESS · Spec: §12.1  
+Depends on: KAN-016  
 
 ## TESTING (0)
 
