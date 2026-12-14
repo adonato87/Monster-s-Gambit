@@ -74,15 +74,15 @@ Depends on: KAN-009
 Status: TO DO · Spec: §8  
 Depends on: KAN-002, KAN-003  
 
-## IN PROGRESS (1)
-
-**KAN-030 – First playable: Act 1 combat screen (vertical slice)**  
-Status: IN PROGRESS · Spec: §3 §12.1  
-Depends on: KAN-009, KAN-010  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-030 – First playable: Act 1 combat screen (vertical slice)**  
+Status: TESTING · Spec: §3 §12.1  
+Depends on: KAN-009, KAN-010  
 
 ## PR OPEN (1)
 

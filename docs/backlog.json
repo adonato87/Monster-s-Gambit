@@ -373,7 +373,7 @@
         "KAN-010"
       ],
       "spec": "§3 §12.1",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-030-first-playable",
       "pr": "",
       "blocker": ""
