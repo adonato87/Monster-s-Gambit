@@ -336,10 +336,10 @@
         "KAN-005"
       ],
       "spec": "§3.2",
-      "status": "BLOCKED",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
-      "blocker": "Owner decision: GAME_DESIGN.md is the rules source; needs approval to change 19%→22% (target 3) and 25%→28% (target 5)"
+      "blocker": ""
     }
   ]
 }

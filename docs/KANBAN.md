@@ -72,7 +72,7 @@ Depends on: KAN-018
 Status: BACKLOG · Spec: -  
 Depends on: KAN-022  
 
-## TO DO (2)
+## TO DO (3)
 
 **KAN-008 – Monster model, traits & intents**  
 Status: TO DO · Spec: §4  
@@ -81,6 +81,10 @@ Depends on: KAN-004
 **KAN-014 – Map generation**  
 Status: TO DO · Spec: §8  
 Depends on: KAN-002, KAN-003  
+
+**KAN-027 – Correct §3.2 odds table in GAME_DESIGN.md (A-25)**  
+Status: TO DO · Spec: §3.2  
+Depends on: KAN-005  
 
 ## IN PROGRESS (1)
 
@@ -125,9 +129,6 @@ Status: COMPLETE · Spec: §3.1 §3.2
 Depends on: KAN-004  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/6  
 
-## BLOCKED (1)
+## BLOCKED (0)
 
-**KAN-027 – Correct §3.2 odds table in GAME_DESIGN.md (A-25)**  
-Status: BLOCKED · Spec: §3.2  
-Depends on: KAN-005  
-⚠ Blocker: Owner decision: GAME_DESIGN.md is the rules source; needs approval to change 19%→22% (target 3) and 25%→28% (target 5)
+_none_

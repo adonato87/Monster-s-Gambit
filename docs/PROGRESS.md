@@ -36,7 +36,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-024 | Juice: dice roll animation, feedback, tooltips | BACKLOG | KAN-019 | – |
 | KAN-025 | Audio hooks & settings | BACKLOG | KAN-018 | – |
 | KAN-026 | Export presets (Windows/Linux/Web) | BACKLOG | KAN-022 | – |
-| KAN-027 | Correct §3.2 odds table in GAME_DESIGN.md (A-25) | BLOCKED | KAN-005 | – |
+| KAN-027 | Correct §3.2 odds table in GAME_DESIGN.md (A-25) | TO DO | KAN-005 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
