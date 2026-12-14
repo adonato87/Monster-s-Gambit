@@ -104,30 +104,28 @@ _empty_
 
 _empty_
 
-## PR OPEN (4)
-
-**KAN-001 – Project structure, docs, Kanban, headless test runner**  
-Status: PR OPEN · Spec: §12  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/1  
-
-**KAN-002 – Seeded RNG**  
-Status: PR OPEN · Spec: §12.2  
-Depends on: KAN-001  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/2  
-
-**KAN-003 – Config loader + data/balance.json**  
-Status: PR OPEN · Spec: §12.3  
-Depends on: KAN-001  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/3  
+## PR OPEN (1)
 
 **KAN-004 – Card model & value tables**  
 Status: PR OPEN · Spec: §2.1 §2.2  
 Depends on: KAN-003  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/5  
 
-## COMPLETE (0)
+## COMPLETE (3)
 
-_empty_
+**KAN-001 – Project structure, docs, Kanban, headless test runner**  
+Status: COMPLETE · Spec: §12  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/1  
+
+**KAN-002 – Seeded RNG**  
+Status: COMPLETE · Spec: §12.2  
+Depends on: KAN-001  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/4  
+
+**KAN-003 – Config loader + data/balance.json**  
+Status: COMPLETE · Spec: §12.3  
+Depends on: KAN-001  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/3 (merged into KAN-002 branch; reaches main via #5)  
 
 ## BLOCKED (0)
 

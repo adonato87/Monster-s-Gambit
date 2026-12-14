@@ -61,7 +61,6 @@ Spec references (`§`) point to `GAME_DESIGN.md`.
 | KAN-026 | Export presets (Windows / Linux / Web) | KAN-022 | – |
 
 ## Branch / PR strategy
-Each task gets `feature/KAN-xxx-slug`. Because core tasks build on each other and nothing is merged
-yet, PRs are **stacked**: each PR targets the previous task's branch so its diff shows only that task.
-When a lower PR is merged into `main`, retarget the next PR to `main` (GitHub does this automatically if
-the merged branch is deleted).
+Each task gets `feature/KAN-xxx-slug`, branched from the previous task's branch while earlier PRs are
+still open, and **every PR targets `main`**. Until earlier PRs merge, a PR's diff also shows their
+commits; merge PRs in task order and the diff shrinks to just that task.

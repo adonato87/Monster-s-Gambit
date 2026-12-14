@@ -10,9 +10,9 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 <!-- TASKS:BEGIN -->
 | ID | Task | Status | Depends on | PR |
 |---|---|---|---|---|
-| KAN-001 | Project structure, docs, Kanban, headless test runner | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/1 |
-| KAN-002 | Seeded RNG | PR OPEN | KAN-001 | https://github.com/adonato87/Monster-s-Gambit/pull/2 |
-| KAN-003 | Config loader + data/balance.json | PR OPEN | KAN-001 | https://github.com/adonato87/Monster-s-Gambit/pull/3 |
+| KAN-001 | Project structure, docs, Kanban, headless test runner | COMPLETE | – | https://github.com/adonato87/Monster-s-Gambit/pull/1 |
+| KAN-002 | Seeded RNG | COMPLETE | KAN-001 | https://github.com/adonato87/Monster-s-Gambit/pull/4 |
+| KAN-003 | Config loader + data/balance.json | COMPLETE | KAN-001 | https://github.com/adonato87/Monster-s-Gambit/pull/3 (merged into KAN-002 branch; reaches main via #5) |
 | KAN-004 | Card model & value tables | PR OPEN | KAN-003 | https://github.com/adonato87/Monster-s-Gambit/pull/5 |
 | KAN-005 | Dice & catch resolution + odds enumeration tests | BACKLOG | KAN-004 | – |
 | KAN-006 | Player deck piles (draw/discard/reshuffle) | BACKLOG | KAN-002, KAN-004 | – |
@@ -40,9 +40,6 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-- KAN-001 – Project structure, docs, Kanban, headless test runner: https://github.com/adonato87/Monster-s-Gambit/pull/1 (branch `feature/KAN-001-project-setup`)
-- KAN-002 – Seeded RNG: https://github.com/adonato87/Monster-s-Gambit/pull/2 (branch `feature/KAN-002-seeded-rng`)
-- KAN-003 – Config loader + data/balance.json: https://github.com/adonato87/Monster-s-Gambit/pull/3 (branch `feature/KAN-003-config`)
 - KAN-004 – Card model & value tables: https://github.com/adonato87/Monster-s-Gambit/pull/5 (branch `feature/KAN-004-card-model`)
 <!-- PRS:END -->
 

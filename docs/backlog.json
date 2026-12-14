@@ -15,7 +15,7 @@
       "title": "Project structure, docs, Kanban, headless test runner",
       "depends_on": [],
       "spec": "§12",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-001-project-setup",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/1",
       "blocker": ""
@@ -27,9 +27,9 @@
         "KAN-001"
       ],
       "spec": "§12.2",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-002-seeded-rng",
-      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/2",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/4",
       "blocker": ""
     },
     {
@@ -39,9 +39,9 @@
         "KAN-001"
       ],
       "spec": "§12.3",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-003-config",
-      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/3",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/3 (merged into KAN-002 branch; reaches main via #5)",
       "blocker": ""
     },
     {
