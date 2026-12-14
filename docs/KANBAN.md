@@ -6,19 +6,17 @@
 
 _empty_
 
-## TO DO (2)
-
-**KAN-031 – Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look**  
-Status: TO DO · Spec: -  
-Depends on: KAN-030, KAN-024  
+## TO DO (1)
 
 **KAN-032 – Ruleset card: in-game How to Play reference drawn as pixel-art cards in the deck style (turn steps, catching, Criticals, card powers, traits), opened from a ? button**  
 Status: TO DO · Spec: §2 §3 §4  
 Depends on: KAN-030  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-031 – Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look**  
+Status: IN PROGRESS · Spec: -  
+Depends on: KAN-030, KAN-024  
 
 ## TESTING (0)
 
