@@ -51,9 +51,9 @@
         "KAN-003"
       ],
       "spec": "§2.1 §2.2",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-004-card-model",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/5",
       "blocker": ""
     },
     {

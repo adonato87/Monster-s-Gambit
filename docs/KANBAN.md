@@ -100,13 +100,11 @@ _empty_
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-004 – Card model & value tables**  
-Status: TESTING · Spec: §2.1 §2.2  
-Depends on: KAN-003  
+_empty_
 
-## PR OPEN (3)
+## PR OPEN (4)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: PR OPEN · Spec: §12  
@@ -121,6 +119,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/2
 Status: PR OPEN · Spec: §12.3  
 Depends on: KAN-001  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/3  
+
+**KAN-004 – Card model & value tables**  
+Status: PR OPEN · Spec: §2.1 §2.2  
+Depends on: KAN-003  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/5  
 
 ## COMPLETE (0)
 
