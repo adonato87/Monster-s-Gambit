@@ -68,6 +68,52 @@ func _ready() -> void:
 	_log("[color=#c08b4c]— %s · Act %d —[/color]" % [node_type.capitalize(), run.act_index + 1])
 	_handle(run.start_combat())
 
+## What it takes to catch `m` under the current rules (boss overrides, Joker rule breaks, relics).
+func need_text(m: Monster) -> String:
+	var ctx := combat.catch_context(m)
+	var crit := []
+	if not ctx.one_die_critical_faces.is_empty():
+		crit.append("/".join(ctx.one_die_critical_faces.map(func(f): return str(f))))
+	if ctx.doubles_critical:
+		crit.append("doubles")
+	if ctx.critical_only:
+		return "Critical: " + " or ".join(crit)
+	var t := "need %d" % ctx.target_value
+	if ctx.exact_tolerance > 0:
+		t += "±%d" % ctx.exact_tolerance
+	return t
+
+# ---- keyboard ------------------------------------------------------------------------------------------
+## 1 / 2 roll, Space or Enter catch, E end turn, Tab cycles targets, Q W E R… play hand cards
+## (A-S-D-F pick option), Esc cancels a selection.
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not (event is InputEventKey and event.pressed and not event.echo) or combat.is_over():
+		return
+	if overlay and is_instance_valid(overlay):
+		return
+	var handled := true
+	match event.keycode:
+		KEY_1: _roll(1)
+		KEY_2: _roll(2)
+		KEY_SPACE, KEY_ENTER, KEY_KP_ENTER: _confirm()
+		KEY_E: _end_turn()
+		KEY_TAB: _cycle_target()
+		KEY_ESCAPE:
+			_clear_card_selection()
+			_refresh()
+		_:
+			handled = false
+	if handled:
+		get_viewport().set_input_as_handled()
+
+func _cycle_target() -> void:
+	if combat.lineup.is_empty():
+		return
+	var ids := combat.lineup.map(func(m): return m.id)
+	var i := ids.find(combat.target_id)
+	_handle(combat.select_target(ids[(i + 1) % ids.size()]))
+
 # ---- actions -----------------------------------------------------------------------------------------
 
 func _on_monster_clicked(view: CardView) -> void:
@@ -313,7 +359,7 @@ func _render_lineup() -> void:
 			icon.tooltip_text = TRAIT_TEXT[t]
 			info.add_child(icon)
 		var need := Label.new()
-		need.text = ("need 6 / doubles" if m.is_ace() else "need %d" % m.value(cfg))
+		need.text = need_text(m)
 		if m.catches_needed > 1:
 			need.text += " ×%d" % m.catches_needed
 		need.add_theme_font_size_override("font_size", 22)
@@ -365,11 +411,11 @@ func _render_dice() -> void:
 	elif pending_play.get("_await", "") == "face":
 		lbl_hint.text = "Ace: choose a face"
 	elif combat.has_roll():
-		lbl_hint.text = "Play cards to bend the dice, then Catch!"
+		lbl_hint.text = "Play cards to bend the dice, then Catch!  [Space]"
 	elif combat.target() != null and combat.attempts_left > 0:
-		lbl_hint.text = "Roll 1 or 2 dice"
+		lbl_hint.text = "Roll 1 or 2 dice   [1] [2]  ·  Tab: next target"
 	elif combat.attempts_left == 0:
-		lbl_hint.text = "No catches left – End Turn"
+		lbl_hint.text = "No catches left – End Turn  [E]"
 	else:
 		lbl_hint.text = ""
 

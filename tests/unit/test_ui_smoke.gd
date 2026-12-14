@@ -122,3 +122,42 @@ func test_summary_screen_new_run() -> void:
 	assert_true(game.run != old)
 	assert_eq(game.run.screen, "map")
 	game.queue_free()
+
+func _key(screen, code: int) -> void:
+	var ev := InputEventKey.new()
+	ev.keycode = code
+	ev.pressed = true
+	screen._unhandled_key_input(ev)
+
+func test_combat_keyboard_and_need_text() -> void:
+	var game = _game_at("combat")
+	var s = game.current
+	var c: Combat = s.combat
+	var first: int = c.target_id
+	_key(s, KEY_TAB)
+	assert_ne(c.target_id, first, "Tab changes target")
+	_key(s, KEY_2)
+	assert_eq(c.dice.size(), 2, "2 rolls two dice")
+	s.rolling = false
+	var attempts := c.attempts_left
+	_key(s, KEY_SPACE)
+	assert_eq(c.attempts_left, attempts - 1, "Space catches")
+	for m in c.lineup:
+		assert_true(s.need_text(m).begins_with("need") or s.need_text(m).begins_with("Critical"))
+	game.queue_free()
+
+func test_need_text_for_joker_is_critical_only() -> void:
+	var cfg := GameConfig.default_config()
+	var run := Run.start(cfg, 5)
+	run.act_index = 2
+	run.current_node = run.map.rows[6][0]
+	run.encounter_def = Bosses.encounter_def(cfg, run.rng, 2)
+	run._start_combat()
+	var g = load("res://scenes/main.tscn").instantiate()
+	g.skip_title = true
+	(Engine.get_main_loop() as SceneTree).root.add_child(g)
+	g.run = run
+	g.show_current()
+	var joker: Monster = run.combat.lineup.filter(func(m): return m.is_boss)[0]
+	assert_true(g.current.need_text(joker).begins_with("Critical"), g.current.need_text(joker))
+	g.queue_free()

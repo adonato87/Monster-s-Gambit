@@ -152,7 +152,7 @@
         "KAN-010"
       ],
       "spec": "§9",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-012-bosses",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/25",
       "blocker": ""
@@ -164,7 +164,7 @@
         "KAN-009"
       ],
       "spec": "§5.2 §6.1 §6.2",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-013-rewards-draft",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/26",
       "blocker": ""
@@ -240,9 +240,9 @@
         "KAN-018"
       ],
       "spec": "§3",
-      "status": "TO DO",
-      "branch": "",
-      "pr": "",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-019-combat-screen",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/35",
       "blocker": ""
     },
     {
@@ -288,8 +288,8 @@
         "KAN-017"
       ],
       "spec": "§12.5",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-023-balance-tuning",
       "pr": "",
       "blocker": ""
     },
@@ -300,7 +300,7 @@
         "KAN-019"
       ],
       "spec": "-",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
