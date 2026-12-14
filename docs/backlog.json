@@ -312,9 +312,9 @@
         "KAN-018"
       ],
       "spec": "-",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-025-audio-settings",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/39",
       "blocker": ""
     },
     {

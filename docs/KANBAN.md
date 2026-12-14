@@ -24,13 +24,11 @@ Depends on: KAN-030
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-025 – Audio hooks & settings**  
-Status: TESTING · Spec: -  
-Depends on: KAN-018  
+_empty_
 
-## PR OPEN (2)
+## PR OPEN (3)
 
 **KAN-023 – Balance tuning against §12.5 targets**  
 Status: PR OPEN · Spec: §12.5  
@@ -41,6 +39,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/37
 Status: PR OPEN · Spec: -  
 Depends on: KAN-019  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/38  
+
+**KAN-025 – Audio hooks & settings**  
+Status: PR OPEN · Spec: -  
+Depends on: KAN-018  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/39  
 
 ## COMPLETE (26)
 
