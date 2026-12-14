@@ -2,11 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (23)
-
-**KAN-004 – Card model & value tables**  
-Status: BACKLOG · Spec: §2.1 §2.2  
-Depends on: KAN-003  
+## BACKLOG (22)
 
 **KAN-005 – Dice & catch resolution + odds enumeration tests**  
 Status: BACKLOG · Spec: §3.1 §3.2  
@@ -96,11 +92,9 @@ Depends on: KAN-018
 Status: BACKLOG · Spec: -  
 Depends on: KAN-022  
 
-## TO DO (1)
+## TO DO (0)
 
-**KAN-003 – Config loader + data/balance.json**  
-Status: TO DO · Spec: §12.3  
-Depends on: KAN-001  
+_empty_
 
 ## IN PROGRESS (0)
 
@@ -110,7 +104,7 @@ _empty_
 
 _empty_
 
-## PR OPEN (2)
+## PR OPEN (4)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: PR OPEN · Spec: §12  
@@ -120,6 +114,16 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/1
 Status: PR OPEN · Spec: §12.2  
 Depends on: KAN-001  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/2  
+
+**KAN-003 – Config loader + data/balance.json**  
+Status: PR OPEN · Spec: §12.3  
+Depends on: KAN-001  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/3  
+
+**KAN-004 – Card model & value tables**  
+Status: PR OPEN · Spec: §2.1 §2.2  
+Depends on: KAN-003  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/5  
 
 ## COMPLETE (0)
 
