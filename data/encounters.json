@@ -1,0 +1,12 @@
+{
+  "_doc": "Optional hand-made encounters (§5.1). Format: {id, act (0-based), type: normal|elite|boss, monsters: [card codes], lineupSize?, rules?, elite?: {card, extra_trait}}. Map nodes use 'generated' encounters unless a fixed one is chosen by id. 'first_fight' is used for the very first node of Act 1 when 'use_first_fight' is true.",
+  "use_first_fight": true,
+  "fixed": [
+    {
+      "id": "first_fight",
+      "act": 0,
+      "type": "normal",
+      "monsters": ["3D", "5S", "2D", "6D", "4S"]
+    }
+  ]
+}
