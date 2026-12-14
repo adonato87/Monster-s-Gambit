@@ -27,9 +27,9 @@
         "KAN-001"
       ],
       "spec": "§12.2",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-002-seeded-rng",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/2",
       "blocker": ""
     },
     {

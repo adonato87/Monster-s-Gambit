@@ -106,17 +106,20 @@ Depends on: KAN-001
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-002 – Seeded RNG**  
-Status: TESTING · Spec: §12.2  
-Depends on: KAN-001  
+_empty_
 
-## PR OPEN (1)
+## PR OPEN (2)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: PR OPEN · Spec: §12  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/1  
+
+**KAN-002 – Seeded RNG**  
+Status: PR OPEN · Spec: §12.2  
+Depends on: KAN-001  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/2  
 
 ## COMPLETE (0)
 
