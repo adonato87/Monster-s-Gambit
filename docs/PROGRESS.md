@@ -42,7 +42,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-030 | First playable: Act 1 combat screen (vertical slice) | COMPLETE | KAN-009, KAN-010 | https://github.com/adonato87/Monster-s-Gambit/pull/21 |
 | KAN-031 | Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look | PR OPEN | KAN-030, KAN-024 | https://github.com/adonato87/Monster-s-Gambit/pull/41 |
 | KAN-032 | Ruleset card: in-game How to Play reference drawn as pixel-art cards in the deck style (turn steps, catching, Criticals, card powers, traits), opened from a ? button | PR OPEN | KAN-030 | https://github.com/adonato87/Monster-s-Gambit/pull/42 |
-| KAN-033 | Decision: Act 1 difficulty (2 catch attempts, deck 7, lineup 4) – see docs/BALANCE.md | TESTING | KAN-023 | – |
+| KAN-033 | Decision: Act 1 difficulty (2 catch attempts, deck 7, lineup 4) – see docs/BALANCE.md | PR OPEN | KAN-023 | https://github.com/adonato87/Monster-s-Gambit/pull/43 |
 <!-- TASKS:END -->
 
 ## Open pull requests
@@ -53,6 +53,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 - KAN-026 – Export presets (Windows/Linux/Web): https://github.com/adonato87/Monster-s-Gambit/pull/40 (branch `feature/KAN-026-export-presets`)
 - KAN-031 – Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look: https://github.com/adonato87/Monster-s-Gambit/pull/41 (branch `feature/KAN-031-polish-shaders`)
 - KAN-032 – Ruleset card: in-game How to Play reference drawn as pixel-art cards in the deck style (turn steps, catching, Criticals, card powers, traits), opened from a ? button: https://github.com/adonato87/Monster-s-Gambit/pull/42 (branch `feature/KAN-032-ruleset-cards`)
+- KAN-033 – Decision: Act 1 difficulty (2 catch attempts, deck 7, lineup 4) – see docs/BALANCE.md: https://github.com/adonato87/Monster-s-Gambit/pull/43 (branch `feature/KAN-033-act1-difficulty`)
 <!-- PRS:END -->
 
 ## Session log

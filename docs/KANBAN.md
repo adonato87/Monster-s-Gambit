@@ -14,13 +14,11 @@ _empty_
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-033 – Decision: Act 1 difficulty (2 catch attempts, deck 7, lineup 4) – see docs/BALANCE.md**  
-Status: TESTING · Spec: §3 §12.5  
-Depends on: KAN-023  
+_empty_
 
-## PR OPEN (6)
+## PR OPEN (7)
 
 **KAN-023 – Balance tuning against §12.5 targets**  
 Status: PR OPEN · Spec: §12.5  
@@ -51,6 +49,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/41
 Status: PR OPEN · Spec: §2 §3 §4  
 Depends on: KAN-030  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/42  
+
+**KAN-033 – Decision: Act 1 difficulty (2 catch attempts, deck 7, lineup 4) – see docs/BALANCE.md**  
+Status: PR OPEN · Spec: §3 §12.5  
+Depends on: KAN-023  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/43  
 
 ## COMPLETE (26)
 

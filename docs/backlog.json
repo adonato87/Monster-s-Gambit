@@ -410,9 +410,9 @@
         "KAN-023"
       ],
       "spec": "§3 §12.5",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-033-act1-difficulty",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/43",
       "blocker": ""
     }
   ]
