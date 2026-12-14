@@ -398,8 +398,8 @@
         "KAN-030"
       ],
       "spec": "§2 §3 §4",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-032-ruleset-cards",
       "pr": "",
       "blocker": ""
     },

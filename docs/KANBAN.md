@@ -6,15 +6,15 @@
 
 _empty_
 
-## TO DO (1)
-
-**KAN-032 – Ruleset card: in-game How to Play reference drawn as pixel-art cards in the deck style (turn steps, catching, Criticals, card powers, traits), opened from a ? button**  
-Status: TO DO · Spec: §2 §3 §4  
-Depends on: KAN-030  
-
-## IN PROGRESS (0)
+## TO DO (0)
 
 _empty_
+
+## IN PROGRESS (1)
+
+**KAN-032 – Ruleset card: in-game How to Play reference drawn as pixel-art cards in the deck style (turn steps, catching, Criticals, card powers, traits), opened from a ? button**  
+Status: IN PROGRESS · Spec: §2 §3 §4  
+Depends on: KAN-030  
 
 ## TESTING (0)
 
