@@ -45,6 +45,8 @@ var mods := {
 	"swap_traits": false,
 	"nudge_amount": -1,
 }
+## Remaining uses of active relics this encounter (id → uses), filled by Relics.apply_to_combat.
+var relic_uses: Dictionary = {}
 ## Callables run at turn start, before intents: func(combat) -> Array[events]. Used by bosses.
 var turn_start_hooks: Array[Callable] = []
 ## Callables that can adjust a catch context: func(combat, monster, ctx) -> void.
@@ -220,6 +222,23 @@ func play_card(card_uid: int, play: Dictionary) -> Array:
 			ev.append({"type": "gold", "amount": g, "source": "loot"})
 	piles.discard_from_hand(card)
 	return ev
+
+## Uses an active relic (e.g. Loaded Die: set one die to 6, once per encounter).
+func use_relic(id: String, die: int) -> Array:
+	if phase != Phase.ACTION:
+		return _err("not in action step")
+	if int(relic_uses.get(id, 0)) <= 0:
+		return _err("relic not ready")
+	if not has_roll() or die < 0 or die >= dice.size():
+		return _err("roll first")
+	var active: Dictionary = Relics.get_def(cfg, id).get("active", {})
+	match active.get("type", ""):
+		"set_die":
+			dice[die] = int(active.face)
+		_:
+			return _err("unknown relic ability")
+	relic_uses[id] = int(relic_uses[id]) - 1
+	return [{"type": "relic_used", "relic": id}, {"type": "dice", "dice": dice.duplicate()}]
 
 ## Resolves the current roll against the target (§3.1).
 func confirm() -> Array:

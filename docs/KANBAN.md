@@ -56,7 +56,7 @@ Depends on: KAN-022
 Status: BACKLOG · Spec: -  
 Depends on: KAN-030, KAN-024  
 
-## TO DO (3)
+## TO DO (4)
 
 **KAN-012 – Bosses (King of Beasts, Witch Queen, Joker)**  
 Status: TO DO · Spec: §9  
@@ -70,15 +70,19 @@ Depends on: KAN-009
 Status: TO DO · Spec: §8  
 Depends on: KAN-002, KAN-003  
 
-## IN PROGRESS (1)
+**KAN-032 – Ruleset card: in-game How to Play reference drawn as pixel-art cards in the deck style (turn steps, catching, Criticals, card powers, traits), opened from a ? button**  
+Status: TO DO · Spec: §2 §3 §4  
+Depends on: KAN-030  
 
-**KAN-011 – Relic system & 8 relics**  
-Status: IN PROGRESS · Spec: §10  
-Depends on: KAN-009  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-011 – Relic system & 8 relics**  
+Status: TESTING · Spec: §10  
+Depends on: KAN-009  
 
 ## PR OPEN (1)
 

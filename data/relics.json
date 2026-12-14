@@ -1,0 +1,29 @@
+{
+  "_doc": "Relics (§10). 'mods' are added to Combat.mods each encounter (numbers add, arrays merge, values override). 'on_acquire' applies once when gained. 'encounter_end' adds rewards. 'active' is a player-activated ability.",
+  "list": [
+    {"id": "loaded_die", "name": "Loaded Die", "rarity": "uncommon",
+     "text": "Once per encounter, set one die to 6.",
+     "active": {"type": "set_die", "face": 6, "uses_per_encounter": 1}},
+    {"id": "lucky_coin", "name": "Lucky Coin", "rarity": "common",
+     "text": "With one die, a 5 also counts as a Critical.",
+     "mods": {"one_die_extra_critical_faces": [5]}},
+    {"id": "whetstone", "name": "Whetstone", "rarity": "common",
+     "text": "♠ nudges can move a die ±2.",
+     "mods": {"nudge_amount": 2}},
+    {"id": "trophy_case", "name": "Trophy Case", "rarity": "common",
+     "text": "+1 gold per Monster point at the end of each encounter.",
+     "encounter_end": {"gold_per_point": 1}},
+    {"id": "iron_hide", "name": "Iron Hide", "rarity": "uncommon",
+     "text": "+10 max health.",
+     "on_acquire": {"max_health": 10, "heal": 10}},
+    {"id": "deep_pockets", "name": "Deep Pockets", "rarity": "rare",
+     "text": "Hand size +1.",
+     "mods": {"hand_size_delta": 1}},
+    {"id": "steady_hand", "name": "Steady Hand", "rarity": "rare",
+     "text": "+1 catch attempt per turn.",
+     "mods": {"attempts_delta": 1}},
+    {"id": "thick_shell", "name": "Thick Shell", "rarity": "common",
+     "text": "Start each turn with 2 Block.",
+     "mods": {"start_block": 2}}
+  ]
+}

@@ -139,7 +139,7 @@
         "KAN-009"
       ],
       "spec": "§10",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-011-relics",
       "pr": "",
       "blocker": ""
@@ -387,6 +387,18 @@
       ],
       "spec": "-",
       "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-032",
+      "title": "Ruleset card: in-game How to Play reference drawn as pixel-art cards in the deck style (turn steps, catching, Criticals, card powers, traits), opened from a ? button",
+      "depends_on": [
+        "KAN-030"
+      ],
+      "spec": "§2 §3 §4",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
