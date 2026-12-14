@@ -35,8 +35,8 @@ def sync_merged(tasks):
     out = subprocess.run([gh, "api", "repos/{owner}/{repo}/pulls?state=closed&per_page=100",
                           "-q", '.[] | select(.merged_at != null) | .head.ref + " " + .html_url'],
                          capture_output=True, text=True, cwd=ROOT, check=True).stdout
-    merged = dict(line.split(" ", 1) for line in out.splitlines() if line.strip())
-    urls = set(merged.values())
+    # A branch can have several merged PRs (e.g. one opened from a start-task commit), so keep every URL.
+    urls = {line.split(" ", 1)[1] for line in out.splitlines() if " " in line}
     for t in tasks:
         # Only the task's own recorded PR counts. A merge of the branch at another time (e.g. a PR
         # opened from the "start task" commit) must not mark unfinished work COMPLETE.
