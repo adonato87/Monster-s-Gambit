@@ -76,7 +76,7 @@
         "KAN-004"
       ],
       "spec": "§3 §2.4",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-006-deck-piles",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/7",
       "blocker": ""
@@ -336,8 +336,8 @@
         "KAN-005"
       ],
       "spec": "§3.2",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-027-odds-table",
       "pr": "",
       "blocker": ""
     }

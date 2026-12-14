@@ -72,7 +72,7 @@ Depends on: KAN-018
 Status: BACKLOG · Spec: -  
 Depends on: KAN-022  
 
-## TO DO (3)
+## TO DO (2)
 
 **KAN-008 – Monster model, traits & intents**  
 Status: TO DO · Spec: §4  
@@ -82,28 +82,25 @@ Depends on: KAN-004
 Status: TO DO · Spec: §8  
 Depends on: KAN-002, KAN-003  
 
-**KAN-027 – Correct §3.2 odds table in GAME_DESIGN.md (A-25)**  
-Status: TO DO · Spec: §3.2  
-Depends on: KAN-005  
-
-## IN PROGRESS (1)
+## IN PROGRESS (2)
 
 **KAN-007 – Card play: Fix & suit powers**  
 Status: IN PROGRESS · Spec: §2.3  
 Depends on: KAN-005, KAN-006  
 
+**KAN-027 – Correct §3.2 odds table in GAME_DESIGN.md (A-25)**  
+Status: IN PROGRESS · Spec: §3.2  
+Depends on: KAN-005  
+
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (1)
+## PR OPEN (0)
 
-**KAN-006 – Player deck piles (draw/discard/reshuffle)**  
-Status: PR OPEN · Spec: §3 §2.4  
-Depends on: KAN-002, KAN-004  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/7  
+_empty_
 
-## COMPLETE (5)
+## COMPLETE (6)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -128,6 +125,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/5
 Status: COMPLETE · Spec: §3.1 §3.2  
 Depends on: KAN-004  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/6  
+
+**KAN-006 – Player deck piles (draw/discard/reshuffle)**  
+Status: COMPLETE · Spec: §3 §2.4  
+Depends on: KAN-002, KAN-004  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/7  
 
 ## BLOCKED (0)
 

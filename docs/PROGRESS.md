@@ -15,7 +15,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-003 | Config loader + data/balance.json | COMPLETE | KAN-001 | https://github.com/adonato87/Monster-s-Gambit/pull/3 (merged into KAN-002 branch; reaches main via #5) |
 | KAN-004 | Card model & value tables | COMPLETE | KAN-003 | https://github.com/adonato87/Monster-s-Gambit/pull/5 |
 | KAN-005 | Dice & catch resolution + odds enumeration tests | COMPLETE | KAN-004 | https://github.com/adonato87/Monster-s-Gambit/pull/6 |
-| KAN-006 | Player deck piles (draw/discard/reshuffle) | PR OPEN | KAN-002, KAN-004 | https://github.com/adonato87/Monster-s-Gambit/pull/7 |
+| KAN-006 | Player deck piles (draw/discard/reshuffle) | COMPLETE | KAN-002, KAN-004 | https://github.com/adonato87/Monster-s-Gambit/pull/7 |
 | KAN-007 | Card play: Fix & suit powers | IN PROGRESS | KAN-005, KAN-006 | – |
 | KAN-008 | Monster model, traits & intents | TO DO | KAN-004 | – |
 | KAN-009 | Combat state machine | BACKLOG | KAN-007, KAN-008 | – |
@@ -36,12 +36,12 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-024 | Juice: dice roll animation, feedback, tooltips | BACKLOG | KAN-019 | – |
 | KAN-025 | Audio hooks & settings | BACKLOG | KAN-018 | – |
 | KAN-026 | Export presets (Windows/Linux/Web) | BACKLOG | KAN-022 | – |
-| KAN-027 | Correct §3.2 odds table in GAME_DESIGN.md (A-25) | TO DO | KAN-005 | – |
+| KAN-027 | Correct §3.2 odds table in GAME_DESIGN.md (A-25) | IN PROGRESS | KAN-005 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-- KAN-006 – Player deck piles (draw/discard/reshuffle): https://github.com/adonato87/Monster-s-Gambit/pull/7 (branch `feature/KAN-006-deck-piles`)
+_none_
 <!-- PRS:END -->
 
 ## Session log
