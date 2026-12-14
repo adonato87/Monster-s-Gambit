@@ -139,9 +139,9 @@
         "KAN-009"
       ],
       "spec": "§10",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-011-relics",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/23",
       "blocker": ""
     },
     {
@@ -373,7 +373,7 @@
         "KAN-010"
       ],
       "spec": "§3 §12.1",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-030-first-playable",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/21",
       "blocker": ""

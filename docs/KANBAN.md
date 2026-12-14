@@ -78,20 +78,18 @@ Depends on: KAN-030
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-011 – Relic system & 8 relics**  
-Status: TESTING · Spec: §10  
-Depends on: KAN-009  
+_empty_
 
 ## PR OPEN (1)
 
-**KAN-030 – First playable: Act 1 combat screen (vertical slice)**  
-Status: PR OPEN · Spec: §3 §12.1  
-Depends on: KAN-009, KAN-010  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/21  
+**KAN-011 – Relic system & 8 relics**  
+Status: PR OPEN · Spec: §10  
+Depends on: KAN-009  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/23  
 
-## COMPLETE (13)
+## COMPLETE (14)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -156,6 +154,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/13
 Status: COMPLETE · Spec: §4 §5.1  
 Depends on: KAN-028  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/15  
+
+**KAN-030 – First playable: Act 1 combat screen (vertical slice)**  
+Status: COMPLETE · Spec: §3 §12.1  
+Depends on: KAN-009, KAN-010  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/21  
 
 ## BLOCKED (0)
 
