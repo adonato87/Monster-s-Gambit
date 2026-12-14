@@ -204,8 +204,8 @@
         "KAN-015"
       ],
       "spec": "§11",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-016-run-lifecycle",
       "pr": "",
       "blocker": ""
     },

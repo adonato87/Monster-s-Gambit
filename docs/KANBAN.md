@@ -48,19 +48,17 @@ Depends on: KAN-022
 Status: BACKLOG · Spec: -  
 Depends on: KAN-030, KAN-024  
 
-## TO DO (2)
-
-**KAN-016 – Run lifecycle, act progression, summaries**  
-Status: TO DO · Spec: §11  
-Depends on: KAN-012, KAN-014, KAN-015  
+## TO DO (1)
 
 **KAN-032 – Ruleset card: in-game How to Play reference drawn as pixel-art cards in the deck style (turn steps, catching, Criticals, card powers, traits), opened from a ? button**  
 Status: TO DO · Spec: §2 §3 §4  
 Depends on: KAN-030  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-016 – Run lifecycle, act progression, summaries**  
+Status: IN PROGRESS · Spec: §11  
+Depends on: KAN-012, KAN-014, KAN-015  
 
 ## TESTING (0)
 
