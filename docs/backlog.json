@@ -39,8 +39,8 @@
         "KAN-001"
       ],
       "spec": "§12.3",
-      "status": "TO DO",
-      "branch": "",
+      "status": "TESTING",
+      "branch": "feature/KAN-003-config",
       "pr": "",
       "blocker": ""
     },
