@@ -16,14 +16,10 @@ Depends on: KAN-022
 Status: BACKLOG · Spec: -  
 Depends on: KAN-030, KAN-024  
 
-## TO DO (5)
+## TO DO (4)
 
 **KAN-019 – Combat screen**  
 Status: TO DO · Spec: §3  
-Depends on: KAN-018  
-
-**KAN-022 – Title, victory & defeat screens**  
-Status: TO DO · Spec: §11  
 Depends on: KAN-018  
 
 **KAN-023 – Balance tuning against §12.5 targets**  
@@ -38,9 +34,11 @@ Depends on: KAN-018
 Status: TO DO · Spec: §2 §3 §4  
 Depends on: KAN-030  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-022 – Title, victory & defeat screens**  
+Status: IN PROGRESS · Spec: §11  
+Depends on: KAN-018  
 
 ## TESTING (0)
 

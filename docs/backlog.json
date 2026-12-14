@@ -276,8 +276,8 @@
         "KAN-018"
       ],
       "spec": "§11",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-022-title-summary-screens",
       "pr": "",
       "blocker": ""
     },
