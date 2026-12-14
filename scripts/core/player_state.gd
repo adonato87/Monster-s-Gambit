@@ -7,6 +7,8 @@ var health: int
 var gold := 0
 var deck: Array[Card] = []
 var relics: Array[String] = []
+## Cards removed at shops this run (each removal costs more, §6.3).
+var removals := 0
 ## Block only exists during combat; reset at Cleanup (§7).
 var block := 0
 

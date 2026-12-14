@@ -58,15 +58,15 @@ Depends on: KAN-030, KAN-024
 Status: TO DO · Spec: §2 §3 §4  
 Depends on: KAN-030  
 
-## IN PROGRESS (1)
-
-**KAN-015 – Shop, Rest, Treasure nodes & card upgrades**  
-Status: IN PROGRESS · Spec: §6.3-§6.6  
-Depends on: KAN-011, KAN-013  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-015 – Shop, Rest, Treasure nodes & card upgrades**  
+Status: TESTING · Spec: §6.3-§6.6  
+Depends on: KAN-011, KAN-013  
 
 ## PR OPEN (3)
 
