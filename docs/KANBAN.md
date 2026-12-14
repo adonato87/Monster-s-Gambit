@@ -56,11 +56,7 @@ Depends on: KAN-022
 Status: BACKLOG · Spec: -  
 Depends on: KAN-030, KAN-024  
 
-## TO DO (4)
-
-**KAN-011 – Relic system & 8 relics**  
-Status: TO DO · Spec: §10  
-Depends on: KAN-009  
+## TO DO (3)
 
 **KAN-012 – Bosses (King of Beasts, Witch Queen, Joker)**  
 Status: TO DO · Spec: §9  
@@ -74,9 +70,11 @@ Depends on: KAN-009
 Status: TO DO · Spec: §8  
 Depends on: KAN-002, KAN-003  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-011 – Relic system & 8 relics**  
+Status: IN PROGRESS · Spec: §10  
+Depends on: KAN-009  
 
 ## TESTING (0)
 
