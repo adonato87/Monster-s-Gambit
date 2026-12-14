@@ -264,9 +264,9 @@
         "KAN-018"
       ],
       "spec": "§5.2 §6",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-021-node-screens",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/33",
       "blocker": ""
     },
     {

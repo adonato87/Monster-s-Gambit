@@ -42,13 +42,11 @@ Depends on: KAN-030
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-021 – Reward / Shop / Rest / Treasure screens**  
-Status: TESTING · Spec: §5.2 §6  
-Depends on: KAN-018  
+_empty_
 
-## PR OPEN (8)
+## PR OPEN (9)
 
 **KAN-012 – Bosses (King of Beasts, Witch Queen, Joker)**  
 Status: PR OPEN · Spec: §9  
@@ -89,6 +87,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/31
 Status: PR OPEN · Spec: §8  
 Depends on: KAN-018  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/32  
+
+**KAN-021 – Reward / Shop / Rest / Treasure screens**  
+Status: PR OPEN · Spec: §5.2 §6  
+Depends on: KAN-018  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/33  
 
 ## COMPLETE (15)
 
