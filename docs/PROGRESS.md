@@ -32,7 +32,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-020 | Map screen | PR OPEN | KAN-018 | https://github.com/adonato87/Monster-s-Gambit/pull/32 |
 | KAN-021 | Reward / Shop / Rest / Treasure screens | PR OPEN | KAN-018 | https://github.com/adonato87/Monster-s-Gambit/pull/33 |
 | KAN-022 | Title, victory & defeat screens | PR OPEN | KAN-018 | https://github.com/adonato87/Monster-s-Gambit/pull/34 |
-| KAN-023 | Balance tuning against §12.5 targets | IN PROGRESS | KAN-017 | – |
+| KAN-023 | Balance tuning against §12.5 targets | TESTING | KAN-017 | – |
 | KAN-024 | Juice: dice roll animation, feedback, tooltips | TO DO | KAN-019 | – |
 | KAN-025 | Audio hooks & settings | TO DO | KAN-018 | – |
 | KAN-026 | Export presets (Windows/Linux/Web) | TO DO | KAN-022 | – |
@@ -42,6 +42,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-030 | First playable: Act 1 combat screen (vertical slice) | COMPLETE | KAN-009, KAN-010 | https://github.com/adonato87/Monster-s-Gambit/pull/21 |
 | KAN-031 | Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look | BACKLOG | KAN-030, KAN-024 | – |
 | KAN-032 | Ruleset card: in-game How to Play reference drawn as pixel-art cards in the deck style (turn steps, catching, Criticals, card powers, traits), opened from a ? button | TO DO | KAN-030 | – |
+| KAN-033 | Decision: Act 1 difficulty (2 catch attempts, deck 7, lineup 4) – see docs/BALANCE.md | BLOCKED | KAN-023 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests

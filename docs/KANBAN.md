@@ -26,15 +26,15 @@ Depends on: KAN-022
 Status: TO DO · Spec: §2 §3 §4  
 Depends on: KAN-030  
 
-## IN PROGRESS (1)
-
-**KAN-023 – Balance tuning against §12.5 targets**  
-Status: IN PROGRESS · Spec: §12.5  
-Depends on: KAN-017  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-023 – Balance tuning against §12.5 targets**  
+Status: TESTING · Spec: §12.5  
+Depends on: KAN-017  
 
 ## PR OPEN (9)
 
@@ -169,6 +169,9 @@ Status: COMPLETE · Spec: §3 §12.1
 Depends on: KAN-009, KAN-010  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/21  
 
-## BLOCKED (0)
+## BLOCKED (1)
 
-_none_
+**KAN-033 – Decision: Act 1 difficulty (2 catch attempts, deck 7, lineup 4) – see docs/BALANCE.md**  
+Status: BLOCKED · Spec: §3 §12.5  
+Depends on: KAN-023  
+⚠ Blocker: Awaiting user decision: changes the documented 3 catch attempts in Act 1

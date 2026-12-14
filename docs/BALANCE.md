@@ -1,18 +1,33 @@
 # Balance log
 
-Measured with `./simulate.sh <runs> <simple|strong> [seed]` (KAN-017). Targets from GAME_DESIGN.md §12.5.
+Measured with `./simulate.sh <runs> <simple|strong> [seed] [config.path=value ...]`. Targets come from GAME_DESIGN.md §12.5, which are "for tuning, not hard rules". Any `[T]` value can be overridden on the command line for a sweep, e.g.
+`./simulate.sh 200 strong 1 balance.player.catch_attempts=2 balance.acts.0.normal_deck_size=7`.
 
-## Baseline – 2026-12-14 (KAN-017, untuned `data/balance.json`)
+## Current defaults (spec values), 300 runs, seed 1
 
-| Metric | Simple bot (300 runs) | Strong bot (300 runs) | Target |
+| Metric | Simple bot | Strong bot | Target |
 |---|---|---|---|
-| Win rate | 13.3% | 76.7% | simple 10–20%, strong ~50% |
-| Act 1 normal fight – damage taken | 1.06 | 0.45 | ~5–8 |
-| Act 1 normal fight – turns | 2.35 | 2.19 | ~4–5 |
-| Act 1 boss – damage taken | 3.28 | 4.12 | ~10–15 |
-| Runs ending in Act 1 / 2 / 3 | 0 / 112 / 148 | 0 / 16 / 54 | – |
+| Win rate | 13–16% ✅ | 77–82% ❌ | simple 10–20%, strong ~50% |
+| Act 1 normal fight: damage / turns | 1.1 / 2.3 | 0.45 / 2.2 | ~5–8 / ~4–5 ❌ |
+| Act 1 boss: damage | 3.3 | 4.1 | ~10–15 ❌ |
+| Where losing runs end (Act 1 / 2 / 3) | 0 / 112 / 148 | 0 / 16 / 54 | – |
 
-**Reading:** Act 1 is far too easy (nobody dies there; fights end in ~2 turns with ~1 damage), while
-Acts 2–3 do the killing. Simple-bot win rate is in range only because Act 3 is hard. The strong bot is
-well above the 50% target. Tuning is KAN-023 (candidates: Act 1 deck sizes and lineup, monster damage,
-boss catch health, catch attempts per turn, Act 1 first-fight difficulty).
+## Findings (KAN-023 sweeps, 150–300 runs per point)
+
+1. **Catch attempts are the dominant lever, and a cliff.** With 3 per turn, Act 1 fights end in about 2.3 turns because two Monsters are caught each turn before they can hit. With 2 per turn everywhere, the simple bot collapses to about 1% and the strong bot to about 40%.
+2. **Damage, max health and gold income scale both bots together.** At +1 damage for ranks 4, 5, 8 and 9 with max health 25, the strong bot drops to 53% but the simple bot drops to 5%. Gold income barely matters (strong 82% → 81% at half gold).
+3. **No data-only setting meets the Act 1 targets while keeping the spec's escalating Act structure** (lineup 3/4/5, decks 5/6/7). The Act 1 rank pool (up to 4–10), deck size 5–7 and lineup 3–4 all leave Act 1 fights at 2.4–2.9 turns and under 2.3 damage.
+4. **Act 1 is trivial and Act 2 is the wall**: nobody dies in Act 1, and most simple-bot losses happen in Act 2.
+5. **The strong bot is stronger than "about 50%" assumes.** It searches all single and paired card plays, shops, and paths by health. §12.4 only defines the simple bot, so the strong-bot target is treated as a soft reference.
+
+## Option awaiting a design decision (KAN-033)
+
+KAN-023 adds an optional per-Act override, `acts[i].catch_attempts` (absent = `player.catch_attempts`). It is **not enabled**, because "3 catch attempts" is a documented core rule.
+
+| Config | Simple win | Strong win | Act 1 normal (simple): dmg / turns | Act 1 boss (simple / strong) | Simple losses in Act 1 / 2 / 3 |
+|---|---|---|---|---|---|
+| Spec defaults | 13–16% | 81% | 1.0 / 2.3 | 3.3 / 4.4 | 0 / 51 / 75 (of 150) |
+| **Act 1: 2 attempts, deck 7, lineup 4** | 10.7% | 81.7% | **7.5 / 3.9** | 8.2 / 11.4 | 70 / 86 / 112 (of 300) |
+| Act 1: 2 attempts only | 10.0% | 77% | 3.2 / 3.2 | 6.3 / 7.2 | 0 / 56 / 79 (of 150) |
+
+**Recommendation:** use the bold row. It is the only configuration that meets the Act 1 targets (fights of about 4 turns with 5–8 damage, boss close to 10–15). It keeps the simple bot inside 10–20% and spreads deaths across all three Acts instead of concentrating them in Act 2. Act 1 would teach the core loop under more pressure, while Acts 2–3 keep the spec's 3 attempts.
