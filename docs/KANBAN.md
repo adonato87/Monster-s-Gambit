@@ -8,11 +8,7 @@
 Status: BACKLOG · Spec: -  
 Depends on: KAN-030, KAN-024  
 
-## TO DO (5)
-
-**KAN-023 – Balance tuning against §12.5 targets**  
-Status: TO DO · Spec: §12.5  
-Depends on: KAN-017  
+## TO DO (4)
 
 **KAN-024 – Juice: dice roll animation, feedback, tooltips**  
 Status: TO DO · Spec: -  
@@ -30,25 +26,17 @@ Depends on: KAN-022
 Status: TO DO · Spec: §2 §3 §4  
 Depends on: KAN-030  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-023 – Balance tuning against §12.5 targets**  
+Status: IN PROGRESS · Spec: §12.5  
+Depends on: KAN-017  
 
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (11)
-
-**KAN-012 – Bosses (King of Beasts, Witch Queen, Joker)**  
-Status: PR OPEN · Spec: §9  
-Depends on: KAN-009, KAN-010  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/25  
-
-**KAN-013 – Rewards & card draft**  
-Status: PR OPEN · Spec: §5.2 §6.1 §6.2  
-Depends on: KAN-009  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/26  
+## PR OPEN (9)
 
 **KAN-014 – Map generation**  
 Status: PR OPEN · Spec: §8  
@@ -95,7 +83,7 @@ Status: PR OPEN · Spec: §11
 Depends on: KAN-018  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/34  
 
-## COMPLETE (15)
+## COMPLETE (17)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -150,6 +138,16 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/19
 Status: COMPLETE · Spec: §10  
 Depends on: KAN-009  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/23  
+
+**KAN-012 – Bosses (King of Beasts, Witch Queen, Joker)**  
+Status: COMPLETE · Spec: §9  
+Depends on: KAN-009, KAN-010  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/25  
+
+**KAN-013 – Rewards & card draft**  
+Status: COMPLETE · Spec: §5.2 §6.1 §6.2  
+Depends on: KAN-009  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/26  
 
 **KAN-027 – Correct §3.2 odds table in GAME_DESIGN.md (A-25)**  
 Status: COMPLETE · Spec: §3.2  

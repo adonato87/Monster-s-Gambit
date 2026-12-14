@@ -21,8 +21,8 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-009 | Combat state machine | COMPLETE | KAN-007, KAN-008 | https://github.com/adonato87/Monster-s-Gambit/pull/18 |
 | KAN-010 | Encounter generation (normal/elite) | COMPLETE | KAN-008, KAN-002 | https://github.com/adonato87/Monster-s-Gambit/pull/19 |
 | KAN-011 | Relic system & 8 relics | COMPLETE | KAN-009 | https://github.com/adonato87/Monster-s-Gambit/pull/23 |
-| KAN-012 | Bosses (King of Beasts, Witch Queen, Joker) | PR OPEN | KAN-009, KAN-010 | https://github.com/adonato87/Monster-s-Gambit/pull/25 |
-| KAN-013 | Rewards & card draft | PR OPEN | KAN-009 | https://github.com/adonato87/Monster-s-Gambit/pull/26 |
+| KAN-012 | Bosses (King of Beasts, Witch Queen, Joker) | COMPLETE | KAN-009, KAN-010 | https://github.com/adonato87/Monster-s-Gambit/pull/25 |
+| KAN-013 | Rewards & card draft | COMPLETE | KAN-009 | https://github.com/adonato87/Monster-s-Gambit/pull/26 |
 | KAN-014 | Map generation | PR OPEN | KAN-002, KAN-003 | https://github.com/adonato87/Monster-s-Gambit/pull/27 |
 | KAN-015 | Shop, Rest, Treasure nodes & card upgrades | PR OPEN | KAN-011, KAN-013 | https://github.com/adonato87/Monster-s-Gambit/pull/28 |
 | KAN-016 | Run lifecycle, act progression, summaries | PR OPEN | KAN-012, KAN-014, KAN-015 | https://github.com/adonato87/Monster-s-Gambit/pull/29 |
@@ -32,7 +32,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-020 | Map screen | PR OPEN | KAN-018 | https://github.com/adonato87/Monster-s-Gambit/pull/32 |
 | KAN-021 | Reward / Shop / Rest / Treasure screens | PR OPEN | KAN-018 | https://github.com/adonato87/Monster-s-Gambit/pull/33 |
 | KAN-022 | Title, victory & defeat screens | PR OPEN | KAN-018 | https://github.com/adonato87/Monster-s-Gambit/pull/34 |
-| KAN-023 | Balance tuning against §12.5 targets | TO DO | KAN-017 | – |
+| KAN-023 | Balance tuning against §12.5 targets | IN PROGRESS | KAN-017 | – |
 | KAN-024 | Juice: dice roll animation, feedback, tooltips | TO DO | KAN-019 | – |
 | KAN-025 | Audio hooks & settings | TO DO | KAN-018 | – |
 | KAN-026 | Export presets (Windows/Linux/Web) | TO DO | KAN-022 | – |
@@ -46,8 +46,6 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-- KAN-012 – Bosses (King of Beasts, Witch Queen, Joker): https://github.com/adonato87/Monster-s-Gambit/pull/25 (branch `feature/KAN-012-bosses`)
-- KAN-013 – Rewards & card draft: https://github.com/adonato87/Monster-s-Gambit/pull/26 (branch `feature/KAN-013-rewards-draft`)
 - KAN-014 – Map generation: https://github.com/adonato87/Monster-s-Gambit/pull/27 (branch `feature/KAN-014-map-generation`)
 - KAN-015 – Shop, Rest, Treasure nodes & card upgrades: https://github.com/adonato87/Monster-s-Gambit/pull/28 (branch `feature/KAN-015-shop-rest-treasure`)
 - KAN-016 – Run lifecycle, act progression, summaries: https://github.com/adonato87/Monster-s-Gambit/pull/29 (branch `feature/KAN-016-run-lifecycle`)
