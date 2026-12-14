@@ -14,13 +14,11 @@ _empty_
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-032 – Ruleset card: in-game How to Play reference drawn as pixel-art cards in the deck style (turn steps, catching, Criticals, card powers, traits), opened from a ? button**  
-Status: TESTING · Spec: §2 §3 §4  
-Depends on: KAN-030  
+_empty_
 
-## PR OPEN (5)
+## PR OPEN (6)
 
 **KAN-023 – Balance tuning against §12.5 targets**  
 Status: PR OPEN · Spec: §12.5  
@@ -46,6 +44,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/40
 Status: PR OPEN · Spec: -  
 Depends on: KAN-030, KAN-024  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/41  
+
+**KAN-032 – Ruleset card: in-game How to Play reference drawn as pixel-art cards in the deck style (turn steps, catching, Criticals, card powers, traits), opened from a ? button**  
+Status: PR OPEN · Spec: §2 §3 §4  
+Depends on: KAN-030  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/42  
 
 ## COMPLETE (26)
 

@@ -398,9 +398,9 @@
         "KAN-030"
       ],
       "spec": "§2 §3 §4",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-032-ruleset-cards",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/42",
       "blocker": ""
     },
     {
