@@ -89,8 +89,8 @@
         "KAN-006"
       ],
       "spec": "§2.3",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-007-card-play",
       "pr": "",
       "blocker": ""
     },
