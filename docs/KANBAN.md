@@ -52,11 +52,7 @@ Depends on: KAN-022
 Status: BACKLOG · Spec: -  
 Depends on: KAN-030, KAN-024  
 
-## TO DO (3)
-
-**KAN-014 – Map generation**  
-Status: TO DO · Spec: §8  
-Depends on: KAN-002, KAN-003  
+## TO DO (2)
 
 **KAN-015 – Shop, Rest, Treasure nodes & card upgrades**  
 Status: TO DO · Spec: §6.3-§6.6  
@@ -66,9 +62,11 @@ Depends on: KAN-011, KAN-013
 Status: TO DO · Spec: §2 §3 §4  
 Depends on: KAN-030  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-014 – Map generation**  
+Status: IN PROGRESS · Spec: §8  
+Depends on: KAN-002, KAN-003  
 
 ## TESTING (0)
 

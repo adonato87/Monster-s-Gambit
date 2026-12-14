@@ -177,8 +177,8 @@
         "KAN-003"
       ],
       "spec": "§8",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-014-map-generation",
       "pr": "",
       "blocker": ""
     },
