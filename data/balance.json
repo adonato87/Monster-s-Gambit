@@ -1,0 +1,108 @@
+{
+  "_doc": "All [T] tunables from GAME_DESIGN.md. Rank keys: 2-10, J, Q, K, A. Suits: S C H D.",
+  "cards": {
+    "numeric_value": {"2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8, "9": 9, "10": 10, "J": 10, "Q": 10, "K": 10, "A": 11},
+    "monster_points": {"2": 1, "3": 1, "4": 1, "5": 1, "6": 1, "7": 1, "8": 1, "9": 1, "10": 1, "J": 2, "Q": 2, "K": 2, "A": 3},
+    "monster_damage": {"2": 1, "3": 1, "4": 1, "5": 1, "6": 2, "7": 2, "8": 2, "9": 2, "10": 3, "J": 3, "Q": 3, "K": 3, "A": 4}
+  },
+  "player": {
+    "max_health": 30,
+    "hand_size": 3,
+    "catch_attempts": 3,
+    "starting_deck": ["2S", "3H", "4C", "5D", "6S"]
+  },
+  "catch": {
+    "one_die_critical_faces": [6],
+    "two_dice_doubles_critical": true
+  },
+  "card_play": {
+    "fix_max_rank": 6,
+    "ace_is_wild_fix": true,
+    "sharpen_nudge_min_value": 7,
+    "sharpen_nudge_amount": 1,
+    "guard_divisor": 2,
+    "mend_base": 1,
+    "mend_divisor": 4,
+    "loot_multiplier": 1
+  },
+  "traits": {
+    "fierce_bonus_damage": 1,
+    "armored_catches": 2,
+    "treasure_gold_multiplier": 1,
+    "elite_extra_traits": 1
+  },
+  "acts": [
+    {
+      "name": "The Wilderness",
+      "lineup_size": 3,
+      "normal_deck_size": 5,
+      "elite_deck_size": 6,
+      "rank_pool": ["2", "3", "4", "5", "6", "7", "8"],
+      "elite_ranks": ["J", "Q", "K"],
+      "traits_enabled": ["fierce", "treasure"],
+      "reward_rank_weights": {"2": 4, "3": 6, "4": 6, "5": 6, "6": 6, "7": 3, "8": 3, "9": 2, "10": 2, "J": 1, "Q": 1, "K": 1, "A": 1},
+      "node_weights": {"normal": 55, "elite": 0, "rest": 12, "shop": 15, "treasure": 18}
+    },
+    {
+      "name": "The Cursed Forest",
+      "lineup_size": 4,
+      "normal_deck_size": 6,
+      "elite_deck_size": 7,
+      "rank_pool": ["4", "5", "6", "7", "8", "9", "10", "J"],
+      "elite_ranks": ["J", "Q", "K"],
+      "traits_enabled": ["fierce", "armored", "regenerate", "treasure"],
+      "reward_rank_weights": {"2": 3, "3": 4, "4": 5, "5": 5, "6": 5, "7": 3, "8": 3, "9": 3, "10": 3, "J": 2, "Q": 2, "K": 2, "A": 2},
+      "node_weights": {"normal": 45, "elite": 15, "rest": 12, "shop": 13, "treasure": 15}
+    },
+    {
+      "name": "The Monster Realm",
+      "lineup_size": 5,
+      "normal_deck_size": 7,
+      "elite_deck_size": 8,
+      "rank_pool": ["6", "7", "8", "9", "10", "J", "Q", "K", "A"],
+      "elite_ranks": ["J", "Q", "K"],
+      "traits_enabled": ["fierce", "armored", "regenerate", "treasure"],
+      "reward_rank_weights": {"2": 2, "3": 3, "4": 4, "5": 4, "6": 4, "7": 3, "8": 3, "9": 3, "10": 3, "J": 3, "Q": 3, "K": 3, "A": 3},
+      "node_weights": {"normal": 42, "elite": 18, "rest": 12, "shop": 13, "treasure": 15}
+    }
+  ],
+  "rewards": {
+    "point_gold_multiplier": 2,
+    "draft_choices": 3,
+    "elite_gold": 15,
+    "boss_gold": 30,
+    "boss_heal_to_full_on_next_act": true,
+    "rare_ranks": ["10", "J", "Q", "K", "A"]
+  },
+  "shop": {
+    "cards_shown": 3,
+    "relics_shown": 2,
+    "card_price_by_rank": {"2": 20, "3": 20, "4": 20, "5": 20, "6": 30, "7": 30, "8": 30, "9": 30, "10": 40, "J": 40, "Q": 40, "K": 40, "A": 50},
+    "relic_price_by_rarity": {"common": 75, "uncommon": 110, "rare": 150},
+    "heal_amount": 10,
+    "heal_price": 25,
+    "remove_base_price": 50,
+    "remove_price_step": 25,
+    "upgrade_price": 40
+  },
+  "rest": {
+    "heal_fraction": 0.3
+  },
+  "treasure": {
+    "weights": {"relic": 30, "gold": 50, "rare_card": 20},
+    "gold_min": 30,
+    "gold_max": 60
+  },
+  "map": {
+    "rows": 7,
+    "min_nodes_per_row": 2,
+    "max_nodes_per_row": 4,
+    "max_edges_per_node": 2,
+    "first_row_type": "normal",
+    "pre_boss_row_type": "rest",
+    "required_types_per_act": ["rest", "shop"]
+  },
+  "relics": {
+    "allow_duplicates": false
+  }
+}
