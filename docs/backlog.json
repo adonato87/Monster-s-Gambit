@@ -89,9 +89,9 @@
         "KAN-006"
       ],
       "spec": "§2.3",
-      "status": "COMPLETE",
+      "status": "PR OPEN",
       "branch": "feature/KAN-007-card-play",
-      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/9",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/11",
       "blocker": ""
     },
     {
@@ -336,7 +336,7 @@
         "KAN-005"
       ],
       "spec": "§3.2",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-027-odds-table",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/10",
       "blocker": ""

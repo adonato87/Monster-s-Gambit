@@ -92,10 +92,10 @@ _empty_
 
 ## PR OPEN (1)
 
-**KAN-027 – Correct §3.2 odds table in GAME_DESIGN.md (A-25)**  
-Status: PR OPEN · Spec: §3.2  
-Depends on: KAN-005  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/10  
+**KAN-007 – Card play: Fix & suit powers**  
+Status: PR OPEN · Spec: §2.3  
+Depends on: KAN-005, KAN-006  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/11  
 
 ## COMPLETE (7)
 
@@ -128,10 +128,10 @@ Status: COMPLETE · Spec: §3 §2.4
 Depends on: KAN-002, KAN-004  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/7  
 
-**KAN-007 – Card play: Fix & suit powers**  
-Status: COMPLETE · Spec: §2.3  
-Depends on: KAN-005, KAN-006  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/9  
+**KAN-027 – Correct §3.2 odds table in GAME_DESIGN.md (A-25)**  
+Status: COMPLETE · Spec: §3.2  
+Depends on: KAN-005  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/10  
 
 ## BLOCKED (0)
 

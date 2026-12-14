@@ -30,18 +30,19 @@ def card(t):
 
 
 def sync_merged(tasks):
-    """Mark tasks COMPLETE when a PR from their branch has been merged on GitHub."""
+    """Mark PR OPEN tasks COMPLETE when their recorded PR has been merged on GitHub."""
     gh = os.environ.get("GH", "gh")
     out = subprocess.run([gh, "api", "repos/{owner}/{repo}/pulls?state=closed&per_page=100",
                           "-q", '.[] | select(.merged_at != null) | .head.ref + " " + .html_url'],
                          capture_output=True, text=True, cwd=ROOT, check=True).stdout
     merged = dict(line.split(" ", 1) for line in out.splitlines() if line.strip())
+    urls = set(merged.values())
     for t in tasks:
-        if t["status"] != "COMPLETE" and t.get("branch") in merged:
+        # Only the task's own recorded PR counts. A merge of the branch at another time (e.g. a PR
+        # opened from the "start task" commit) must not mark unfinished work COMPLETE.
+        if t["status"] == "PR OPEN" and t.get("pr") in urls:
             t["status"] = "COMPLETE"
-            if not t.get("pr"):
-                t["pr"] = merged[t["branch"]]
-            print(f"{t['id']} -> COMPLETE ({merged[t['branch']]})")
+            print(f"{t['id']} -> COMPLETE ({t['pr']})")
 
 
 def promote(tasks):
