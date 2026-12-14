@@ -2,11 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (21)
-
-**KAN-006 – Player deck piles (draw/discard/reshuffle)**  
-Status: BACKLOG · Spec: §3 §2.4  
-Depends on: KAN-002, KAN-004  
+## BACKLOG (20)
 
 **KAN-007 – Card play: Fix & suit powers**  
 Status: BACKLOG · Spec: §2.3  
@@ -96,9 +92,11 @@ _empty_
 
 _empty_
 
-## TESTING (0)
+## TESTING (1)
 
-_empty_
+**KAN-006 – Player deck piles (draw/discard/reshuffle)**  
+Status: TESTING · Spec: §3 §2.4  
+Depends on: KAN-002, KAN-004  
 
 ## PR OPEN (2)
 

@@ -76,8 +76,8 @@
         "KAN-004"
       ],
       "spec": "§3 §2.4",
-      "status": "BACKLOG",
-      "branch": "",
+      "status": "TESTING",
+      "branch": "feature/KAN-006-deck-piles",
       "pr": "",
       "blocker": ""
     },
