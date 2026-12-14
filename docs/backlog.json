@@ -164,9 +164,9 @@
         "KAN-009"
       ],
       "spec": "§5.2 §6.1 §6.2",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-013-rewards-draft",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/26",
       "blocker": ""
     },
     {
@@ -190,7 +190,7 @@
         "KAN-013"
       ],
       "spec": "§6.3-§6.6",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
