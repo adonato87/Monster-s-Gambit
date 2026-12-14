@@ -348,8 +348,8 @@
         "KAN-001"
       ],
       "spec": "§4.4 §5.3 §9",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-028-monster-art-spec",
       "pr": "",
       "blocker": ""
     },

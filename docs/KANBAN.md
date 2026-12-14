@@ -76,7 +76,7 @@ Depends on: KAN-022
 Status: BACKLOG · Spec: §4 §5.1  
 Depends on: KAN-028  
 
-## TO DO (3)
+## TO DO (2)
 
 **KAN-008 – Monster model, traits & intents**  
 Status: TO DO · Spec: §4  
@@ -86,13 +86,11 @@ Depends on: KAN-004
 Status: TO DO · Spec: §8  
 Depends on: KAN-002, KAN-003  
 
+## IN PROGRESS (1)
+
 **KAN-028 – Art: monster art spec + pixel-art generator, 3 boss cards, 4 trait icons, 3 overlays**  
-Status: TO DO · Spec: §4.4 §5.3 §9  
+Status: IN PROGRESS · Spec: §4.4 §5.3 §9  
 Depends on: KAN-001  
-
-## IN PROGRESS (0)
-
-_empty_
 
 ## TESTING (0)
 
