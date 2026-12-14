@@ -101,8 +101,8 @@
         "KAN-004"
       ],
       "spec": "§4",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-008-monsters-traits",
       "pr": "",
       "blocker": ""
     },

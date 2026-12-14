@@ -76,19 +76,17 @@ Depends on: KAN-022
 Status: BACKLOG · Spec: §3 §12.1  
 Depends on: KAN-009, KAN-010  
 
-## TO DO (2)
-
-**KAN-008 – Monster model, traits & intents**  
-Status: TO DO · Spec: §4  
-Depends on: KAN-004  
+## TO DO (1)
 
 **KAN-014 – Map generation**  
 Status: TO DO · Spec: §8  
 Depends on: KAN-002, KAN-003  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-008 – Monster model, traits & intents**  
+Status: IN PROGRESS · Spec: §4  
+Depends on: KAN-004  
 
 ## TESTING (0)
 
