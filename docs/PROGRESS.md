@@ -18,8 +18,8 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-006 | Player deck piles (draw/discard/reshuffle) | COMPLETE | KAN-002, KAN-004 | https://github.com/adonato87/Monster-s-Gambit/pull/7 |
 | KAN-007 | Card play: Fix & suit powers | COMPLETE | KAN-005, KAN-006 | https://github.com/adonato87/Monster-s-Gambit/pull/11 |
 | KAN-008 | Monster model, traits & intents | PR OPEN | KAN-004 | https://github.com/adonato87/Monster-s-Gambit/pull/17 |
-| KAN-009 | Combat state machine | PR OPEN | KAN-007, KAN-008 | https://github.com/adonato87/Monster-s-Gambit/pull/18 |
-| KAN-010 | Encounter generation (normal/elite) | TO DO | KAN-008, KAN-002 | – |
+| KAN-009 | Combat state machine | COMPLETE | KAN-007, KAN-008 | https://github.com/adonato87/Monster-s-Gambit/pull/18 |
+| KAN-010 | Encounter generation (normal/elite) | IN PROGRESS | KAN-008, KAN-002 | – |
 | KAN-011 | Relic system & 8 relics | TO DO | KAN-009 | – |
 | KAN-012 | Bosses (King of Beasts, Witch Queen, Joker) | BACKLOG | KAN-009, KAN-010 | – |
 | KAN-013 | Rewards & card draft | TO DO | KAN-009 | – |
@@ -46,7 +46,6 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 ## Open pull requests
 <!-- PRS:BEGIN -->
 - KAN-008 – Monster model, traits & intents: https://github.com/adonato87/Monster-s-Gambit/pull/17 (branch `feature/KAN-008-monsters-traits`)
-- KAN-009 – Combat state machine: https://github.com/adonato87/Monster-s-Gambit/pull/18 (branch `feature/KAN-009-combat-state-machine`)
 <!-- PRS:END -->
 
 ## Session log
