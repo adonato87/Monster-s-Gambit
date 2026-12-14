@@ -96,11 +96,7 @@ Depends on: KAN-018
 Status: BACKLOG · Spec: -  
 Depends on: KAN-022  
 
-## TO DO (2)
-
-**KAN-002 – Seeded RNG**  
-Status: TO DO · Spec: §12.2  
-Depends on: KAN-001  
+## TO DO (1)
 
 **KAN-003 – Config loader + data/balance.json**  
 Status: TO DO · Spec: §12.3  
@@ -114,11 +110,16 @@ _empty_
 
 _empty_
 
-## PR OPEN (1)
+## PR OPEN (2)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: PR OPEN · Spec: §12  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/1  
+
+**KAN-002 – Seeded RNG**  
+Status: PR OPEN · Spec: §12.2  
+Depends on: KAN-001  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/2  
 
 ## COMPLETE (0)
 
