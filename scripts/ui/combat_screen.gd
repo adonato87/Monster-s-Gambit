@@ -20,6 +20,8 @@ var run_seed: int
 var player: PlayerState
 var combat: Combat
 var fight_no := 0
+var current_act := 0
+var current_def := {}
 var total_points := 0
 
 # UI state
@@ -47,6 +49,7 @@ var lbl_fight: Label
 var lbl_target: Label
 var lbl_preview: Label
 var lbl_hint: Label
+var lbl_rule: Label
 var log_box: RichTextLabel
 var btn_roll1: Button
 var btn_roll2: Button
@@ -84,14 +87,21 @@ func _next_fight() -> void:
 	var def := {}
 	if fight_no == 1 and bool(cfg.get_value("encounters.use_first_fight", false)):
 		def = Encounter.fixed(cfg, "first_fight")
+	var boss_act := _arg("boss")
+	if boss_act != "" and fight_no == 1:
+		def = Bosses.encounter_def(cfg, rng, clampi(int(boss_act), 0, 2))
+	elif def.is_empty() and fight_no % 4 == 0:
+		def = Bosses.encounter_def(cfg, rng, 0)  # slice: every 4th fight is the Act 1 boss
 	if def.is_empty():
 		def = Encounter.generate(cfg, rng, 0, Encounter.NORMAL)
+	current_act = int(def.act)
+	current_def = def
 	combat = Encounter.make_combat(cfg, rng, player, def)
 	Relics.apply_to_combat(cfg, combat)
 	selected_card_uid = -1
 	pending_play = {}
 	_close_overlay()
-	_log("[color=#c08b4c]— Fight %d —[/color]" % fight_no)
+	_log("[color=#c08b4c]— Fight %d%s —[/color]" % [fight_no, " · BOSS" if def.get("boss", "") != "" else ""])
 	_handle(combat.start())
 
 # ---- actions -----------------------------------------------------------------------------------------
@@ -243,6 +253,18 @@ func _handle(events: Array) -> void:
 					_float_text("-%d HP" % e.taken, Vector2(140, 190), UITheme.RED, 40)
 					_shake_screen(min(12.0, 3.0 + e.taken))
 				_log("Monsters hit for %d (%d blocked)" % [e.amount, e.blocked])
+			"cursed":
+				_float_text("Cursed!", Vector2(PLAY_X + 120, 520), Color("c7a4ff"), 32)
+				_log("[color=#c7a4ff]The Witch Queen curses %s[/color]" % _card_label(e.card))
+			"rule_break":
+				_float_text("RULE BREAK", Vector2(PLAY_X + 300, 330), Color("ffd35a"), 40)
+				_log("[color=#ffd35a]Rule break: %s[/color]" % e.text)
+			"confirm_roll":
+				_log("Confirmation roll: %d %s" % [e.die, "(6!)" if e.die == 6 else "(not a 6)"])
+			"monster_enters":
+				if e.has("summoned_by"):
+					_float_text("Summon!", Vector2(PLAY_X + 330, 120), UITheme.ORANGE, 32)
+					_log("The King summons a minion")
 			"regenerate":
 				_float_text("Regenerate!", Vector2(PLAY_X + 330, 300), UITheme.ORANGE, 32)
 				_log("A Monster regenerated and returned to the deck")
@@ -255,13 +277,30 @@ func _handle(events: Array) -> void:
 	_refresh()
 
 func _on_victory() -> void:
+	var was_boss := combat.caught.any(func(m): return m.is_boss)
 	var pts := combat.points_earned()
-	var bonus := pts * cfg.num("rewards.point_gold_multiplier") + Relics.encounter_end_gold(cfg, player, pts)
-	player.gold += bonus
 	combat.finish()
-	_log("[color=#7ed957]Victory! +%d gold from points[/color]" % bonus)
-	_show_overlay("ENCOUNTER WON", "Points this fight: %d\nPoint gold: +%d\nHealth: %d/%d · Gold: %d" % [
-		pts, bonus, player.health, player.max_health, player.gold], "Next Fight", _next_fight)
+	var type: String = current_def.get("type", Encounter.NORMAL)
+	var r := Rewards.grant(cfg, rng, player, type, current_act, pts)
+	if r.heal_next_act:
+		player.heal(player.max_health)  # slice: no next Act yet, heal now
+	_log("[color=#7ed957]Victory! +%d gold[/color]" % r.gold)
+	var lines := ["Points: %d  →  +%d gold" % [pts, r.point_gold]]
+	if r.bonus_gold > 0:
+		lines.append("%s bonus: +%d gold" % [type.capitalize(), r.bonus_gold])
+	if r.relic_gold > 0:
+		lines.append("Trophy Case: +%d gold" % r.relic_gold)
+	if r.relic != "":
+		var rd := Relics.get_def(cfg, r.relic)
+		lines.append("New relic: %s – %s" % [rd.name, rd.text])
+		_log("[color=#c7a4ff]Relic: %s[/color]" % rd.name)
+	lines.append("Choose a card to add to your deck:")
+	_show_overlay("BOSS DEFEATED!" if was_boss else "ENCOUNTER WON", "\n".join(lines), "Skip card", _next_fight, r.card_choices)
+
+func _take_reward(code: String) -> void:
+	var c := Rewards.take_card(player, code)
+	_log("Added %s to your deck" % c.label())
+	_next_fight()
 
 func _on_defeat() -> void:
 	_log("[color=#bf1929]Defeated.[/color]")
@@ -280,7 +319,7 @@ func _refresh() -> void:
 	_render_controls()
 
 func _render_stats() -> void:
-	lbl_fight.text = "Act 1 · The Wilderness\nFight %d · Turn %d" % [fight_no, combat.turn]
+	lbl_fight.text = "Act %d · %s\nFight %d · Turn %d" % [current_act + 1, cfg.act(current_act).name, fight_no, combat.turn]
 	lbl_hp.text = "Health  %d / %d" % [player.health, player.max_health]
 	bar_hp.max_value = player.max_health
 	bar_hp.value = player.health
@@ -352,6 +391,9 @@ func _render_dice() -> void:
 			dv.modulate = Color(1.3, 1.3, 0.8) if awaiting_die else Color.WHITE
 		else:
 			dv.visible = false
+	lbl_rule.visible = not combat.active_rule.is_empty()
+	if lbl_rule.visible:
+		lbl_rule.text = "RULE BREAK: " + str(combat.active_rule.text)
 	var m := combat.target()
 	if m == null:
 		lbl_target.text = "Pick a Monster to catch"
@@ -359,7 +401,8 @@ func _render_dice() -> void:
 	else:
 		var o1 := roundi(combat.odds(m.id, 1) * 100)
 		var o2 := roundi(combat.odds(m.id, 2) * 100)
-		lbl_target.text = "Target %s %s\n1 die %d%%  ·  2 dice %d%%" % [m.label(), FAMILY[m.card.suit], o1, o2]
+		var fam: String = "" if m.is_boss else FAMILY[m.card.suit]
+		lbl_target.text = "Target %s %s\n1 die %d%%  ·  2 dice %d%%" % [m.label(), fam, o1, o2]
 		if combat.has_roll() and not rolling:
 			var p := combat.preview()
 			var total := CatchRules.total(combat.dice)
@@ -391,6 +434,8 @@ func _render_hand() -> void:
 		var v := CardView.new().setup(Art.card(c), 1.0, c)
 		v.selected = c.uid == selected_card_uid
 		v.dimmed = c.cursed
+		if c.cursed:
+			v.add_layer(Art.overlay("cursed"))
 		v.tooltip_text = _card_tooltip(c)
 		v.clicked.connect(_on_hand_card_clicked)
 		hand_box.add_child(v)
@@ -474,6 +519,9 @@ func _card_tooltip(c: Card) -> String:
 
 func _monster_tooltip(m: Monster) -> String:
 	var lines := ["%s %s" % [m.label(), FAMILY[m.card.suit]]]
+	if m.is_boss:
+		var bd := Bosses.get_def(cfg, m.boss_id)
+		lines = ["%s  (BOSS)" % m.label(), str(bd.get("text", "")), "Catches left: %d" % m.catches_needed]
 	if m.is_ace():
 		lines.append("Catch: Critical only (6 on one die, or doubles)")
 	else:
@@ -532,7 +580,7 @@ func _log(text: String) -> void:
 
 # ---- overlay -----------------------------------------------------------------------------------------------------
 
-func _show_overlay(title: String, body: String, button: String, action: Callable) -> void:
+func _show_overlay(title: String, body: String, button: String, action: Callable, card_choices: Array = []) -> void:
 	_close_overlay()
 	overlay = ColorRect.new()
 	overlay.color = Color(0.05, 0.02, 0.02, 0.7)
@@ -554,6 +602,17 @@ func _show_overlay(title: String, body: String, button: String, action: Callable
 	b.text = body
 	b.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(b)
+	if not card_choices.is_empty():
+		var row := HBoxContainer.new()
+		row.alignment = BoxContainer.ALIGNMENT_CENTER
+		row.add_theme_constant_override("separation", 18)
+		for code in card_choices:
+			var card := Card.from_code(code)
+			var cv := CardView.new().setup(Art.card(card), 1.5, card)
+			cv.tooltip_text = _card_tooltip(card)
+			cv.clicked.connect(func(_v): _take_reward(code))
+			row.add_child(cv)
+		v.add_child(row)
 	v.add_child(_button(button, action))
 	await get_tree().process_frame
 	p.position = (Vector2(W, H) - p.size) / 2
@@ -696,6 +755,14 @@ func _build_ui() -> void:
 	options_box.add_theme_constant_override("v_separation", 8)
 	add_child(options_box)
 
+	lbl_rule = Label.new()
+	lbl_rule.position = Vector2(PLAY_X + 10, 340)
+	lbl_rule.custom_minimum_size = Vector2(700, 0)
+	lbl_rule.add_theme_font_size_override("font_size", 24)
+	lbl_rule.add_theme_color_override("font_color", Color("ffd35a"))
+	lbl_rule.visible = false
+	add_child(lbl_rule)
+
 	fx_layer = Control.new()
 	fx_layer.size = Vector2(W, H)
 	fx_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -752,6 +819,15 @@ func _seed_from_args() -> int:
 ## `--shot=path [--demo]`: optionally plays a few actions, saves a screenshot, and quits.
 func _screenshot_mode(path: String) -> void:
 	await get_tree().create_timer(0.4).timeout
+	if _arg("win") != "":  # screenshot helper: catch everything to reach the reward screen
+		combat.encounter_deck.clear()
+		for m in combat.lineup.duplicate():
+			combat.attempts_left = 3
+			combat.select_target(m.id)
+			combat.roll(1)
+			combat.dice = [6]
+			_handle(combat.confirm())
+		await get_tree().create_timer(0.6).timeout
 	if _arg("demo") != "":
 		_handle(combat.select_target(combat.lineup[1].id))
 		_roll(2)

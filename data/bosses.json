@@ -1,0 +1,23 @@
+{
+  "_doc": "Bosses (§9). card: playing card code or null (Joker). catch_health: successful catches needed. traits: boss traits (none by default, A-09). minions: number of minion cards in the encounter deck. Rule hooks are implemented in scripts/core/bosses.gd and selected by 'rules'.",
+  "by_act": ["king_of_beasts", "witch_queen", "joker"],
+  "list": [
+    {"id": "king_of_beasts", "name": "The King of Beasts", "act": 0, "card": "KS", "catch_health": 3,
+     "traits": [], "minions": 4, "rules": ["summon_minion"], "summon_rank": "2",
+     "text": "Caught only by an exact 10 or a Critical. Each turn, summons a 2-rank minion if there is room."},
+    {"id": "witch_queen", "name": "The Witch Queen", "act": 1, "card": "QH", "catch_health": 3,
+     "traits": [], "minions": 5, "rules": ["curse_card"],
+     "text": "Each turn, curses a random card in your draw pile. Cursed cards can't be played this encounter."},
+    {"id": "joker", "name": "The Joker", "act": 2, "card": null, "catch_health": 4, "damage": 4,
+     "critical_only": true, "traits": [], "minions": 6, "rules": ["rule_break"],
+     "text": "Caught only with a Critical. Each turn, a random Rule Break is active.",
+     "rule_breaks": [
+       {"id": "no_doubles", "text": "Doubles do not count as a Critical this turn.", "mods": {"doubles_critical": false}},
+       {"id": "double_six", "text": "One-die Criticals need a 6 rolled twice in a row.", "mods": {"one_die_crit_needs_confirm": true}},
+       {"id": "swap_traits", "text": "Monster traits are swapped (♠↔♣, ♥↔♦).", "mods": {"swap_traits": true}},
+       {"id": "hand_minus_one", "text": "Hand size −1.", "mods": {"hand_size_delta": -1}},
+       {"id": "damage_plus_one", "text": "All Monster damage +1.", "mods": {"damage_bonus": 1}},
+       {"id": "gift", "text": "Gift: exact matches may be off by ±1.", "mods": {"exact_tolerance": 1}}
+     ]}
+  ]
+}

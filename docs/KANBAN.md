@@ -2,11 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (13)
-
-**KAN-015 – Shop, Rest, Treasure nodes & card upgrades**  
-Status: BACKLOG · Spec: §6.3-§6.6  
-Depends on: KAN-011, KAN-013  
+## BACKLOG (12)
 
 **KAN-016 – Run lifecycle, act progression, summaries**  
 Status: BACKLOG · Spec: §11  
@@ -58,36 +54,39 @@ Depends on: KAN-030, KAN-024
 
 ## TO DO (3)
 
-**KAN-013 – Rewards & card draft**  
-Status: TO DO · Spec: §5.2 §6.1 §6.2  
-Depends on: KAN-009  
-
 **KAN-014 – Map generation**  
 Status: TO DO · Spec: §8  
 Depends on: KAN-002, KAN-003  
+
+**KAN-015 – Shop, Rest, Treasure nodes & card upgrades**  
+Status: TO DO · Spec: §6.3-§6.6  
+Depends on: KAN-011, KAN-013  
 
 **KAN-032 – Ruleset card: in-game How to Play reference drawn as pixel-art cards in the deck style (turn steps, catching, Criticals, card powers, traits), opened from a ? button**  
 Status: TO DO · Spec: §2 §3 §4  
 Depends on: KAN-030  
 
-## IN PROGRESS (1)
+## IN PROGRESS (0)
 
-**KAN-012 – Bosses (King of Beasts, Witch Queen, Joker)**  
-Status: IN PROGRESS · Spec: §9  
-Depends on: KAN-009, KAN-010  
+_empty_
 
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (1)
+## PR OPEN (2)
 
-**KAN-011 – Relic system & 8 relics**  
-Status: PR OPEN · Spec: §10  
+**KAN-012 – Bosses (King of Beasts, Witch Queen, Joker)**  
+Status: PR OPEN · Spec: §9  
+Depends on: KAN-009, KAN-010  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/25  
+
+**KAN-013 – Rewards & card draft**  
+Status: PR OPEN · Spec: §5.2 §6.1 §6.2  
 Depends on: KAN-009  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/23  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/26  
 
-## COMPLETE (14)
+## COMPLETE (15)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -137,6 +136,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/18
 Status: COMPLETE · Spec: §5.1 §5.3  
 Depends on: KAN-008, KAN-002  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/19  
+
+**KAN-011 – Relic system & 8 relics**  
+Status: COMPLETE · Spec: §10  
+Depends on: KAN-009  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/23  
 
 **KAN-027 – Correct §3.2 odds table in GAME_DESIGN.md (A-25)**  
 Status: COMPLETE · Spec: §3.2  

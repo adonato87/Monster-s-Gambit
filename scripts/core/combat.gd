@@ -44,7 +44,12 @@ var mods := {
 	"exact_tolerance": 0,
 	"swap_traits": false,
 	"nudge_amount": -1,
+	"one_die_crit_needs_confirm": false,
 }
+## Mods as set by relics before the fight; rule breaks are applied on top each turn.
+var base_mods := {}
+## Joker rule break active this turn ({} if none).
+var active_rule := {}
 ## Remaining uses of active relics this encounter (id → uses), filled by Relics.apply_to_combat.
 var relic_uses: Dictionary = {}
 ## Callables run at turn start, before intents: func(combat) -> Array[events]. Used by bosses.
@@ -128,6 +133,7 @@ func total_intent() -> int:
 ## Fills the lineup (A-02) and starts turn 1.
 func start() -> Array:
 	assert(phase == Phase.NOT_STARTED)
+	base_mods = mods.duplicate(true)
 	var ev := [{"type": "combat_start"}]
 	ev.append_array(_refill_lineup())
 	ev.append_array(_begin_turn())
@@ -249,8 +255,16 @@ func confirm() -> Array:
 	var m := target()
 	var result := CatchRules.evaluate(dice, catch_context(m))
 	attempts_left -= 1
-	var ev := [{"type": "catch_attempt", "monster": m.id, "dice": dice.duplicate(),
-		"success": result.success, "exact": result.exact, "critical": result.critical}]
+	var ev := []
+	# Joker "6 twice in a row" (A-11): a one-die Critical needs a confirmation 6.
+	if bool(mods.one_die_crit_needs_confirm) and dice.size() == 1 and result.critical:
+		var confirm_die := rng.roll_die()
+		ev.append({"type": "confirm_roll", "die": confirm_die})
+		if confirm_die != 6:
+			result.critical = false
+			result.success = result.exact
+	ev.append({"type": "catch_attempt", "monster": m.id, "dice": dice.duplicate(),
+		"success": result.success, "exact": result.exact, "critical": result.critical})
 	dice = []
 	if result.success:
 		ev.append_array(_hit(m, result))

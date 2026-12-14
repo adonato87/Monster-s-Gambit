@@ -1,0 +1,132 @@
+extends TestCase
+
+var cfg := GameConfig.default_config()
+
+func _boss_combat(act: int, seed := 1, deck: Array = []) -> Combat:
+	var rng := Rng.new(seed)
+	var p := PlayerState.new_run(cfg)
+	if not deck.is_empty():
+		p.deck.clear()
+		for c in deck:
+			p.deck.append(Card.from_code(c))
+	var def := Bosses.encounter_def(cfg, rng, act)
+	var c := Encounter.make_combat(cfg, rng, p, def)
+	c.start()
+	return c
+
+func _boss(c: Combat) -> Monster:
+	for m in c.lineup:
+		if m.is_boss:
+			return m
+	return null
+
+func _hit_boss(c: Combat, dice: Array) -> Array:
+	var b := _boss(c)
+	c.select_target(b.id)
+	c.roll(dice.size())
+	c.dice = dice
+	return c.confirm()
+
+func test_boss_per_act() -> void:
+	assert_eq(Bosses.for_act(cfg, 0), "king_of_beasts")
+	assert_eq(Bosses.for_act(cfg, 1), "witch_queen")
+	assert_eq(Bosses.for_act(cfg, 2), "joker")
+
+func test_king_in_lineup_with_intent() -> void:
+	var c := _boss_combat(0)
+	var k := _boss(c)
+	assert_true(k != null)
+	assert_eq(k.card.code(), "KS")
+	assert_eq(k.catches_needed, 3)
+	assert_eq(c.intents[k.id], 3, "K damage, no boss traits by default")
+
+func test_king_catch_health_and_victory() -> void:
+	var c := _boss_combat(0)
+	var ev := _hit_boss(c, [4, 6])
+	assert_eq(_boss(c).catches_needed, 2)
+	assert_false(c.is_over())
+	_hit_boss(c, [3, 3])
+	ev = _hit_boss(c, [6])
+	assert_true(ev.map(func(e): return e.type).has("victory"))
+	assert_eq(c.phase, Combat.Phase.WON)
+
+func test_king_only_exact_ten_or_crit() -> void:
+	var c := _boss_combat(0)
+	assert_false(_hit_boss(c, [4, 5])[0].success)
+	assert_true(_hit_boss(c, [5, 5])[0].success)
+
+func test_king_summons_when_room() -> void:
+	var c := _boss_combat(0)
+	var k := _boss(c)
+	# catch two minions to make room, then end turn: cleanup refills first, so empty the deck too
+	c.encounter_deck.clear()
+	for m in c.lineup.duplicate():
+		if not m.is_boss:
+			c.lineup.erase(m)
+	var ev := c.end_turn()
+	var summoned := ev.filter(func(e): return e.type == "monster_enters" and e.has("summoned_by"))
+	assert_eq(summoned.size(), 1)
+	var minion := c.lineup.filter(func(m): return not m.is_boss)
+	assert_eq(minion[0].card.rank, 2)
+
+func test_witch_queen_curses() -> void:
+	var c := _boss_combat(1, 3, ["2S", "3H", "4C", "5D", "6S", "7S", "8S"])
+	var cursed := c.player.deck.filter(func(x): return x.cursed)
+	assert_eq(cursed.size(), 1, "one curse on turn 1")
+	c.end_turn()
+	assert_eq(c.player.deck.filter(func(x): return x.cursed).size(), 2)
+	for card in c.piles.hand:
+		if card.cursed:
+			assert_ne(CardPlay.validate(card, {"type": "guard"}, [], cfg), "", "cursed unplayable")
+	c.finish()
+	assert_eq(c.player.deck.filter(func(x): return x.cursed).size(), 0, "cleared at encounter end")
+
+func test_joker_basics() -> void:
+	var c := _boss_combat(2)
+	var j := _boss(c)
+	assert_eq(j.label(), "The Joker")
+	assert_eq(j.catches_needed, 4)
+	assert_true(c.catch_context(j).critical_only)
+	assert_false(c.active_rule.is_empty(), "a rule break is active")
+
+func test_joker_rule_breaks_cover_all_and_reset() -> void:
+	var seen := {}
+	for seed in 60:
+		var c := _boss_combat(2, seed)
+		seen[c.active_rule.id] = true
+		match c.active_rule.id:
+			"no_doubles": assert_false(c.mods.doubles_critical)
+			"swap_traits": assert_true(c.mods.swap_traits)
+			"hand_minus_one": assert_eq(c.piles.hand.size(), 2)
+			"damage_plus_one": assert_eq(c.mods.damage_bonus, 1)
+			"gift": assert_eq(c.mods.exact_tolerance, 1)
+			"double_six": assert_true(c.mods.one_die_crit_needs_confirm)
+		# next turn resets before choosing again
+		var before: String = c.active_rule.id
+		c.end_turn()
+		if not c.is_over() and c.active_rule.id != "hand_minus_one" and before == "hand_minus_one":
+			assert_eq(c.piles.hand.size(), 3, "hand size restored")
+	assert_eq(seen.size(), 6, "all rule breaks occur")
+
+func test_double_six_confirmation() -> void:
+	var c := _boss_combat(2)
+	c.mods.one_die_crit_needs_confirm = true
+	var m: Monster = c.lineup.filter(func(x): return not x.is_boss)[0]
+	var successes := 0
+	for i in 200:
+		c.attempts_left = 3
+		c.select_target(m.id)
+		c.roll(1)
+		c.dice = [6]
+		var ev := c.confirm()
+		assert_eq(ev[0].type, "confirm_roll")
+		if ev[1].success:
+			successes += 1
+			break
+	assert_true(successes <= 1)
+
+func test_boss_never_regenerated() -> void:
+	var c := _boss_combat(1)
+	var b := _boss(c)
+	_hit_boss(c, [6])
+	assert_false(c.caught.has(b), "boss not caught after one hit")

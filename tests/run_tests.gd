@@ -29,7 +29,7 @@ func _run_all() -> void:
 		if filter != "" and not path.contains(filter):
 			continue
 		var script: GDScript = load(path)
-		if script == null:
+		if script == null or not script.can_instantiate():
 			print("LOAD FAIL  ", path)
 			failed += 1
 			continue
