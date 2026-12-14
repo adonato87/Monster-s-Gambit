@@ -227,17 +227,22 @@ func _handle(events: Array) -> void:
 				_log("Turn %d" % e.turn)
 			"roll":
 				roll_anim = true
+				_sfx("roll")
 				_log("Rolled %s" % _dice_str(e.dice))
 			"card_played":
+				_sfx("card")
 				_log("Played %s (%s)" % [_card_label(e.card), e.play.type])
 			"dice":
 				pass
 			"block":
+				_sfx("block")
 				_float_text("+%d Block" % e.amount, Vector2(140, 230), Color("9fb3c6"))
 			"heal":
 				if e.amount > 0:
+					_sfx("heal")
 					_float_text("+%d HP" % e.amount, Vector2(140, 190), UITheme.GOOD)
 			"gold":
+				_sfx("coin")
 				_float_text("+%d Gold" % e.amount, Vector2(140, 270), Color("ffd35a"))
 				_log("+%d gold (%s)" % [e.amount, e.source])
 			"catch_attempt":
@@ -245,10 +250,12 @@ func _handle(events: Array) -> void:
 				var name := m.label() if m else "?"
 				if e.success:
 					var how := "CRITICAL!" if e.critical else "EXACT!"
+					_sfx("critical" if e.critical else "catch")
 					_float_text(how, Vector2(PLAY_X + 330, 400), Color("ffd35a"), 40)
 					_log("[color=#7ed957]%s %s on %s[/color]" % [_dice_str(e.dice), how.to_lower(), name])
 				else:
 					_float_text("Miss", Vector2(PLAY_X + 330, 400), UITheme.TAN, 36)
+					_sfx("miss")
 					_log("%s missed %s" % [_dice_str(e.dice), name])
 			"armor_broken":
 				_float_text("Armor broken!", Vector2(PLAY_X + 330, 300), Color("9fb3c6"), 32)
@@ -262,11 +269,13 @@ func _handle(events: Array) -> void:
 				_log("[color=#ffd35a]Caught %s (+%d)[/color]" % [cm.label() if cm else "?", e.points])
 			"damage":
 				if e.taken > 0:
+					_sfx("hit")
 					_float_text("-%d HP" % e.taken, Vector2(140, 190), UITheme.RED, 40)
 					_shake_screen(min(12.0, 3.0 + e.taken))
 					_flash(Color(0.75, 0.05, 0.1, 0.35))
 				_log("Monsters hit for %d (%d blocked)" % [e.amount, e.blocked])
 			"cursed":
+				_sfx("curse")
 				_float_text("Cursed!", Vector2(PLAY_X + 120, 520), Color("c7a4ff"), 32)
 				_log("[color=#c7a4ff]The Witch Queen curses %s[/color]" % _card_label(e.card))
 			"rule_break":
@@ -282,8 +291,10 @@ func _handle(events: Array) -> void:
 				_float_text("Regenerate!", Vector2(PLAY_X + 330, 300), UITheme.ORANGE, 32)
 				_log("A Monster regenerated and returned to the deck")
 			"victory":
+				_sfx("victory")
 				_on_victory()
 			"defeat":
+				_sfx("defeat")
 				_on_defeat()
 	if roll_anim:
 		_animate_roll()
@@ -595,6 +606,10 @@ func _fly_to_score(monster_id: int) -> void:
 				tw.chain().tween_callback(ghost.queue_free)
 				tw.chain().tween_callback(func(): _pulse(lbl_points))
 				return
+
+func _sfx(name: String) -> void:
+	if game and game.get("audio"):
+		game.audio.play(name)
 
 func _pulse(c: Control) -> void:
 	c.pivot_offset = c.size / 2

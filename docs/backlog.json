@@ -312,7 +312,7 @@
         "KAN-018"
       ],
       "spec": "-",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-025-audio-settings",
       "pr": "",
       "blocker": ""

@@ -83,3 +83,21 @@ any file can be removed or replaced independently.
 python3 tools/art/generate_art.py            # writes Assets/Monsters/**
 python3 tools/art/generate_art.py --preview  # also writes build/art_preview.png contact sheet
 ```
+
+## Audio (KAN-025)
+
+All audio is original and generated procedurally by `tools/audio/generate_audio.py` (numpy only; the output is deterministic). Regenerate with `python3 tools/audio/generate_audio.py`.
+
+| File | Used for |
+|---|---|
+| `Assets/Audio/sfx/roll.wav` | dice roll |
+| `sfx/card.wav` | card played |
+| `sfx/click.wav` | map node / menu confirm |
+| `sfx/catch.wav`, `sfx/critical.wav` | Exact catch / Critical catch |
+| `sfx/miss.wav` | missed catch, failed purchase |
+| `sfx/hit.wav`, `sfx/block.wav`, `sfx/heal.wav`, `sfx/coin.wav` | damage, Guard, Mend, gold |
+| `sfx/curse.wav` | Witch Queen curse |
+| `sfx/victory.wav`, `sfx/defeat.wav` | encounter won / run lost |
+| `Assets/Audio/music_loop.wav` | 16-bar chiptune loop (triangle bass, pulse arpeggio, noise hats) |
+
+Volumes (Master / Music / SFX) and fullscreen live in `user://settings.cfg`, edited from the **Settings** button in the top-right corner.

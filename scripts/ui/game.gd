@@ -23,6 +23,8 @@ var cfg: GameConfig
 var run: Run
 var current: Control
 var bg: ColorRect
+var audio: GameAudio
+var settings_button: Button
 
 func _ready() -> void:
 	theme = UITheme.build()
@@ -34,6 +36,18 @@ func _ready() -> void:
 	mat.shader = load("res://shaders/table_background.gdshader")
 	bg.material = mat
 	add_child(bg)
+	Settings.load_settings()
+	audio = GameAudio.new()
+	add_child(audio)
+	apply_window_mode()
+	if DisplayServer.get_name() != "headless":
+		audio.play_music()
+	settings_button = Button.new()
+	settings_button.text = "Settings"
+	settings_button.add_theme_font_size_override("font_size", 18)
+	settings_button.position = Vector2(W - 96, 6)
+	settings_button.pressed.connect(func(): SettingsPanel.open(self))
+	add_child(settings_button)
 	if skip_title or (_arg("seed") != "" and _arg("goto") != "title") or (_arg("goto") not in ["", "title"]):
 		new_run(_seed_from_args())
 	else:
@@ -46,6 +60,12 @@ func new_run(seed_value: int) -> void:
 	for id in _arg("relics").split(",", false):  # debug/testing
 		Relics.acquire(cfg, run.player, id)
 	show_current()
+
+func apply_window_mode() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var fs := bool(Settings.get_value("fullscreen"))
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if fs else DisplayServer.WINDOW_MODE_WINDOWED)
 
 func show_title() -> void:
 	_show(TITLE)
@@ -64,6 +84,7 @@ func _show(script_path: String) -> void:
 	current = node
 	current.size = Vector2(W, H)
 	add_child(current)
+	move_child(settings_button, -1)  # keep Settings above every screen for drawing and input
 
 # ---- args / screenshots ------------------------------------------------------------------------------
 

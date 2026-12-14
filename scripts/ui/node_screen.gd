@@ -165,11 +165,13 @@ func _upgrade_choice(c: Card, apply: Callable) -> void:
 # ---- helpers ----------------------------------------------------------------------------------------
 
 func _act(err: String) -> void:
+	game.audio.play("coin" if err == "" else "miss")
 	_refresh()
 	_say(err)
 
 func _ok(err: String) -> void:
 	if err == "":
+		game.audio.play("click")
 		game.show_current()
 	else:
 		_say(err)

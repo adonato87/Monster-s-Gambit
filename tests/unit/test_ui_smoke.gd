@@ -176,3 +176,27 @@ func test_juice_effects_spawn_and_clean_up() -> void:
 	s._render_controls()
 	assert_true(s.btn_roll1.tooltip_text.contains("%"), "odds tooltip")
 	game.queue_free()
+
+func test_audio_events_and_settings() -> void:
+	var game = _game_at("combat")
+	var s = game.current
+	var c: Combat = s.combat
+	game.audio.history.clear()
+	s._handle(c.select_target(c.lineup[0].id))
+	s._handle(c.roll(1))
+	s.rolling = false
+	c.dice = [6]
+	s._handle(c.confirm())
+	assert_true(game.audio.history.has("roll"), "roll sound")
+	assert_true(game.audio.history.has("critical"), "critical sound")
+	var panel = SettingsPanel.open(game)
+	var slider: HSlider = panel.find_child("music", true, false)
+	slider.value = 0.25
+	assert_near(float(Settings.get_value("music")), 0.25, 0.001)
+	Settings.save_settings("user://test_settings.cfg")
+	Settings.set_value("music", 0.9)
+	Settings.load_settings("user://test_settings.cfg")
+	assert_near(float(Settings.get_value("music")), 0.25, 0.001, "settings persist")
+	Settings.load_settings()
+	assert_eq(game.get_child(game.get_child_count() - 2), game.settings_button, "settings button stays above screens")
+	game.queue_free()
