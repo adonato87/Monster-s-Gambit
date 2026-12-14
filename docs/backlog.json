@@ -15,9 +15,9 @@
       "title": "Project structure, docs, Kanban, headless test runner",
       "depends_on": [],
       "spec": "§12",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-001-project-setup",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/1",
       "blocker": ""
     },
     {
