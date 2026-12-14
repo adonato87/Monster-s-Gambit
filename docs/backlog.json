@@ -228,9 +228,9 @@
         "KAN-016"
       ],
       "spec": "§12.1",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-018-ui-foundation",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/31",
       "blocker": ""
     },
     {
@@ -240,7 +240,7 @@
         "KAN-018"
       ],
       "spec": "§3",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
@@ -252,7 +252,7 @@
         "KAN-018"
       ],
       "spec": "§8",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
@@ -264,7 +264,7 @@
         "KAN-018"
       ],
       "spec": "§5.2 §6",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
@@ -276,7 +276,7 @@
         "KAN-018"
       ],
       "spec": "§11",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
@@ -312,7 +312,7 @@
         "KAN-018"
       ],
       "spec": "-",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
