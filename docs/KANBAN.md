@@ -30,15 +30,15 @@ Depends on: KAN-022
 Status: TO DO · Spec: §2 §3 §4  
 Depends on: KAN-030  
 
-## IN PROGRESS (1)
-
-**KAN-019 – Combat screen**  
-Status: IN PROGRESS · Spec: §3  
-Depends on: KAN-018  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-019 – Combat screen**  
+Status: TESTING · Spec: §3  
+Depends on: KAN-018  
 
 ## PR OPEN (10)
 

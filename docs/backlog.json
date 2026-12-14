@@ -240,7 +240,7 @@
         "KAN-018"
       ],
       "spec": "§3",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-019-combat-screen",
       "pr": "",
       "blocker": ""
