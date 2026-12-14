@@ -398,7 +398,7 @@
         "KAN-030"
       ],
       "spec": "§2 §3 §4",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-032-ruleset-cards",
       "pr": "",
       "blocker": ""

@@ -25,6 +25,7 @@ var current: Control
 var bg: ColorRect
 var audio: GameAudio
 var settings_button: Button
+var help_button: Button
 var crt: CanvasLayer
 var palette_index := -1
 
@@ -70,7 +71,15 @@ func _ready() -> void:
 	settings_button.position = Vector2(W - 96, 6)
 	settings_button.pressed.connect(func(): SettingsPanel.open(self))
 	add_child(settings_button)
-	if skip_title or (_arg("seed") != "" and _arg("goto") != "title") or (_arg("goto") not in ["", "title"]):
+	help_button = Button.new()
+	help_button.text = "?"
+	help_button.tooltip_text = "How to play"
+	help_button.add_theme_font_size_override("font_size", 20)
+	help_button.custom_minimum_size = Vector2(34, 0)
+	help_button.position = Vector2(W - 136, 6)
+	help_button.pressed.connect(open_rules)
+	add_child(help_button)
+	if skip_title or (_arg("seed") != "" and _arg("goto") != "title") or (_arg("goto") not in ["", "title", "rules"]):
 		new_run(_seed_from_args())
 	else:
 		show_title()
@@ -99,6 +108,9 @@ func quit_game() -> void:
 		audio.stop_all()
 	await get_tree().process_frame
 	get_tree().quit()
+
+func open_rules(start := 0) -> RulesBook:
+	return RulesBook.open(self, cfg, start)
 
 func apply_post_fx() -> void:
 	crt.visible = bool(Settings.get_value("crt"))
@@ -139,7 +151,8 @@ func _show(script_path: String) -> void:
 	current = node
 	current.size = Vector2(W, H)
 	add_child(current)
-	move_child(settings_button, -1)  # keep Settings above every screen for drawing and input
+	move_child(settings_button, -1)  # keep Settings and ? above every screen for drawing and input
+	move_child(help_button, -1)
 
 # ---- args / screenshots ------------------------------------------------------------------------------
 
@@ -163,7 +176,10 @@ func _seed_from_args() -> int:
 func _screenshot_mode(path: String) -> void:
 	await get_tree().create_timer(0.3).timeout
 	var goto := _arg("goto")
-	if goto != "" and goto not in ["map", "title"]:
+	if goto == "rules":
+		open_rules(int(_arg("page")) if _arg("page") != "" else 0)
+		await get_tree().create_timer(0.3).timeout
+	if goto != "" and goto not in ["map", "title", "rules"]:
 		DebugJump.go(self, run, goto)
 		show_current()
 		await get_tree().create_timer(1.7 if goto.begins_with("act") else 0.5).timeout  # let palette fades finish

@@ -14,6 +14,9 @@ A single-player roguelike deck-builder built in Godot 4: roll dice, bend them wi
 Font: Jersey 10 (SIL OFL, see `Assets/fonts/Jersey10-OFL.txt`).
 
 ## How to play
+
+In the game, press **?** (top right) or **How to Play** on the title screen for the illustrated rule cards.
+
 1. Click a Monster to target it. Its card shows the number you need; hover for odds and traits.
 2. Roll 1 or 2 dice. A total equal to the Monster's number catches it; so does a **Critical**
    (a 6 on one die, or doubles). Aces can only be caught with a Critical.

@@ -198,7 +198,8 @@ func test_audio_events_and_settings() -> void:
 	Settings.load_settings("user://test_settings.cfg")
 	assert_near(float(Settings.get_value("music")), 0.25, 0.001, "settings persist")
 	Settings.load_settings()
-	assert_eq(game.get_child(game.get_child_count() - 2), game.settings_button, "settings button stays above screens")
+	assert_true(game.settings_button.get_index() > game.current.get_index(), "settings button stays above screens")
+	assert_true(game.help_button.get_index() > game.current.get_index(), "? button stays above screens")
 	game.queue_free()
 
 func test_palettes_post_fx_and_card_motion() -> void:
@@ -223,4 +224,39 @@ func test_palettes_post_fx_and_card_motion() -> void:
 	cv._process(0.5)
 	assert_eq(cv.content().rotation, 0.0, "sway off")
 	Settings.load_settings()
+	game.queue_free()
+
+func test_rules_book_pages_follow_config() -> void:
+	var cfg := GameConfig.default_config().duplicate_config()
+	var pages := RulesBook.build_pages(cfg)
+	assert_eq(pages.size(), 7)
+	for p in pages:
+		assert_true(p.title != "" and p.suit in ["spades", "clubs", "hearts", "diamonds"], p.title)
+		assert_true(ResourceLoader.exists("res://Assets/Rules/rule-card-%s.png" % p.suit))
+	assert_true(pages[1].text.contains("3 cards"), "default hand size shown")
+	cfg.set_value("balance.player.hand_size", 4)
+	cfg.set_value("balance.player.catch_attempts", 2)
+	pages = RulesBook.build_pages(cfg)
+	assert_true(pages[1].text.contains("4 cards"), "hand size from config")
+	assert_true(pages[1].text.contains("2 catch attempts"), "attempts from config")
+	assert_true(pages[6].text.contains("The Joker"), "bosses listed from data")
+
+func test_rules_book_opens_turns_and_closes() -> void:
+	var game = _game_at("map")
+	game.help_button.pressed.emit()
+	var book = game.get_child(game.get_child_count() - 1)
+	assert_true(book is RulesBook, "? opens the rules")
+	assert_eq(book.index, 0)
+	book.turn(1)
+	book.turn(1)
+	assert_eq(book.index, 2)
+	book.turn(-5)
+	assert_eq(book.index, 0, "clamped at first page")
+	book.turn(99)
+	assert_eq(book.index, book.pages.size() - 1, "clamped at last page")
+	var ev := InputEventKey.new()
+	ev.keycode = KEY_ESCAPE
+	ev.pressed = true
+	book._unhandled_key_input(ev)
+	assert_true(book.is_queued_for_deletion(), "Esc closes")
 	game.queue_free()

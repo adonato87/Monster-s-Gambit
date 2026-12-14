@@ -101,3 +101,7 @@ All audio is original and generated procedurally by `tools/audio/generate_audio.
 | `Assets/Audio/music_loop.wav` | 16-bar chiptune loop (triangle bass, pulse arpeggio, noise hats) |
 
 Volumes (Master / Music / SFX) and fullscreen live in `user://settings.cfg`, edited from the **Settings** button in the top-right corner.
+
+## Rule cards (KAN-032)
+
+`Assets/Rules/rule-card-{spades,clubs,hearts,diamonds}.png` are 144×216 frames: 1.5× a playing card, 9-sliced from `card-blank.png` so the edges and stripes match the deck. Each has a suit-coloured title banner and corner pips cut from that suit's Ace. The rules text is not baked into the images. The game draws it with the Jersey 10 pixel font from live config values (`scripts/ui/rules_book.gd`), so the rules shown always match the rules played. Regenerate with `python3 tools/art/generate_art.py --only rules`.
