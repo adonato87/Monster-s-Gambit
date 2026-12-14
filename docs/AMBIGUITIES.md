@@ -31,3 +31,4 @@ changing data or one well-marked function.
 | A-23 | Sharpen nudge with 1 die | ±1 nudge on rank ≥ 7. | The player chooses reroll **or** nudge; nudge is clamped to 1–6. |
 | A-24 | King of Beasts minion | "adds a 2-rank minion". | A 2 with a random suit from Act 1 enabled traits, created fresh (not from the encounter deck). |
 | A-25 | §3.2 odds table | With 2 dice the table gives 19% (target 3) and 25% (target 5), but §3.1 rules give 8/36 = 22% (1+2, 2+1, six doubles) and 10/36 = 28%. | **Resolved (KAN-027):** owner approved; table corrected to 22% / 28%. Tests check every table entry. |
+| A-26 | Act 1 difficulty vs §12.5 targets | With 3 attempts, lineup 3 and deck 5, Act 1 fights last ~2 turns with ~1 damage, far below the targets. | **Resolved (KAN-033):** owner approved Act 1 = 2 catch attempts, lineup 4, deck 7 (spec updated). Acts 2–3 unchanged. See docs/BALANCE.md. |

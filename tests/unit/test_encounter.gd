@@ -81,3 +81,16 @@ func test_generated_fight_terminates() -> void:
 			if not c.is_over():
 				c.end_turn()
 		assert_true(c.is_over(), "seed %d" % seed)
+
+func test_act_catch_attempts_override() -> void:
+	var cfg := GameConfig.default_config().duplicate_config()
+	var p := PlayerState.new_run(cfg)
+	var def := Encounter.generate(cfg, Rng.new(1), 0, Encounter.NORMAL)
+	var c := Encounter.make_combat(cfg, Rng.new(1), p, def)
+	assert_eq(c.attempts_per_turn(), 2, "Act 1 default override (KAN-033)")
+	var def2 := Encounter.generate(cfg, Rng.new(1), 1, Encounter.NORMAL)
+	c = Encounter.make_combat(cfg, Rng.new(1), p, def2)
+	assert_eq(c.attempts_per_turn(), cfg.num("player.catch_attempts"), "no override in Act 2: player value")
+	cfg.set_value("balance.acts.0.catch_attempts", -1)
+	c = Encounter.make_combat(cfg, Rng.new(1), p, def)
+	assert_eq(c.attempts_per_turn(), cfg.num("player.catch_attempts"), "-1 means no override")

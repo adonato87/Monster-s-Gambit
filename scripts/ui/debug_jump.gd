@@ -4,6 +4,8 @@ extends RefCounted
 
 static func go(game: Node, run: Run, where: String) -> void:
 	match where:
+		"act2", "act3":
+			run._begin_act(int(where.right(1)) - 1)
 		"combat":
 			run.enter_node(run.available_nodes()[0])
 		"boss":

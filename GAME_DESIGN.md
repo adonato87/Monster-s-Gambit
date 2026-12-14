@@ -62,7 +62,7 @@ A combat turn runs these steps in order (implement as an explicit state machine)
 
 1. **Intents** – each Monster in the lineup shows how much damage it will deal this turn (§4.3).
 2. **Draw** – draw up to hand size **3** [T]. If the draw pile is empty, shuffle the discard pile into it.
-3. **Action** – the player has **3 catch attempts** [T]. For each attempt:
+3. **Action** – the player has **3 catch attempts** [T] (**2 in Act 1**, KAN-033). For each attempt:
    1. Select a target Monster in the lineup.
    2. Choose **1 die or 2 dice**.
    3. Roll.
@@ -103,7 +103,7 @@ The automated test suite must verify these odds by exhaustive enumeration.
 ## §4 Monsters
 
 ### §4.1 Lineup
-- Lineup size by Act: **3 / 4 / 5** [T].
+- Lineup size by Act: **4 / 4 / 5** [T] (Act 1 raised from 3 by KAN-033; the fixed first fight keeps a lineup of 3).
 - Each encounter has its own **encounter deck** of Monster cards (§5.1). Caught Monsters never return to the deck (except through Regenerate, §4.4).
 
 ### §4.2 Health and catching
@@ -137,7 +137,7 @@ Encounters are data-driven: `{ id, act, type, monsters: [cards], lineupSize?, ru
 
 | Act | Normal deck size [T] | Elite deck size [T] | Monster rank pool [T] |
 |---|---|---|---|
-| 1 – The Wilderness | 5 | 6 | 2–8 |
+| 1 – The Wilderness | 7 (was 5, KAN-033) | 6 | 2–8 |
 | 2 – The Cursed Forest | 6 | 7 | 4–10, J |
 | 3 – The Monster Realm | 7 | 8 | 6–10, J, Q, K, A |
 

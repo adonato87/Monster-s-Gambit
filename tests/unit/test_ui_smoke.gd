@@ -161,3 +161,103 @@ func test_need_text_for_joker_is_critical_only() -> void:
 	var joker: Monster = run.combat.lineup.filter(func(m): return m.is_boss)[0]
 	assert_true(g.current.need_text(joker).begins_with("Critical"), g.current.need_text(joker))
 	g.queue_free()
+
+func test_juice_effects_spawn_and_clean_up() -> void:
+	var game = _game_at("combat")
+	var s = game.current
+	var c: Combat = s.combat
+	var m: Monster = c.lineup[0]
+	var before: int = s.fx_layer.get_child_count()
+	s._fly_to_score(m.id)
+	s._flash(Color.RED)
+	assert_eq(s.fx_layer.get_child_count(), before + 2, "ghost card + flash added")
+	assert_eq(s._seen_hand.size(), c.piles.hand.size(), "hand cards registered for deal-in")
+	c.select_target(c.lineup[0].id)
+	s._render_controls()
+	assert_true(s.btn_roll1.tooltip_text.contains("%"), "odds tooltip")
+	game.queue_free()
+
+func test_audio_events_and_settings() -> void:
+	var game = _game_at("combat")
+	var s = game.current
+	var c: Combat = s.combat
+	game.audio.history.clear()
+	s._handle(c.select_target(c.lineup[0].id))
+	s._handle(c.roll(1))
+	s.rolling = false
+	c.dice = [6]
+	s._handle(c.confirm())
+	assert_true(game.audio.history.has("roll"), "roll sound")
+	assert_true(game.audio.history.has("critical"), "critical sound")
+	var panel = SettingsPanel.open(game)
+	var slider: HSlider = panel.find_child("music", true, false)
+	slider.value = 0.25
+	assert_near(float(Settings.get_value("music")), 0.25, 0.001)
+	Settings.save_settings("user://test_settings.cfg")
+	Settings.set_value("music", 0.9)
+	Settings.load_settings("user://test_settings.cfg")
+	assert_near(float(Settings.get_value("music")), 0.25, 0.001, "settings persist")
+	Settings.load_settings()
+	assert_true(game.settings_button.get_index() > game.current.get_index(), "settings button stays above screens")
+	assert_true(game.help_button.get_index() > game.current.get_index(), "? button stays above screens")
+	game.queue_free()
+
+func test_palettes_post_fx_and_card_motion() -> void:
+	var game = _game_at("map")
+	assert_eq(game.palette_index, 1, "Act 1 palette on the map")
+	game.run._begin_act(2)
+	game.show_current()
+	assert_eq(game.palette_index, 3, "Act 3 palette")
+	game.show_title()
+	assert_eq(game.palette_index, 0, "title palette")
+	Settings.set_value("crt", false)
+	game.apply_post_fx()
+	assert_false(game.crt.visible, "CRT can be turned off")
+	Settings.set_value("crt", true)
+	game.apply_post_fx()
+	assert_true(game.crt.visible)
+	var cv := CardView.new().setup(Art.card(Card.from_code("5S")), 1.0, null)
+	game.add_child(cv)
+	cv._process(0.5)
+	assert_ne(cv.content().rotation, 0.0, "idle sway")
+	Settings.set_value("card_motion", false)
+	cv._process(0.5)
+	assert_eq(cv.content().rotation, 0.0, "sway off")
+	Settings.load_settings()
+	game.queue_free()
+
+func test_rules_book_pages_follow_config() -> void:
+	var cfg := GameConfig.default_config().duplicate_config()
+	var pages := RulesBook.build_pages(cfg)
+	assert_eq(pages.size(), 7)
+	for p in pages:
+		assert_true(p.title != "" and p.suit in ["spades", "clubs", "hearts", "diamonds"], p.title)
+		assert_true(ResourceLoader.exists("res://Assets/Rules/rule-card-%s.png" % p.suit))
+	assert_true(pages[1].text.contains("3 cards"), "default hand size shown")
+	assert_true(pages[1].text.contains("(2 in Act 1)"), "Act 1 attempts override shown")
+	cfg.set_value("balance.player.hand_size", 4)
+	cfg.set_value("balance.player.catch_attempts", 2)
+	pages = RulesBook.build_pages(cfg)
+	assert_true(pages[1].text.contains("4 cards"), "hand size from config")
+	assert_true(pages[1].text.contains("2 catch attempts"), "attempts from config")
+	assert_true(pages[6].text.contains("The Joker"), "bosses listed from data")
+
+func test_rules_book_opens_turns_and_closes() -> void:
+	var game = _game_at("map")
+	game.help_button.pressed.emit()
+	var book = game.get_child(game.get_child_count() - 1)
+	assert_true(book is RulesBook, "? opens the rules")
+	assert_eq(book.index, 0)
+	book.turn(1)
+	book.turn(1)
+	assert_eq(book.index, 2)
+	book.turn(-5)
+	assert_eq(book.index, 0, "clamped at first page")
+	book.turn(99)
+	assert_eq(book.index, book.pages.size() - 1, "clamped at last page")
+	var ev := InputEventKey.new()
+	ev.keycode = KEY_ESCAPE
+	ev.pressed = true
+	book._unhandled_key_input(ev)
+	assert_true(book.is_queued_for_deletion(), "Esc closes")
+	game.queue_free()

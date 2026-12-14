@@ -177,7 +177,7 @@
         "KAN-003"
       ],
       "spec": "§8",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-014-map-generation",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/27",
       "blocker": ""
@@ -190,7 +190,7 @@
         "KAN-013"
       ],
       "spec": "§6.3-§6.6",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-015-shop-rest-treasure",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/28",
       "blocker": ""
@@ -204,7 +204,7 @@
         "KAN-015"
       ],
       "spec": "§11",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-016-run-lifecycle",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/29",
       "blocker": ""
@@ -216,7 +216,7 @@
         "KAN-016"
       ],
       "spec": "§12.4 §12.5",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-017-simulator-bots",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/30",
       "blocker": ""
@@ -228,7 +228,7 @@
         "KAN-016"
       ],
       "spec": "§12.1",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-018-ui-foundation",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/31",
       "blocker": ""
@@ -240,7 +240,7 @@
         "KAN-018"
       ],
       "spec": "§3",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-019-combat-screen",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/35",
       "blocker": ""
@@ -252,7 +252,7 @@
         "KAN-018"
       ],
       "spec": "§8",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-020-map-screen",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/32",
       "blocker": ""
@@ -264,7 +264,7 @@
         "KAN-018"
       ],
       "spec": "§5.2 §6",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-021-node-screens",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/33",
       "blocker": ""
@@ -276,7 +276,7 @@
         "KAN-018"
       ],
       "spec": "§11",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-022-title-summary-screens",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/34",
       "blocker": ""
@@ -288,9 +288,9 @@
         "KAN-017"
       ],
       "spec": "§12.5",
-      "status": "IN PROGRESS",
+      "status": "PR OPEN",
       "branch": "feature/KAN-023-balance-tuning",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/37",
       "blocker": ""
     },
     {
@@ -300,9 +300,9 @@
         "KAN-019"
       ],
       "spec": "-",
-      "status": "TO DO",
-      "branch": "",
-      "pr": "",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-024-juice-feedback",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/38",
       "blocker": ""
     },
     {
@@ -312,9 +312,9 @@
         "KAN-018"
       ],
       "spec": "-",
-      "status": "TO DO",
-      "branch": "",
-      "pr": "",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-025-audio-settings",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/39",
       "blocker": ""
     },
     {
@@ -324,9 +324,9 @@
         "KAN-022"
       ],
       "spec": "-",
-      "status": "TO DO",
-      "branch": "",
-      "pr": "",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-026-export-presets",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/40",
       "blocker": ""
     },
     {
@@ -386,9 +386,9 @@
         "KAN-024"
       ],
       "spec": "-",
-      "status": "BACKLOG",
-      "branch": "",
-      "pr": "",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-031-polish-shaders",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/41",
       "blocker": ""
     },
     {
@@ -398,9 +398,21 @@
         "KAN-030"
       ],
       "spec": "§2 §3 §4",
-      "status": "TO DO",
-      "branch": "",
-      "pr": "",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-032-ruleset-cards",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/42",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-033",
+      "title": "Decision: Act 1 difficulty (2 catch attempts, deck 7, lineup 4) – see docs/BALANCE.md",
+      "depends_on": [
+        "KAN-023"
+      ],
+      "spec": "§3 §12.5",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-033-act1-difficulty",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/43",
       "blocker": ""
     }
   ]

@@ -43,14 +43,14 @@ func _ready() -> void:
 			continue
 		var cv := CardView.new().setup(t, 1.7, null)
 		var off := float(i) - (FAN.size() - 1) / 2.0
-		cv.position = Vector2(640 - 60 + off * 150, 225 + absf(off) * 22)
+		cv.position = Vector2(640 - 60 + off * 150, 196 + absf(off) * 18)
 		cv.rotation = deg_to_rad(off * 7.0)
 		add_child(cv)
 		cards.append(cv)
 	var col := VBoxContainer.new()
-	col.position = Vector2(490, 520)
+	col.position = Vector2(490, 482)
 	col.custom_minimum_size = Vector2(300, 0)
-	col.add_theme_constant_override("separation", 10)
+	col.add_theme_constant_override("separation", 7)
 	add_child(col)
 	var play := _button(col, "New Run", func(): game.new_run(randi() % 1000000))
 	play.add_theme_font_size_override("font_size", 36)
@@ -63,7 +63,8 @@ func _ready() -> void:
 	seed_edit.custom_minimum_size = Vector2(150, 44)
 	h.add_child(seed_edit)
 	_button(h, "Seeded Run", start_seeded)
-	_button(col, "Quit", func(): get_tree().quit())
+	_button(col, "How to Play", func(): game.open_rules())
+	_button(col, "Quit", func(): game.quit_game())
 
 func start_seeded() -> void:
 	var s := seed_edit.text.strip_edges()

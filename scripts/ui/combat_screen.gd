@@ -54,6 +54,8 @@ var btn_catch: Button
 var btn_end: Button
 var overlay: Control
 var dice_views: Array[TextureRect] = []
+var _seen_hand := {}       # card uids already shown in hand (new ones get a deal-in animation)
+var _dealt_this_frame := 0
 
 func setup(game_in: Node, run_in: Run) -> void:
 	game = game_in
@@ -225,17 +227,22 @@ func _handle(events: Array) -> void:
 				_log("Turn %d" % e.turn)
 			"roll":
 				roll_anim = true
+				_sfx("roll")
 				_log("Rolled %s" % _dice_str(e.dice))
 			"card_played":
+				_sfx("card")
 				_log("Played %s (%s)" % [_card_label(e.card), e.play.type])
 			"dice":
 				pass
 			"block":
+				_sfx("block")
 				_float_text("+%d Block" % e.amount, Vector2(140, 230), Color("9fb3c6"))
 			"heal":
 				if e.amount > 0:
+					_sfx("heal")
 					_float_text("+%d HP" % e.amount, Vector2(140, 190), UITheme.GOOD)
 			"gold":
+				_sfx("coin")
 				_float_text("+%d Gold" % e.amount, Vector2(140, 270), Color("ffd35a"))
 				_log("+%d gold (%s)" % [e.amount, e.source])
 			"catch_attempt":
@@ -243,10 +250,12 @@ func _handle(events: Array) -> void:
 				var name := m.label() if m else "?"
 				if e.success:
 					var how := "CRITICAL!" if e.critical else "EXACT!"
+					_sfx("critical" if e.critical else "catch")
 					_float_text(how, Vector2(PLAY_X + 330, 400), Color("ffd35a"), 40)
 					_log("[color=#7ed957]%s %s on %s[/color]" % [_dice_str(e.dice), how.to_lower(), name])
 				else:
 					_float_text("Miss", Vector2(PLAY_X + 330, 400), UITheme.TAN, 36)
+					_sfx("miss")
 					_log("%s missed %s" % [_dice_str(e.dice), name])
 			"armor_broken":
 				_float_text("Armor broken!", Vector2(PLAY_X + 330, 300), Color("9fb3c6"), 32)
@@ -254,15 +263,19 @@ func _handle(events: Array) -> void:
 			"monster_hit":
 				pass
 			"caught":
+				_fly_to_score(e.monster)
 				var cm := _monster_by_id(e.monster)
 				_float_text("+%d pts" % e.points, Vector2(PLAY_X + 360, 250), Color("ffd35a"), 34)
 				_log("[color=#ffd35a]Caught %s (+%d)[/color]" % [cm.label() if cm else "?", e.points])
 			"damage":
 				if e.taken > 0:
+					_sfx("hit")
 					_float_text("-%d HP" % e.taken, Vector2(140, 190), UITheme.RED, 40)
 					_shake_screen(min(12.0, 3.0 + e.taken))
+					_flash(Color(0.75, 0.05, 0.1, 0.35))
 				_log("Monsters hit for %d (%d blocked)" % [e.amount, e.blocked])
 			"cursed":
+				_sfx("curse")
 				_float_text("Cursed!", Vector2(PLAY_X + 120, 520), Color("c7a4ff"), 32)
 				_log("[color=#c7a4ff]The Witch Queen curses %s[/color]" % _card_label(e.card))
 			"rule_break":
@@ -278,8 +291,10 @@ func _handle(events: Array) -> void:
 				_float_text("Regenerate!", Vector2(PLAY_X + 330, 300), UITheme.ORANGE, 32)
 				_log("A Monster regenerated and returned to the deck")
 			"victory":
+				_sfx("victory")
 				_on_victory()
 			"defeat":
+				_sfx("defeat")
 				_on_defeat()
 	if roll_anim:
 		_animate_roll()
@@ -420,6 +435,7 @@ func _render_dice() -> void:
 		lbl_hint.text = ""
 
 func _render_hand() -> void:
+	_dealt_this_frame = 0
 	for c in hand_box.get_children():
 		c.queue_free()
 	for c in combat.piles.hand:
@@ -431,6 +447,10 @@ func _render_hand() -> void:
 		v.tooltip_text = _card_tooltip(c)
 		v.clicked.connect(_on_hand_card_clicked)
 		hand_box.add_child(v)
+		if not _seen_hand.has(c.uid):
+			_seen_hand[c.uid] = true
+			_deal_in(v, _dealt_this_frame)
+			_dealt_this_frame += 1
 	for c in options_box.get_children():
 		c.queue_free()
 	if selected_card_uid < 0:
@@ -453,6 +473,10 @@ func _render_controls() -> void:
 	var active := combat.phase == Combat.Phase.ACTION and not rolling
 	btn_roll1.disabled = not (active and combat.target() != null and not combat.has_roll() and combat.attempts_left > 0)
 	btn_roll2.disabled = btn_roll1.disabled
+	var t := combat.target()
+	if t != null:
+		btn_roll1.tooltip_text = "Roll 1 die at %s: %d%% to catch without cards" % [t.label(), roundi(combat.odds(t.id, 1) * 100)]
+		btn_roll2.tooltip_text = "Roll 2 dice at %s: %d%% to catch without cards" % [t.label(), roundi(combat.odds(t.id, 2) * 100)]
 	btn_catch.disabled = not (active and combat.has_roll())
 	btn_end.disabled = not active
 	var uses := int(combat.relic_uses.get("loaded_die", 0))
@@ -560,6 +584,58 @@ func _float_text(text: String, pos: Vector2, color: Color, size := 30) -> void:
 	tw.tween_property(l, "position:y", pos.y - 50, 0.9)
 	tw.tween_property(l, "modulate:a", 0.0, 0.5).set_delay(0.5)
 	tw.chain().tween_callback(l.queue_free)
+
+## A copy of the caught Monster's card arcs to the Points counter and shrinks away.
+func _fly_to_score(monster_id: int) -> void:
+	for slot in lineup_box.get_children():
+		for v in slot.get_children():
+			if v is CardView and v.payload is Monster and v.payload.id == monster_id:
+				var ghost := TextureRect.new()
+				ghost.texture = v.texture
+				ghost.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+				ghost.size = v.size
+				ghost.global_position = v.global_position
+				ghost.pivot_offset = v.size / 2
+				ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				fx_layer.add_child(ghost)
+				var dest := lbl_points.global_position + Vector2(60, -40)
+				var tw := create_tween().set_parallel(true)
+				tw.tween_property(ghost, "global_position", dest, 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+				tw.tween_property(ghost, "scale", Vector2(0.15, 0.15), 0.55).set_ease(Tween.EASE_IN)
+				tw.tween_property(ghost, "rotation", -0.6, 0.55)
+				tw.chain().tween_callback(ghost.queue_free)
+				tw.chain().tween_callback(func(): _pulse(lbl_points))
+				return
+
+func _sfx(name: String) -> void:
+	if game and game.get("audio"):
+		game.audio.play(name)
+
+func _pulse(c: Control) -> void:
+	c.pivot_offset = c.size / 2
+	c.scale = Vector2(1.3, 1.3)
+	create_tween().tween_property(c, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK)
+
+func _flash(color: Color) -> void:
+	var r := ColorRect.new()
+	r.color = color
+	r.size = Vector2(W, H)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fx_layer.add_child(r)
+	var tw := create_tween()
+	tw.tween_property(r, "modulate:a", 0.0, 0.35)
+	tw.tween_callback(r.queue_free)
+
+## Slides a new hand card up from below with a short stagger.
+func _deal_in(v: Control, index: int) -> void:
+	var c: Control = v.content()
+	if c == null:
+		return
+	c.modulate.a = 0.0
+	c.position.y += 80
+	var tw := create_tween().set_parallel(true)
+	tw.tween_property(c, "position:y", c.position.y - 80, 0.22).set_delay(index * 0.07).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(c, "modulate:a", 1.0, 0.15).set_delay(index * 0.07)
 
 func _shake_screen(strength: float) -> void:
 	var tw := create_tween()

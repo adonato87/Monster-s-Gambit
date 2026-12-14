@@ -2,88 +2,60 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (1)
+## BACKLOG (0)
 
-**KAN-031 – Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look**  
-Status: BACKLOG · Spec: -  
-Depends on: KAN-030, KAN-024  
+_empty_
 
-## TO DO (4)
+## TO DO (0)
 
-**KAN-024 – Juice: dice roll animation, feedback, tooltips**  
-Status: TO DO · Spec: -  
-Depends on: KAN-019  
+_empty_
 
-**KAN-025 – Audio hooks & settings**  
-Status: TO DO · Spec: -  
-Depends on: KAN-018  
+## IN PROGRESS (0)
 
-**KAN-026 – Export presets (Windows/Linux/Web)**  
-Status: TO DO · Spec: -  
-Depends on: KAN-022  
-
-**KAN-032 – Ruleset card: in-game How to Play reference drawn as pixel-art cards in the deck style (turn steps, catching, Criticals, card powers, traits), opened from a ? button**  
-Status: TO DO · Spec: §2 §3 §4  
-Depends on: KAN-030  
-
-## IN PROGRESS (1)
-
-**KAN-023 – Balance tuning against §12.5 targets**  
-Status: IN PROGRESS · Spec: §12.5  
-Depends on: KAN-017  
+_empty_
 
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (9)
+## PR OPEN (7)
 
-**KAN-014 – Map generation**  
-Status: PR OPEN · Spec: §8  
-Depends on: KAN-002, KAN-003  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/27  
+**KAN-023 – Balance tuning against §12.5 targets**  
+Status: PR OPEN · Spec: §12.5  
+Depends on: KAN-017  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/37  
 
-**KAN-015 – Shop, Rest, Treasure nodes & card upgrades**  
-Status: PR OPEN · Spec: §6.3-§6.6  
-Depends on: KAN-011, KAN-013  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/28  
+**KAN-024 – Juice: dice roll animation, feedback, tooltips**  
+Status: PR OPEN · Spec: -  
+Depends on: KAN-019  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/38  
 
-**KAN-016 – Run lifecycle, act progression, summaries**  
-Status: PR OPEN · Spec: §11  
-Depends on: KAN-012, KAN-014, KAN-015  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/29  
-
-**KAN-017 – Headless simulator + simple & strong bots**  
-Status: PR OPEN · Spec: §12.4 §12.5  
-Depends on: KAN-016  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/30  
-
-**KAN-018 – UI foundation: theme, font, asset registry, scene flow**  
-Status: PR OPEN · Spec: §12.1  
-Depends on: KAN-016  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/31  
-
-**KAN-019 – Combat screen**  
-Status: PR OPEN · Spec: §3  
+**KAN-025 – Audio hooks & settings**  
+Status: PR OPEN · Spec: -  
 Depends on: KAN-018  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/35  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/39  
 
-**KAN-020 – Map screen**  
-Status: PR OPEN · Spec: §8  
-Depends on: KAN-018  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/32  
+**KAN-026 – Export presets (Windows/Linux/Web)**  
+Status: PR OPEN · Spec: -  
+Depends on: KAN-022  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/40  
 
-**KAN-021 – Reward / Shop / Rest / Treasure screens**  
-Status: PR OPEN · Spec: §5.2 §6  
-Depends on: KAN-018  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/33  
+**KAN-031 – Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look**  
+Status: PR OPEN · Spec: -  
+Depends on: KAN-030, KAN-024  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/41  
 
-**KAN-022 – Title, victory & defeat screens**  
-Status: PR OPEN · Spec: §11  
-Depends on: KAN-018  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/34  
+**KAN-032 – Ruleset card: in-game How to Play reference drawn as pixel-art cards in the deck style (turn steps, catching, Criticals, card powers, traits), opened from a ? button**  
+Status: PR OPEN · Spec: §2 §3 §4  
+Depends on: KAN-030  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/42  
 
-## COMPLETE (17)
+**KAN-033 – Decision: Act 1 difficulty (2 catch attempts, deck 7, lineup 4) – see docs/BALANCE.md**  
+Status: PR OPEN · Spec: §3 §12.5  
+Depends on: KAN-023  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/43  
+
+## COMPLETE (26)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -148,6 +120,51 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/25
 Status: COMPLETE · Spec: §5.2 §6.1 §6.2  
 Depends on: KAN-009  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/26  
+
+**KAN-014 – Map generation**  
+Status: COMPLETE · Spec: §8  
+Depends on: KAN-002, KAN-003  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/27  
+
+**KAN-015 – Shop, Rest, Treasure nodes & card upgrades**  
+Status: COMPLETE · Spec: §6.3-§6.6  
+Depends on: KAN-011, KAN-013  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/28  
+
+**KAN-016 – Run lifecycle, act progression, summaries**  
+Status: COMPLETE · Spec: §11  
+Depends on: KAN-012, KAN-014, KAN-015  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/29  
+
+**KAN-017 – Headless simulator + simple & strong bots**  
+Status: COMPLETE · Spec: §12.4 §12.5  
+Depends on: KAN-016  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/30  
+
+**KAN-018 – UI foundation: theme, font, asset registry, scene flow**  
+Status: COMPLETE · Spec: §12.1  
+Depends on: KAN-016  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/31  
+
+**KAN-019 – Combat screen**  
+Status: COMPLETE · Spec: §3  
+Depends on: KAN-018  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/35  
+
+**KAN-020 – Map screen**  
+Status: COMPLETE · Spec: §8  
+Depends on: KAN-018  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/32  
+
+**KAN-021 – Reward / Shop / Rest / Treasure screens**  
+Status: COMPLETE · Spec: §5.2 §6  
+Depends on: KAN-018  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/33  
+
+**KAN-022 – Title, victory & defeat screens**  
+Status: COMPLETE · Spec: §11  
+Depends on: KAN-018  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/34  
 
 **KAN-027 – Correct §3.2 odds table in GAME_DESIGN.md (A-25)**  
 Status: COMPLETE · Spec: §3.2  

@@ -1,14 +1,21 @@
 ## Headless simulator (§12.4): plays N seeded runs with a bot and reports balance stats.
 ## Usage: godot4 --headless --path . --script res://tools/simulate.gd -- [runs=200] [bot=simple|strong] [seed=1]
+##        [balance.player.catch_attempts=2 ...]   (any config path = JSON value, for tuning sweeps)
 extends SceneTree
 
 func _initialize() -> void:
 	var args := {"runs": "200", "bot": "simple", "seed": "1"}
+	var cfg := GameConfig.default_config().duplicate_config()
 	for a in OS.get_cmdline_user_args():
-		var kv := a.split("=")
-		if kv.size() == 2:
+		var kv := a.split("=", true, 1)
+		if kv.size() != 2:
+			continue
+		if kv[0].contains("."):
+			var v = JSON.parse_string(kv[1])
+			cfg.set_value(kv[0], v if v != null else kv[1])
+			print("override %s = %s" % [kv[0], kv[1]])
+		else:
 			args[kv[0]] = kv[1]
-	var cfg := GameConfig.default_config()
 	var n := int(args.runs)
 	var wins := 0
 	var acts := [0, 0, 0, 0]

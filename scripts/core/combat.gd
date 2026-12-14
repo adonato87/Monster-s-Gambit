@@ -16,6 +16,8 @@ var piles: DeckPiles
 var lineup: Array[Monster] = []
 var encounter_deck: Array[Monster] = []
 var lineup_size := 3
+## Base catch attempts per turn (player.catch_attempts, or the Act's optional override).
+var base_attempts := -1
 var enabled_traits: Array = Monster.ALL_TRAITS
 
 var phase := Phase.NOT_STARTED
@@ -76,7 +78,8 @@ func hand_size() -> int:
 	return maxi(0, cfg.num("player.hand_size") + int(mods.hand_size_delta))
 
 func attempts_per_turn() -> int:
-	return maxi(0, cfg.num("player.catch_attempts") + int(mods.attempts_delta))
+	var base := base_attempts if base_attempts >= 0 else cfg.num("player.catch_attempts")
+	return maxi(0, base + int(mods.attempts_delta))
 
 func find_monster(id: int) -> Monster:
 	for m in lineup:

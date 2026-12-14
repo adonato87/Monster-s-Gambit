@@ -113,4 +113,5 @@ func _process(delta: float) -> void:
 
 func _enter(id: int) -> void:
 	if run.enter_node(id) == "":
+		game.audio.play("click")
 		game.show_current()

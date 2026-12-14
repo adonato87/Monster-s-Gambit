@@ -23,18 +23,63 @@ var cfg: GameConfig
 var run: Run
 var current: Control
 var bg: ColorRect
+var audio: GameAudio
+var settings_button: Button
+var help_button: Button
+var crt: CanvasLayer
+var palette_index := -1
+
+## Background palettes (dark, mid, light, accent): title, then one per Act.
+const PALETTES := [
+	["120c0a", "2a1a14", "4a2c1c", "7a4a24"],   # title: warm table
+	["111c17", "213626", "3e4f2e", "5c4024"],   # Act 1 Wilderness: moss and bark
+	["150f22", "2a1d40", "4a2f5e", "2f5a52"],   # Act 2 Cursed Forest: violet with sickly teal
+	["1a0a0d", "3a1016", "6a1c1c", "a04a1a"],   # Act 3 Monster Realm: crimson and ember
+]
 
 func _ready() -> void:
+	get_tree().auto_accept_quit = false
 	theme = UITheme.build()
 	size = Vector2(W, H)
 	cfg = GameConfig.default_config()
 	bg = ColorRect.new()
 	bg.size = Vector2(W, H)
 	var mat := ShaderMaterial.new()
-	mat.shader = load("res://shaders/table_background.gdshader")
+	mat.shader = load("res://shaders/swirl_background.gdshader")
 	bg.material = mat
 	add_child(bg)
-	if skip_title or (_arg("seed") != "" and _arg("goto") != "title") or (_arg("goto") not in ["", "title"]):
+	Settings.load_settings()
+	audio = GameAudio.new()
+	add_child(audio)
+	apply_window_mode()
+	if DisplayServer.get_name() != "headless":
+		audio.play_music()
+	crt = CanvasLayer.new()
+	crt.layer = 100
+	var post := ColorRect.new()
+	post.size = Vector2(W, H)
+	post.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var pm := ShaderMaterial.new()
+	pm.shader = load("res://shaders/crt_post.gdshader")
+	post.material = pm
+	crt.add_child(post)
+	add_child(crt)
+	apply_post_fx()
+	settings_button = Button.new()
+	settings_button.text = "Settings"
+	settings_button.add_theme_font_size_override("font_size", 18)
+	settings_button.position = Vector2(W - 96, 6)
+	settings_button.pressed.connect(func(): SettingsPanel.open(self))
+	add_child(settings_button)
+	help_button = Button.new()
+	help_button.text = "?"
+	help_button.tooltip_text = "How to play"
+	help_button.add_theme_font_size_override("font_size", 20)
+	help_button.custom_minimum_size = Vector2(34, 0)
+	help_button.position = Vector2(W - 136, 6)
+	help_button.pressed.connect(open_rules)
+	add_child(help_button)
+	if skip_title or (_arg("seed") != "" and _arg("goto") != "title") or (_arg("goto") not in ["", "title", "rules"]):
 		new_run(_seed_from_args())
 	else:
 		show_title()
@@ -47,11 +92,53 @@ func new_run(seed_value: int) -> void:
 		Relics.acquire(cfg, run.player, id)
 	show_current()
 
+func apply_window_mode() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var fs := bool(Settings.get_value("fullscreen"))
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if fs else DisplayServer.WINDOW_MODE_WINDOWED)
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		quit_game()
+
+## Stops audio first so the audio thread releases its streams, then quits on the next frame.
+func quit_game() -> void:
+	if audio:
+		audio.stop_all()
+	await get_tree().process_frame
+	get_tree().quit()
+
+func open_rules(start := 0) -> RulesBook:
+	return RulesBook.open(self, cfg, start)
+
+func apply_post_fx() -> void:
+	crt.visible = bool(Settings.get_value("crt"))
+
+## Tweens the background towards palette i (0 = title, 1.. = Act).
+func set_palette(i: int) -> void:
+	if i == palette_index:
+		return
+	var instant := palette_index < 0
+	palette_index = i
+	var mat: ShaderMaterial = bg.material
+	var names := ["col_dark", "col_mid", "col_light", "col_accent"]
+	for k in 4:
+		var target := Color(PALETTES[i][k])
+		if instant:
+			mat.set_shader_parameter(names[k], target)
+		else:
+			var from: Color = mat.get_shader_parameter(names[k])
+			var tw := create_tween()
+			tw.tween_method(func(c): mat.set_shader_parameter(names[k], c), from, target, 1.5)
+
 func show_title() -> void:
+	set_palette(0)
 	_show(TITLE)
 
 ## Rebuilds the screen for run.screen.
 func show_current() -> void:
+	set_palette(1 + clampi(run.act_index, 0, PALETTES.size() - 2))
 	_show(SCREENS[run.screen])
 
 func _show(script_path: String) -> void:
@@ -64,6 +151,8 @@ func _show(script_path: String) -> void:
 	current = node
 	current.size = Vector2(W, H)
 	add_child(current)
+	move_child(settings_button, -1)  # keep Settings and ? above every screen for drawing and input
+	move_child(help_button, -1)
 
 # ---- args / screenshots ------------------------------------------------------------------------------
 
@@ -87,13 +176,16 @@ func _seed_from_args() -> int:
 func _screenshot_mode(path: String) -> void:
 	await get_tree().create_timer(0.3).timeout
 	var goto := _arg("goto")
-	if goto != "" and goto not in ["map", "title"]:
+	if goto == "rules":
+		open_rules(int(_arg("page")) if _arg("page") != "" else 0)
+		await get_tree().create_timer(0.3).timeout
+	if goto != "" and goto not in ["map", "title", "rules"]:
 		DebugJump.go(self, run, goto)
 		show_current()
-		await get_tree().create_timer(0.5).timeout
+		await get_tree().create_timer(1.7 if goto.begins_with("act") else 0.5).timeout  # let palette fades finish
 	if _arg("demo") != "" and run.screen == "combat":
 		await current.demo()
 		await get_tree().create_timer(0.3).timeout
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(path)
-	get_tree().quit()
+	quit_game()

@@ -831,13 +831,65 @@ def preview(paths, dest, cols=13, scale=2):
     return dest
 
 
+# ---- Rule cards (KAN-032) ------------------------------------------------------------------------
+RULE_W, RULE_H = 144, 216  # 1.5x a playing card; text is drawn on top in-game with the pixel font
+RULE_TITLE_BOX = (8, 8, 135, 25)  # banner the game writes the title into
+RULE_TEXT_BOX = (10, 30, 133, 186)  # area the game writes the rules into
+
+
+def stretch_card(w: int, h: int) -> np.ndarray:
+    """9-slice the real blank card so edges, stripes and the shaded foot match the deck exactly."""
+    b = np.array(Image.open(CARDS / "card-blank.png").convert("RGBA"))
+    top, bottom, side = 12, 44, 6
+    rows = list(range(top)) + [60] * (h - top - bottom) + list(range(144 - bottom, 144))
+    cols = list(range(side)) + [48] * (w - 2 * side) + list(range(96 - side, 96))
+    return b[np.ix_(rows, cols)]
+
+
+def rule_card(suit: str) -> Image.Image:
+    arr = stretch_card(RULE_W, RULE_H)
+    acc = SUIT_ACCENT[suit]
+    # title banner, same construction as the boss name plates
+    x0, y0, x1, y1 = RULE_TITLE_BOX
+    arr[y0:y1 + 1, x0:x1 + 1] = DARK
+    arr[y0 + 1:y1, x0 + 1:x1] = acc[0]
+    arr[y1 - 1, x0 + 1:x1] = acc[1]
+    # thin ochre rule under the banner and above the foot
+    arr[y1 + 3, x0 + 6:x1 - 5] = OCHRE
+    arr[RULE_TEXT_BOX[3] + 2, x0 + 6:x1 - 5] = OCHRE
+    # corner pips cut from the Ace of the suit (bottom-right one rotated, like the deck)
+    ace = np.array(Image.open(CARDS / f"card-{suit}-1.png").convert("RGBA"))
+    blank = np.array(Image.open(CARDS / "card-blank.png").convert("RGBA"))
+    region = (slice(21, 37), slice(1, 17))  # rows 8-19 are the "A", 21-36 the pip
+    pip = ace[region]
+    mask = (ace[region] != blank[region]).any(-1)
+    py, px = RULE_H - 24, RULE_W - 20
+    sub = arr[py:py + 16, px:px + 16]
+    sub[np.flipud(np.fliplr(mask))] = np.flipud(np.fliplr(pip))[np.flipud(np.fliplr(mask))]
+    sub = arr[RULE_H - 24:RULE_H - 8, 4:20]
+    sub[mask] = pip[mask]
+    return Image.fromarray(arr, "RGBA")
+
+
+def make_rules():
+    out = ROOT / "Assets" / "Rules"
+    out.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for suit in SUITS:
+        p = out / f"rule-card-{suit}.png"
+        rule_card(suit).save(p)
+        paths.append(p)
+    return paths
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--preview", action="store_true")
-    ap.add_argument("--only", choices=["bosses", "traits", "overlays", "cards"])
+    ap.add_argument("--only", choices=["bosses", "traits", "overlays", "cards", "rules"])
     ap.add_argument("--preview-dir", default=str(ROOT / "build"))
     args = ap.parse_args()
-    groups = {"bosses": make_bosses, "traits": make_traits, "overlays": make_overlays, "cards": make_cards}
+    groups = {"bosses": make_bosses, "traits": make_traits, "overlays": make_overlays, "cards": make_cards,
+              "rules": make_rules}
     for name, fn in groups.items():
         if args.only and args.only != name:
             continue

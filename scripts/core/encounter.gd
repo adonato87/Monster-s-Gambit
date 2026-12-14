@@ -73,6 +73,8 @@ static func make_combat(cfg: GameConfig, rng: Rng, player: PlayerState, def: Dic
 	var ms := build_monsters(cfg, def)
 	var c := Combat.new(cfg, rng, player, ms, lineup_size(cfg, def))
 	c.enabled_traits = cfg.act(int(def.act)).traits_enabled
+	# Optional per-Act override of §3 catch attempts (KAN-023 tuning hook; absent = player value).
+	c.base_attempts = int(cfg.act(int(def.act)).get("catch_attempts", -1))
 	for m in ms:
 		if m.is_boss:
 			Bosses.install(cfg, c, m)

@@ -34,8 +34,9 @@
   "acts": [
     {
       "name": "The Wilderness",
-      "lineup_size": 3,
-      "normal_deck_size": 5,
+      "catch_attempts": 2,
+      "lineup_size": 4,
+      "normal_deck_size": 7,
       "elite_deck_size": 6,
       "rank_pool": ["2", "3", "4", "5", "6", "7", "8"],
       "elite_ranks": ["J", "Q", "K"],

@@ -14,6 +14,9 @@ A single-player roguelike deck-builder built in Godot 4: roll dice, bend them wi
 Font: Jersey 10 (SIL OFL, see `Assets/fonts/Jersey10-OFL.txt`).
 
 ## How to play
+
+In the game, press **?** (top right) or **How to Play** on the title screen for the illustrated rule cards.
+
 1. Click a Monster to target it. Its card shows the number you need; hover for odds and traits.
 2. Roll 1 or 2 dice. A total equal to the Monster's number catches it; so does a **Critical**
    (a 6 on one die, or doubles). Aces can only be caught with a Critical.
@@ -25,3 +28,15 @@ Font: Jersey 10 (SIL OFL, see `Assets/fonts/Jersey10-OFL.txt`).
 
 ![Title](docs/images/title_screen.png)
 ![Combat](docs/images/first_playable.png)
+
+## Building
+
+`./export.sh` exports every preset in `export_presets.cfg` whose Godot export templates are installed. Output goes to `build/`, which is gitignored.
+
+| Preset | Output | Template needed |
+|---|---|---|
+| Windows Desktop | `build/windows/MonstersGambit.exe` (single file, data embedded) | `windows_release_x86_64.exe` |
+| Linux | `build/linux/MonstersGambit.x86_64` | `linux_release.x86_64` |
+| Web | `build/web/index.html` (no-threads build, works on any static host) | `web_nothreads_release.zip` |
+
+Install templates from the Godot editor (**Editor → Manage Export Templates**), or unpack the official `.tpz` into `~/.local/share/godot/export_templates/<version>.stable/`. `./export.sh windows` builds a single target.
