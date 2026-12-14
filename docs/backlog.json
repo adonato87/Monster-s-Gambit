@@ -336,7 +336,7 @@
         "KAN-005"
       ],
       "spec": "§3.2",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-027-odds-table",
       "pr": "",
       "blocker": ""

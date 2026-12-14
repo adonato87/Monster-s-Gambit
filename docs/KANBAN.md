@@ -82,19 +82,17 @@ Depends on: KAN-004
 Status: TO DO · Spec: §8  
 Depends on: KAN-002, KAN-003  
 
-## IN PROGRESS (2)
+## IN PROGRESS (1)
 
 **KAN-007 – Card play: Fix & suit powers**  
 Status: IN PROGRESS · Spec: §2.3  
 Depends on: KAN-005, KAN-006  
 
+## TESTING (1)
+
 **KAN-027 – Correct §3.2 odds table in GAME_DESIGN.md (A-25)**  
-Status: IN PROGRESS · Spec: §3.2  
+Status: TESTING · Spec: §3.2  
 Depends on: KAN-005  
-
-## TESTING (0)
-
-_empty_
 
 ## PR OPEN (0)
 

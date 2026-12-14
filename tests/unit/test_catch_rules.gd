@@ -45,9 +45,7 @@ func test_lucky_coin_and_rule_breaks() -> void:
 	assert_true(CatchRules.evaluate([4, 5], g).success)
 	assert_false(CatchRules.evaluate([1, 5], g).success)
 
-## §3.2 reference odds, verified by exhaustive enumeration. Values are the exact fractions implied by
-## the §3.1 rules. NOTE (A-25): the spec table lists 19% for target 3 and 25% for target 5 with 2
-## dice; the §3.1 rules give 8/36 = 22% and 10/36 = 28%. The rules are treated as authoritative.
+## §3.2 reference odds, verified by exhaustive enumeration (exact fractions out of 36).
 func test_reference_odds_enumeration() -> void:
 	var table := {
 		"2S": [12, 6], "3S": [12, 8], "5S": [12, 10], "6S": [6, 10], "7S": [6, 12],
@@ -58,9 +56,9 @@ func test_reference_odds_enumeration() -> void:
 		assert_near(CatchRules.success_probability(1, ctx), table[code][0] / 36.0, 1e-9, code + " 1 die")
 		assert_near(CatchRules.success_probability(2, ctx), table[code][1] / 36.0, 1e-9, code + " 2 dice")
 
-## The rounded percentages from the §3.2 table that agree with the rules.
+## Every rounded percentage in the §3.2 table (corrected in KAN-027, see A-25).
 func test_reference_odds_match_spec_percentages() -> void:
-	var spec := {"2S": [33, 17], "6S": [17, 28], "7S": [17, 33], "8S": [17, 28], "10S": [17, 22], "KS": [17, 22], "AS": [17, 17]}
+	var spec := {"2S": [33, 17], "3S": [33, 22], "5S": [33, 28], "6S": [17, 28], "7S": [17, 33], "8S": [17, 28], "10S": [17, 22], "KS": [17, 22], "AS": [17, 17]}
 	for code in spec:
 		var ctx := _ctx_for(code)
 		assert_eq(roundi(CatchRules.success_probability(1, ctx) * 100), spec[code][0], code)
