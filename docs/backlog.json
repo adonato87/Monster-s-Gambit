@@ -190,9 +190,9 @@
         "KAN-013"
       ],
       "spec": "§6.3-§6.6",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-015-shop-rest-treasure",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/28",
       "blocker": ""
     },
     {
@@ -204,7 +204,7 @@
         "KAN-015"
       ],
       "spec": "§11",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""

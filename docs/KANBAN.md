@@ -2,11 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (12)
-
-**KAN-016 – Run lifecycle, act progression, summaries**  
-Status: BACKLOG · Spec: §11  
-Depends on: KAN-012, KAN-014, KAN-015  
+## BACKLOG (11)
 
 **KAN-017 – Headless simulator + simple & strong bots**  
 Status: BACKLOG · Spec: §12.4 §12.5  
@@ -52,7 +48,11 @@ Depends on: KAN-022
 Status: BACKLOG · Spec: -  
 Depends on: KAN-030, KAN-024  
 
-## TO DO (1)
+## TO DO (2)
+
+**KAN-016 – Run lifecycle, act progression, summaries**  
+Status: TO DO · Spec: §11  
+Depends on: KAN-012, KAN-014, KAN-015  
 
 **KAN-032 – Ruleset card: in-game How to Play reference drawn as pixel-art cards in the deck style (turn steps, catching, Criticals, card powers, traits), opened from a ? button**  
 Status: TO DO · Spec: §2 §3 §4  
@@ -62,13 +62,11 @@ Depends on: KAN-030
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-015 – Shop, Rest, Treasure nodes & card upgrades**  
-Status: TESTING · Spec: §6.3-§6.6  
-Depends on: KAN-011, KAN-013  
+_empty_
 
-## PR OPEN (3)
+## PR OPEN (4)
 
 **KAN-012 – Bosses (King of Beasts, Witch Queen, Joker)**  
 Status: PR OPEN · Spec: §9  
@@ -84,6 +82,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/26
 Status: PR OPEN · Spec: §8  
 Depends on: KAN-002, KAN-003  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/27  
+
+**KAN-015 – Shop, Rest, Treasure nodes & card upgrades**  
+Status: PR OPEN · Spec: §6.3-§6.6  
+Depends on: KAN-011, KAN-013  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/28  
 
 ## COMPLETE (15)
 
