@@ -26,7 +26,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-014 | Map generation | PR OPEN | KAN-002, KAN-003 | https://github.com/adonato87/Monster-s-Gambit/pull/27 |
 | KAN-015 | Shop, Rest, Treasure nodes & card upgrades | PR OPEN | KAN-011, KAN-013 | https://github.com/adonato87/Monster-s-Gambit/pull/28 |
 | KAN-016 | Run lifecycle, act progression, summaries | PR OPEN | KAN-012, KAN-014, KAN-015 | https://github.com/adonato87/Monster-s-Gambit/pull/29 |
-| KAN-017 | Headless simulator + simple & strong bots | IN PROGRESS | KAN-016 | – |
+| KAN-017 | Headless simulator + simple & strong bots | TESTING | KAN-016 | – |
 | KAN-018 | UI foundation: theme, font, asset registry, scene flow | TO DO | KAN-016 | – |
 | KAN-019 | Combat screen | BACKLOG | KAN-018 | – |
 | KAN-020 | Map screen | BACKLOG | KAN-018 | – |

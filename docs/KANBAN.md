@@ -50,15 +50,15 @@ Depends on: KAN-016
 Status: TO DO · Spec: §2 §3 §4  
 Depends on: KAN-030  
 
-## IN PROGRESS (1)
-
-**KAN-017 – Headless simulator + simple & strong bots**  
-Status: IN PROGRESS · Spec: §12.4 §12.5  
-Depends on: KAN-016  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-017 – Headless simulator + simple & strong bots**  
+Status: TESTING · Spec: §12.4 §12.5  
+Depends on: KAN-016  
 
 ## PR OPEN (5)
 
