@@ -340,6 +340,30 @@
       "branch": "feature/KAN-027-odds-table",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/10",
       "blocker": ""
+    },
+    {
+      "id": "KAN-028",
+      "title": "Art: monster art spec + pixel-art generator, 3 boss cards, 4 trait icons, 3 overlays",
+      "depends_on": [
+        "KAN-001"
+      ],
+      "spec": "§4.4 §5.3 §9",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-028-monster-art-spec",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-029",
+      "title": "Art: 52 monster cards (one per playing card)",
+      "depends_on": [
+        "KAN-028"
+      ],
+      "spec": "§4 §5.1",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }
