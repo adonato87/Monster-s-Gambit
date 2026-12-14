@@ -51,8 +51,8 @@
         "KAN-003"
       ],
       "spec": "§2.1 §2.2",
-      "status": "BACKLOG",
-      "branch": "",
+      "status": "TESTING",
+      "branch": "feature/KAN-004-card-model",
       "pr": "",
       "blocker": ""
     },

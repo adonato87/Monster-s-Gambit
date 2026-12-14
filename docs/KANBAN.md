@@ -2,11 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (23)
-
-**KAN-004 – Card model & value tables**  
-Status: BACKLOG · Spec: §2.1 §2.2  
-Depends on: KAN-003  
+## BACKLOG (22)
 
 **KAN-005 – Dice & catch resolution + odds enumeration tests**  
 Status: BACKLOG · Spec: §3.1 §3.2  
@@ -104,9 +100,11 @@ _empty_
 
 _empty_
 
-## TESTING (0)
+## TESTING (1)
 
-_empty_
+**KAN-004 – Card model & value tables**  
+Status: TESTING · Spec: §2.1 §2.2  
+Depends on: KAN-003  
 
 ## PR OPEN (3)
 
