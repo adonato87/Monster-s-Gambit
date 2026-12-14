@@ -54,15 +54,15 @@ Depends on: KAN-030, KAN-024
 Status: TO DO · Spec: §2 §3 §4  
 Depends on: KAN-030  
 
-## IN PROGRESS (1)
-
-**KAN-016 – Run lifecycle, act progression, summaries**  
-Status: IN PROGRESS · Spec: §11  
-Depends on: KAN-012, KAN-014, KAN-015  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-016 – Run lifecycle, act progression, summaries**  
+Status: TESTING · Spec: §11  
+Depends on: KAN-012, KAN-014, KAN-015  
 
 ## PR OPEN (4)
 
