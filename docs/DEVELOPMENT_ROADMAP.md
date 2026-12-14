@@ -74,6 +74,16 @@ tilt and wobble, lift on hover and pop when scored, punchy number pops, subtle s
 CRT/pixel post-process. Built as our own shaders in the game's palette (shifting per Act: Wilderness
 greens, Cursed Forest purples, Monster Realm reds), not a copy of another game's assets or layout.
 
+### Phase 5 – Quality of life (after all spec work merged, 2026-12-14)
+No rule changes; these make the finished game nicer to come back to.
+
+| ID | Task | Depends on | Spec |
+|---|---|---|---|
+| KAN-034 | Save & continue a run: the Run records its actions, and a save is seed + action log, replayed on load | – | §11, §12.2 |
+| KAN-035 | First-run hints in combat (dismissable, remembered in settings) | KAN-034 | – |
+| KAN-036 | Run history & best results on the title screen | KAN-035 | §11.2, §11.3 |
+| KAN-037 | UI-driven full-run playthrough test (bot clicks the real screens) | KAN-036 | §12.4 |
+
 ## Branch / PR strategy
 Each task gets `feature/KAN-xxx-slug`, branched from the previous task's branch while earlier PRs are
 still open, and **every PR targets `main`**. Until earlier PRs merge, a PR's diff also shows their

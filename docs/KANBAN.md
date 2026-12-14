@@ -2,60 +2,38 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (0)
+## BACKLOG (3)
 
-_empty_
+**KAN-035 – First-run hints in combat**  
+Status: BACKLOG · Spec: -  
+Depends on: KAN-034  
+
+**KAN-036 – Run history & best results on the title screen**  
+Status: BACKLOG · Spec: §11.2 §11.3  
+Depends on: KAN-035  
+
+**KAN-037 – UI-driven full-run playthrough test**  
+Status: BACKLOG · Spec: §12.4  
+Depends on: KAN-036  
 
 ## TO DO (0)
 
 _empty_
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-034 – Save & continue a run (seed + action log replay)**  
+Status: IN PROGRESS · Spec: §11 §12.2  
 
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (7)
+## PR OPEN (0)
 
-**KAN-023 – Balance tuning against §12.5 targets**  
-Status: PR OPEN · Spec: §12.5  
-Depends on: KAN-017  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/37  
+_empty_
 
-**KAN-024 – Juice: dice roll animation, feedback, tooltips**  
-Status: PR OPEN · Spec: -  
-Depends on: KAN-019  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/38  
-
-**KAN-025 – Audio hooks & settings**  
-Status: PR OPEN · Spec: -  
-Depends on: KAN-018  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/39  
-
-**KAN-026 – Export presets (Windows/Linux/Web)**  
-Status: PR OPEN · Spec: -  
-Depends on: KAN-022  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/40  
-
-**KAN-031 – Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look**  
-Status: PR OPEN · Spec: -  
-Depends on: KAN-030, KAN-024  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/41  
-
-**KAN-032 – Ruleset card: in-game How to Play reference drawn as pixel-art cards in the deck style (turn steps, catching, Criticals, card powers, traits), opened from a ? button**  
-Status: PR OPEN · Spec: §2 §3 §4  
-Depends on: KAN-030  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/42  
-
-**KAN-033 – Decision: Act 1 difficulty (2 catch attempts, deck 7, lineup 4) – see docs/BALANCE.md**  
-Status: PR OPEN · Spec: §3 §12.5  
-Depends on: KAN-023  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/43  
-
-## COMPLETE (26)
+## COMPLETE (33)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -166,6 +144,26 @@ Status: COMPLETE · Spec: §11
 Depends on: KAN-018  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/34  
 
+**KAN-023 – Balance tuning against §12.5 targets**  
+Status: COMPLETE · Spec: §12.5  
+Depends on: KAN-017  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/37  
+
+**KAN-024 – Juice: dice roll animation, feedback, tooltips**  
+Status: COMPLETE · Spec: -  
+Depends on: KAN-019  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/38  
+
+**KAN-025 – Audio hooks & settings**  
+Status: COMPLETE · Spec: -  
+Depends on: KAN-018  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/39  
+
+**KAN-026 – Export presets (Windows/Linux/Web)**  
+Status: COMPLETE · Spec: -  
+Depends on: KAN-022  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/40  
+
 **KAN-027 – Correct §3.2 odds table in GAME_DESIGN.md (A-25)**  
 Status: COMPLETE · Spec: §3.2  
 Depends on: KAN-005  
@@ -185,6 +183,21 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/15
 Status: COMPLETE · Spec: §3 §12.1  
 Depends on: KAN-009, KAN-010  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/21  
+
+**KAN-031 – Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look**  
+Status: COMPLETE · Spec: -  
+Depends on: KAN-030, KAN-024  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/41  
+
+**KAN-032 – Ruleset card: in-game How to Play reference drawn as pixel-art cards in the deck style (turn steps, catching, Criticals, card powers, traits), opened from a ? button**  
+Status: COMPLETE · Spec: §2 §3 §4  
+Depends on: KAN-030  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/42  
+
+**KAN-033 – Decision: Act 1 difficulty (2 catch attempts, deck 7, lineup 4) – see docs/BALANCE.md**  
+Status: COMPLETE · Spec: §3 §12.5  
+Depends on: KAN-023  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/43  
 
 ## BLOCKED (0)
 
