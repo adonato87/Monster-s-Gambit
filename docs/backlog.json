@@ -364,6 +364,19 @@
       "branch": "feature/KAN-029-monster-cards",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/15",
       "blocker": ""
+    },
+    {
+      "id": "KAN-030",
+      "title": "First playable: Act 1 combat screen (vertical slice)",
+      "depends_on": [
+        "KAN-009",
+        "KAN-010"
+      ],
+      "spec": "§3 §12.1",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (17)
+## BACKLOG (18)
 
 **KAN-009 – Combat state machine**  
 Status: BACKLOG · Spec: §3 §7  
@@ -71,6 +71,10 @@ Depends on: KAN-018
 **KAN-026 – Export presets (Windows/Linux/Web)**  
 Status: BACKLOG · Spec: -  
 Depends on: KAN-022  
+
+**KAN-030 – First playable: Act 1 combat screen (vertical slice)**  
+Status: BACKLOG · Spec: §3 §12.1  
+Depends on: KAN-009, KAN-010  
 
 ## TO DO (2)
 
