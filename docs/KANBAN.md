@@ -78,15 +78,15 @@ Depends on: KAN-009
 Status: TO DO · Spec: §8  
 Depends on: KAN-002, KAN-003  
 
-## IN PROGRESS (1)
-
-**KAN-010 – Encounter generation (normal/elite)**  
-Status: IN PROGRESS · Spec: §5.1 §5.3  
-Depends on: KAN-008, KAN-002  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-010 – Encounter generation (normal/elite)**  
+Status: TESTING · Spec: §5.1 §5.3  
+Depends on: KAN-008, KAN-002  
 
 ## PR OPEN (1)
 

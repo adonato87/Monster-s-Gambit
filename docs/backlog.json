@@ -127,7 +127,7 @@
         "KAN-002"
       ],
       "spec": "§5.1 §5.3",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-010-encounter-generation",
       "pr": "",
       "blocker": ""
