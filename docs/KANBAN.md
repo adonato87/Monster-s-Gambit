@@ -2,21 +2,17 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (3)
+## BACKLOG (2)
 
 **KAN-024 – Juice: dice roll animation, feedback, tooltips**  
 Status: BACKLOG · Spec: -  
 Depends on: KAN-019  
 
-**KAN-026 – Export presets (Windows/Linux/Web)**  
-Status: BACKLOG · Spec: -  
-Depends on: KAN-022  
-
 **KAN-031 – Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look**  
 Status: BACKLOG · Spec: -  
 Depends on: KAN-030, KAN-024  
 
-## TO DO (4)
+## TO DO (5)
 
 **KAN-019 – Combat screen**  
 Status: TO DO · Spec: §3  
@@ -30,6 +26,10 @@ Depends on: KAN-017
 Status: TO DO · Spec: -  
 Depends on: KAN-018  
 
+**KAN-026 – Export presets (Windows/Linux/Web)**  
+Status: TO DO · Spec: -  
+Depends on: KAN-022  
+
 **KAN-032 – Ruleset card: in-game How to Play reference drawn as pixel-art cards in the deck style (turn steps, catching, Criticals, card powers, traits), opened from a ? button**  
 Status: TO DO · Spec: §2 §3 §4  
 Depends on: KAN-030  
@@ -38,13 +38,11 @@ Depends on: KAN-030
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-022 – Title, victory & defeat screens**  
-Status: TESTING · Spec: §11  
-Depends on: KAN-018  
+_empty_
 
-## PR OPEN (9)
+## PR OPEN (10)
 
 **KAN-012 – Bosses (King of Beasts, Witch Queen, Joker)**  
 Status: PR OPEN · Spec: §9  
@@ -90,6 +88,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/32
 Status: PR OPEN · Spec: §5.2 §6  
 Depends on: KAN-018  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/33  
+
+**KAN-022 – Title, victory & defeat screens**  
+Status: PR OPEN · Spec: §11  
+Depends on: KAN-018  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/34  
 
 ## COMPLETE (15)
 
