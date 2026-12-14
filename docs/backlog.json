@@ -264,7 +264,7 @@
         "KAN-018"
       ],
       "spec": "§5.2 §6",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-021-node-screens",
       "pr": "",
       "blocker": ""

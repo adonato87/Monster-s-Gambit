@@ -56,3 +56,44 @@ func test_map_screen_buttons_match_reachability() -> void:
 	screen._enter(avail[0])
 	assert_eq(game.run.screen, "combat")
 	game.queue_free()
+
+func _game_at(where: String):
+	var game = load("res://scenes/main.tscn").instantiate()
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	DebugJump.go(game, game.run, where)
+	game.show_current()
+	return game
+
+func test_shop_screen_buys_and_upgrades() -> void:
+	var game = _game_at("shop")
+	var run: Run = game.run
+	run.player.gold = 500
+	var s = game.current
+	s._refresh()
+	s._act(run.shop_buy("card", 0))
+	assert_eq(run.player.deck.size(), 6)
+	var c: Card = run.player.deck[0]
+	var before := c.rank
+	s._upgrade_choice(c, func(card, mode, suit): return run.shop_buy("upgrade", card.uid, mode, suit))
+	# the overlay's first action button is "+1 rank"
+	var shade: ColorRect = s.get_child(s.get_child_count() - 1)
+	var btn: Button = shade.get_child(0).get_child(2)
+	btn.pressed.emit()
+	assert_eq(c.rank, before + 1)
+	s._ok(run.leave_node())
+	assert_eq(run.screen, "map")
+	game.queue_free()
+
+func test_rest_and_reward_screens() -> void:
+	var game = _game_at("rest")
+	game.run.player.health = 10
+	game.current._ok(game.run.rest("heal"))
+	assert_eq(game.run.player.health, 19)
+	assert_eq(game.run.screen, "map")
+	game.queue_free()
+	game = _game_at("reward")
+	var code: String = game.run.reward.card_choices[0]
+	game.current._ok(game.run.take_reward(code))
+	assert_eq(game.run.player.deck.size(), 6)
+	assert_eq(game.run.screen, "map")
+	game.queue_free()

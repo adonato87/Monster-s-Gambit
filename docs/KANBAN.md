@@ -38,15 +38,15 @@ Depends on: KAN-018
 Status: TO DO · Spec: §2 §3 §4  
 Depends on: KAN-030  
 
-## IN PROGRESS (1)
-
-**KAN-021 – Reward / Shop / Rest / Treasure screens**  
-Status: IN PROGRESS · Spec: §5.2 §6  
-Depends on: KAN-018  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-021 – Reward / Shop / Rest / Treasure screens**  
+Status: TESTING · Spec: §5.2 §6  
+Depends on: KAN-018  
 
 ## PR OPEN (8)
 

@@ -7,6 +7,10 @@ const H := 720
 const SCREENS := {
 	"combat": "res://scripts/ui/combat_screen.gd",
 	"map": "res://scripts/ui/map_screen.gd",
+	"reward": "res://scripts/ui/node_screen.gd",
+	"shop": "res://scripts/ui/node_screen.gd",
+	"rest": "res://scripts/ui/node_screen.gd",
+	"treasure": "res://scripts/ui/node_screen.gd",
 }
 
 var cfg: GameConfig
