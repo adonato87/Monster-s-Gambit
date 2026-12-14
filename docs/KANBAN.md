@@ -6,11 +6,7 @@
 
 _empty_
 
-## TO DO (4)
-
-**KAN-025 – Audio hooks & settings**  
-Status: TO DO · Spec: -  
-Depends on: KAN-018  
+## TO DO (3)
 
 **KAN-026 – Export presets (Windows/Linux/Web)**  
 Status: TO DO · Spec: -  
@@ -24,9 +20,11 @@ Depends on: KAN-030, KAN-024
 Status: TO DO · Spec: §2 §3 §4  
 Depends on: KAN-030  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-025 – Audio hooks & settings**  
+Status: IN PROGRESS · Spec: -  
+Depends on: KAN-018  
 
 ## TESTING (0)
 
