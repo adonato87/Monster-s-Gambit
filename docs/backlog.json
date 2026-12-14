@@ -101,7 +101,7 @@
         "KAN-004"
       ],
       "spec": "§4",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-008-monsters-traits",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/17",
       "blocker": ""
@@ -127,9 +127,9 @@
         "KAN-002"
       ],
       "spec": "§5.1 §5.3",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-010-encounter-generation",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/19",
       "blocker": ""
     },
     {
@@ -152,7 +152,7 @@
         "KAN-010"
       ],
       "spec": "§9",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
@@ -373,7 +373,7 @@
         "KAN-010"
       ],
       "spec": "§3 §12.1",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""

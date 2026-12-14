@@ -2,11 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (15)
-
-**KAN-012 – Bosses (King of Beasts, Witch Queen, Joker)**  
-Status: BACKLOG · Spec: §9  
-Depends on: KAN-009, KAN-010  
+## BACKLOG (13)
 
 **KAN-015 – Shop, Rest, Treasure nodes & card upgrades**  
 Status: BACKLOG · Spec: §6.3-§6.6  
@@ -56,19 +52,19 @@ Depends on: KAN-018
 Status: BACKLOG · Spec: -  
 Depends on: KAN-022  
 
-**KAN-030 – First playable: Act 1 combat screen (vertical slice)**  
-Status: BACKLOG · Spec: §3 §12.1  
-Depends on: KAN-009, KAN-010  
-
 **KAN-031 – Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look**  
 Status: BACKLOG · Spec: -  
 Depends on: KAN-030, KAN-024  
 
-## TO DO (3)
+## TO DO (5)
 
 **KAN-011 – Relic system & 8 relics**  
 Status: TO DO · Spec: §10  
 Depends on: KAN-009  
+
+**KAN-012 – Bosses (King of Beasts, Witch Queen, Joker)**  
+Status: TO DO · Spec: §9  
+Depends on: KAN-009, KAN-010  
 
 **KAN-013 – Rewards & card draft**  
 Status: TO DO · Spec: §5.2 §6.1 §6.2  
@@ -78,24 +74,26 @@ Depends on: KAN-009
 Status: TO DO · Spec: §8  
 Depends on: KAN-002, KAN-003  
 
+**KAN-030 – First playable: Act 1 combat screen (vertical slice)**  
+Status: TO DO · Spec: §3 §12.1  
+Depends on: KAN-009, KAN-010  
+
 ## IN PROGRESS (0)
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-010 – Encounter generation (normal/elite)**  
-Status: TESTING · Spec: §5.1 §5.3  
-Depends on: KAN-008, KAN-002  
+_empty_
 
 ## PR OPEN (1)
 
-**KAN-008 – Monster model, traits & intents**  
-Status: PR OPEN · Spec: §4  
-Depends on: KAN-004  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/17  
+**KAN-010 – Encounter generation (normal/elite)**  
+Status: PR OPEN · Spec: §5.1 §5.3  
+Depends on: KAN-008, KAN-002  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/19  
 
-## COMPLETE (11)
+## COMPLETE (12)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -130,6 +128,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/7
 Status: COMPLETE · Spec: §2.3  
 Depends on: KAN-005, KAN-006  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/11  
+
+**KAN-008 – Monster model, traits & intents**  
+Status: COMPLETE · Spec: §4  
+Depends on: KAN-004  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/17  
 
 **KAN-009 – Combat state machine**  
 Status: COMPLETE · Spec: §3 §7  
