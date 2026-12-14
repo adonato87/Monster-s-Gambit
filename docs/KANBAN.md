@@ -2,13 +2,11 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (1)
+## BACKLOG (0)
 
-**KAN-031 – Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look**  
-Status: BACKLOG · Spec: -  
-Depends on: KAN-030, KAN-024  
+_empty_
 
-## TO DO (3)
+## TO DO (4)
 
 **KAN-025 – Audio hooks & settings**  
 Status: TO DO · Spec: -  
@@ -18,6 +16,10 @@ Depends on: KAN-018
 Status: TO DO · Spec: -  
 Depends on: KAN-022  
 
+**KAN-031 – Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look**  
+Status: TO DO · Spec: -  
+Depends on: KAN-030, KAN-024  
+
 **KAN-032 – Ruleset card: in-game How to Play reference drawn as pixel-art cards in the deck style (turn steps, catching, Criticals, card powers, traits), opened from a ? button**  
 Status: TO DO · Spec: §2 §3 §4  
 Depends on: KAN-030  
@@ -26,18 +28,21 @@ Depends on: KAN-030
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-024 – Juice: dice roll animation, feedback, tooltips**  
-Status: TESTING · Spec: -  
-Depends on: KAN-019  
+_empty_
 
-## PR OPEN (1)
+## PR OPEN (2)
 
 **KAN-023 – Balance tuning against §12.5 targets**  
 Status: PR OPEN · Spec: §12.5  
 Depends on: KAN-017  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/37  
+
+**KAN-024 – Juice: dice roll animation, feedback, tooltips**  
+Status: PR OPEN · Spec: -  
+Depends on: KAN-019  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/38  
 
 ## COMPLETE (26)
 

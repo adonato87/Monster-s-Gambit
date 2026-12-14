@@ -300,9 +300,9 @@
         "KAN-019"
       ],
       "spec": "-",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-024-juice-feedback",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/38",
       "blocker": ""
     },
     {
@@ -386,7 +386,7 @@
         "KAN-024"
       ],
       "spec": "-",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
