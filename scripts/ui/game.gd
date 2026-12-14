@@ -11,7 +11,13 @@ const SCREENS := {
 	"shop": "res://scripts/ui/node_screen.gd",
 	"rest": "res://scripts/ui/node_screen.gd",
 	"treasure": "res://scripts/ui/node_screen.gd",
+	"victory": "res://scripts/ui/summary_screen.gd",
+	"defeat": "res://scripts/ui/summary_screen.gd",
 }
+const TITLE := "res://scripts/ui/title_screen.gd"
+
+## Tests set this before adding the node to skip the title screen.
+var skip_title := false
 
 var cfg: GameConfig
 var run: Run
@@ -28,7 +34,10 @@ func _ready() -> void:
 	mat.shader = load("res://shaders/table_background.gdshader")
 	bg.material = mat
 	add_child(bg)
-	new_run(_seed_from_args())
+	if skip_title or (_arg("seed") != "" and _arg("goto") != "title") or (_arg("goto") not in ["", "title"]):
+		new_run(_seed_from_args())
+	else:
+		show_title()
 	if _arg("shot") != "":
 		_screenshot_mode(_arg("shot"))
 
@@ -38,19 +47,21 @@ func new_run(seed_value: int) -> void:
 		Relics.acquire(cfg, run.player, id)
 	show_current()
 
+func show_title() -> void:
+	_show(TITLE)
+
 ## Rebuilds the screen for run.screen.
 func show_current() -> void:
+	_show(SCREENS[run.screen])
+
+func _show(script_path: String) -> void:
 	if current:
 		current.queue_free()
 		current = null
-	var screen: String = run.screen
-	if SCREENS.has(screen):
-		var node: Control = Control.new()
-		node.set_script(load(SCREENS[screen]))
-		node.setup(self, run)
-		current = node
-	else:
-		current = PlaceholderScreen.build(self, run)
+	var node: Control = Control.new()
+	node.set_script(load(script_path))
+	node.setup(self, run)
+	current = node
 	current.size = Vector2(W, H)
 	add_child(current)
 
@@ -76,7 +87,7 @@ func _seed_from_args() -> int:
 func _screenshot_mode(path: String) -> void:
 	await get_tree().create_timer(0.3).timeout
 	var goto := _arg("goto")
-	if goto != "" and goto != "map":
+	if goto != "" and goto not in ["map", "title"]:
 		DebugJump.go(self, run, goto)
 		show_current()
 		await get_tree().create_timer(0.5).timeout

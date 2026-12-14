@@ -23,6 +23,10 @@ static func go(game: Node, run: Run, where: String) -> void:
 								run.current_node = pid
 					run.enter_node(id)
 					return
+		"victory", "defeat":
+			# play quickly with the strong bot until the run ends, then force the requested result
+			Bots.play_run(run, "strong")
+			run.screen = where
 		"reward":
 			run.enter_node(run.available_nodes()[0])
 			run.start_combat()

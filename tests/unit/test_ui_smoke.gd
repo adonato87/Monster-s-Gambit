@@ -4,6 +4,7 @@ extends TestCase
 func test_game_flow() -> void:
 	var tree := Engine.get_main_loop() as SceneTree
 	var game = load("res://scenes/main.tscn").instantiate()
+	game.skip_title = true
 	tree.root.add_child(game)
 	assert_true(game.run != null, "run created")
 	assert_eq(game.run.screen, "map")
@@ -36,8 +37,9 @@ func test_game_flow() -> void:
 
 func test_every_placeholder_screen_builds() -> void:
 	var tree := Engine.get_main_loop() as SceneTree
-	for where in ["shop", "rest", "treasure", "reward", "boss"]:
+	for where in ["shop", "rest", "treasure", "reward", "boss", "victory", "defeat"]:
 		var game = load("res://scenes/main.tscn").instantiate()
+		game.skip_title = true
 		tree.root.add_child(game)
 		DebugJump.go(game, game.run, where)
 		game.show_current()
@@ -47,6 +49,7 @@ func test_every_placeholder_screen_builds() -> void:
 func test_map_screen_buttons_match_reachability() -> void:
 	var tree := Engine.get_main_loop() as SceneTree
 	var game = load("res://scenes/main.tscn").instantiate()
+	game.skip_title = true
 	tree.root.add_child(game)
 	var screen = game.current
 	assert_eq(screen.buttons.size(), game.run.map.nodes.size(), "a button per node")
@@ -59,6 +62,7 @@ func test_map_screen_buttons_match_reachability() -> void:
 
 func _game_at(where: String):
 	var game = load("res://scenes/main.tscn").instantiate()
+	game.skip_title = true
 	(Engine.get_main_loop() as SceneTree).root.add_child(game)
 	DebugJump.go(game, game.run, where)
 	game.show_current()
@@ -95,5 +99,26 @@ func test_rest_and_reward_screens() -> void:
 	var code: String = game.run.reward.card_choices[0]
 	game.current._ok(game.run.take_reward(code))
 	assert_eq(game.run.player.deck.size(), 6)
+	assert_eq(game.run.screen, "map")
+	game.queue_free()
+
+func test_title_screen_starts_runs() -> void:
+	var game = load("res://scenes/main.tscn").instantiate()
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	assert_true(game.run == null, "no run until the player starts one")
+	game.current.seed_edit.text = "1234"
+	game.current.start_seeded()
+	assert_eq(game.run.seed_value, 1234)
+	assert_eq(game.run.screen, "map")
+	game.show_title()
+	assert_true(game.current.seed_edit != null, "back on the title")
+	game.queue_free()
+
+func test_summary_screen_new_run() -> void:
+	var game = _game_at("defeat")
+	assert_eq(game.run.screen, "defeat")
+	var old = game.run
+	game.new_run(77)
+	assert_true(game.run != old)
 	assert_eq(game.run.screen, "map")
 	game.queue_free()

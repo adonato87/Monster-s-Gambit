@@ -31,7 +31,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-019 | Combat screen | TO DO | KAN-018 | – |
 | KAN-020 | Map screen | PR OPEN | KAN-018 | https://github.com/adonato87/Monster-s-Gambit/pull/32 |
 | KAN-021 | Reward / Shop / Rest / Treasure screens | PR OPEN | KAN-018 | https://github.com/adonato87/Monster-s-Gambit/pull/33 |
-| KAN-022 | Title, victory & defeat screens | IN PROGRESS | KAN-018 | – |
+| KAN-022 | Title, victory & defeat screens | TESTING | KAN-018 | – |
 | KAN-023 | Balance tuning against §12.5 targets | TO DO | KAN-017 | – |
 | KAN-024 | Juice: dice roll animation, feedback, tooltips | BACKLOG | KAN-019 | – |
 | KAN-025 | Audio hooks & settings | TO DO | KAN-018 | – |

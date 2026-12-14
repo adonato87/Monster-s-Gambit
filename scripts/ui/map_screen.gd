@@ -13,6 +13,9 @@ const AREA := Rect2(300, 30, 960, 660)
 
 var game: Node
 var run: Run
+## The map this screen was built for (run.map changes when an Act ends; this screen may outlive it
+## until it is freed).
+var map: ActMap
 var positions := {}
 var buttons := {}
 var _t := 0.0
@@ -20,6 +23,7 @@ var _t := 0.0
 func setup(game_in: Node, run_in: Run) -> void:
 	game = game_in
 	run = run_in
+	map = run.map
 
 func _ready() -> void:
 	SidePanel.build(game, run, self)
@@ -33,7 +37,7 @@ func _ready() -> void:
 	var avail := run.available_nodes()
 	var visited := _visited()
 	for id in positions:
-		var n: Dictionary = run.map.node(id)
+		var n: Dictionary = map.node(id)
 		var st: Dictionary = TYPE_STYLE.get(n.type, TYPE_STYLE.normal)
 		var b := Button.new()
 		b.text = st.label
@@ -65,7 +69,7 @@ func _visited() -> Dictionary:
 	return v
 
 func _layout() -> void:
-	var rows: Array = run.map.rows
+	var rows: Array = map.rows
 	var n_rows := rows.size()
 	for r in n_rows:
 		var ids: Array = rows[r]
@@ -77,9 +81,10 @@ func _layout() -> void:
 			positions[ids[i]] = Vector2(x + (jx if r < n_rows - 1 else 0.0), y)
 
 func _draw() -> void:
-	var avail := run.available_nodes()
+	if map != run.map:
+		return
 	for id in positions:
-		for nx in run.map.node(id).next:
+		for nx in map.node(id).next:
 			var a: Vector2 = positions[id]
 			var b: Vector2 = positions[nx]
 			var col := Color("c08b4c") if (id == run.current_node) else Color(0.75, 0.6, 0.45, 0.35)
@@ -97,6 +102,8 @@ func _dashed(a: Vector2, b: Vector2, col: Color, w: float) -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	if map != run.map:
+		return
 	var s := 1.0 + 0.06 * sin(_t * 5.0)
 	for id in run.available_nodes():
 		if buttons.has(id):
