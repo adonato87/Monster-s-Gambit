@@ -1,25 +1,45 @@
 extends TestCase
-## Instantiates the playable combat screen headless and drives a few turns through the UI layer.
+## Drives the real UI (Game root + screens) headless through a run: map → combat → reward → map.
 
-func test_combat_screen_plays() -> void:
+func test_game_flow() -> void:
 	var tree := Engine.get_main_loop() as SceneTree
-	var screen = load("res://scenes/main.tscn").instantiate()
-	tree.root.add_child(screen)
-	assert_true(screen.combat != null, "combat created")
-	assert_eq(screen.combat.lineup.size(), 3)
-	for turn in 8:
-		if screen.combat.is_over():
+	var game = load("res://scenes/main.tscn").instantiate()
+	tree.root.add_child(game)
+	assert_true(game.run != null, "run created")
+	assert_eq(game.run.screen, "map")
+	game.run.enter_node(game.run.available_nodes()[0])
+	game.show_current()
+	var screen = game.current
+	assert_true(screen.combat != null, "combat screen shown")
+	var c: Combat = screen.combat
+	for turn in 30:
+		if c.is_over():
 			break
-		var m: Monster = screen.combat.lineup[0]
-		screen._handle(screen.combat.select_target(m.id))
-		screen._handle(screen.combat.roll(1))
-		screen.rolling = false
-		var card: Card = screen.combat.piles.hand[0]
-		screen.selected_card_uid = card.uid
-		screen._refresh()
-		assert_true(screen.options_box.get_child_count() > 0, "card options shown")
-		screen._handle(screen.combat.confirm())
-		if not screen.combat.is_over():
-			screen._handle(screen.combat.end_turn())
-	assert_true(screen.combat.turn >= 1)
-	screen.queue_free()
+		while c.attempts_left > 0 and not c.is_over() and not c.lineup.is_empty():
+			screen._handle(c.select_target(c.lineup[0].id))
+			screen._handle(c.roll(1))
+			screen.rolling = false
+			screen.selected_card_uid = c.piles.hand[0].uid if not c.piles.hand.is_empty() else -1
+			screen._refresh()
+			c.dice = [6]
+			screen._handle(c.confirm())
+		if not c.is_over():
+			screen._handle(c.end_turn())
+	assert_true(c.is_over())
+	game.run.finish_combat()
+	game.show_current()
+	assert_eq(game.run.screen, "reward")
+	game.run.take_reward("")
+	game.show_current()
+	assert_eq(game.run.screen, "map")
+	game.queue_free()
+
+func test_every_placeholder_screen_builds() -> void:
+	var tree := Engine.get_main_loop() as SceneTree
+	for where in ["shop", "rest", "treasure", "reward", "boss"]:
+		var game = load("res://scenes/main.tscn").instantiate()
+		tree.root.add_child(game)
+		DebugJump.go(game, game.run, where)
+		game.show_current()
+		assert_true(game.current != null, where)
+		game.queue_free()

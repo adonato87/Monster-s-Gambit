@@ -46,15 +46,15 @@ Depends on: KAN-017
 Status: TO DO · Spec: §2 §3 §4  
 Depends on: KAN-030  
 
-## IN PROGRESS (1)
-
-**KAN-018 – UI foundation: theme, font, asset registry, scene flow**  
-Status: IN PROGRESS · Spec: §12.1  
-Depends on: KAN-016  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-018 – UI foundation: theme, font, asset registry, scene flow**  
+Status: TESTING · Spec: §12.1  
+Depends on: KAN-016  
 
 ## PR OPEN (6)
 

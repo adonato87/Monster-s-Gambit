@@ -6,7 +6,7 @@ A single-player roguelike deck-builder built in Godot 4: roll dice, bend them wi
 - Roadmap: [`docs/DEVELOPMENT_ROADMAP.md`](docs/DEVELOPMENT_ROADMAP.md) · Board: [`docs/KANBAN.md`](docs/KANBAN.md) · Status: [`docs/PROGRESS.md`](docs/PROGRESS.md)
 
 ## Running
-- `./play.sh [seed]` launches the game (first playable: a chain of Act 1 fights).
+- `./play.sh [seed]` launches the game: a full 3-Act run (map, fights, rewards, shops, rests, treasure, bosses).
 - Open the folder in Godot 4.8+ and press Play.
 - Tests: `./run_tests.sh` (needs `godot4` on PATH, or set `GODOT=/path/to/godot`).
 

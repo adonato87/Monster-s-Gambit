@@ -228,7 +228,7 @@
         "KAN-016"
       ],
       "spec": "§12.1",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-018-ui-foundation",
       "pr": "",
       "blocker": ""
