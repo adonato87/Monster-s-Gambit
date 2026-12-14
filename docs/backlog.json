@@ -386,7 +386,7 @@
         "KAN-024"
       ],
       "spec": "-",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-031-polish-shaders",
       "pr": "",
       "blocker": ""

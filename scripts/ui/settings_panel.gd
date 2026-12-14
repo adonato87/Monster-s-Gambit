@@ -44,6 +44,17 @@ static func open(game: Node) -> Control:
 		Settings.set_value("fullscreen", on)
 		game.apply_window_mode())
 	v.add_child(fs)
+	for opt in [["crt", "CRT effect", func(): game.apply_post_fx()], ["card_motion", "Card sway", func(): pass]]:
+		var cb := CheckBox.new()
+		cb.text = opt[1]
+		cb.name = opt[0]
+		cb.button_pressed = bool(Settings.get_value(opt[0]))
+		var key: String = opt[0]
+		var after: Callable = opt[2]
+		cb.toggled.connect(func(on):
+			Settings.set_value(key, on)
+			after.call())
+		v.add_child(cb)
 	var close := Button.new()
 	close.text = "Close"
 	close.pressed.connect(func():

@@ -3,7 +3,7 @@ class_name Settings
 extends RefCounted
 
 const PATH := "user://settings.cfg"
-const DEFAULTS := {"master": 0.8, "music": 0.5, "sfx": 0.8, "fullscreen": false}
+const DEFAULTS := {"master": 0.8, "music": 0.5, "sfx": 0.8, "fullscreen": false, "crt": true, "card_motion": true}
 
 static var values := {}
 

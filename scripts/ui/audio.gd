@@ -69,6 +69,14 @@ func _stream(path: String) -> AudioStream:
 		_cache[path] = load(path) if ResourceLoader.exists(path) else null
 	return _cache[path]
 
+## Stops every voice and drops stream references (call before quitting).
+func stop_all() -> void:
+	_music.stop()
+	_music.stream = null
+	for p in _players:
+		p.stop()
+		p.stream = null
+
 func _exit_tree() -> void:
 	_music.stop()
 	_music.stream = null

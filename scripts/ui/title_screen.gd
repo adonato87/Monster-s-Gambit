@@ -63,7 +63,7 @@ func _ready() -> void:
 	seed_edit.custom_minimum_size = Vector2(150, 44)
 	h.add_child(seed_edit)
 	_button(h, "Seeded Run", start_seeded)
-	_button(col, "Quit", func(): get_tree().quit())
+	_button(col, "Quit", func(): game.quit_game())
 
 func start_seeded() -> void:
 	var s := seed_edit.text.strip_edges()

@@ -12,15 +12,15 @@ _empty_
 Status: TO DO · Spec: §2 §3 §4  
 Depends on: KAN-030  
 
-## IN PROGRESS (1)
-
-**KAN-031 – Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look**  
-Status: IN PROGRESS · Spec: -  
-Depends on: KAN-030, KAN-024  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-031 – Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look**  
+Status: TESTING · Spec: -  
+Depends on: KAN-030, KAN-024  
 
 ## PR OPEN (4)
 

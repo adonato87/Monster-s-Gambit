@@ -18,6 +18,11 @@ var payload  # Card or Monster
 var _lift := 0.0
 var _hover := false
 var _tex_rect: TextureRect
+## Idle sway + hover tilt (KAN-031). Each card gets its own phase so a hand doesn't move in lockstep.
+var _phase := randf() * TAU
+var _t := 0.0
+var _tilt := 0.0
+var _popping := 0.0
 
 func setup(tex: Texture2D, factor: float, data = null) -> CardView:
 	texture = tex
@@ -33,6 +38,7 @@ func setup(tex: Texture2D, factor: float, data = null) -> CardView:
 	_tex_rect.size = custom_minimum_size
 	_tex_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_tex_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_tex_rect.pivot_offset = custom_minimum_size / 2
 	add_child(_tex_rect)
 	mouse_entered.connect(func(): _hover = true; _update_lift())
 	mouse_exited.connect(func(): _hover = false; _update_lift())
@@ -47,6 +53,23 @@ func add_layer(tex: Texture2D) -> TextureRect:
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_tex_rect.add_child(r)
 	return r
+
+func _process(delta: float) -> void:
+	if not bool(Settings.get_value("card_motion")):
+		_tex_rect.rotation = 0.0
+		return
+	_t += delta
+	var target_tilt := 0.0
+	if _hover and not dimmed:
+		var local := get_local_mouse_position().x / maxf(size.x, 1.0) - 0.5
+		target_tilt = clampf(local, -0.5, 0.5) * 0.12
+	_tilt = lerpf(_tilt, target_tilt, minf(1.0, delta * 12.0))
+	_tex_rect.rotation = sin(_t * 1.3 + _phase) * 0.012 + _tilt
+	if _popping > 0.0:
+		_popping -= delta
+		return
+	var s := 1.04 if (_hover and not dimmed) else 1.0
+	_tex_rect.scale = _tex_rect.scale.lerp(Vector2(s, s), minf(1.0, delta * 14.0))
 
 func content() -> Control:
 	return _tex_rect
@@ -67,6 +90,7 @@ func _gui_input(event: InputEvent) -> void:
 
 ## Little squash-and-pop, used when something happens to this card.
 func pop(strength := 0.12) -> void:
+	_popping = 0.2
 	_tex_rect.pivot_offset = custom_minimum_size / 2
 	var tw := create_tween()
 	tw.tween_property(_tex_rect, "scale", Vector2.ONE * (1.0 + strength), 0.07)
