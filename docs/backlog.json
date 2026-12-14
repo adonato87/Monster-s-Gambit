@@ -360,7 +360,7 @@
         "KAN-028"
       ],
       "spec": "§4 §5.1",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-029-monster-cards",
       "pr": "",
       "blocker": ""

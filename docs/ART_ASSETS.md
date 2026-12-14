@@ -72,6 +72,8 @@ Elites (J/Q/K) reuse their monster card plus `overlay-elite.png`.
 
 ![Trait icons](images/art_traits.png)
 
+![Monster cards](images/art_monster_cards.png)
+
 ## Fallback
 The UI uses `Assets/Monsters/cards/monster-*.png` when present and the plain playing card otherwise, so
 any file can be removed or replaced independently.
