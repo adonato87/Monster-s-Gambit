@@ -20,6 +20,7 @@ var run_seed: int
 var player: PlayerState
 var combat: Combat
 var fight_no := 0
+var current_act := 0
 var total_points := 0
 
 # UI state
@@ -47,6 +48,7 @@ var lbl_fight: Label
 var lbl_target: Label
 var lbl_preview: Label
 var lbl_hint: Label
+var lbl_rule: Label
 var log_box: RichTextLabel
 var btn_roll1: Button
 var btn_roll2: Button
@@ -84,14 +86,20 @@ func _next_fight() -> void:
 	var def := {}
 	if fight_no == 1 and bool(cfg.get_value("encounters.use_first_fight", false)):
 		def = Encounter.fixed(cfg, "first_fight")
+	var boss_act := _arg("boss")
+	if boss_act != "" and fight_no == 1:
+		def = Bosses.encounter_def(cfg, rng, clampi(int(boss_act), 0, 2))
+	elif def.is_empty() and fight_no % 4 == 0:
+		def = Bosses.encounter_def(cfg, rng, 0)  # slice: every 4th fight is the Act 1 boss
 	if def.is_empty():
 		def = Encounter.generate(cfg, rng, 0, Encounter.NORMAL)
+	current_act = int(def.act)
 	combat = Encounter.make_combat(cfg, rng, player, def)
 	Relics.apply_to_combat(cfg, combat)
 	selected_card_uid = -1
 	pending_play = {}
 	_close_overlay()
-	_log("[color=#c08b4c]— Fight %d —[/color]" % fight_no)
+	_log("[color=#c08b4c]— Fight %d%s —[/color]" % [fight_no, " · BOSS" if def.get("boss", "") != "" else ""])
 	_handle(combat.start())
 
 # ---- actions -----------------------------------------------------------------------------------------
@@ -243,6 +251,18 @@ func _handle(events: Array) -> void:
 					_float_text("-%d HP" % e.taken, Vector2(140, 190), UITheme.RED, 40)
 					_shake_screen(min(12.0, 3.0 + e.taken))
 				_log("Monsters hit for %d (%d blocked)" % [e.amount, e.blocked])
+			"cursed":
+				_float_text("Cursed!", Vector2(PLAY_X + 120, 520), Color("c7a4ff"), 32)
+				_log("[color=#c7a4ff]The Witch Queen curses %s[/color]" % _card_label(e.card))
+			"rule_break":
+				_float_text("RULE BREAK", Vector2(PLAY_X + 300, 330), Color("ffd35a"), 40)
+				_log("[color=#ffd35a]Rule break: %s[/color]" % e.text)
+			"confirm_roll":
+				_log("Confirmation roll: %d %s" % [e.die, "(6!)" if e.die == 6 else "(not a 6)"])
+			"monster_enters":
+				if e.has("summoned_by"):
+					_float_text("Summon!", Vector2(PLAY_X + 330, 120), UITheme.ORANGE, 32)
+					_log("The King summons a minion")
 			"regenerate":
 				_float_text("Regenerate!", Vector2(PLAY_X + 330, 300), UITheme.ORANGE, 32)
 				_log("A Monster regenerated and returned to the deck")
@@ -255,12 +275,15 @@ func _handle(events: Array) -> void:
 	_refresh()
 
 func _on_victory() -> void:
+	var was_boss := combat.caught.any(func(m): return m.is_boss)
+	if was_boss:
+		player.heal(player.max_health)
 	var pts := combat.points_earned()
 	var bonus := pts * cfg.num("rewards.point_gold_multiplier") + Relics.encounter_end_gold(cfg, player, pts)
 	player.gold += bonus
 	combat.finish()
 	_log("[color=#7ed957]Victory! +%d gold from points[/color]" % bonus)
-	_show_overlay("ENCOUNTER WON", "Points this fight: %d\nPoint gold: +%d\nHealth: %d/%d · Gold: %d" % [
+	_show_overlay("BOSS DEFEATED!" if was_boss else "ENCOUNTER WON", "Points this fight: %d\nPoint gold: +%d\nHealth: %d/%d · Gold: %d" % [
 		pts, bonus, player.health, player.max_health, player.gold], "Next Fight", _next_fight)
 
 func _on_defeat() -> void:
@@ -280,7 +303,7 @@ func _refresh() -> void:
 	_render_controls()
 
 func _render_stats() -> void:
-	lbl_fight.text = "Act 1 · The Wilderness\nFight %d · Turn %d" % [fight_no, combat.turn]
+	lbl_fight.text = "Act %d · %s\nFight %d · Turn %d" % [current_act + 1, cfg.act(current_act).name, fight_no, combat.turn]
 	lbl_hp.text = "Health  %d / %d" % [player.health, player.max_health]
 	bar_hp.max_value = player.max_health
 	bar_hp.value = player.health
@@ -352,6 +375,9 @@ func _render_dice() -> void:
 			dv.modulate = Color(1.3, 1.3, 0.8) if awaiting_die else Color.WHITE
 		else:
 			dv.visible = false
+	lbl_rule.visible = not combat.active_rule.is_empty()
+	if lbl_rule.visible:
+		lbl_rule.text = "RULE BREAK: " + str(combat.active_rule.text)
 	var m := combat.target()
 	if m == null:
 		lbl_target.text = "Pick a Monster to catch"
@@ -359,7 +385,8 @@ func _render_dice() -> void:
 	else:
 		var o1 := roundi(combat.odds(m.id, 1) * 100)
 		var o2 := roundi(combat.odds(m.id, 2) * 100)
-		lbl_target.text = "Target %s %s\n1 die %d%%  ·  2 dice %d%%" % [m.label(), FAMILY[m.card.suit], o1, o2]
+		var fam: String = "" if m.is_boss else FAMILY[m.card.suit]
+		lbl_target.text = "Target %s %s\n1 die %d%%  ·  2 dice %d%%" % [m.label(), fam, o1, o2]
 		if combat.has_roll() and not rolling:
 			var p := combat.preview()
 			var total := CatchRules.total(combat.dice)
@@ -391,6 +418,8 @@ func _render_hand() -> void:
 		var v := CardView.new().setup(Art.card(c), 1.0, c)
 		v.selected = c.uid == selected_card_uid
 		v.dimmed = c.cursed
+		if c.cursed:
+			v.add_layer(Art.overlay("cursed"))
 		v.tooltip_text = _card_tooltip(c)
 		v.clicked.connect(_on_hand_card_clicked)
 		hand_box.add_child(v)
@@ -474,6 +503,9 @@ func _card_tooltip(c: Card) -> String:
 
 func _monster_tooltip(m: Monster) -> String:
 	var lines := ["%s %s" % [m.label(), FAMILY[m.card.suit]]]
+	if m.is_boss:
+		var bd := Bosses.get_def(cfg, m.boss_id)
+		lines = ["%s  (BOSS)" % m.label(), str(bd.get("text", "")), "Catches left: %d" % m.catches_needed]
 	if m.is_ace():
 		lines.append("Catch: Critical only (6 on one die, or doubles)")
 	else:
@@ -695,6 +727,14 @@ func _build_ui() -> void:
 	options_box.add_theme_constant_override("h_separation", 8)
 	options_box.add_theme_constant_override("v_separation", 8)
 	add_child(options_box)
+
+	lbl_rule = Label.new()
+	lbl_rule.position = Vector2(PLAY_X + 10, 340)
+	lbl_rule.custom_minimum_size = Vector2(700, 0)
+	lbl_rule.add_theme_font_size_override("font_size", 24)
+	lbl_rule.add_theme_color_override("font_color", Color("ffd35a"))
+	lbl_rule.visible = false
+	add_child(lbl_rule)
 
 	fx_layer = Control.new()
 	fx_layer.size = Vector2(W, H)

@@ -70,15 +70,15 @@ Depends on: KAN-002, KAN-003
 Status: TO DO · Spec: §2 §3 §4  
 Depends on: KAN-030  
 
-## IN PROGRESS (1)
-
-**KAN-012 – Bosses (King of Beasts, Witch Queen, Joker)**  
-Status: IN PROGRESS · Spec: §9  
-Depends on: KAN-009, KAN-010  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-012 – Bosses (King of Beasts, Witch Queen, Joker)**  
+Status: TESTING · Spec: §9  
+Depends on: KAN-009, KAN-010  
 
 ## PR OPEN (1)
 

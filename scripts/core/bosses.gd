@@ -1,0 +1,92 @@
+## Bosses (§9): data from data/bosses.json plus rule hooks installed into a Combat.
+class_name Bosses
+extends RefCounted
+
+static func get_def(cfg: GameConfig, id: String) -> Dictionary:
+	for b in cfg.get_value("bosses.list", []):
+		if b.id == id:
+			return b
+	return {}
+
+static func for_act(cfg: GameConfig, act_index: int) -> String:
+	return cfg.get_value("bosses.by_act")[act_index]
+
+## Builds the boss Monster (§9.1: sits in the lineup, intent like any Monster).
+static func make_monster(cfg: GameConfig, id: String) -> Monster:
+	var def := get_def(cfg, id)
+	var card: Card = Card.from_code(def.card) if def.card != null else Card.new(Card.A, Card.Suit.SPADES)
+	var m := Monster.new(card)
+	m.is_boss = true
+	m.boss_id = id
+	m.display_name = def.name
+	m.catches_needed = int(def.catch_health)
+	if def.card == null:  # Joker: no rank value (A-12)
+		m.value_override = 0
+	if def.has("damage"):
+		m.damage_override = int(def.damage)
+	m.critical_only_override = bool(def.get("critical_only", false))
+	for t in def.get("traits", []):
+		m.add_trait(t, cfg)
+	return m
+
+## Boss encounter definition: boss first, then minions from the Act's pool.
+static func encounter_def(cfg: GameConfig, rng: Rng, act_index: int, id := "") -> Dictionary:
+	if id == "":
+		id = for_act(cfg, act_index)
+	var def := get_def(cfg, id)
+	var minions := Encounter.generate(cfg, rng, act_index, Encounter.NORMAL)
+	minions.monsters = minions.monsters.slice(0, int(def.minions))
+	return {"id": "boss_" + id, "act": act_index, "type": Encounter.BOSS, "boss": id, "monsters": minions.monsters}
+
+## Installs the boss's rule hooks into a combat (call before start()).
+static func install(cfg: GameConfig, combat: Combat, boss: Monster) -> void:
+	var def := get_def(cfg, boss.boss_id)
+	for rule in def.get("rules", []):
+		match rule:
+			"summon_minion":
+				combat.turn_start_hooks.append(func(c: Combat) -> Array: return _summon(cfg, c, boss, def))
+			"curse_card":
+				combat.turn_start_hooks.append(func(c: Combat) -> Array: return _curse(c, boss))
+			"rule_break":
+				combat.turn_start_hooks.append(func(c: Combat) -> Array: return _rule_break(c, boss, def))
+
+static func _boss_present(c: Combat, boss: Monster) -> bool:
+	return c.lineup.has(boss)
+
+## §9.2: add a 2-rank minion if there is room (A-24).
+static func _summon(cfg: GameConfig, c: Combat, boss: Monster, def: Dictionary) -> Array:
+	if not _boss_present(c, boss) or c.lineup.size() >= c.lineup_size:
+		return []
+	var code: String = str(def.get("summon_rank", "2")) + Card.SUIT_LETTERS[c.rng.range_int(0, 3)]
+	var m := Monster.from_code(code, cfg, c.enabled_traits)
+	c.lineup.append(m)
+	return [{"type": "monster_enters", "monster": m.id, "summoned_by": boss.id}]
+
+## §9.3: curse a random uncursed card in the draw pile (else discard pile, A-10).
+static func _curse(c: Combat, boss: Monster) -> Array:
+	if not _boss_present(c, boss):
+		return []
+	for pile in [c.piles.draw_pile, c.piles.discard_pile]:
+		var options: Array = pile.filter(func(x): return not x.cursed)
+		if not options.is_empty():
+			var card: Card = c.rng.pick(options)
+			card.cursed = true
+			return [{"type": "cursed", "card": card.uid}]
+	return []
+
+## §9.4: reset rule-break mods, then activate a random one for this turn.
+static func _rule_break(c: Combat, boss: Monster, def: Dictionary) -> Array:
+	for k in c.base_mods:
+		c.mods[k] = c.base_mods[k] if not (c.base_mods[k] is Array) else c.base_mods[k].duplicate()
+	c.active_rule = {}
+	if not _boss_present(c, boss):
+		return []
+	var rb: Dictionary = c.rng.pick(def.rule_breaks)
+	for k in rb.mods:
+		var v = rb.mods[k]
+		if (v is int or v is float) and c.mods.has(k) and not (c.mods[k] is bool):
+			c.mods[k] = int(c.mods[k]) + int(v)
+		else:
+			c.mods[k] = v
+	c.active_rule = rb
+	return [{"type": "rule_break", "id": rb.id, "text": rb.text}]

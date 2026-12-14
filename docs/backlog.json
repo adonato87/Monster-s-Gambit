@@ -152,7 +152,7 @@
         "KAN-010"
       ],
       "spec": "§9",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-012-bosses",
       "pr": "",
       "blocker": ""

@@ -44,6 +44,8 @@ static func _unique_code(rng: Rng, rank_pool: Array, used: Dictionary) -> String
 static func build_monsters(cfg: GameConfig, def: Dictionary) -> Array[Monster]:
 	var traits: Array = cfg.act(int(def.act)).traits_enabled
 	var out: Array[Monster] = []
+	if def.get("boss", "") != "":
+		out.append(Bosses.make_monster(cfg, def.boss))
 	var elite_code: String = def.get("elite", {}).get("card", "")
 	var elite_done := false
 	for code in def.monsters:
@@ -68,4 +70,10 @@ static func fixed(cfg: GameConfig, id: String) -> Dictionary:
 
 ## Ready-to-start Combat for a definition.
 static func make_combat(cfg: GameConfig, rng: Rng, player: PlayerState, def: Dictionary) -> Combat:
-	return Combat.new(cfg, rng, player, build_monsters(cfg, def), lineup_size(cfg, def))
+	var ms := build_monsters(cfg, def)
+	var c := Combat.new(cfg, rng, player, ms, lineup_size(cfg, def))
+	c.enabled_traits = cfg.act(int(def.act)).traits_enabled
+	for m in ms:
+		if m.is_boss:
+			Bosses.install(cfg, c, m)
+	return c
