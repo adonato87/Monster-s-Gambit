@@ -25,9 +25,9 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-013 | Rewards & card draft | PR OPEN | KAN-009 | https://github.com/adonato87/Monster-s-Gambit/pull/26 |
 | KAN-014 | Map generation | PR OPEN | KAN-002, KAN-003 | https://github.com/adonato87/Monster-s-Gambit/pull/27 |
 | KAN-015 | Shop, Rest, Treasure nodes & card upgrades | PR OPEN | KAN-011, KAN-013 | https://github.com/adonato87/Monster-s-Gambit/pull/28 |
-| KAN-016 | Run lifecycle, act progression, summaries | TESTING | KAN-012, KAN-014, KAN-015 | – |
-| KAN-017 | Headless simulator + simple & strong bots | BACKLOG | KAN-016 | – |
-| KAN-018 | UI foundation: theme, font, asset registry, scene flow | BACKLOG | KAN-016 | – |
+| KAN-016 | Run lifecycle, act progression, summaries | PR OPEN | KAN-012, KAN-014, KAN-015 | https://github.com/adonato87/Monster-s-Gambit/pull/29 |
+| KAN-017 | Headless simulator + simple & strong bots | TO DO | KAN-016 | – |
+| KAN-018 | UI foundation: theme, font, asset registry, scene flow | TO DO | KAN-016 | – |
 | KAN-019 | Combat screen | BACKLOG | KAN-018 | – |
 | KAN-020 | Map screen | BACKLOG | KAN-018 | – |
 | KAN-021 | Reward / Shop / Rest / Treasure screens | BACKLOG | KAN-018 | – |
@@ -50,6 +50,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 - KAN-013 – Rewards & card draft: https://github.com/adonato87/Monster-s-Gambit/pull/26 (branch `feature/KAN-013-rewards-draft`)
 - KAN-014 – Map generation: https://github.com/adonato87/Monster-s-Gambit/pull/27 (branch `feature/KAN-014-map-generation`)
 - KAN-015 – Shop, Rest, Treasure nodes & card upgrades: https://github.com/adonato87/Monster-s-Gambit/pull/28 (branch `feature/KAN-015-shop-rest-treasure`)
+- KAN-016 – Run lifecycle, act progression, summaries: https://github.com/adonato87/Monster-s-Gambit/pull/29 (branch `feature/KAN-016-run-lifecycle`)
 <!-- PRS:END -->
 
 ## Session log

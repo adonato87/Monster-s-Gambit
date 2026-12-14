@@ -2,15 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (11)
-
-**KAN-017 – Headless simulator + simple & strong bots**  
-Status: BACKLOG · Spec: §12.4 §12.5  
-Depends on: KAN-016  
-
-**KAN-018 – UI foundation: theme, font, asset registry, scene flow**  
-Status: BACKLOG · Spec: §12.1  
-Depends on: KAN-016  
+## BACKLOG (9)
 
 **KAN-019 – Combat screen**  
 Status: BACKLOG · Spec: §3  
@@ -48,7 +40,15 @@ Depends on: KAN-022
 Status: BACKLOG · Spec: -  
 Depends on: KAN-030, KAN-024  
 
-## TO DO (1)
+## TO DO (3)
+
+**KAN-017 – Headless simulator + simple & strong bots**  
+Status: TO DO · Spec: §12.4 §12.5  
+Depends on: KAN-016  
+
+**KAN-018 – UI foundation: theme, font, asset registry, scene flow**  
+Status: TO DO · Spec: §12.1  
+Depends on: KAN-016  
 
 **KAN-032 – Ruleset card: in-game How to Play reference drawn as pixel-art cards in the deck style (turn steps, catching, Criticals, card powers, traits), opened from a ? button**  
 Status: TO DO · Spec: §2 §3 §4  
@@ -58,13 +58,11 @@ Depends on: KAN-030
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-016 – Run lifecycle, act progression, summaries**  
-Status: TESTING · Spec: §11  
-Depends on: KAN-012, KAN-014, KAN-015  
+_empty_
 
-## PR OPEN (4)
+## PR OPEN (5)
 
 **KAN-012 – Bosses (King of Beasts, Witch Queen, Joker)**  
 Status: PR OPEN · Spec: §9  
@@ -85,6 +83,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/27
 Status: PR OPEN · Spec: §6.3-§6.6  
 Depends on: KAN-011, KAN-013  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/28  
+
+**KAN-016 – Run lifecycle, act progression, summaries**  
+Status: PR OPEN · Spec: §11  
+Depends on: KAN-012, KAN-014, KAN-015  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/29  
 
 ## COMPLETE (15)
 

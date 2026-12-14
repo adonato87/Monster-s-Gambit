@@ -204,9 +204,9 @@
         "KAN-015"
       ],
       "spec": "§11",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-016-run-lifecycle",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/29",
       "blocker": ""
     },
     {
@@ -216,7 +216,7 @@
         "KAN-016"
       ],
       "spec": "§12.4 §12.5",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
@@ -228,7 +228,7 @@
         "KAN-016"
       ],
       "spec": "§12.1",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
