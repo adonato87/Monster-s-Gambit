@@ -74,20 +74,18 @@ Depends on: KAN-030
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-012 – Bosses (King of Beasts, Witch Queen, Joker)**  
-Status: TESTING · Spec: §9  
-Depends on: KAN-009, KAN-010  
+_empty_
 
 ## PR OPEN (1)
 
-**KAN-011 – Relic system & 8 relics**  
-Status: PR OPEN · Spec: §10  
-Depends on: KAN-009  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/23  
+**KAN-012 – Bosses (King of Beasts, Witch Queen, Joker)**  
+Status: PR OPEN · Spec: §9  
+Depends on: KAN-009, KAN-010  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/25  
 
-## COMPLETE (14)
+## COMPLETE (15)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -137,6 +135,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/18
 Status: COMPLETE · Spec: §5.1 §5.3  
 Depends on: KAN-008, KAN-002  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/19  
+
+**KAN-011 – Relic system & 8 relics**  
+Status: COMPLETE · Spec: §10  
+Depends on: KAN-009  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/23  
 
 **KAN-027 – Correct §3.2 odds table in GAME_DESIGN.md (A-25)**  
 Status: COMPLETE · Spec: §3.2  
