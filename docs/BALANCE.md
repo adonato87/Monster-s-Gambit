@@ -20,9 +20,9 @@ Measured with `./simulate.sh <runs> <simple|strong> [seed] [config.path=value ..
 4. **Act 1 is trivial and Act 2 is the wall**: nobody dies in Act 1, and most simple-bot losses happen in Act 2.
 5. **The strong bot is stronger than "about 50%" assumes.** It searches all single and paired card plays, shops, and paths by health. §12.4 only defines the simple bot, so the strong-bot target is treated as a soft reference.
 
-## Option awaiting a design decision (KAN-033)
+## Act 1 difficulty decision (KAN-033) – applied
 
-KAN-023 adds an optional per-Act override, `acts[i].catch_attempts` (absent = `player.catch_attempts`). It is **not enabled**, because "3 catch attempts" is a documented core rule.
+KAN-023 adds an optional per-Act override, `acts[i].catch_attempts` (absent = `player.catch_attempts`). It was first left off because "3 catch attempts" is a documented core rule. **The owner approved the bold row (KAN-033)**, and it is now the default in `data/balance.json` (`acts[0]`: `catch_attempts` 2, `lineup_size` 4, `normal_deck_size` 7). The hand-made first fight keeps `lineupSize` 3 as a gentle intro.
 
 | Config | Simple win | Strong win | Act 1 normal (simple): dmg / turns | Act 1 boss (simple / strong) | Simple losses in Act 1 / 2 / 3 |
 |---|---|---|---|---|---|
@@ -31,3 +31,12 @@ KAN-023 adds an optional per-Act override, `acts[i].catch_attempts` (absent = `p
 | Act 1: 2 attempts only | 10.0% | 77% | 3.2 / 3.2 | 6.3 / 7.2 | 0 / 56 / 79 (of 150) |
 
 **Recommendation:** use the bold row. It is the only configuration that meets the Act 1 targets (fights of about 4 turns with 5–8 damage, boss close to 10–15). It keeps the simple bot inside 10–20% and spreads deaths across all three Acts instead of concentrating them in Act 2. Act 1 would teach the core loop under more pressure, while Acts 2–3 keep the spec's 3 attempts.
+
+### Defaults after KAN-033 (600 runs, seed 1)
+
+| Bot | Win rate | Act 1 normal: dmg / turns | Act 1 boss dmg | Runs ending in Act 1 / 2 / 3 |
+|---|---|---|---|---|
+| Simple | 9.7% | 6.9 / 3.9 | 8.2 | 115 / 171 / 256 |
+| Strong | 80.8% | 4.7 / 3.8 | 11.4 | 8 / 26 / 81 |
+
+The simple bot sits right at the bottom of its 10–20% band, so later tuning has room to make the game slightly easier, not harder.

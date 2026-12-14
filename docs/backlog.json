@@ -410,7 +410,7 @@
         "KAN-023"
       ],
       "spec": "§3 §12.5",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-033-act1-difficulty",
       "pr": "",
       "blocker": ""

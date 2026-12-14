@@ -176,6 +176,11 @@ static func _trait(t: String) -> String:
 static func build_pages(cfg: GameConfig) -> Array:
 	var hand := cfg.num("player.hand_size")
 	var attempts := cfg.num("player.catch_attempts")
+	var act_attempts := ""  # Acts that override the catch attempts, e.g. " (2 in Act 1)"
+	for a in cfg.act_count():
+		var n := int(cfg.act(a).get("catch_attempts", -1))
+		if n >= 0 and n != attempts:
+			act_attempts += " (%d in Act %d)" % [n, a + 1]
 	var hp := cfg.num("player.max_health")
 	var gold_x := cfg.num("rewards.point_gold_multiplier")
 	var crit_faces: Array = cfg.balance("catch.one_die_critical_faces")
@@ -201,7 +206,7 @@ static func build_pages(cfg: GameConfig) -> Array:
 	pages.append({"title": "YOUR TURN", "suit": "clubs", "text":
 		"1. Monsters show their attack.\n" +
 		"2. Draw up to " + _b("%d cards" % hand) + ".\n" +
-		"3. You get " + _b("%d catch attempts" % attempts) + ":\n" +
+		"3. You get " + _b("%d catch attempts" % attempts) + act_attempts + ":\n" +
 		"   - click a Monster\n   - roll 1 or 2 dice\n   - play cards to bend the dice\n   - " + _b("CATCH!") + "\n" +
 		"4. " + _b("End Turn") + ": every Monster still standing hits you. Block soaks damage first.\n" +
 		"5. Your hand is discarded and new Monsters step up.\n\n" +

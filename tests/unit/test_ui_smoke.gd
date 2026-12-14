@@ -234,6 +234,7 @@ func test_rules_book_pages_follow_config() -> void:
 		assert_true(p.title != "" and p.suit in ["spades", "clubs", "hearts", "diamonds"], p.title)
 		assert_true(ResourceLoader.exists("res://Assets/Rules/rule-card-%s.png" % p.suit))
 	assert_true(pages[1].text.contains("3 cards"), "default hand size shown")
+	assert_true(pages[1].text.contains("(2 in Act 1)"), "Act 1 attempts override shown")
 	cfg.set_value("balance.player.hand_size", 4)
 	cfg.set_value("balance.player.catch_attempts", 2)
 	pages = RulesBook.build_pages(cfg)

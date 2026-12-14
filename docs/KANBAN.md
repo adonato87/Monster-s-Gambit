@@ -10,15 +10,15 @@ _empty_
 
 _empty_
 
-## IN PROGRESS (1)
-
-**KAN-033 – Decision: Act 1 difficulty (2 catch attempts, deck 7, lineup 4) – see docs/BALANCE.md**  
-Status: IN PROGRESS · Spec: §3 §12.5  
-Depends on: KAN-023  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-033 – Decision: Act 1 difficulty (2 catch attempts, deck 7, lineup 4) – see docs/BALANCE.md**  
+Status: TESTING · Spec: §3 §12.5  
+Depends on: KAN-023  
 
 ## PR OPEN (6)
 
