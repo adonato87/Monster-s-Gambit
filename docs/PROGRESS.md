@@ -35,7 +35,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-023 | Balance tuning against §12.5 targets | PR OPEN | KAN-017 | https://github.com/adonato87/Monster-s-Gambit/pull/37 |
 | KAN-024 | Juice: dice roll animation, feedback, tooltips | PR OPEN | KAN-019 | https://github.com/adonato87/Monster-s-Gambit/pull/38 |
 | KAN-025 | Audio hooks & settings | PR OPEN | KAN-018 | https://github.com/adonato87/Monster-s-Gambit/pull/39 |
-| KAN-026 | Export presets (Windows/Linux/Web) | TO DO | KAN-022 | – |
+| KAN-026 | Export presets (Windows/Linux/Web) | IN PROGRESS | KAN-022 | – |
 | KAN-027 | Correct §3.2 odds table in GAME_DESIGN.md (A-25) | COMPLETE | KAN-005 | https://github.com/adonato87/Monster-s-Gambit/pull/10 |
 | KAN-028 | Art: monster art spec + pixel-art generator, 3 boss cards, 4 trait icons, 3 overlays | COMPLETE | KAN-001 | https://github.com/adonato87/Monster-s-Gambit/pull/13 |
 | KAN-029 | Art: 52 monster cards (one per playing card) | COMPLETE | KAN-028 | https://github.com/adonato87/Monster-s-Gambit/pull/15 |

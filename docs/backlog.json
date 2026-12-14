@@ -324,8 +324,8 @@
         "KAN-022"
       ],
       "spec": "-",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-026-export-presets",
       "pr": "",
       "blocker": ""
     },

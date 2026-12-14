@@ -6,11 +6,7 @@
 
 _empty_
 
-## TO DO (3)
-
-**KAN-026 – Export presets (Windows/Linux/Web)**  
-Status: TO DO · Spec: -  
-Depends on: KAN-022  
+## TO DO (2)
 
 **KAN-031 – Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look**  
 Status: TO DO · Spec: -  
@@ -20,9 +16,11 @@ Depends on: KAN-030, KAN-024
 Status: TO DO · Spec: §2 §3 §4  
 Depends on: KAN-030  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-026 – Export presets (Windows/Linux/Web)**  
+Status: IN PROGRESS · Spec: -  
+Depends on: KAN-022  
 
 ## TESTING (0)
 
