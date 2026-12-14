@@ -1,0 +1,240 @@
+## Reward / Shop / Rest / Treasure screens (KAN-021). One script, one layout per run.screen.
+extends Control
+
+const SUITS := ["Spades", "Clubs", "Hearts", "Diamonds"]
+const POWER_TEXT := {
+	"Spades": "Fix (2-6) / Reroll / Sharpen (7+)",
+	"Clubs": "Guard: block damage",
+	"Hearts": "Mend: heal",
+	"Diamonds": "Loot: gain gold",
+}
+const AREA_X := 290.0
+
+var game: Node
+var run: Run
+var body: VBoxContainer
+var msg: Label
+
+func setup(game_in: Node, run_in: Run) -> void:
+	game = game_in
+	run = run_in
+
+func _ready() -> void:
+	_build()
+
+func _build() -> void:
+	for ch in get_children():
+		ch.queue_free()
+	SidePanel.build(game, run, self)
+	body = VBoxContainer.new()
+	body.position = Vector2(AREA_X, 20)
+	body.custom_minimum_size = Vector2(970, 680)
+	body.add_theme_constant_override("separation", 14)
+	add_child(body)
+	match run.screen:
+		"reward": _reward()
+		"shop": _shop()
+		"rest": _rest()
+		"treasure": _treasure()
+	msg = _label(body, "", 24, UITheme.ORANGE)
+
+func _refresh() -> void:
+	_build()
+
+func _say(err: String) -> void:
+	if err != "":
+		msg.text = err.capitalize()
+
+# ---- reward -----------------------------------------------------------------------------------------
+
+func _reward() -> void:
+	var r: Dictionary = run.reward
+	var boss: bool = run.encounter_def.get("type", "") == Encounter.BOSS
+	_title("BOSS DEFEATED!" if boss else ("ELITE DEFEATED!" if run.encounter_def.get("type", "") == Encounter.ELITE else "ENCOUNTER WON"))
+	var lines := ["Points  %d  →  +%d gold" % [run.combat.points_earned(), r.point_gold]]
+	if run.combat.gold_gained > 0:
+		lines.append("Looted during the fight  +%d gold" % run.combat.gold_gained)
+	if r.bonus_gold > 0:
+		lines.append("Bonus  +%d gold" % r.bonus_gold)
+	if r.relic_gold > 0:
+		lines.append("Trophy Case  +%d gold" % r.relic_gold)
+	_label(body, "\n".join(lines), 28, Color("ffd35a"))
+	if r.relic != "":
+		_relic_panel(body, r.relic, "New Relic!")
+	if boss and r.get("heal_next_act", false):
+		_label(body, "You will heal to full as you travel to the next Act.", 22, UITheme.GOOD)
+	_label(body, "Choose a card to add to your deck:", 26)
+	var row := _row(body, 40)
+	for code in r.card_choices:
+		_card_offer(row, Card.from_code(code), "", func(): _ok(run.take_reward(code)))
+	_button(body, "Skip card", func(): _ok(run.take_reward("")), 260)
+
+# ---- shop -------------------------------------------------------------------------------------------
+
+func _shop() -> void:
+	_title("SHOP")
+	_label(body, "Cards", 24, UITheme.TAN)
+	var row := _row(body, 30)
+	for i in run.shop.cards.size():
+		var it: Dictionary = run.shop.cards[i]
+		var cv := _card_offer(row, Card.from_code(it.code), "SOLD" if it.sold else "%d gold" % it.price,
+			func(): _act(run.shop_buy("card", i)))
+		cv.dimmed = it.sold or run.player.gold < int(it.price)
+	var rrow := _row(body, 16)
+	for i in run.shop.relics.size():
+		var it: Dictionary = run.shop.relics[i]
+		var p := _relic_panel(rrow, it.id, "SOLD" if it.sold else "%d gold" % it.price)
+		var b := _button(p.get_child(0), "Buy", func(): _act(run.shop_buy("relic", i)), 120)
+		b.disabled = it.sold or run.player.gold < int(it.price)
+	var srow := _row(body, 12)
+	var cfg := run.cfg
+	var heal := _button(srow, "Heal %d  ·  %d gold" % [cfg.num("shop.heal_amount"), cfg.num("shop.heal_price")],
+		func(): _act(run.shop_buy("heal", 0)), 0)
+	heal.disabled = run.player.health >= run.player.max_health or run.player.gold < cfg.num("shop.heal_price")
+	var rem_price := Services.remove_price(cfg, run.player)
+	var rem := _button(srow, "Remove a card  ·  %d gold" % rem_price, func():
+		DeckView.open(self, run, "Remove which card?", func(c): _act(run.shop_buy("remove", c.uid))), 0)
+	rem.disabled = run.player.gold < rem_price or run.player.deck.size() <= 1
+	var up_price := cfg.num("shop.upgrade_price")
+	var up := _button(srow, "Upgrade a card  ·  %d gold" % up_price, func():
+		_pick_upgrade(func(c, mode, suit): return run.shop_buy("upgrade", c.uid, mode, suit)), 0)
+	up.disabled = run.player.gold < up_price
+	_button(body, "Leave shop", func(): _ok(run.leave_node()), 260)
+
+# ---- rest -------------------------------------------------------------------------------------------
+
+func _rest() -> void:
+	_title("REST")
+	_label(body, "Choose one:", 26)
+	var row := _row(body, 30)
+	var amount := Services.rest_heal_amount(run.cfg, run.player)
+	var h := _big_choice(row, "HEAL", "Restore %d health\n(%d → %d)" % [amount, run.player.health, mini(run.player.max_health, run.player.health + amount)], UITheme.GOOD.darkened(0.5),
+		func(): _ok(run.rest("heal")))
+	h.disabled = run.player.health >= run.player.max_health
+	_big_choice(row, "UPGRADE", "+1 rank, or change suit,\non one card", UITheme.INDIGO,
+		func(): _pick_upgrade(func(c, mode, suit): return run.rest("upgrade", c.uid, mode, suit)))
+	if run.player.health >= run.player.max_health:
+		_button(body, "Leave (already at full health)", func(): _ok(run.rest("heal")), 380)
+
+# ---- treasure ---------------------------------------------------------------------------------------
+
+func _treasure() -> void:
+	_title("TREASURE")
+	var t: Dictionary = run.treasure
+	match t.get("kind", ""):
+		"relic":
+			_relic_panel(body, t.relic, "You found a Relic!")
+		"gold":
+			_label(body, "You found %d gold!" % t.gold, 40, Color("ffd35a"))
+		"rare_card":
+			_label(body, "You found a rare card!", 32, Color("ffd35a"))
+			var row := _row(body, 0)
+			_card_offer(row, Card.from_code(t.card), "added to your deck", Callable())
+	_button(body, "Continue", func(): _ok(run.leave_node()), 260)
+
+# ---- upgrade flow -----------------------------------------------------------------------------------
+
+## Pick a card, then +1 rank or a new suit. `apply(card, mode, suit) -> err`.
+func _pick_upgrade(apply: Callable) -> void:
+	DeckView.open(self, run, "Upgrade which card?", func(c: Card): _upgrade_choice(c, apply))
+
+func _upgrade_choice(c: Card, apply: Callable) -> void:
+	var shade := ColorRect.new()
+	shade.color = Color(0.05, 0.02, 0.02, 0.85)
+	shade.size = Vector2(1280, 720)
+	add_child(shade)
+	var v := VBoxContainer.new()
+	v.position = Vector2(400, 120)
+	v.custom_minimum_size = Vector2(480, 0)
+	v.add_theme_constant_override("separation", 12)
+	shade.add_child(v)
+	_label(v, "Upgrade " + c.label(), 36, Color("ffd35a"))
+	var cv := CardView.new().setup(Art.card(c), 1.4, c)
+	v.add_child(cv)
+	var go := func(mode: String, suit: int):
+		shade.queue_free()
+		_act(apply.call(c, mode, suit))
+	if c.can_rank_up():
+		var nc := Card.new(c.rank + 1, c.suit)
+		_button(v, "+1 rank  →  " + nc.label(), func(): go.call("rank", -1), 0)
+	for s in 4:
+		if s != c.suit:
+			_button(v, "Change suit  →  %s  (%s)" % [SUITS[s], POWER_TEXT[SUITS[s]]], func(): go.call("suit", s), 0)
+	_button(v, "Cancel", shade.queue_free, 0)
+
+# ---- helpers ----------------------------------------------------------------------------------------
+
+func _act(err: String) -> void:
+	_refresh()
+	_say(err)
+
+func _ok(err: String) -> void:
+	if err == "":
+		game.show_current()
+	else:
+		_say(err)
+
+func _title(text: String) -> void:
+	_label(body, text, 52, Color("ffd35a"))
+
+func _label(parent: Control, text: String, size := 26, color := UITheme.CREAM) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", color)
+	parent.add_child(l)
+	return l
+
+func _row(parent: Control, sep: int) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", sep)
+	parent.add_child(h)
+	return h
+
+func _button(parent: Control, text: String, action: Callable, width := 200) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.custom_minimum_size = Vector2(width, 44)
+	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	b.pressed.connect(action)
+	parent.add_child(b)
+	return b
+
+func _card_offer(parent: Control, c: Card, caption: String, action: Callable) -> CardView:
+	var v := VBoxContainer.new()
+	parent.add_child(v)
+	var cv := CardView.new().setup(Art.card(c), 1.6, c)
+	cv.tooltip_text = "%s\n%s" % [c.label(), POWER_TEXT[SUITS[c.suit]]]
+	if action.is_valid():
+		cv.clicked.connect(func(_v): action.call())
+	v.add_child(cv)
+	if caption != "":
+		var l := _label(v, caption, 24, Color("ffd35a"))
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	return cv
+
+func _relic_panel(parent: Control, id: String, caption: String) -> PanelContainer:
+	var d := Relics.get_def(run.cfg, id)
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", UITheme.box(Color("2a1840"), Color("c7a4ff"), 3, 10))
+	p.custom_minimum_size = Vector2(440, 0)
+	parent.add_child(p)
+	var v := VBoxContainer.new()
+	p.add_child(v)
+	_label(v, "%s  ·  %s" % [d.get("name", id), str(d.get("rarity", "")).capitalize()], 28, Color("c7a4ff"))
+	var t := _label(v, str(d.get("text", "")), 22)
+	t.autowrap_mode = TextServer.AUTOWRAP_WORD
+	t.custom_minimum_size = Vector2(410, 0)
+	_label(v, caption, 22, Color("ffd35a"))
+	return p
+
+func _big_choice(parent: Control, title: String, text: String, color: Color, action: Callable) -> Button:
+	var b := Button.new()
+	b.text = "%s\n\n%s" % [title, text]
+	b.custom_minimum_size = Vector2(320, 220)
+	b.add_theme_font_size_override("font_size", 28)
+	b.add_theme_stylebox_override("normal", UITheme.box(color, UITheme.DARK, 4, 12))
+	b.add_theme_stylebox_override("hover", UITheme.box(color.lightened(0.2), UITheme.CREAM, 4, 12))
+	b.pressed.connect(action)
+	parent.add_child(b)
+	return b

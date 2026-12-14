@@ -1,0 +1,187 @@
+## A whole run (§11): Acts, maps, node flow, rewards, and the victory/defeat summaries.
+## Screens: "map" → (combat → reward) | shop | rest | treasure → "map" … → "victory" | "defeat".
+class_name Run
+extends RefCounted
+
+var cfg: GameConfig
+var seed_value: int
+var rng: Rng
+var player: PlayerState
+var act_index := 0
+var map: ActMap
+## Current node id on the map (-1 before the first choice of an Act).
+var current_node := -1
+var screen := "map"
+
+var combat: Combat
+var encounter_def := {}
+var reward := {}      # pending reward from Rewards.grant (card_choices etc.)
+var shop := {}        # current shop stock
+var treasure := {}    # result of the current treasure
+
+var stats := {
+	"points": 0, "monsters_caught": 0, "gold_earned": 0, "cards_acquired": 0,
+	"bosses_defeated": 0, "encounters_completed": 0, "highest_act": 1,
+	"damage_taken": 0, "turns": 0,
+}
+
+static func start(cfg_in: GameConfig, seed_in: int) -> Run:
+	var r := Run.new()
+	r.cfg = cfg_in
+	r.seed_value = seed_in
+	r.rng = Rng.new(seed_in)
+	r.player = PlayerState.new_run(cfg_in)  # §11.1
+	r._begin_act(0)
+	return r
+
+func _begin_act(a: int) -> void:
+	act_index = a
+	stats.highest_act = maxi(int(stats.highest_act), a + 1)
+	map = ActMap.generate(cfg, rng, a)
+	current_node = -1
+	screen = "map"
+
+## Node ids the player may enter next.
+func available_nodes() -> Array:
+	if screen != "map":
+		return []
+	return map.start_ids() if current_node < 0 else map.node(current_node).next
+
+func is_over() -> bool:
+	return screen == "victory" or screen == "defeat"
+
+## Moves onto a node and opens its screen. Returns "" or a reason.
+func enter_node(id: int) -> String:
+	if not available_nodes().has(id):
+		return "not reachable"
+	current_node = id
+	var t: String = map.node(id).type
+	match t:
+		"normal", "elite":
+			var first: bool = act_index == 0 and map.node(id).row == 0 and bool(cfg.get_value("encounters.use_first_fight", false))
+			encounter_def = Encounter.fixed(cfg, "first_fight") if first else Encounter.generate(cfg, rng, act_index, t)
+			_start_combat()
+		"boss":
+			encounter_def = Bosses.encounter_def(cfg, rng, act_index)
+			_start_combat()
+		"shop":
+			shop = Services.make_shop(cfg, rng, player, act_index)
+			screen = "shop"
+		"rest":
+			screen = "rest"
+		"treasure":
+			var gold_before := player.gold
+			var cards_before := player.deck.size()
+			treasure = Services.open_treasure(cfg, rng, player)
+			stats.gold_earned += maxi(0, player.gold - gold_before)
+			stats.cards_acquired += player.deck.size() - cards_before
+			screen = "treasure"
+	return ""
+
+func _start_combat() -> void:
+	combat = Encounter.make_combat(cfg, rng, player, encounter_def)
+	Relics.apply_to_combat(cfg, combat)
+	screen = "combat"
+
+## Starts the combat (returns its first events). Separate so the UI can animate them.
+func start_combat() -> Array:
+	return combat.start()
+
+## Call after the combat reports victory or defeat.
+func finish_combat() -> void:
+	stats.turns += combat.turn
+	stats.damage_taken += combat.damage_taken
+	stats.gold_earned += combat.gold_gained
+	if combat.phase == Combat.Phase.LOST:
+		screen = "defeat"
+		return
+	combat.finish()
+	var pts := combat.points_earned()
+	stats.points += pts
+	stats.monsters_caught += combat.caught.size()
+	stats.encounters_completed += 1
+	var type: String = encounter_def.get("type", Encounter.NORMAL)
+	if type == Encounter.BOSS:
+		stats.bosses_defeated += 1
+	reward = Rewards.grant(cfg, rng, player, type, act_index, pts)
+	stats.gold_earned += int(reward.gold)
+	screen = "reward"
+
+## Takes a drafted card ("" = skip) and continues.
+func take_reward(code: String) -> String:
+	if screen != "reward":
+		return "no reward"
+	if code != "":
+		if not reward.card_choices.has(code):
+			return "not offered"
+		Rewards.take_card(player, code)
+		stats.cards_acquired += 1
+	var was_boss: bool = encounter_def.get("type", "") == Encounter.BOSS
+	reward = {}
+	if was_boss:
+		if act_index + 1 >= cfg.act_count():
+			screen = "victory"
+		else:
+			player.heal(player.max_health)  # §5.2 heal to full when moving to the next Act
+			_begin_act(act_index + 1)
+	else:
+		screen = "map"
+	return ""
+
+# ---- non-combat nodes -------------------------------------------------------------------------
+
+func shop_buy(kind: String, index_or_uid: int, mode := "", suit := -1) -> String:
+	if screen != "shop":
+		return "not in a shop"
+	var cards_before := player.deck.size()
+	var err := ""
+	match kind:
+		"card": err = Services.buy_card(shop, player, index_or_uid)
+		"relic": err = Services.buy_relic(cfg, shop, player, index_or_uid)
+		"heal": err = Services.buy_heal(cfg, player)
+		"remove": err = Services.buy_removal(cfg, player, index_or_uid)
+		"upgrade": err = Services.buy_upgrade(cfg, player, index_or_uid, mode, suit)
+		_: err = "unknown item"
+	if err == "" and kind == "card":
+		stats.cards_acquired += player.deck.size() - cards_before
+	return err
+
+## Rest: "heal", or "upgrade" a card (one choice, then leave).
+func rest(choice: String, uid := -1, mode := "", suit := -1) -> String:
+	if screen != "rest":
+		return "not resting"
+	var err := ""
+	if choice == "heal":
+		Services.rest_heal(cfg, player)
+	elif choice == "upgrade":
+		err = Services.rest_upgrade(player, uid, mode, suit)
+	else:
+		err = "unknown choice"
+	if err == "":
+		screen = "map"
+	return err
+
+func leave_node() -> String:
+	if screen in ["shop", "treasure"]:
+		screen = "map"
+		return ""
+	return "can't leave now"
+
+# ---- summaries (§11.2, §11.3) -------------------------------------------------------------------
+
+func summary() -> Dictionary:
+	var s := {
+		"result": screen,
+		"total_points": stats.points,
+		"monsters_caught": stats.monsters_caught,
+		"encounters_completed": stats.encounters_completed,
+		"cards_acquired": stats.cards_acquired,
+		"relics_collected": player.relics.size(),
+		"seed": seed_value,
+	}
+	if screen == "victory":
+		s["total_gold_earned"] = stats.gold_earned
+		s["bosses_defeated"] = stats.bosses_defeated
+	else:
+		s["highest_act"] = stats.highest_act
+	return s

@@ -14,15 +14,12 @@ const W := 1280
 const H := 720
 const PLAY_X := 280  # left edge of the play area (right of the stats panel)
 
+## Set by Game before the node enters the tree.
+var game: Node
+var run: Run
 var cfg: GameConfig
-var rng: Rng
-var run_seed: int
 var player: PlayerState
 var combat: Combat
-var fight_no := 0
-var current_act := 0
-var current_def := {}
-var total_points := 0
 
 # UI state
 var selected_card_uid := -1
@@ -58,51 +55,18 @@ var btn_end: Button
 var overlay: Control
 var dice_views: Array[TextureRect] = []
 
+func setup(game_in: Node, run_in: Run) -> void:
+	game = game_in
+	run = run_in
+	cfg = run.cfg
+	player = run.player
+	combat = run.combat
+
 func _ready() -> void:
-	theme = UITheme.build()
-	cfg = GameConfig.default_config()
-	run_seed = _seed_from_args()
 	_build_ui()
-	_new_run()
-	var shot := _arg("shot")
-	if shot != "":
-		_screenshot_mode(shot)
-
-# ---- run / fight flow ------------------------------------------------------------------------------
-
-func _new_run() -> void:
-	rng = Rng.new(run_seed)
-	player = PlayerState.new_run(cfg)
-	# Debug/testing: --relics=loaded_die,lucky_coin grants relics at run start.
-	for id in _arg("relics").split(",", false):
-		Relics.acquire(cfg, player, id)
-	fight_no = 0
-	total_points = 0
-	log_box.clear()
-	_log("[color=#e4c19c]New run · seed %d[/color]" % run_seed)
-	_next_fight()
-
-func _next_fight() -> void:
-	fight_no += 1
-	var def := {}
-	if fight_no == 1 and bool(cfg.get_value("encounters.use_first_fight", false)):
-		def = Encounter.fixed(cfg, "first_fight")
-	var boss_act := _arg("boss")
-	if boss_act != "" and fight_no == 1:
-		def = Bosses.encounter_def(cfg, rng, clampi(int(boss_act), 0, 2))
-	elif def.is_empty() and fight_no % 4 == 0:
-		def = Bosses.encounter_def(cfg, rng, 0)  # slice: every 4th fight is the Act 1 boss
-	if def.is_empty():
-		def = Encounter.generate(cfg, rng, 0, Encounter.NORMAL)
-	current_act = int(def.act)
-	current_def = def
-	combat = Encounter.make_combat(cfg, rng, player, def)
-	Relics.apply_to_combat(cfg, combat)
-	selected_card_uid = -1
-	pending_play = {}
-	_close_overlay()
-	_log("[color=#c08b4c]— Fight %d%s —[/color]" % [fight_no, " · BOSS" if def.get("boss", "") != "" else ""])
-	_handle(combat.start())
+	var node_type: String = run.map.node(run.current_node).type if run.current_node >= 0 else "fight"
+	_log("[color=#c08b4c]— %s · Act %d —[/color]" % [node_type.capitalize(), run.act_index + 1])
+	_handle(run.start_combat())
 
 # ---- actions -----------------------------------------------------------------------------------------
 
@@ -245,7 +209,6 @@ func _handle(events: Array) -> void:
 				pass
 			"caught":
 				var cm := _monster_by_id(e.monster)
-				total_points += int(e.points)
 				_float_text("+%d pts" % e.points, Vector2(PLAY_X + 360, 250), Color("ffd35a"), 34)
 				_log("[color=#ffd35a]Caught %s (+%d)[/color]" % [cm.label() if cm else "?", e.points])
 			"damage":
@@ -277,37 +240,19 @@ func _handle(events: Array) -> void:
 	_refresh()
 
 func _on_victory() -> void:
-	var was_boss := combat.caught.any(func(m): return m.is_boss)
-	var pts := combat.points_earned()
-	combat.finish()
-	var type: String = current_def.get("type", Encounter.NORMAL)
-	var r := Rewards.grant(cfg, rng, player, type, current_act, pts)
-	if r.heal_next_act:
-		player.heal(player.max_health)  # slice: no next Act yet, heal now
-	_log("[color=#7ed957]Victory! +%d gold[/color]" % r.gold)
-	var lines := ["Points: %d  →  +%d gold" % [pts, r.point_gold]]
-	if r.bonus_gold > 0:
-		lines.append("%s bonus: +%d gold" % [type.capitalize(), r.bonus_gold])
-	if r.relic_gold > 0:
-		lines.append("Trophy Case: +%d gold" % r.relic_gold)
-	if r.relic != "":
-		var rd := Relics.get_def(cfg, r.relic)
-		lines.append("New relic: %s – %s" % [rd.name, rd.text])
-		_log("[color=#c7a4ff]Relic: %s[/color]" % rd.name)
-	lines.append("Choose a card to add to your deck:")
-	_show_overlay("BOSS DEFEATED!" if was_boss else "ENCOUNTER WON", "\n".join(lines), "Skip card", _next_fight, r.card_choices)
-
-func _take_reward(code: String) -> void:
-	var c := Rewards.take_card(player, code)
-	_log("Added %s to your deck" % c.label())
-	_next_fight()
+	_log("[color=#7ed957]Victory![/color]")
+	_float_text("VICTORY!", Vector2(PLAY_X + 300, 200), Color("ffd35a"), 64)
+	_finish_later()
 
 func _on_defeat() -> void:
 	_log("[color=#bf1929]Defeated.[/color]")
-	_show_overlay("DEFEATED", "Fights won: %d\nTotal points: %d\nSeed: %d" % [
-		fight_no - 1, total_points, run_seed], "New Run", func():
-			run_seed = randi() % 1000000
-			_new_run())
+	_float_text("DEFEATED", Vector2(PLAY_X + 300, 200), UITheme.RED, 64)
+	_finish_later()
+
+func _finish_later() -> void:
+	await get_tree().create_timer(1.1).timeout
+	run.finish_combat()
+	game.show_current()
 
 # ---- rendering ---------------------------------------------------------------------------------------------
 
@@ -319,13 +264,14 @@ func _refresh() -> void:
 	_render_controls()
 
 func _render_stats() -> void:
-	lbl_fight.text = "Act %d · %s\nFight %d · Turn %d" % [current_act + 1, cfg.act(current_act).name, fight_no, combat.turn]
+	var floor_no: int = run.map.node(run.current_node).row + 1 if run.current_node >= 0 else 1
+	lbl_fight.text = "Act %d · %s\nFloor %d/8 · Turn %d" % [run.act_index + 1, cfg.act(run.act_index).name, floor_no, combat.turn]
 	lbl_hp.text = "Health  %d / %d" % [player.health, player.max_health]
 	bar_hp.max_value = player.max_health
 	bar_hp.value = player.health
 	lbl_block.text = "Block   %d" % player.block
 	lbl_gold.text = "Gold    %d" % player.gold
-	lbl_points.text = "Points  %d" % total_points
+	lbl_points.text = "Points  %d" % (int(run.stats.points) + combat.points_earned())
 	lbl_attempts.text = "Catches left  " + "●".repeat(combat.attempts_left) + "○".repeat(maxi(0, combat.attempts_per_turn() - combat.attempts_left))
 	lbl_piles.text = "Deck %d · Discard %d\nMonsters left %d" % [combat.piles.draw_pile.size(), combat.piles.discard_pile.size(), combat.encounter_deck.size()]
 	lbl_turn.text = "Incoming damage  %d" % combat.total_intent()
@@ -602,17 +548,6 @@ func _show_overlay(title: String, body: String, button: String, action: Callable
 	b.text = body
 	b.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(b)
-	if not card_choices.is_empty():
-		var row := HBoxContainer.new()
-		row.alignment = BoxContainer.ALIGNMENT_CENTER
-		row.add_theme_constant_override("separation", 18)
-		for code in card_choices:
-			var card := Card.from_code(code)
-			var cv := CardView.new().setup(Art.card(card), 1.5, card)
-			cv.tooltip_text = _card_tooltip(card)
-			cv.clicked.connect(func(_v): _take_reward(code))
-			row.add_child(cv)
-		v.add_child(row)
 	v.add_child(_button(button, action))
 	await get_tree().process_frame
 	p.position = (Vector2(W, H) - p.size) / 2
@@ -629,12 +564,6 @@ func _close_overlay() -> void:
 
 func _build_ui() -> void:
 	size = Vector2(W, H)
-	var bg := ColorRect.new()
-	bg.size = Vector2(W, H)
-	var mat := ShaderMaterial.new()
-	mat.shader = load("res://shaders/table_background.gdshader")
-	bg.material = mat
-	add_child(bg)
 
 	# Left stats panel
 	var panel := PanelContainer.new()
@@ -801,40 +730,10 @@ func _card_label(uid: int) -> String:
 static func _dice_str(d: Array) -> String:
 	return "[" + ", ".join(d.map(func(x): return str(x))) + "]"
 
-func _arg(name: String) -> String:
-	for a in OS.get_cmdline_user_args():
-		if a.begins_with("--%s=" % name):
-			return a.split("=", true, 1)[1]
-		if a == "--" + name:
-			return "1"
-	return ""
-
-func _seed_from_args() -> int:
-	var s := _arg("seed")
-	if s != "":
-		return int(s) if s.is_valid_int() else Rng.hash_string(s)
-	randomize()
-	return randi() % 1000000
-
-## `--shot=path [--demo]`: optionally plays a few actions, saves a screenshot, and quits.
-func _screenshot_mode(path: String) -> void:
-	await get_tree().create_timer(0.4).timeout
-	if _arg("win") != "":  # screenshot helper: catch everything to reach the reward screen
-		combat.encounter_deck.clear()
-		for m in combat.lineup.duplicate():
-			combat.attempts_left = 3
-			combat.select_target(m.id)
-			combat.roll(1)
-			combat.dice = [6]
-			_handle(combat.confirm())
-		await get_tree().create_timer(0.6).timeout
-	if _arg("demo") != "":
-		_handle(combat.select_target(combat.lineup[1].id))
-		_roll(2)
-		await get_tree().create_timer(0.8).timeout
-		selected_card_uid = combat.piles.hand[0].uid
-		_refresh()
-		await get_tree().create_timer(0.3).timeout
-	await RenderingServer.frame_post_draw
-	get_viewport().get_texture().get_image().save_png(path)
-	get_tree().quit()
+## Screenshot helper used by Game's --demo: target a Monster, roll 2 dice, select a card.
+func demo() -> void:
+	_handle(combat.select_target(combat.lineup[mini(1, combat.lineup.size() - 1)].id))
+	_roll(2)
+	await get_tree().create_timer(0.8).timeout
+	selected_card_uid = combat.piles.hand[0].uid
+	_refresh()

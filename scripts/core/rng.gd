@@ -58,7 +58,7 @@ func roll_die() -> int:
 	return range_int(1, 6)
 
 func chance(p: float) -> bool:
-	return randf() < p
+	return self.randf() < p
 
 func pick(arr: Array):
 	assert(not arr.is_empty(), "pick from empty array")
@@ -70,7 +70,7 @@ func weighted_index(weights: Array) -> int:
 	for w in weights:
 		total += float(w)
 	assert(total > 0.0, "weighted_index: total weight is 0")
-	var r := randf() * total
+	var r := self.randf() * total
 	for i in weights.size():
 		r -= float(weights[i])
 		if r < 0.0:

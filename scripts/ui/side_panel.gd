@@ -1,0 +1,46 @@
+## Shared left-hand run panel for non-combat screens: title, act, health, gold, deck, relics.
+class_name SidePanel
+extends RefCounted
+
+static func build(game: Node, run: Run, parent: Control) -> PanelContainer:
+	var panel := PanelContainer.new()
+	panel.position = Vector2(12, 12)
+	panel.custom_minimum_size = Vector2(254, 696)
+	parent.add_child(panel)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 8)
+	panel.add_child(col)
+	var p := run.player
+	_l(col, "MONSTER'S\nGAMBIT", 44, Color("ffd35a"), true)
+	_l(col, "Act %d · %s" % [run.act_index + 1, run.cfg.act(run.act_index).name], 22, UITheme.TAN)
+	_l(col, "Health  %d / %d" % [p.health, p.max_health], 26)
+	var bar := ProgressBar.new()
+	bar.custom_minimum_size = Vector2(0, 18)
+	bar.show_percentage = false
+	bar.max_value = p.max_health
+	bar.value = p.health
+	col.add_child(bar)
+	_l(col, "Gold    %d" % p.gold, 26, Color("ffd35a"))
+	_l(col, "Points  %d" % int(run.stats.points), 26)
+	_l(col, "Deck    %d cards" % p.deck.size(), 26)
+	var names := p.relics.map(func(id): return Relics.get_def(run.cfg, id).get("name", id))
+	var rl := _l(col, "Relics: " + (", ".join(names) if not names.is_empty() else "none"), 20, Color("c7a4ff"))
+	rl.autowrap_mode = TextServer.AUTOWRAP_WORD
+	rl.custom_minimum_size = Vector2(230, 0)
+	rl.mouse_filter = Control.MOUSE_FILTER_STOP
+	rl.tooltip_text = "\n".join(p.relics.map(func(id): return "%s: %s" % [Relics.get_def(run.cfg, id).name, Relics.get_def(run.cfg, id).text]))
+	var b := Button.new()
+	b.text = "View Deck"
+	b.pressed.connect(func(): DeckView.open(parent, run))
+	col.add_child(b)
+	return panel
+
+static func _l(parent: Control, text: String, size: int, color := UITheme.CREAM, center := false) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", color)
+	if center:
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	parent.add_child(l)
+	return l

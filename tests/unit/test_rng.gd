@@ -66,3 +66,15 @@ func test_weighted() -> void:
 			hits += 1
 	assert_near(hits / 10000.0, 0.75, 0.02)
 	assert_eq(r.weighted_index([0, 0, 5]), 2)
+
+## Regression: chance()/weighted_index() must use this Rng, not Godot's global randf().
+func test_chance_and_weighted_are_seeded() -> void:
+	var seq := func() -> Array:
+		var r := Rng.new(5)
+		var out := []
+		for i in 50:
+			out.append(r.chance(0.35))
+			out.append(r.weighted_index([1, 2, 3]))
+			out.append(r.weighted_key({"a": 1, "b": 1}))
+		return out
+	assert_eq(seq.call(), seq.call())

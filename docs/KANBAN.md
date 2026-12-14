@@ -2,65 +2,33 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (12)
-
-**KAN-016 – Run lifecycle, act progression, summaries**  
-Status: BACKLOG · Spec: §11  
-Depends on: KAN-012, KAN-014, KAN-015  
-
-**KAN-017 – Headless simulator + simple & strong bots**  
-Status: BACKLOG · Spec: §12.4 §12.5  
-Depends on: KAN-016  
-
-**KAN-018 – UI foundation: theme, font, asset registry, scene flow**  
-Status: BACKLOG · Spec: §12.1  
-Depends on: KAN-016  
-
-**KAN-019 – Combat screen**  
-Status: BACKLOG · Spec: §3  
-Depends on: KAN-018  
-
-**KAN-020 – Map screen**  
-Status: BACKLOG · Spec: §8  
-Depends on: KAN-018  
-
-**KAN-021 – Reward / Shop / Rest / Treasure screens**  
-Status: BACKLOG · Spec: §5.2 §6  
-Depends on: KAN-018  
-
-**KAN-022 – Title, victory & defeat screens**  
-Status: BACKLOG · Spec: §11  
-Depends on: KAN-018  
-
-**KAN-023 – Balance tuning against §12.5 targets**  
-Status: BACKLOG · Spec: §12.5  
-Depends on: KAN-017  
+## BACKLOG (2)
 
 **KAN-024 – Juice: dice roll animation, feedback, tooltips**  
 Status: BACKLOG · Spec: -  
 Depends on: KAN-019  
 
-**KAN-025 – Audio hooks & settings**  
-Status: BACKLOG · Spec: -  
-Depends on: KAN-018  
-
-**KAN-026 – Export presets (Windows/Linux/Web)**  
-Status: BACKLOG · Spec: -  
-Depends on: KAN-022  
-
 **KAN-031 – Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look**  
 Status: BACKLOG · Spec: -  
 Depends on: KAN-030, KAN-024  
 
-## TO DO (3)
+## TO DO (5)
 
-**KAN-014 – Map generation**  
-Status: TO DO · Spec: §8  
-Depends on: KAN-002, KAN-003  
+**KAN-019 – Combat screen**  
+Status: TO DO · Spec: §3  
+Depends on: KAN-018  
 
-**KAN-015 – Shop, Rest, Treasure nodes & card upgrades**  
-Status: TO DO · Spec: §6.3-§6.6  
-Depends on: KAN-011, KAN-013  
+**KAN-023 – Balance tuning against §12.5 targets**  
+Status: TO DO · Spec: §12.5  
+Depends on: KAN-017  
+
+**KAN-025 – Audio hooks & settings**  
+Status: TO DO · Spec: -  
+Depends on: KAN-018  
+
+**KAN-026 – Export presets (Windows/Linux/Web)**  
+Status: TO DO · Spec: -  
+Depends on: KAN-022  
 
 **KAN-032 – Ruleset card: in-game How to Play reference drawn as pixel-art cards in the deck style (turn steps, catching, Criticals, card powers, traits), opened from a ? button**  
 Status: TO DO · Spec: §2 §3 §4  
@@ -74,7 +42,7 @@ _empty_
 
 _empty_
 
-## PR OPEN (2)
+## PR OPEN (10)
 
 **KAN-012 – Bosses (King of Beasts, Witch Queen, Joker)**  
 Status: PR OPEN · Spec: §9  
@@ -85,6 +53,46 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/25
 Status: PR OPEN · Spec: §5.2 §6.1 §6.2  
 Depends on: KAN-009  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/26  
+
+**KAN-014 – Map generation**  
+Status: PR OPEN · Spec: §8  
+Depends on: KAN-002, KAN-003  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/27  
+
+**KAN-015 – Shop, Rest, Treasure nodes & card upgrades**  
+Status: PR OPEN · Spec: §6.3-§6.6  
+Depends on: KAN-011, KAN-013  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/28  
+
+**KAN-016 – Run lifecycle, act progression, summaries**  
+Status: PR OPEN · Spec: §11  
+Depends on: KAN-012, KAN-014, KAN-015  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/29  
+
+**KAN-017 – Headless simulator + simple & strong bots**  
+Status: PR OPEN · Spec: §12.4 §12.5  
+Depends on: KAN-016  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/30  
+
+**KAN-018 – UI foundation: theme, font, asset registry, scene flow**  
+Status: PR OPEN · Spec: §12.1  
+Depends on: KAN-016  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/31  
+
+**KAN-020 – Map screen**  
+Status: PR OPEN · Spec: §8  
+Depends on: KAN-018  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/32  
+
+**KAN-021 – Reward / Shop / Rest / Treasure screens**  
+Status: PR OPEN · Spec: §5.2 §6  
+Depends on: KAN-018  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/33  
+
+**KAN-022 – Title, victory & defeat screens**  
+Status: PR OPEN · Spec: §11  
+Depends on: KAN-018  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/34  
 
 ## COMPLETE (15)
 

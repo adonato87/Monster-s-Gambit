@@ -6,13 +6,14 @@ A single-player roguelike deck-builder built in Godot 4: roll dice, bend them wi
 - Roadmap: [`docs/DEVELOPMENT_ROADMAP.md`](docs/DEVELOPMENT_ROADMAP.md) · Board: [`docs/KANBAN.md`](docs/KANBAN.md) · Status: [`docs/PROGRESS.md`](docs/PROGRESS.md)
 
 ## Running
-- `./play.sh [seed]` launches the game (first playable: a chain of Act 1 fights).
+- `./play.sh` opens the title screen; `./play.sh 1234` jumps straight into a run with seed 1234. A run is three Acts: map, fights, rewards, shops, rests, treasure and bosses.
+- `./simulate.sh [runs] [simple|strong]` runs headless bot runs and prints balance stats (see `docs/BALANCE.md`).
 - Open the folder in Godot 4.8+ and press Play.
 - Tests: `./run_tests.sh` (needs `godot4` on PATH, or set `GODOT=/path/to/godot`).
 
 Font: Jersey 10 (SIL OFL, see `Assets/fonts/Jersey10-OFL.txt`).
 
-## How to play (first playable)
+## How to play
 1. Click a Monster to target it. Its card shows the number you need; hover for odds and traits.
 2. Roll 1 or 2 dice. A total equal to the Monster's number catches it; so does a **Critical**
    (a 6 on one die, or doubles). Aces can only be caught with a Critical.
@@ -22,4 +23,5 @@ Font: Jersey 10 (SIL OFL, see `Assets/fonts/Jersey10-OFL.txt`).
    the lineup hits you for its ⚔ number (Block absorbs first).
 5. Clear the lineup and the encounter deck to win the fight. Health carries over between fights.
 
-![First playable](docs/images/first_playable.png)
+![Title](docs/images/title_screen.png)
+![Combat](docs/images/first_playable.png)
