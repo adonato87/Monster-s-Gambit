@@ -63,8 +63,8 @@
         "KAN-004"
       ],
       "spec": "§3.1 §3.2",
-      "status": "BACKLOG",
-      "branch": "",
+      "status": "TESTING",
+      "branch": "feature/KAN-005-catch-resolution",
       "pr": "",
       "blocker": ""
     },

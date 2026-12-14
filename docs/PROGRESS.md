@@ -14,7 +14,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-002 | Seeded RNG | COMPLETE | KAN-001 | https://github.com/adonato87/Monster-s-Gambit/pull/4 |
 | KAN-003 | Config loader + data/balance.json | COMPLETE | KAN-001 | https://github.com/adonato87/Monster-s-Gambit/pull/3 (merged into KAN-002 branch; reaches main via #5) |
 | KAN-004 | Card model & value tables | PR OPEN | KAN-003 | https://github.com/adonato87/Monster-s-Gambit/pull/5 |
-| KAN-005 | Dice & catch resolution + odds enumeration tests | BACKLOG | KAN-004 | – |
+| KAN-005 | Dice & catch resolution + odds enumeration tests | TESTING | KAN-004 | – |
 | KAN-006 | Player deck piles (draw/discard/reshuffle) | BACKLOG | KAN-002, KAN-004 | – |
 | KAN-007 | Card play: Fix & suit powers | BACKLOG | KAN-005, KAN-006 | – |
 | KAN-008 | Monster model, traits & intents | BACKLOG | KAN-004 | – |

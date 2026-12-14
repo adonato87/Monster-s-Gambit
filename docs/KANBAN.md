@@ -2,11 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (22)
-
-**KAN-005 – Dice & catch resolution + odds enumeration tests**  
-Status: BACKLOG · Spec: §3.1 §3.2  
-Depends on: KAN-004  
+## BACKLOG (21)
 
 **KAN-006 – Player deck piles (draw/discard/reshuffle)**  
 Status: BACKLOG · Spec: §3 §2.4  
@@ -100,9 +96,11 @@ _empty_
 
 _empty_
 
-## TESTING (0)
+## TESTING (1)
 
-_empty_
+**KAN-005 – Dice & catch resolution + odds enumeration tests**  
+Status: TESTING · Spec: §3.1 §3.2  
+Depends on: KAN-004  
 
 ## PR OPEN (1)
 
