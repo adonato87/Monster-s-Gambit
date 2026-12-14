@@ -61,6 +61,9 @@ def main():
     text = prog.read_text(encoding="utf-8")
     text = re.sub(r"<!-- TASKS:BEGIN -->.*<!-- TASKS:END -->",
                   "<!-- TASKS:BEGIN -->\n" + table + "\n<!-- TASKS:END -->", text, flags=re.S)
+    open_prs = [f"- {t['id']} – {t['title']}: {t['pr']} (branch `{t['branch']}`)" for t in tasks if t["status"] == "PR OPEN"]
+    text = re.sub(r"<!-- PRS:BEGIN -->.*<!-- PRS:END -->",
+                  "<!-- PRS:BEGIN -->\n" + ("\n".join(open_prs) or "_none_") + "\n<!-- PRS:END -->", text, flags=re.S)
     prog.write_text(text, encoding="utf-8")
 
 

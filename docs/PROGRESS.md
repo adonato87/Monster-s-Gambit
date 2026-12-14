@@ -39,7 +39,8 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 <!-- TASKS:END -->
 
 ## Open pull requests
-_none yet_
+<!-- PRS:BEGIN -->
+<!-- PRS:END -->
 
 ## Session log
 ### 2026-12-14 – Session 1
