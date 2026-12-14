@@ -360,9 +360,9 @@
         "KAN-028"
       ],
       "spec": "§4 §5.1",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-029-monster-cards",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/15",
       "blocker": ""
     }
   ]
