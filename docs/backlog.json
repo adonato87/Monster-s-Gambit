@@ -114,7 +114,7 @@
         "KAN-008"
       ],
       "spec": "§3 §7",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-009-combat-state-machine",
       "pr": "",
       "blocker": ""

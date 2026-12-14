@@ -1,0 +1,335 @@
+## Combat turn state machine (§3). Pure rules: the UI and bots call the action methods and read
+## state; every action returns an Array of event Dictionaries describing what happened.
+##
+## Turn: INTENTS → DRAW → ACTION (catch attempts + card play) → ENEMY → CLEANUP → next turn,
+## until WON (lineup and encounter deck empty, or boss caught) or LOST (health ≤ 0).
+class_name Combat
+extends RefCounted
+
+enum Phase { NOT_STARTED, ACTION, WON, LOST }
+
+var cfg: GameConfig
+var rng: Rng
+var player: PlayerState
+var piles: DeckPiles
+
+var lineup: Array[Monster] = []
+var encounter_deck: Array[Monster] = []
+var lineup_size := 3
+var enabled_traits: Array = Monster.ALL_TRAITS
+
+var phase := Phase.NOT_STARTED
+var turn := 0
+var attempts_left := 0
+## monster id → damage shown as intent this turn (§4.3).
+var intents: Dictionary = {}
+
+## Current catch attempt.
+var target_id := -1
+var dice: Array = []
+
+## Monsters caught in this encounter, in catch order (Regenerate pops from the end, §4.4).
+var caught: Array[Monster] = []
+var gold_gained := 0
+var damage_taken := 0
+
+## Rule modifiers set by relics / bosses (KAN-011, KAN-012). Read every turn.
+var mods := {
+	"hand_size_delta": 0,
+	"attempts_delta": 0,
+	"damage_bonus": 0,
+	"start_block": 0,
+	"doubles_critical": true,
+	"one_die_extra_critical_faces": [],
+	"exact_tolerance": 0,
+	"swap_traits": false,
+	"nudge_amount": -1,
+}
+## Callables run at turn start, before intents: func(combat) -> Array[events]. Used by bosses.
+var turn_start_hooks: Array[Callable] = []
+## Callables that can adjust a catch context: func(combat, monster, ctx) -> void.
+var catch_context_hooks: Array[Callable] = []
+## Callables run on a successful catch: func(combat, monster, result) -> Array[events].
+var catch_hooks: Array[Callable] = []
+
+func _init(cfg_in: GameConfig, rng_in: Rng, player_in: PlayerState, monsters: Array[Monster], lineup_size_in: int) -> void:
+	cfg = cfg_in
+	rng = rng_in
+	player = player_in
+	encounter_deck = monsters.duplicate()
+	lineup_size = lineup_size_in
+	piles = DeckPiles.new(player.deck, rng)
+
+# ---- queries ------------------------------------------------------------------------------------
+
+func is_over() -> bool:
+	return phase == Phase.WON or phase == Phase.LOST
+
+func hand_size() -> int:
+	return maxi(0, cfg.num("player.hand_size") + int(mods.hand_size_delta))
+
+func attempts_per_turn() -> int:
+	return maxi(0, cfg.num("player.catch_attempts") + int(mods.attempts_delta))
+
+func find_monster(id: int) -> Monster:
+	for m in lineup:
+		if m.id == id:
+			return m
+	return null
+
+func target() -> Monster:
+	return find_monster(target_id)
+
+func has_roll() -> bool:
+	return not dice.is_empty()
+
+func points_earned() -> int:
+	var p := 0
+	for m in caught:
+		p += m.points(cfg)
+	return p
+
+func monster_damage(m: Monster) -> int:
+	return m.damage(cfg, bool(mods.swap_traits), int(mods.damage_bonus))
+
+func catch_context(m: Monster) -> CatchRules.CatchContext:
+	var ctx := m.catch_context(cfg)
+	ctx.doubles_critical = ctx.doubles_critical and bool(mods.doubles_critical)
+	for f in mods.one_die_extra_critical_faces:
+		if not ctx.one_die_critical_faces.has(int(f)):
+			ctx.one_die_critical_faces.append(int(f))
+	ctx.exact_tolerance = int(mods.exact_tolerance)
+	for h in catch_context_hooks:
+		h.call(self, m, ctx)
+	return ctx
+
+## What the current dice would do if confirmed now (the UI preview, §3 step 3.4).
+func preview() -> Dictionary:
+	var m := target()
+	if m == null or dice.is_empty():
+		return {}
+	return CatchRules.evaluate(dice, catch_context(m))
+
+## Success chance if the target were rolled now with n dice and no cards (UI hint).
+func odds(monster_id: int, dice_count: int) -> float:
+	var m := find_monster(monster_id)
+	return 0.0 if m == null else CatchRules.success_probability(dice_count, catch_context(m))
+
+func total_intent() -> int:
+	var t := 0
+	for m in lineup:
+		t += int(intents.get(m.id, 0))
+	return t
+
+# ---- flow ---------------------------------------------------------------------------------------
+
+## Fills the lineup (A-02) and starts turn 1.
+func start() -> Array:
+	assert(phase == Phase.NOT_STARTED)
+	var ev := [{"type": "combat_start"}]
+	ev.append_array(_refill_lineup())
+	ev.append_array(_begin_turn())
+	return ev
+
+func _begin_turn() -> Array:
+	turn += 1
+	var ev := [{"type": "turn_start", "turn": turn}]
+	for h in turn_start_hooks:
+		ev.append_array(h.call(self))
+	# 1. Intents
+	intents.clear()
+	for m in lineup:
+		intents[m.id] = monster_damage(m)
+	ev.append({"type": "intents", "intents": intents.duplicate()})
+	# Start-of-turn block (Thick Shell)
+	if int(mods.start_block) > 0:
+		player.block += int(mods.start_block)
+		ev.append({"type": "block", "amount": int(mods.start_block), "source": "relic"})
+	# 2. Draw
+	var drawn := piles.draw(hand_size(), rng)
+	ev.append({"type": "draw", "cards": drawn.map(func(c): return c.uid)})
+	# 3. Action
+	attempts_left = attempts_per_turn()
+	target_id = -1
+	dice = []
+	phase = Phase.ACTION
+	return ev
+
+func _refill_lineup() -> Array:
+	var ev := []
+	while lineup.size() < lineup_size and not encounter_deck.is_empty():
+		var m: Monster = encounter_deck.pop_front()
+		lineup.append(m)
+		ev.append({"type": "monster_enters", "monster": m.id})
+	return ev
+
+# ---- player actions ---------------------------------------------------------------------------------
+## Each returns an Array of events; on an illegal action it returns [{"type": "error", "reason": ...}].
+
+static func _err(reason: String) -> Array:
+	return [{"type": "error", "reason": reason}]
+
+func select_target(monster_id: int) -> Array:
+	if phase != Phase.ACTION:
+		return _err("not in action step")
+	if has_roll():
+		return _err("finish the current roll first")
+	if find_monster(monster_id) == null:
+		return _err("no such monster")
+	target_id = monster_id
+	return [{"type": "target", "monster": monster_id}]
+
+func roll(dice_count: int) -> Array:
+	if phase != Phase.ACTION:
+		return _err("not in action step")
+	if target() == null:
+		return _err("select a target first")
+	if has_roll():
+		return _err("already rolled")
+	if attempts_left <= 0:
+		return _err("no catch attempts left")
+	if dice_count != 1 and dice_count != 2:
+		return _err("roll 1 or 2 dice")
+	dice = CatchRules.roll(rng, dice_count)
+	return [{"type": "roll", "dice": dice.duplicate()}]
+
+func play_card(card_uid: int, play: Dictionary) -> Array:
+	if phase != Phase.ACTION:
+		return _err("not in action step")
+	var card := piles.find_in_hand(card_uid)
+	if card == null:
+		return _err("card not in hand")
+	var reason := CardPlay.validate(card, play, dice, cfg, int(mods.nudge_amount))
+	if reason != "":
+		return _err(reason)
+	var ev := [{"type": "card_played", "card": card_uid, "play": play.duplicate()}]
+	match play.type:
+		"fix", "reroll", "nudge":
+			dice = CardPlay.apply_dice(card, play, dice, rng)
+			ev.append({"type": "dice", "dice": dice.duplicate()})
+		"guard":
+			var b := CardPlay.guard_amount(card, cfg)
+			player.block += b
+			ev.append({"type": "block", "amount": b, "source": "card"})
+		"mend":
+			ev.append({"type": "heal", "amount": player.heal(CardPlay.mend_amount(card, cfg))})
+		"loot":
+			var g := CardPlay.loot_amount(card, cfg)
+			player.gold += g
+			gold_gained += g
+			ev.append({"type": "gold", "amount": g, "source": "loot"})
+	piles.discard_from_hand(card)
+	return ev
+
+## Resolves the current roll against the target (§3.1).
+func confirm() -> Array:
+	if phase != Phase.ACTION:
+		return _err("not in action step")
+	if not has_roll():
+		return _err("roll first")
+	var m := target()
+	var result := CatchRules.evaluate(dice, catch_context(m))
+	attempts_left -= 1
+	var ev := [{"type": "catch_attempt", "monster": m.id, "dice": dice.duplicate(),
+		"success": result.success, "exact": result.exact, "critical": result.critical}]
+	dice = []
+	if result.success:
+		ev.append_array(_hit(m, result))
+	if phase == Phase.ACTION and find_monster(target_id) == null:
+		target_id = -1
+	return ev
+
+func _hit(m: Monster, result: Dictionary) -> Array:
+	var hit := m.register_hit()
+	var ev := []
+	if hit.armor_broken:
+		ev.append({"type": "armor_broken", "monster": m.id})
+	if not hit.caught:
+		ev.append({"type": "monster_hit", "monster": m.id, "remaining": hit.remaining})
+		return ev
+	lineup.erase(m)
+	caught.append(m)
+	ev.append({"type": "caught", "monster": m.id, "points": m.points(cfg)})
+	var g := m.treasure_gold(cfg, bool(mods.swap_traits))
+	if g > 0:
+		player.gold += g
+		gold_gained += g
+		ev.append({"type": "gold", "amount": g, "source": "treasure"})
+	for h in catch_hooks:
+		ev.append_array(h.call(self, m, result))
+	if m.is_boss:
+		ev.append_array(_win("boss_caught"))
+	elif lineup.is_empty() and encounter_deck.is_empty():
+		ev.append_array(_win("cleared"))
+	return ev
+
+func _win(reason: String) -> Array:
+	phase = Phase.WON
+	piles.discard_hand()
+	player.block = 0
+	return [{"type": "victory", "reason": reason}]
+
+## Ends the Action step (resolving any pending roll), then runs Enemy response and Cleanup, and
+## starts the next turn unless the encounter is over.
+func end_turn() -> Array:
+	if phase != Phase.ACTION:
+		return _err("not in action step")
+	var ev := []
+	if has_roll():
+		ev.append_array(confirm())
+		if is_over():
+			return ev
+	# 4. Enemy response
+	var total := 0
+	for m in lineup:
+		total += int(intents.get(m.id, 0))
+	if total > 0:
+		var r := player.take_damage(total)
+		damage_taken += r.taken
+		ev.append({"type": "damage", "amount": total, "blocked": r.blocked, "taken": r.taken})
+	if player.is_dead():  # A-22
+		phase = Phase.LOST
+		ev.append({"type": "defeat"})
+		return ev
+	ev.append_array(_regenerate())
+	# 5. Cleanup
+	piles.discard_hand()
+	player.block = 0
+	ev.append_array(_refill_lineup())
+	# 6. Encounter check
+	if lineup.is_empty() and encounter_deck.is_empty():
+		ev.append_array(_win("cleared"))
+		return ev
+	ev.append_array(_begin_turn())
+	return ev
+
+## §4.4 Regenerate: each ♥ Monster still in the lineup returns the most recently caught Monster of
+## this encounter to the bottom of the encounter deck (A-06, A-07).
+func _regenerate() -> Array:
+	var ev := []
+	for m in lineup:
+		if not m.has_trait(Monster.REGENERATE, bool(mods.swap_traits)):
+			continue
+		var idx := caught.size() - 1
+		while idx >= 0 and caught[idx].is_boss:
+			idx -= 1
+		if idx < 0:
+			continue
+		var back: Monster = caught[idx]
+		caught.remove_at(idx)
+		_reset_monster(back)
+		encounter_deck.append(back)
+		ev.append({"type": "regenerate", "by": m.id, "monster": back.id})
+	return ev
+
+func _reset_monster(m: Monster) -> void:
+	m.catches_needed = 1
+	m.armored_intact = false
+	if m.traits.has(Monster.ARMORED):
+		m.catches_needed = cfg.num("traits.armored_catches")
+		m.armored_intact = true
+
+## Clears per-encounter card state (curses, A-19).
+func finish() -> void:
+	for c in player.deck:
+		c.cursed = false

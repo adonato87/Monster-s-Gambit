@@ -78,15 +78,15 @@ Depends on: KAN-008, KAN-002
 Status: TO DO · Spec: §8  
 Depends on: KAN-002, KAN-003  
 
-## IN PROGRESS (1)
-
-**KAN-009 – Combat state machine**  
-Status: IN PROGRESS · Spec: §3 §7  
-Depends on: KAN-007, KAN-008  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-009 – Combat state machine**  
+Status: TESTING · Spec: §3 §7  
+Depends on: KAN-007, KAN-008  
 
 ## PR OPEN (1)
 
