@@ -2,7 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (14)
+## BACKLOG (15)
 
 **KAN-012 – Bosses (King of Beasts, Witch Queen, Joker)**  
 Status: BACKLOG · Spec: §9  
@@ -59,6 +59,10 @@ Depends on: KAN-022
 **KAN-030 – First playable: Act 1 combat screen (vertical slice)**  
 Status: BACKLOG · Spec: §3 §12.1  
 Depends on: KAN-009, KAN-010  
+
+**KAN-031 – Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look**  
+Status: BACKLOG · Spec: -  
+Depends on: KAN-030, KAN-024  
 
 ## TO DO (4)
 

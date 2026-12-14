@@ -40,6 +40,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-028 | Art: monster art spec + pixel-art generator, 3 boss cards, 4 trait icons, 3 overlays | COMPLETE | KAN-001 | https://github.com/adonato87/Monster-s-Gambit/pull/13 |
 | KAN-029 | Art: 52 monster cards (one per playing card) | COMPLETE | KAN-028 | https://github.com/adonato87/Monster-s-Gambit/pull/15 |
 | KAN-030 | First playable: Act 1 combat screen (vertical slice) | BACKLOG | KAN-009, KAN-010 | – |
+| KAN-031 | Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look | BACKLOG | KAN-030, KAN-024 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests

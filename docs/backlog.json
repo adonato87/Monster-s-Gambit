@@ -377,6 +377,19 @@
       "branch": "",
       "pr": "",
       "blocker": ""
+    },
+    {
+      "id": "KAN-031",
+      "title": "Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look",
+      "depends_on": [
+        "KAN-030",
+        "KAN-024"
+      ],
+      "spec": "-",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }

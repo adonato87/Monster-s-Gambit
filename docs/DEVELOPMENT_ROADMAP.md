@@ -66,6 +66,13 @@ Built before Phase 2 so the core loop can be play-tested early; KAN-018/019 late
 | KAN-024 | Juice: dice roll animation, feedback, tooltips | KAN-019 | – |
 | KAN-025 | Audio hooks & settings | KAN-018 | – |
 | KAN-026 | Export presets (Windows / Linux / Web) | KAN-022 | – |
+| KAN-031 | Animated shader background + game-feel polish | KAN-030, KAN-024 | – |
+
+**KAN-031 direction (owner request):** the owner's reference screenshots (`reference screenshots/`,
+local only) set the *feel*: a slowly swirling, animated painted background behind the table, cards that
+tilt and wobble, lift on hover and pop when scored, punchy number pops, subtle screen shake and a
+CRT/pixel post-process. Built as our own shaders in the game's palette (shifting per Act: Wilderness
+greens, Cursed Forest purples, Monster Realm reds), not a copy of another game's assets or layout.
 
 ## Branch / PR strategy
 Each task gets `feature/KAN-xxx-slug`, branched from the previous task's branch while earlier PRs are
