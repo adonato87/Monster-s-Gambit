@@ -114,9 +114,9 @@
         "KAN-008"
       ],
       "spec": "§3 §7",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-009-combat-state-machine",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/18",
       "blocker": ""
     },
     {
@@ -139,7 +139,7 @@
         "KAN-009"
       ],
       "spec": "§10",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
@@ -164,7 +164,7 @@
         "KAN-009"
       ],
       "spec": "§5.2 §6.1 §6.2",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
