@@ -23,16 +23,16 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-011 | Relic system & 8 relics | COMPLETE | KAN-009 | https://github.com/adonato87/Monster-s-Gambit/pull/23 |
 | KAN-012 | Bosses (King of Beasts, Witch Queen, Joker) | COMPLETE | KAN-009, KAN-010 | https://github.com/adonato87/Monster-s-Gambit/pull/25 |
 | KAN-013 | Rewards & card draft | COMPLETE | KAN-009 | https://github.com/adonato87/Monster-s-Gambit/pull/26 |
-| KAN-014 | Map generation | PR OPEN | KAN-002, KAN-003 | https://github.com/adonato87/Monster-s-Gambit/pull/27 |
-| KAN-015 | Shop, Rest, Treasure nodes & card upgrades | PR OPEN | KAN-011, KAN-013 | https://github.com/adonato87/Monster-s-Gambit/pull/28 |
-| KAN-016 | Run lifecycle, act progression, summaries | PR OPEN | KAN-012, KAN-014, KAN-015 | https://github.com/adonato87/Monster-s-Gambit/pull/29 |
-| KAN-017 | Headless simulator + simple & strong bots | PR OPEN | KAN-016 | https://github.com/adonato87/Monster-s-Gambit/pull/30 |
-| KAN-018 | UI foundation: theme, font, asset registry, scene flow | PR OPEN | KAN-016 | https://github.com/adonato87/Monster-s-Gambit/pull/31 |
-| KAN-019 | Combat screen | PR OPEN | KAN-018 | https://github.com/adonato87/Monster-s-Gambit/pull/35 |
-| KAN-020 | Map screen | PR OPEN | KAN-018 | https://github.com/adonato87/Monster-s-Gambit/pull/32 |
-| KAN-021 | Reward / Shop / Rest / Treasure screens | PR OPEN | KAN-018 | https://github.com/adonato87/Monster-s-Gambit/pull/33 |
-| KAN-022 | Title, victory & defeat screens | PR OPEN | KAN-018 | https://github.com/adonato87/Monster-s-Gambit/pull/34 |
-| KAN-023 | Balance tuning against §12.5 targets | TESTING | KAN-017 | – |
+| KAN-014 | Map generation | COMPLETE | KAN-002, KAN-003 | https://github.com/adonato87/Monster-s-Gambit/pull/27 |
+| KAN-015 | Shop, Rest, Treasure nodes & card upgrades | COMPLETE | KAN-011, KAN-013 | https://github.com/adonato87/Monster-s-Gambit/pull/28 |
+| KAN-016 | Run lifecycle, act progression, summaries | COMPLETE | KAN-012, KAN-014, KAN-015 | https://github.com/adonato87/Monster-s-Gambit/pull/29 |
+| KAN-017 | Headless simulator + simple & strong bots | COMPLETE | KAN-016 | https://github.com/adonato87/Monster-s-Gambit/pull/30 |
+| KAN-018 | UI foundation: theme, font, asset registry, scene flow | COMPLETE | KAN-016 | https://github.com/adonato87/Monster-s-Gambit/pull/31 |
+| KAN-019 | Combat screen | COMPLETE | KAN-018 | https://github.com/adonato87/Monster-s-Gambit/pull/35 |
+| KAN-020 | Map screen | COMPLETE | KAN-018 | https://github.com/adonato87/Monster-s-Gambit/pull/32 |
+| KAN-021 | Reward / Shop / Rest / Treasure screens | COMPLETE | KAN-018 | https://github.com/adonato87/Monster-s-Gambit/pull/33 |
+| KAN-022 | Title, victory & defeat screens | COMPLETE | KAN-018 | https://github.com/adonato87/Monster-s-Gambit/pull/34 |
+| KAN-023 | Balance tuning against §12.5 targets | PR OPEN | KAN-017 | https://github.com/adonato87/Monster-s-Gambit/pull/37 |
 | KAN-024 | Juice: dice roll animation, feedback, tooltips | TO DO | KAN-019 | – |
 | KAN-025 | Audio hooks & settings | TO DO | KAN-018 | – |
 | KAN-026 | Export presets (Windows/Linux/Web) | TO DO | KAN-022 | – |
@@ -47,15 +47,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-- KAN-014 – Map generation: https://github.com/adonato87/Monster-s-Gambit/pull/27 (branch `feature/KAN-014-map-generation`)
-- KAN-015 – Shop, Rest, Treasure nodes & card upgrades: https://github.com/adonato87/Monster-s-Gambit/pull/28 (branch `feature/KAN-015-shop-rest-treasure`)
-- KAN-016 – Run lifecycle, act progression, summaries: https://github.com/adonato87/Monster-s-Gambit/pull/29 (branch `feature/KAN-016-run-lifecycle`)
-- KAN-017 – Headless simulator + simple & strong bots: https://github.com/adonato87/Monster-s-Gambit/pull/30 (branch `feature/KAN-017-simulator-bots`)
-- KAN-018 – UI foundation: theme, font, asset registry, scene flow: https://github.com/adonato87/Monster-s-Gambit/pull/31 (branch `feature/KAN-018-ui-foundation`)
-- KAN-019 – Combat screen: https://github.com/adonato87/Monster-s-Gambit/pull/35 (branch `feature/KAN-019-combat-screen`)
-- KAN-020 – Map screen: https://github.com/adonato87/Monster-s-Gambit/pull/32 (branch `feature/KAN-020-map-screen`)
-- KAN-021 – Reward / Shop / Rest / Treasure screens: https://github.com/adonato87/Monster-s-Gambit/pull/33 (branch `feature/KAN-021-node-screens`)
-- KAN-022 – Title, victory & defeat screens: https://github.com/adonato87/Monster-s-Gambit/pull/34 (branch `feature/KAN-022-title-summary-screens`)
+- KAN-023 – Balance tuning against §12.5 targets: https://github.com/adonato87/Monster-s-Gambit/pull/37 (branch `feature/KAN-023-balance-tuning`)
 <!-- PRS:END -->
 
 ## Session log
