@@ -21,6 +21,7 @@ var player: PlayerState
 var combat: Combat
 var fight_no := 0
 var current_act := 0
+var current_def := {}
 var total_points := 0
 
 # UI state
@@ -94,6 +95,7 @@ func _next_fight() -> void:
 	if def.is_empty():
 		def = Encounter.generate(cfg, rng, 0, Encounter.NORMAL)
 	current_act = int(def.act)
+	current_def = def
 	combat = Encounter.make_combat(cfg, rng, player, def)
 	Relics.apply_to_combat(cfg, combat)
 	selected_card_uid = -1
@@ -276,15 +278,29 @@ func _handle(events: Array) -> void:
 
 func _on_victory() -> void:
 	var was_boss := combat.caught.any(func(m): return m.is_boss)
-	if was_boss:
-		player.heal(player.max_health)
 	var pts := combat.points_earned()
-	var bonus := pts * cfg.num("rewards.point_gold_multiplier") + Relics.encounter_end_gold(cfg, player, pts)
-	player.gold += bonus
 	combat.finish()
-	_log("[color=#7ed957]Victory! +%d gold from points[/color]" % bonus)
-	_show_overlay("BOSS DEFEATED!" if was_boss else "ENCOUNTER WON", "Points this fight: %d\nPoint gold: +%d\nHealth: %d/%d · Gold: %d" % [
-		pts, bonus, player.health, player.max_health, player.gold], "Next Fight", _next_fight)
+	var type: String = current_def.get("type", Encounter.NORMAL)
+	var r := Rewards.grant(cfg, rng, player, type, current_act, pts)
+	if r.heal_next_act:
+		player.heal(player.max_health)  # slice: no next Act yet, heal now
+	_log("[color=#7ed957]Victory! +%d gold[/color]" % r.gold)
+	var lines := ["Points: %d  →  +%d gold" % [pts, r.point_gold]]
+	if r.bonus_gold > 0:
+		lines.append("%s bonus: +%d gold" % [type.capitalize(), r.bonus_gold])
+	if r.relic_gold > 0:
+		lines.append("Trophy Case: +%d gold" % r.relic_gold)
+	if r.relic != "":
+		var rd := Relics.get_def(cfg, r.relic)
+		lines.append("New relic: %s – %s" % [rd.name, rd.text])
+		_log("[color=#c7a4ff]Relic: %s[/color]" % rd.name)
+	lines.append("Choose a card to add to your deck:")
+	_show_overlay("BOSS DEFEATED!" if was_boss else "ENCOUNTER WON", "\n".join(lines), "Skip card", _next_fight, r.card_choices)
+
+func _take_reward(code: String) -> void:
+	var c := Rewards.take_card(player, code)
+	_log("Added %s to your deck" % c.label())
+	_next_fight()
 
 func _on_defeat() -> void:
 	_log("[color=#bf1929]Defeated.[/color]")
@@ -564,7 +580,7 @@ func _log(text: String) -> void:
 
 # ---- overlay -----------------------------------------------------------------------------------------------------
 
-func _show_overlay(title: String, body: String, button: String, action: Callable) -> void:
+func _show_overlay(title: String, body: String, button: String, action: Callable, card_choices: Array = []) -> void:
 	_close_overlay()
 	overlay = ColorRect.new()
 	overlay.color = Color(0.05, 0.02, 0.02, 0.7)
@@ -586,6 +602,17 @@ func _show_overlay(title: String, body: String, button: String, action: Callable
 	b.text = body
 	b.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(b)
+	if not card_choices.is_empty():
+		var row := HBoxContainer.new()
+		row.alignment = BoxContainer.ALIGNMENT_CENTER
+		row.add_theme_constant_override("separation", 18)
+		for code in card_choices:
+			var card := Card.from_code(code)
+			var cv := CardView.new().setup(Art.card(card), 1.5, card)
+			cv.tooltip_text = _card_tooltip(card)
+			cv.clicked.connect(func(_v): _take_reward(code))
+			row.add_child(cv)
+		v.add_child(row)
 	v.add_child(_button(button, action))
 	await get_tree().process_frame
 	p.position = (Vector2(W, H) - p.size) / 2
@@ -792,6 +819,15 @@ func _seed_from_args() -> int:
 ## `--shot=path [--demo]`: optionally plays a few actions, saves a screenshot, and quits.
 func _screenshot_mode(path: String) -> void:
 	await get_tree().create_timer(0.4).timeout
+	if _arg("win") != "":  # screenshot helper: catch everything to reach the reward screen
+		combat.encounter_deck.clear()
+		for m in combat.lineup.duplicate():
+			combat.attempts_left = 3
+			combat.select_target(m.id)
+			combat.roll(1)
+			combat.dice = [6]
+			_handle(combat.confirm())
+		await get_tree().create_timer(0.6).timeout
 	if _arg("demo") != "":
 		_handle(combat.select_target(combat.lineup[1].id))
 		_roll(2)

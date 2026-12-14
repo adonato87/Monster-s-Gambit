@@ -164,7 +164,7 @@
         "KAN-009"
       ],
       "spec": "§5.2 §6.1 §6.2",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-013-rewards-draft",
       "pr": "",
       "blocker": ""

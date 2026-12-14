@@ -66,15 +66,15 @@ Depends on: KAN-002, KAN-003
 Status: TO DO · Spec: §2 §3 §4  
 Depends on: KAN-030  
 
-## IN PROGRESS (1)
-
-**KAN-013 – Rewards & card draft**  
-Status: IN PROGRESS · Spec: §5.2 §6.1 §6.2  
-Depends on: KAN-009  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-013 – Rewards & card draft**  
+Status: TESTING · Spec: §5.2 §6.1 §6.2  
+Depends on: KAN-009  
 
 ## PR OPEN (1)
 
