@@ -240,9 +240,9 @@
         "KAN-018"
       ],
       "spec": "§3",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-019-combat-screen",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/35",
       "blocker": ""
     },
     {
@@ -300,7 +300,7 @@
         "KAN-019"
       ],
       "spec": "-",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""

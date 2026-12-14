@@ -2,21 +2,21 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (2)
-
-**KAN-024 – Juice: dice roll animation, feedback, tooltips**  
-Status: BACKLOG · Spec: -  
-Depends on: KAN-019  
+## BACKLOG (1)
 
 **KAN-031 – Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look**  
 Status: BACKLOG · Spec: -  
 Depends on: KAN-030, KAN-024  
 
-## TO DO (4)
+## TO DO (5)
 
 **KAN-023 – Balance tuning against §12.5 targets**  
 Status: TO DO · Spec: §12.5  
 Depends on: KAN-017  
+
+**KAN-024 – Juice: dice roll animation, feedback, tooltips**  
+Status: TO DO · Spec: -  
+Depends on: KAN-019  
 
 **KAN-025 – Audio hooks & settings**  
 Status: TO DO · Spec: -  
@@ -34,13 +34,11 @@ Depends on: KAN-030
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-019 – Combat screen**  
-Status: TESTING · Spec: §3  
-Depends on: KAN-018  
+_empty_
 
-## PR OPEN (10)
+## PR OPEN (11)
 
 **KAN-012 – Bosses (King of Beasts, Witch Queen, Joker)**  
 Status: PR OPEN · Spec: §9  
@@ -76,6 +74,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/30
 Status: PR OPEN · Spec: §12.1  
 Depends on: KAN-016  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/31  
+
+**KAN-019 – Combat screen**  
+Status: PR OPEN · Spec: §3  
+Depends on: KAN-018  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/35  
 
 **KAN-020 – Map screen**  
 Status: PR OPEN · Spec: §8  
