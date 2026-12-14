@@ -52,19 +52,17 @@ Depends on: KAN-022
 Status: BACKLOG · Spec: -  
 Depends on: KAN-030, KAN-024  
 
-## TO DO (2)
-
-**KAN-015 – Shop, Rest, Treasure nodes & card upgrades**  
-Status: TO DO · Spec: §6.3-§6.6  
-Depends on: KAN-011, KAN-013  
+## TO DO (1)
 
 **KAN-032 – Ruleset card: in-game How to Play reference drawn as pixel-art cards in the deck style (turn steps, catching, Criticals, card powers, traits), opened from a ? button**  
 Status: TO DO · Spec: §2 §3 §4  
 Depends on: KAN-030  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-015 – Shop, Rest, Treasure nodes & card upgrades**  
+Status: IN PROGRESS · Spec: §6.3-§6.6  
+Depends on: KAN-011, KAN-013  
 
 ## TESTING (0)
 

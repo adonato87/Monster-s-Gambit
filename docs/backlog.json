@@ -190,8 +190,8 @@
         "KAN-013"
       ],
       "spec": "§6.3-§6.6",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-015-shop-rest-treasure",
       "pr": "",
       "blocker": ""
     },
