@@ -348,9 +348,9 @@
         "KAN-001"
       ],
       "spec": "§4.4 §5.3 §9",
-      "status": "IN PROGRESS",
+      "status": "PR OPEN",
       "branch": "feature/KAN-028-monster-art-spec",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/13",
       "blocker": ""
     },
     {
@@ -360,8 +360,8 @@
         "KAN-028"
       ],
       "spec": "§4 §5.1",
-      "status": "BACKLOG",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-029-monster-cards",
       "pr": "",
       "blocker": ""
     }

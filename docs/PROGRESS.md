@@ -37,13 +37,14 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-025 | Audio hooks & settings | BACKLOG | KAN-018 | – |
 | KAN-026 | Export presets (Windows/Linux/Web) | BACKLOG | KAN-022 | – |
 | KAN-027 | Correct §3.2 odds table in GAME_DESIGN.md (A-25) | COMPLETE | KAN-005 | https://github.com/adonato87/Monster-s-Gambit/pull/10 |
-| KAN-028 | Art: monster art spec + pixel-art generator, 3 boss cards, 4 trait icons, 3 overlays | IN PROGRESS | KAN-001 | – |
-| KAN-029 | Art: 52 monster cards (one per playing card) | BACKLOG | KAN-028 | – |
+| KAN-028 | Art: monster art spec + pixel-art generator, 3 boss cards, 4 trait icons, 3 overlays | PR OPEN | KAN-001 | https://github.com/adonato87/Monster-s-Gambit/pull/13 |
+| KAN-029 | Art: 52 monster cards (one per playing card) | IN PROGRESS | KAN-028 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
 - KAN-007 – Card play: Fix & suit powers: https://github.com/adonato87/Monster-s-Gambit/pull/11 (branch `feature/KAN-007-card-play`)
+- KAN-028 – Art: monster art spec + pixel-art generator, 3 boss cards, 4 trait icons, 3 overlays: https://github.com/adonato87/Monster-s-Gambit/pull/13 (branch `feature/KAN-028-monster-art-spec`)
 <!-- PRS:END -->
 
 ## Session log

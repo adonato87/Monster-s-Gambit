@@ -2,7 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (18)
+## BACKLOG (17)
 
 **KAN-009 – Combat state machine**  
 Status: BACKLOG · Spec: §3 §7  
@@ -72,10 +72,6 @@ Depends on: KAN-018
 Status: BACKLOG · Spec: -  
 Depends on: KAN-022  
 
-**KAN-029 – Art: 52 monster cards (one per playing card)**  
-Status: BACKLOG · Spec: §4 §5.1  
-Depends on: KAN-028  
-
 ## TO DO (2)
 
 **KAN-008 – Monster model, traits & intents**  
@@ -88,20 +84,25 @@ Depends on: KAN-002, KAN-003
 
 ## IN PROGRESS (1)
 
-**KAN-028 – Art: monster art spec + pixel-art generator, 3 boss cards, 4 trait icons, 3 overlays**  
-Status: IN PROGRESS · Spec: §4.4 §5.3 §9  
-Depends on: KAN-001  
+**KAN-029 – Art: 52 monster cards (one per playing card)**  
+Status: IN PROGRESS · Spec: §4 §5.1  
+Depends on: KAN-028  
 
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (1)
+## PR OPEN (2)
 
 **KAN-007 – Card play: Fix & suit powers**  
 Status: PR OPEN · Spec: §2.3  
 Depends on: KAN-005, KAN-006  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/11  
+
+**KAN-028 – Art: monster art spec + pixel-art generator, 3 boss cards, 4 trait icons, 3 overlays**  
+Status: PR OPEN · Spec: §4.4 §5.3 §9  
+Depends on: KAN-001  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/13  
 
 ## COMPLETE (7)
 
