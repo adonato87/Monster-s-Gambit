@@ -43,3 +43,16 @@ func test_every_placeholder_screen_builds() -> void:
 		game.show_current()
 		assert_true(game.current != null, where)
 		game.queue_free()
+
+func test_map_screen_buttons_match_reachability() -> void:
+	var tree := Engine.get_main_loop() as SceneTree
+	var game = load("res://scenes/main.tscn").instantiate()
+	tree.root.add_child(game)
+	var screen = game.current
+	assert_eq(screen.buttons.size(), game.run.map.nodes.size(), "a button per node")
+	var avail: Array = game.run.available_nodes()
+	for id in screen.buttons:
+		assert_eq(screen.buttons[id].disabled, not avail.has(id), "node %d" % id)
+	screen._enter(avail[0])
+	assert_eq(game.run.screen, "combat")
+	game.queue_free()

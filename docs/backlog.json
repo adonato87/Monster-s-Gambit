@@ -252,7 +252,7 @@
         "KAN-018"
       ],
       "spec": "§8",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-020-map-screen",
       "pr": "",
       "blocker": ""

@@ -6,6 +6,7 @@ const W := 1280
 const H := 720
 const SCREENS := {
 	"combat": "res://scripts/ui/combat_screen.gd",
+	"map": "res://scripts/ui/map_screen.gd",
 }
 
 var cfg: GameConfig
