@@ -324,9 +324,9 @@
         "KAN-022"
       ],
       "spec": "-",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-026-export-presets",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/40",
       "blocker": ""
     },
     {

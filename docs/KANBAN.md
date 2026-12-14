@@ -20,13 +20,11 @@ Depends on: KAN-030
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-026 – Export presets (Windows/Linux/Web)**  
-Status: TESTING · Spec: -  
-Depends on: KAN-022  
+_empty_
 
-## PR OPEN (3)
+## PR OPEN (4)
 
 **KAN-023 – Balance tuning against §12.5 targets**  
 Status: PR OPEN · Spec: §12.5  
@@ -42,6 +40,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/38
 Status: PR OPEN · Spec: -  
 Depends on: KAN-018  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/39  
+
+**KAN-026 – Export presets (Windows/Linux/Web)**  
+Status: PR OPEN · Spec: -  
+Depends on: KAN-022  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/40  
 
 ## COMPLETE (26)
 
