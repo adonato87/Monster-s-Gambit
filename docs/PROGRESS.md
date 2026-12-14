@@ -26,13 +26,13 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-014 | Map generation | PR OPEN | KAN-002, KAN-003 | https://github.com/adonato87/Monster-s-Gambit/pull/27 |
 | KAN-015 | Shop, Rest, Treasure nodes & card upgrades | PR OPEN | KAN-011, KAN-013 | https://github.com/adonato87/Monster-s-Gambit/pull/28 |
 | KAN-016 | Run lifecycle, act progression, summaries | PR OPEN | KAN-012, KAN-014, KAN-015 | https://github.com/adonato87/Monster-s-Gambit/pull/29 |
-| KAN-017 | Headless simulator + simple & strong bots | TESTING | KAN-016 | – |
+| KAN-017 | Headless simulator + simple & strong bots | PR OPEN | KAN-016 | https://github.com/adonato87/Monster-s-Gambit/pull/30 |
 | KAN-018 | UI foundation: theme, font, asset registry, scene flow | TO DO | KAN-016 | – |
 | KAN-019 | Combat screen | BACKLOG | KAN-018 | – |
 | KAN-020 | Map screen | BACKLOG | KAN-018 | – |
 | KAN-021 | Reward / Shop / Rest / Treasure screens | BACKLOG | KAN-018 | – |
 | KAN-022 | Title, victory & defeat screens | BACKLOG | KAN-018 | – |
-| KAN-023 | Balance tuning against §12.5 targets | BACKLOG | KAN-017 | – |
+| KAN-023 | Balance tuning against §12.5 targets | TO DO | KAN-017 | – |
 | KAN-024 | Juice: dice roll animation, feedback, tooltips | BACKLOG | KAN-019 | – |
 | KAN-025 | Audio hooks & settings | BACKLOG | KAN-018 | – |
 | KAN-026 | Export presets (Windows/Linux/Web) | BACKLOG | KAN-022 | – |
@@ -51,6 +51,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 - KAN-014 – Map generation: https://github.com/adonato87/Monster-s-Gambit/pull/27 (branch `feature/KAN-014-map-generation`)
 - KAN-015 – Shop, Rest, Treasure nodes & card upgrades: https://github.com/adonato87/Monster-s-Gambit/pull/28 (branch `feature/KAN-015-shop-rest-treasure`)
 - KAN-016 – Run lifecycle, act progression, summaries: https://github.com/adonato87/Monster-s-Gambit/pull/29 (branch `feature/KAN-016-run-lifecycle`)
+- KAN-017 – Headless simulator + simple & strong bots: https://github.com/adonato87/Monster-s-Gambit/pull/30 (branch `feature/KAN-017-simulator-bots`)
 <!-- PRS:END -->
 
 ## Session log
