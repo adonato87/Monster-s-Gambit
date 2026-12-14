@@ -2,15 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (20)
-
-**KAN-007 – Card play: Fix & suit powers**  
-Status: BACKLOG · Spec: §2.3  
-Depends on: KAN-005, KAN-006  
-
-**KAN-008 – Monster model, traits & intents**  
-Status: BACKLOG · Spec: §4  
-Depends on: KAN-004  
+## BACKLOG (17)
 
 **KAN-009 – Combat state machine**  
 Status: BACKLOG · Spec: §3 §7  
@@ -31,10 +23,6 @@ Depends on: KAN-009, KAN-010
 **KAN-013 – Rewards & card draft**  
 Status: BACKLOG · Spec: §5.2 §6.1 §6.2  
 Depends on: KAN-009  
-
-**KAN-014 – Map generation**  
-Status: BACKLOG · Spec: §8  
-Depends on: KAN-002, KAN-003  
 
 **KAN-015 – Shop, Rest, Treasure nodes & card upgrades**  
 Status: BACKLOG · Spec: §6.3-§6.6  
@@ -84,9 +72,19 @@ Depends on: KAN-018
 Status: BACKLOG · Spec: -  
 Depends on: KAN-022  
 
-## TO DO (0)
+## TO DO (3)
 
-_empty_
+**KAN-007 – Card play: Fix & suit powers**  
+Status: TO DO · Spec: §2.3  
+Depends on: KAN-005, KAN-006  
+
+**KAN-008 – Monster model, traits & intents**  
+Status: TO DO · Spec: §4  
+Depends on: KAN-004  
+
+**KAN-014 – Map generation**  
+Status: TO DO · Spec: §8  
+Depends on: KAN-002, KAN-003  
 
 ## IN PROGRESS (0)
 
@@ -96,24 +94,14 @@ _empty_
 
 _empty_
 
-## PR OPEN (3)
-
-**KAN-004 – Card model & value tables**  
-Status: PR OPEN · Spec: §2.1 §2.2  
-Depends on: KAN-003  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/5  
-
-**KAN-005 – Dice & catch resolution + odds enumeration tests**  
-Status: PR OPEN · Spec: §3.1 §3.2  
-Depends on: KAN-004  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/6  
+## PR OPEN (1)
 
 **KAN-006 – Player deck piles (draw/discard/reshuffle)**  
 Status: PR OPEN · Spec: §3 §2.4  
 Depends on: KAN-002, KAN-004  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/7  
 
-## COMPLETE (3)
+## COMPLETE (5)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -129,6 +117,19 @@ Status: COMPLETE · Spec: §12.3
 Depends on: KAN-001  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/3 (merged into KAN-002 branch; reaches main via #5)  
 
-## BLOCKED (0)
+**KAN-004 – Card model & value tables**  
+Status: COMPLETE · Spec: §2.1 §2.2  
+Depends on: KAN-003  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/5  
 
-_none_
+**KAN-005 – Dice & catch resolution + odds enumeration tests**  
+Status: COMPLETE · Spec: §3.1 §3.2  
+Depends on: KAN-004  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/6  
+
+## BLOCKED (1)
+
+**KAN-027 – Correct §3.2 odds table in GAME_DESIGN.md (A-25)**  
+Status: BLOCKED · Spec: §3.2  
+Depends on: KAN-005  
+⚠ Blocker: Owner decision: GAME_DESIGN.md is the rules source; needs approval to change 19%→22% (target 3) and 25%→28% (target 5)

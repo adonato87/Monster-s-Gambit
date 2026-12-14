@@ -5,8 +5,13 @@ docs/backlog.json is the single source of task status, so the three docs never d
 Usage:
   python3 tools/update_board.py                                  # regenerate only
   python3 tools/update_board.py --set KAN-005 "PR OPEN" --pr URL  # change a task, then regenerate
+  python3 tools/update_board.py --sync                            # mark merged PRs COMPLETE (needs gh / GH=ghx)
+  python3 tools/update_board.py --add KAN-027 "Title" --deps KAN-005 --spec "§3.2"
+
+Every run also re-derives BACKLOG vs TO DO: a not-started task is TO DO once each dependency is
+COMPLETE or PR OPEN (its code exists on a branch the next task can build on), otherwise BACKLOG.
 """
-import argparse, json, pathlib, re
+import argparse, json, os, pathlib, re, subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
@@ -24,12 +29,39 @@ def card(t):
     return "\n".join(lines)
 
 
+def sync_merged(tasks):
+    """Mark tasks COMPLETE when a PR from their branch has been merged on GitHub."""
+    gh = os.environ.get("GH", "gh")
+    out = subprocess.run([gh, "api", "repos/{owner}/{repo}/pulls?state=closed&per_page=100",
+                          "-q", '.[] | select(.merged_at != null) | .head.ref + " " + .html_url'],
+                         capture_output=True, text=True, cwd=ROOT, check=True).stdout
+    merged = dict(line.split(" ", 1) for line in out.splitlines() if line.strip())
+    for t in tasks:
+        if t["status"] != "COMPLETE" and t.get("branch") in merged:
+            t["status"] = "COMPLETE"
+            if not t.get("pr"):
+                t["pr"] = merged[t["branch"]]
+            print(f"{t['id']} -> COMPLETE ({merged[t['branch']]})")
+
+
+def promote(tasks):
+    status = {t["id"]: t["status"] for t in tasks}
+    for t in tasks:
+        if t["status"] in ("BACKLOG", "TO DO"):
+            ready = all(status.get(d) in ("COMPLETE", "PR OPEN") for d in t["depends_on"])
+            t["status"] = "TO DO" if ready else "BACKLOG"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", nargs=2, metavar=("ID", "STATUS"))
     ap.add_argument("--pr", default=None)
     ap.add_argument("--branch", default=None)
     ap.add_argument("--blocker", default=None)
+    ap.add_argument("--sync", action="store_true")
+    ap.add_argument("--add", nargs=2, metavar=("ID", "TITLE"))
+    ap.add_argument("--deps", default="")
+    ap.add_argument("--spec", default="-")
     args = ap.parse_args()
     path = DOCS / "backlog.json"
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -42,7 +74,15 @@ def main():
         for key in ("pr", "branch", "blocker"):
             if getattr(args, key) is not None:
                 t[key] = getattr(args, key)
-        path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if args.add:
+        tid, title = args.add
+        assert all(t["id"] != tid for t in tasks), f"{tid} already exists"
+        tasks.append({"id": tid, "title": title, "depends_on": [d for d in args.deps.split(",") if d],
+                      "spec": args.spec, "status": "BACKLOG", "branch": "", "pr": "", "blocker": args.blocker or ""})
+    if args.sync:
+        sync_merged(tasks)
+    promote(tasks)
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     out = ["# Kanban board", "", "> Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.", ""]
     blocked = [t for t in tasks if t["status"] == "BLOCKED"]
     for col in COLUMNS:

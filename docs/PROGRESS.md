@@ -13,17 +13,17 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-001 | Project structure, docs, Kanban, headless test runner | COMPLETE | – | https://github.com/adonato87/Monster-s-Gambit/pull/1 |
 | KAN-002 | Seeded RNG | COMPLETE | KAN-001 | https://github.com/adonato87/Monster-s-Gambit/pull/4 |
 | KAN-003 | Config loader + data/balance.json | COMPLETE | KAN-001 | https://github.com/adonato87/Monster-s-Gambit/pull/3 (merged into KAN-002 branch; reaches main via #5) |
-| KAN-004 | Card model & value tables | PR OPEN | KAN-003 | https://github.com/adonato87/Monster-s-Gambit/pull/5 |
-| KAN-005 | Dice & catch resolution + odds enumeration tests | PR OPEN | KAN-004 | https://github.com/adonato87/Monster-s-Gambit/pull/6 |
+| KAN-004 | Card model & value tables | COMPLETE | KAN-003 | https://github.com/adonato87/Monster-s-Gambit/pull/5 |
+| KAN-005 | Dice & catch resolution + odds enumeration tests | COMPLETE | KAN-004 | https://github.com/adonato87/Monster-s-Gambit/pull/6 |
 | KAN-006 | Player deck piles (draw/discard/reshuffle) | PR OPEN | KAN-002, KAN-004 | https://github.com/adonato87/Monster-s-Gambit/pull/7 |
-| KAN-007 | Card play: Fix & suit powers | BACKLOG | KAN-005, KAN-006 | – |
-| KAN-008 | Monster model, traits & intents | BACKLOG | KAN-004 | – |
+| KAN-007 | Card play: Fix & suit powers | TO DO | KAN-005, KAN-006 | – |
+| KAN-008 | Monster model, traits & intents | TO DO | KAN-004 | – |
 | KAN-009 | Combat state machine | BACKLOG | KAN-007, KAN-008 | – |
 | KAN-010 | Encounter generation (normal/elite) | BACKLOG | KAN-008, KAN-002 | – |
 | KAN-011 | Relic system & 8 relics | BACKLOG | KAN-009 | – |
 | KAN-012 | Bosses (King of Beasts, Witch Queen, Joker) | BACKLOG | KAN-009, KAN-010 | – |
 | KAN-013 | Rewards & card draft | BACKLOG | KAN-009 | – |
-| KAN-014 | Map generation | BACKLOG | KAN-002, KAN-003 | – |
+| KAN-014 | Map generation | TO DO | KAN-002, KAN-003 | – |
 | KAN-015 | Shop, Rest, Treasure nodes & card upgrades | BACKLOG | KAN-011, KAN-013 | – |
 | KAN-016 | Run lifecycle, act progression, summaries | BACKLOG | KAN-012, KAN-014, KAN-015 | – |
 | KAN-017 | Headless simulator + simple & strong bots | BACKLOG | KAN-016 | – |
@@ -36,12 +36,11 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-024 | Juice: dice roll animation, feedback, tooltips | BACKLOG | KAN-019 | – |
 | KAN-025 | Audio hooks & settings | BACKLOG | KAN-018 | – |
 | KAN-026 | Export presets (Windows/Linux/Web) | BACKLOG | KAN-022 | – |
+| KAN-027 | Correct §3.2 odds table in GAME_DESIGN.md (A-25) | BLOCKED | KAN-005 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-- KAN-004 – Card model & value tables: https://github.com/adonato87/Monster-s-Gambit/pull/5 (branch `feature/KAN-004-card-model`)
-- KAN-005 – Dice & catch resolution + odds enumeration tests: https://github.com/adonato87/Monster-s-Gambit/pull/6 (branch `feature/KAN-005-catch-resolution`)
 - KAN-006 – Player deck piles (draw/discard/reshuffle): https://github.com/adonato87/Monster-s-Gambit/pull/7 (branch `feature/KAN-006-deck-piles`)
 <!-- PRS:END -->
 
@@ -50,6 +49,11 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 - Read `GAME_DESIGN.md` (source of truth) and `Concept.txt`; recorded conflicts and gaps in `docs/AMBIGUITIES.md`.
 - Initialised git, pushed initial import to `main`.
 - Created roadmap, backlog, Kanban, progress docs and headless test runner (KAN-001).
+
+### 2026-12-14 – Board process fix
+- Board was lagging: merged PRs (#5, #6) still showed PR OPEN, unblocked tasks stayed in BACKLOG, and IN PROGRESS was never shown.
+- `update_board.py` now syncs merged PRs from GitHub (`--sync`), auto-promotes BACKLOG → TO DO when dependencies are COMPLETE/PR OPEN, and supports `--add` for newly found tasks. `tools/start_task.sh` pushes an IN PROGRESS commit at task start.
+- Added KAN-027 (BLOCKED on owner decision) for the §3.2 odds-table discrepancy.
 
 ## Next available task
 See the TO DO column of `docs/KANBAN.md`.

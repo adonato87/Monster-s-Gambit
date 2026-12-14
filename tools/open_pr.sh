@@ -13,6 +13,7 @@ URL="$($GH pr list --head "$BRANCH" --json url -q '.[0].url' || true)"
 if [ -z "$URL" ]; then
   URL="$($GH pr create --base "$BASE" --head "$BRANCH" --title "$TITLE" --body-file "$BODY")"
 fi
+python3 tools/update_board.py --sync || true
 python3 tools/update_board.py --set "$ID" "PR OPEN" --pr "$URL" --branch "$BRANCH"
 git add docs/
 git commit -q -m "$ID: record PR in progress docs" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
