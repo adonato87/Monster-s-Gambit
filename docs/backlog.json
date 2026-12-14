@@ -139,9 +139,9 @@
         "KAN-009"
       ],
       "spec": "§10",
-      "status": "IN PROGRESS",
+      "status": "PR OPEN",
       "branch": "feature/KAN-011-relics",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/23",
       "blocker": ""
     },
     {
@@ -152,8 +152,8 @@
         "KAN-010"
       ],
       "spec": "§9",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-012-bosses",
       "pr": "",
       "blocker": ""
     },
@@ -373,7 +373,7 @@
         "KAN-010"
       ],
       "spec": "§3 §12.1",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-030-first-playable",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/21",
       "blocker": ""
@@ -387,6 +387,18 @@
       ],
       "spec": "-",
       "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-032",
+      "title": "Ruleset card: in-game How to Play reference drawn as pixel-art cards in the deck style (turn steps, catching, Criticals, card powers, traits), opened from a ? button",
+      "depends_on": [
+        "KAN-030"
+      ],
+      "spec": "§2 §3 §4",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""

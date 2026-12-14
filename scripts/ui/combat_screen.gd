@@ -41,6 +41,8 @@ var lbl_points: Label
 var lbl_turn: Label
 var lbl_attempts: Label
 var lbl_piles: Label
+var lbl_relics: Label
+var btn_relic: Button
 var lbl_fight: Label
 var lbl_target: Label
 var lbl_preview: Label
@@ -68,6 +70,9 @@ func _ready() -> void:
 func _new_run() -> void:
 	rng = Rng.new(run_seed)
 	player = PlayerState.new_run(cfg)
+	# Debug/testing: --relics=loaded_die,lucky_coin grants relics at run start.
+	for id in _arg("relics").split(",", false):
+		Relics.acquire(cfg, player, id)
 	fight_no = 0
 	total_points = 0
 	log_box.clear()
@@ -82,6 +87,7 @@ func _next_fight() -> void:
 	if def.is_empty():
 		def = Encounter.generate(cfg, rng, 0, Encounter.NORMAL)
 	combat = Encounter.make_combat(cfg, rng, player, def)
+	Relics.apply_to_combat(cfg, combat)
 	selected_card_uid = -1
 	pending_play = {}
 	_close_overlay()
@@ -157,6 +163,11 @@ func _choose_face(face: int) -> void:
 func _on_die_clicked(index: int) -> void:
 	if pending_play.get("_await", "") != "die":
 		return
+	if pending_play.has("_relic"):
+		var rid: String = pending_play._relic
+		pending_play = {}
+		_handle(combat.use_relic(rid, index))
+		return
 	var play := pending_play.duplicate()
 	play.erase("_await")
 	play["die"] = index
@@ -167,6 +178,16 @@ func _play(play: Dictionary) -> void:
 	selected_card_uid = -1
 	pending_play = {}
 	_handle(combat.play_card(uid, play))
+
+func _use_relic(id: String) -> void:
+	if rolling or not combat.has_roll():
+		return
+	selected_card_uid = -1
+	if combat.dice.size() == 1:
+		_handle(combat.use_relic(id, 0))
+	else:
+		pending_play = {"_relic": id, "_await": "die"}
+		_refresh()
 
 func _clear_card_selection() -> void:
 	selected_card_uid = -1
@@ -235,7 +256,7 @@ func _handle(events: Array) -> void:
 
 func _on_victory() -> void:
 	var pts := combat.points_earned()
-	var bonus := pts * cfg.num("rewards.point_gold_multiplier")
+	var bonus := pts * cfg.num("rewards.point_gold_multiplier") + Relics.encounter_end_gold(cfg, player, pts)
 	player.gold += bonus
 	combat.finish()
 	_log("[color=#7ed957]Victory! +%d gold from points[/color]" % bonus)
@@ -269,6 +290,9 @@ func _render_stats() -> void:
 	lbl_attempts.text = "Catches left  " + "●".repeat(combat.attempts_left) + "○".repeat(maxi(0, combat.attempts_per_turn() - combat.attempts_left))
 	lbl_piles.text = "Deck %d · Discard %d\nMonsters left %d" % [combat.piles.draw_pile.size(), combat.piles.discard_pile.size(), combat.encounter_deck.size()]
 	lbl_turn.text = "Incoming damage  %d" % combat.total_intent()
+	var names := player.relics.map(func(id): return Relics.get_def(cfg, id).get("name", id))
+	lbl_relics.text = "Relics: " + (", ".join(names) if not names.is_empty() else "none")
+	lbl_relics.tooltip_text = "\n".join(player.relics.map(func(id): return "%s: %s" % [Relics.get_def(cfg, id).name, Relics.get_def(cfg, id).text]))
 
 func _render_lineup() -> void:
 	for c in lineup_box.get_children():
@@ -348,7 +372,7 @@ func _render_dice() -> void:
 		else:
 			lbl_preview.text = ""
 	if awaiting_die:
-		lbl_hint.text = "Click a die"
+		lbl_hint.text = "Click a die" + (" for the Loaded Die" if pending_play.has("_relic") else "")
 	elif pending_play.get("_await", "") == "face":
 		lbl_hint.text = "Ace: choose a face"
 	elif combat.has_roll():
@@ -394,6 +418,10 @@ func _render_controls() -> void:
 	btn_roll2.disabled = btn_roll1.disabled
 	btn_catch.disabled = not (active and combat.has_roll())
 	btn_end.disabled = not active
+	var uses := int(combat.relic_uses.get("loaded_die", 0))
+	btn_relic.visible = player.has_relic("loaded_die")
+	btn_relic.text = "Loaded Die → 6 (%d)" % uses
+	btn_relic.disabled = not (active and combat.has_roll() and uses > 0)
 
 # ---- card options -------------------------------------------------------------------------------------------
 
@@ -575,6 +603,10 @@ func _build_ui() -> void:
 	lbl_attempts = _label(col, 24)
 	lbl_turn = _label(col, 24, Color("ff7b54"))
 	lbl_piles = _label(col, 20, UITheme.TAN)
+	lbl_relics = _label(col, 20, Color("c7a4ff"))
+	lbl_relics.autowrap_mode = TextServer.AUTOWRAP_WORD
+	lbl_relics.custom_minimum_size = Vector2(230, 0)
+	lbl_relics.mouse_filter = Control.MOUSE_FILTER_STOP
 	log_box = RichTextLabel.new()
 	log_box.bbcode_enabled = true
 	log_box.scroll_following = true
@@ -646,6 +678,10 @@ func _build_ui() -> void:
 	btn_end.add_theme_stylebox_override("normal", UITheme.box(Color("7a2a1a"), UITheme.DARK, 3, 10))
 	btn_end.add_theme_stylebox_override("hover", UITheme.box(UITheme.ORANGE, UITheme.DARK, 3, 10))
 	btns.add_child(btn_end)
+	btn_relic = _button("Loaded Die", func(): _use_relic("loaded_die"))
+	btn_relic.position = Vector2(PLAY_X + 730, 664)
+	btn_relic.visible = false
+	add_child(btn_relic)
 
 	# Hand + card options
 	hand_box = HBoxContainer.new()
