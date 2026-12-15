@@ -662,7 +662,7 @@
         "KAN-053"
       ],
       "spec": "§10 §9.4",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-056-tooltip-catch-rule",
       "pr": "",
       "blocker": ""

@@ -806,3 +806,29 @@ func test_focus_hook_connected_once() -> void:
 	assert_eq(n, 1, "one shared connection, no 'already connected' error")
 	a.queue_free()
 	b.queue_free()
+
+## KAN-056: the Monster tooltip's catch rule follows relics and Joker rule breaks, like the need text.
+func test_monster_tooltip_catch_rule_follows_mods() -> void:
+	var game = _game_at("combat")
+	var s = game.current
+	var c: Combat = game.run.combat
+	var m: Monster = null
+	for x in c.lineup:
+		if not x.is_ace() and m == null:
+			m = x
+	var v := m.value(game.cfg)
+	assert_eq(s.catch_rule_text(m), "Catch: total %d, or a Critical (6 on one die / doubles)" % v, "plain rules")
+	c.mods.one_die_extra_critical_faces = [5]  # Lucky Coin
+	assert_true(s.catch_rule_text(m).contains("5 or 6 on one die"), s.catch_rule_text(m))
+	assert_true(s._monster_tooltip(m).contains("5 or 6 on one die"), "the tooltip uses it")
+	c.mods.doubles_critical = false  # Joker: no doubles
+	assert_false(s.catch_rule_text(m).contains("doubles"), s.catch_rule_text(m))
+	c.mods.exact_tolerance = 1  # Joker: Gift
+	assert_true(s.catch_rule_text(m).contains("total %d to %d" % [v - 1, v + 1]), s.catch_rule_text(m))
+	c.mods.one_die_crit_needs_confirm = true  # Joker: 6 twice in a row
+	assert_true(s.catch_rule_text(m).contains("(then a second 6)"), s.catch_rule_text(m))
+	var ace := Monster.from_code("AH", game.cfg)
+	c.mods = c.base_mods.duplicate(true)
+	c.lineup.append(ace)
+	assert_eq(s.catch_rule_text(ace), "Catch: Critical only (6 on one die / doubles)")
+	game.queue_free()

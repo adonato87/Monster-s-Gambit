@@ -102,6 +102,26 @@ func need_text(m: Monster) -> String:
 		t += "±%d" % ctx.exact_tolerance
 	return t
 
+## The tooltip's catch rule, from the same catch context as the rules (KAN-056): Lucky Coin's extra
+## faces, the Joker's no-doubles / double-six / Gift rule breaks and boss overrides all show.
+func catch_rule_text(m: Monster) -> String:
+	var ctx := combat.catch_context(m)
+	var crit := []
+	if not ctx.one_die_critical_faces.is_empty():
+		var faces: Array = ctx.one_die_critical_faces.duplicate()
+		faces.sort()
+		crit.append(" or ".join(faces.map(func(f): return str(f))) + " on one die" +
+			(" (then a second 6)" if bool(combat.mods.one_die_crit_needs_confirm) else ""))
+	if ctx.doubles_critical:
+		crit.append("doubles")
+	var crit_text := " / ".join(crit) if not crit.is_empty() else "none"
+	if ctx.critical_only:
+		return "Catch: Critical only (%s)" % crit_text
+	var total := "total %d" % ctx.target_value
+	if ctx.exact_tolerance > 0:
+		total = "total %d to %d" % [ctx.target_value - ctx.exact_tolerance, ctx.target_value + ctx.exact_tolerance]
+	return "Catch: %s, or a Critical (%s)" % [total, crit_text]
+
 # ---- keyboard ------------------------------------------------------------------------------------------
 ## 1 / 2 roll, Space or Enter catch, E end turn, Tab cycles targets, Q W E R… play hand cards
 ## (A-S-D-F pick option), Esc cancels a selection.
@@ -621,10 +641,7 @@ func _monster_tooltip(m: Monster) -> String:
 	if m.is_boss:
 		var bd := Bosses.get_def(cfg, m.boss_id)
 		lines = ["%s  (BOSS)" % m.label(), str(bd.get("text", "")), "Catches left: %d" % m.catches_needed]
-	if m.is_ace():
-		lines.append("Catch: Critical only (6 on one die, or doubles)")
-	else:
-		lines.append("Catch: total %d, or a Critical (6 on one die / doubles)" % m.value(cfg))
+	lines.append(catch_rule_text(m))
 	lines.append("Damage: %d · Points: %d" % [combat.monster_damage(m), m.points(cfg)])
 	for t in m.traits:
 		lines.append(TRAIT_TEXT[t])
