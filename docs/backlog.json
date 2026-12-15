@@ -722,7 +722,7 @@
         "KAN-060"
       ],
       "spec": "§13.5",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-061-bonds-spec",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/72",
       "blocker": ""
@@ -734,7 +734,7 @@
         "KAN-061"
       ],
       "spec": "§13.5 §6.4 §12.2",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-062-bonds-core",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/73",
       "blocker": ""
@@ -746,9 +746,9 @@
         "KAN-062"
       ],
       "spec": "§13.5 §12.5",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-063-bonds-bots",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/74",
       "blocker": ""
     },
     {
