@@ -8,15 +8,15 @@
 Status: BACKLOG · Spec: §12.4  
 Depends on: KAN-036  
 
-## TO DO (1)
-
-**KAN-036 – Run history & best results on the title screen**  
-Status: TO DO · Spec: §11.2 §11.3  
-Depends on: KAN-035  
-
-## IN PROGRESS (0)
+## TO DO (0)
 
 _empty_
+
+## IN PROGRESS (1)
+
+**KAN-036 – Run history & best results on the title screen**  
+Status: IN PROGRESS · Spec: §11.2 §11.3  
+Depends on: KAN-035  
 
 ## TESTING (0)
 
