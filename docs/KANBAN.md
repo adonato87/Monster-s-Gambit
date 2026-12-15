@@ -10,15 +10,15 @@ _empty_
 
 _empty_
 
-## IN PROGRESS (1)
-
-**KAN-037 – UI-driven full-run playthrough test**  
-Status: IN PROGRESS · Spec: §12.4  
-Depends on: KAN-036  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-037 – UI-driven full-run playthrough test**  
+Status: TESTING · Spec: §12.4  
+Depends on: KAN-036  
 
 ## PR OPEN (3)
 

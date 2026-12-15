@@ -47,6 +47,8 @@ func _run_all() -> void:
 			var inst: TestCase = script.new()
 			inst.before_each()
 			inst.call(name)
+			if inst.pending and not inst.is_done:
+				await inst.finished
 			total_assertions += inst.assertions
 			if inst.failures.is_empty():
 				passed += 1

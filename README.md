@@ -11,7 +11,7 @@ A single-player roguelike deck-builder built in Godot 4: roll dice, bend them wi
 - Finished runs are kept in `user://history.json`: the title screen shows your record (runs, wins, best points, furthest Act) and **Past runs** lists recent results with a button to play any run's seed again.
 - `./simulate.sh [runs] [simple|strong]` runs headless bot runs and prints balance stats (see `docs/BALANCE.md`).
 - Open the folder in Godot 4.8+ and press Play.
-- Tests: `./run_tests.sh` (needs `godot4` on PATH, or set `GODOT=/path/to/godot`).
+- Tests: `./run_tests.sh` (needs `godot4` on PATH, or set `GODOT=/path/to/godot`). Besides the rule tests, `test_ui_playthrough` has a bot play whole runs by pressing the real buttons and cards on every screen (title → map → fights → rewards/shops/rests/treasure → bosses → summary). Tests use their own save, settings and history files.
 
 Font: Jersey 10 (SIL OFL, see `Assets/fonts/Jersey10-OFL.txt`).
 

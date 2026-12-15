@@ -6,6 +6,16 @@ extends RefCounted
 var failures: Array[String] = []
 var assertions := 0
 
+## Async tests (KAN-037): set `pending = true` before the first await and call done() at the end;
+## the runner then waits for `finished` before moving on.
+signal finished
+var pending := false
+var is_done := false
+
+func done() -> void:
+	is_done = true
+	finished.emit()
+
 func before_each() -> void:
 	pass
 
