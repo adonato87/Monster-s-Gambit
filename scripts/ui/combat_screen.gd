@@ -878,7 +878,9 @@ func _build_ui() -> void:
 	hint_frame.visible = false
 	add_child(hint_frame)
 	hint_panel = PanelContainer.new()
-	hint_panel.position = Vector2(PLAY_X + 730, 548)
+	# KAN-042: between the hand (at most 4 cards) and the right column, so it never covers the
+	# Loaded Die button (bottom right). Card options open here too, but the box hides while they show.
+	hint_panel.position = Vector2(PLAY_X + 455, 556)
 	hint_panel.custom_minimum_size = Vector2(250, 0)
 	hint_panel.add_theme_stylebox_override("panel", UITheme.box(Color("2b2140"), Color("ffd35a"), 3, 10))
 	hint_panel.visible = false

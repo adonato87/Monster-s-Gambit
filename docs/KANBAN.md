@@ -26,14 +26,14 @@ Status: TO DO · Spec: §7
 **KAN-048 – Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health)**  
 Status: TO DO · Spec: -  
 
-## IN PROGRESS (1)
-
-**KAN-042 – Bug (medium): combat tip box covers the Loaded Die button**  
-Status: IN PROGRESS · Spec: §10  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-042 – Bug (medium): combat tip box covers the Loaded Die button**  
+Status: TESTING · Spec: §10  
 
 ## PR OPEN (4)
 

@@ -506,7 +506,7 @@
       "title": "Bug (medium): combat tip box covers the Loaded Die button",
       "depends_on": [],
       "spec": "§10",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-042-tip-vs-relic",
       "pr": "",
       "blocker": ""

@@ -446,3 +446,31 @@ func test_settings_panel_fits_on_screen() -> void:
 	assert_true(Rect2(0, 0, 1280, 720).encloses(close.get_global_rect()), "Close fully visible")
 	game.queue_free()
 	done()
+
+## KAN-042: the tip box never covers the Loaded Die button or a full (4-card) hand.
+func test_tip_box_clear_of_relic_button_and_hand() -> void:
+	pending = true
+	Settings.set_value("hints", true)
+	var game = load("res://scenes/main.tscn").instantiate()
+	game.skip_title = true
+	game.autosave = false
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	Relics.acquire(game.run.cfg, game.run.player, "loaded_die")
+	Relics.acquire(game.run.cfg, game.run.player, "deep_pockets")
+	game.run.enter_node(game.run.available_nodes()[0])
+	game.show_current()
+	Settings.set_value("hints", true)  # game._ready reloaded the settings file
+	game.current._refresh()
+	for i in 3:
+		await game.get_tree().process_frame
+	var s = game.current
+	assert_true(s.hint_panel.visible, "tip shown (hint %s)" % str(s.hint))
+	assert_true(s.btn_relic.visible, "relic button shown")
+	var tip: Rect2 = s.hint_panel.get_global_rect()
+	assert_false(tip.intersects(s.btn_relic.get_global_rect()), "tip %s vs relic %s" % [tip, s.btn_relic.get_global_rect()])
+	assert_eq(game.run.combat.piles.hand.size(), 4)
+	for v in s.hand_box.get_children():
+		assert_false(tip.intersects(v.get_global_rect()), "tip clear of hand card %s" % v.get_global_rect())
+	assert_true(Rect2(0, 0, 1280, 720).encloses(tip), "tip on screen")
+	game.queue_free()
+	done()
