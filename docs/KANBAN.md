@@ -20,15 +20,16 @@ Depends on: KAN-053
 
 _empty_
 
-## TESTING (1)
-
-**KAN-054 – Bug (medium): seeds over 2^53 don't survive the JSON save – Continue silently resumes a different run, Past runs replays the wrong seed**  
-Status: TESTING · Spec: §12.2  
-Depends on: KAN-053  
-
-## PR OPEN (0)
+## TESTING (0)
 
 _empty_
+
+## PR OPEN (1)
+
+**KAN-054 – Bug (medium): seeds over 2^53 don't survive the JSON save – Continue silently resumes a different run, Past runs replays the wrong seed**  
+Status: PR OPEN · Spec: §12.2  
+Depends on: KAN-053  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/65  
 
 ## COMPLETE (53)
 
