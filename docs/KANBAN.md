@@ -6,10 +6,7 @@
 
 _empty_
 
-## TO DO (7)
-
-**KAN-042 – Bug (medium): combat tip box covers the Loaded Die button**  
-Status: TO DO · Spec: §10  
+## TO DO (6)
 
 **KAN-043 – Bug (medium): 5-Monster lineup sits under the ? / Settings buttons**  
 Status: TO DO · Spec: §4.1  
@@ -29,9 +26,10 @@ Status: TO DO · Spec: §7
 **KAN-048 – Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health)**  
 Status: TO DO · Spec: -  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-042 – Bug (medium): combat tip box covers the Loaded Die button**  
+Status: IN PROGRESS · Spec: §10  
 
 ## TESTING (0)
 
