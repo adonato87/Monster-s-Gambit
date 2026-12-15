@@ -24,15 +24,16 @@ Depends on: KAN-048
 
 _empty_
 
-## TESTING (1)
-
-**KAN-049 – Bug (medium): double-clicking End Turn (or E twice) ends two turns – Monsters attack twice**  
-Status: TESTING · Spec: §3  
-Depends on: KAN-048  
-
-## PR OPEN (0)
+## TESTING (0)
 
 _empty_
+
+## PR OPEN (1)
+
+**KAN-049 – Bug (medium): double-clicking End Turn (or E twice) ends two turns – Monsters attack twice**  
+Status: PR OPEN · Spec: §3  
+Depends on: KAN-048  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/59  
 
 ## COMPLETE (48)
 

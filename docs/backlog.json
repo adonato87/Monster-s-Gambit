@@ -578,9 +578,9 @@
         "KAN-048"
       ],
       "spec": "§3",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-049-end-turn-lockout",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/59",
       "blocker": ""
     },
     {
