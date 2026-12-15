@@ -98,7 +98,9 @@ func _team() -> void:
 	v.add_theme_constant_override("separation", 8)
 	add_child(v)
 	_cell(v, "Team", UITheme.TAN)
-	for code in codes:
+	var was: Array = run.summary().get("companions_caught_as", [])
+	for i in codes.size():
+		var code: String = codes[i]
 		var d := Companions.get_def(run.cfg, code)
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 10)
@@ -112,6 +114,8 @@ func _team() -> void:
 		h.add_child(art)
 		var l := Label.new()
 		l.text = "%s\n%s" % [d.label, d.name]
-		l.add_theme_font_size_override("font_size", 26)
+		if i < was.size() and was[i] != code:
+			l.text += "\ncaught as %s" % Card.from_code(was[i]).label()
+		l.add_theme_font_size_override("font_size", 24)
 		l.add_theme_color_override("font_color", Color("8fd18f"))
 		h.add_child(l)

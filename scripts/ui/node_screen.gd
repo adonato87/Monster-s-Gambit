@@ -15,6 +15,8 @@ const COMPANION_W := 390.0
 var game: Node
 var run: Run
 var body: VBoxContainer
+## The level-up banner while it shows (KAN-064), for tests.
+var level_banner: Control
 var msg: Label
 
 func setup(game_in: Node, run_in: Run) -> void:
@@ -23,6 +25,8 @@ func setup(game_in: Node, run_in: Run) -> void:
 
 func _ready() -> void:
 	_build()
+	if run.screen == "reward" and not run.reward.get("companion_levels", []).is_empty():
+		_level_banner(run.reward.companion_levels)
 
 func _build() -> void:
 	for ch in get_children():
@@ -152,6 +156,46 @@ func _keep(code: String) -> void:
 			_act_keep(run.keep_companion(code, slot)))
 	_button(v, "Cancel", shade.queue_free, 0)
 
+## §13.5: a banner for this fight's level-ups that fades out by itself and never blocks clicks.
+func _level_banner(levels: Array) -> void:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", UITheme.box(Color("1d3320"), Color("ffd35a"), 4, 12))
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.position = Vector2(AREA_X + 250, 250)
+	p.custom_minimum_size = Vector2(470, 0)
+	add_child(p)
+	var v := VBoxContainer.new()
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.add_child(v)
+	var evolved := levels.any(func(e): return e.evolved)
+	var head := _label(v, "EVOLVED!" if evolved else "LEVEL UP!", 44, Color("ffd35a"))
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	for e in levels:
+		var d := Companions.get_def(run.cfg, e.to)
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 12)
+		v.add_child(h)
+		var art := TextureRect.new()
+		art.texture = Art.monster_card(Card.from_code(e.to))
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		art.custom_minimum_size = Vector2(52, 72)
+		h.add_child(art)
+		var col := VBoxContainer.new()
+		h.add_child(col)
+		_label(col, "%s %s  →  %s%s" % [Card.from_code(e.from).label(), d.name, d.label, "  (evolved!)" if e.evolved else ""], 24, Color("8fd18f"))
+		var t := _label(col, d.text, 18)
+		t.autowrap_mode = TextServer.AUTOWRAP_WORD
+		t.custom_minimum_size = Vector2(360, 0)
+	for l in p.find_children("*", "Label", true, false):
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	game.audio.play("critical" if evolved else "coin")
+	var tw := create_tween()
+	tw.tween_interval(2.6)
+	tw.tween_property(p, "modulate:a", 0.0, 0.6)
+	tw.tween_callback(p.queue_free)
+	level_banner = p
+
 func _act_keep(err: String) -> void:
 	game.audio.play("catch" if err == "" else "miss")
 	_refresh()
@@ -194,15 +238,48 @@ func _shop() -> void:
 func _rest() -> void:
 	_title("REST")
 	_label(body, "Choose one:", 26)
-	var row := _row(body, 30)
+	var row := _row(body, 18)
 	var amount := Services.rest_heal_amount(run.cfg, run.player)
 	var h := _big_choice(row, "HEAL", "Restore %d health\n(%d → %d)" % [amount, run.player.health, mini(run.player.max_health, run.player.health + amount)], UITheme.GOOD.darkened(0.5),
 		func(): _ok(run.rest("heal")))
 	h.disabled = run.player.health >= run.player.max_health
 	_big_choice(row, "UPGRADE", "+1 rank, or change suit,\non one card", UITheme.INDIGO,
 		func(): _pick_upgrade(func(c, mode, suit): return run.rest("upgrade", c.uid, mode, suit)))
+	if not run.player.companions.is_empty():  # §13.5
+		var t := _big_choice(row, "TRAIN", "+1 rank for\na companion", Color("1d3320"), _pick_train)
+		t.disabled = not run.player.companions.any(func(code): return Companions.can_rank_up(code))
+		t.tooltip_text = "Every companion is already an Ace" if t.disabled else ""
 	if run.player.health >= run.player.max_health:
 		_button(body, "Leave (already at full health)", func(): _ok(run.rest("heal")), 380)
+
+## §13.5: choose which companion trains (+1 rank).
+func _pick_train() -> void:
+	var shade := ColorRect.new()
+	shade.color = Color(0.05, 0.02, 0.02, 0.85)
+	shade.size = Vector2(1280, 720)
+	add_child(shade)
+	Modal.register(shade)
+	var v := VBoxContainer.new()
+	v.position = Vector2(390, 160)
+	v.add_theme_constant_override("separation", 12)
+	shade.add_child(v)
+	_label(v, "Train which companion?", 36, Color("ffd35a"))
+	for i in run.player.companions.size():
+		var slot := i
+		var code: String = run.player.companions[i]
+		var label := "Train"
+		if Companions.can_rank_up(code):
+			var next := Card.from_code(code)
+			next.rank_up()
+			label = "→ " + next.label()
+		var row := _companion_row(v, code, label, func():
+			shade.queue_free()
+			_ok(run.rest("train", slot)))
+		if not Companions.can_rank_up(code):
+			for b in row.find_children("*", "Button", true, false):
+				b.disabled = true
+				b.text = "Max"
+	_button(v, "Cancel", shade.queue_free, 0)
 
 # ---- treasure ---------------------------------------------------------------------------------------
 
@@ -322,7 +399,7 @@ func _relic_panel(parent: Control, id: String, caption: String) -> PanelContaine
 func _big_choice(parent: Control, title: String, text: String, color: Color, action: Callable) -> Button:
 	var b := Button.new()
 	b.text = "%s\n\n%s" % [title, text]
-	b.custom_minimum_size = Vector2(320, 220)
+	b.custom_minimum_size = Vector2(300, 220)
 	b.add_theme_font_size_override("font_size", 28)
 	b.add_theme_stylebox_override("normal", UITheme.box(color, UITheme.DARK, 4, 12))
 	b.add_theme_stylebox_override("hover", UITheme.box(color.lightened(0.2), UITheme.CREAM, 4, 12))

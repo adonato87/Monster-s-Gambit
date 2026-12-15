@@ -927,3 +927,55 @@ func test_rules_book_companions_page_follows_data() -> void:
 	assert_eq(page.title, "COMPANIONS")
 	for n in ["Prowler", "Shellback", "Bloomslime", "Gemling"]:
 		assert_true(page.text.contains(n), n)
+
+# ---- Companion Bonds (KAN-064, §13.5) -----------------------------------------------------------------
+
+func test_rest_train_choice_and_picker() -> void:
+	var game = _game_with_team(["5S", "AH"], "rest")
+	var train: Array = _live_buttons(game.current, "TRAIN\n\n+1 rank for\na companion")
+	assert_eq(train.size(), 1, "Rest offers TRAIN with a team")
+	assert_false(train[0].disabled)
+	train[0].pressed.emit()
+	assert_eq(_live_buttons(game.current, "Max").size(), 1, "the Ace can't train")
+	assert_true(_live_buttons(game.current, "Max")[0].disabled)
+	_live_buttons(game.current, "→ 6♠")[0].pressed.emit()
+	assert_eq(game.run.player.companions[0], "6S")
+	assert_eq(game.run.screen, "map")
+	var team: Array = game.current.find_children("*", "Label", true, false).filter(func(l): return l.text.begins_with("Team:"))
+	assert_true(team[0].text.contains("6♠ Prowler ○○○") and team[0].text.contains("MAX"), team[0].text)
+	assert_true(team[0].tooltip_text.contains("caught as 5♠"), team[0].tooltip_text)
+	game.queue_free()
+
+func test_rest_has_no_train_without_a_team_and_disables_it_for_aces() -> void:
+	var game = _game_with_team([], "rest")
+	assert_eq(_live_buttons(game.current, "TRAIN\n\n+1 rank for\na companion").size(), 0)
+	game.queue_free()
+	game = _game_with_team(["AS"], "rest")
+	assert_true(_live_buttons(game.current, "TRAIN\n\n+1 rank for\na companion")[0].disabled)
+	game.queue_free()
+
+func test_level_up_banner_shows_then_fades() -> void:
+	pending = true
+	var game = load("res://scenes/main.tscn").instantiate()
+	game.skip_title = true
+	game.autosave = false
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	Companions.keep(game.run.cfg, game.run.player, "6S")
+	game.run.player.companion_xp[0] = 2
+	DebugJump.go(game, game.run, "reward")
+	game.show_current()
+	var s = game.current
+	assert_eq(game.run.player.companions[0], "7S", "the fight's XP levelled it")
+	assert_true(s.level_banner != null and is_instance_valid(s.level_banner), "banner shown")
+	var texts: Array = s.level_banner.find_children("*", "Label", true, false).map(func(l): return l.text)
+	assert_true(texts.has("EVOLVED!"), str(texts))
+	assert_eq(s.level_banner.mouse_filter, Control.MOUSE_FILTER_IGNORE, "never blocks clicks")
+	await game.get_tree().create_timer(3.5).timeout
+	assert_false(is_instance_valid(s.level_banner), "faded and freed")
+	game.queue_free()
+	done()
+
+func test_no_banner_without_level_ups() -> void:
+	var game = _game_with_team([], "reward")
+	assert_true(game.current.level_banner == null)
+	game.queue_free()
