@@ -102,3 +102,44 @@ KAN-052 covers:
 - Pausing during enemy-turn animations and going to the title raises no errors.
 - Past runs with 30 entries scrolls inside its panel, with Close always visible.
 - Balance is unchanged: simple bot 10.3% (target 10–20%), strong bot 85% (the soft reference noted in `BALANCE.md`).
+
+---
+
+# Round 3 – 2026-12-15 (Phase 8)
+
+After KAN-053 merged and the board was empty again, the owner asked for another playtest, with a board task and a PR for every bug.
+
+## How it was played
+
+1. **Chaos + save replay.** 120 seeded runs (≈45 000 actions) were driven through `Run.apply`:
+   - the mix was random legal moves, illegal moves (bad indices, rolling twice, unknown relics) and steps by the simple and strong bots;
+   - half the runs had 500 health so they reached Acts 2–3, the bosses and the victory (40 victories).
+
+   At random moments the run was saved, sent through JSON and loaded as a **shadow run**. After every later action the two runs were compared: fingerprint, RNG state, lineup, encounter deck, hand, draw and discard piles, dice, intents, mods, the Joker rule, relic uses, and the reward, shop and treasure stock. The round 1 invariants were checked as well.
+2. **UI monkey.** About 32 000 real mouse clicks (`push_input`) on random visible controls, plus random keys (1, 2, Space, E, Esc, arrows, Enter, Tab), on the real game at 1280×720. Save, history and settings files went to a scratch folder. It watched for script errors, broken invariants and screens where nothing could move on.
+3. **Edge-state visual sweep** (windowed screenshots):
+   - a boss reward with all eight relics and four gold lines;
+   - a 4-card hand with all relics;
+   - a shop at 99 999 gold and 5 health, and a shop at 0 gold with every relic owned;
+   - a 45-card deck view;
+   - an Ace at the upgrade dialog;
+   - a rest at full health;
+   - an Act 3 elite fight with five Monsters;
+   - 2 000 health, 123 456 gold and a victory summary with large numbers.
+4. **Seed entry.** Negative seeds, `0`, and 17- and 20-digit seeds went through New Run → save → Continue and through Past runs.
+5. **Code read** of the tip logic (`Hints`) and the Monster tooltip, compared with the core's catch context.
+
+## Bugs found
+
+| ID | Severity | Bug | How to reproduce | Evidence |
+|---|---|---|---|---|
+| KAN-054 | Medium | A seed above 2^53 (17+ digits) doesn't survive the JSON save. **Continue silently resumes a different run**: another map and another hand, while the save check still passes. Past runs → Play seed starts the wrong seed. A 20-digit seed also logs an engine error ("Cannot represent … as a 64-bit signed integer"). | Seeded Run `12345678901234567` → enter a fight → Main Menu → Continue: different hand and map. | Probe: hand `2S 4C 3H` vs `4C 6S 5D` after Continue, map differs; seed 12345678901234567 → 12345678901234568. |
+| KAN-055 | Low | The combat tip says **"That roll catches it!"** when the hit only breaks an Armored Monster's armor or takes one of a boss's catches. With only cursed cards in hand, or no card that can change the dice, it still says "Click a card in your hand to bend the dice". | Target an Armored ♣ Monster, roll its number. | Probe: `Hints.pick` on a 5♣ with armor intact. Fixed: `images/playtest/tip_armor_fixed.png` |
+| KAN-056 | Low | The Monster tooltip always says "Critical (6 on one die / doubles)". It ignores Lucky Coin (a 5 also counts), the Joker's "no doubles", "double six" and "Gift ±1" rule breaks. The "need" text under the same card is right, so the two contradict each other. | Own Lucky Coin and hover any Monster; or hover a Monster under the Joker's no-doubles rule. | Code read: `combat_screen._monster_tooltip` builds fixed text; the probe showed the context faces `[6, 5]` and doubles off. `images/playtest/tooltip_lucky_coin_before.png` → `tooltip_lucky_coin_fixed.png` |
+
+## Checked and fine
+
+- **Save/replay is exact.** No mismatch in any compared field across ≈45 000 actions, including illegal actions, bosses, the King's summons, Witch Queen curses, Joker rule breaks and Act changes. No core invariant broke.
+- **UI monkey:** no script errors, no stuck screens, and no state reached behind an overlay.
+- **Edge layouts:** all of them render without overlap or clipping. With every relic owned, the shop drops its relic row and boss rewards skip the relic.
+- **Curses after a defeat** stay on the deck object (`finish()` only runs on a win). Nothing reads them after the run ends; summary cards don't draw the curse overlay. So this is not a player-facing bug.

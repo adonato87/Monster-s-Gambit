@@ -626,9 +626,45 @@
         "KAN-052"
       ],
       "spec": "–",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-053-design-log",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/64",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-054",
+      "title": "Bug (medium): seeds over 2^53 don't survive the JSON save – Continue silently resumes a different run, Past runs replays the wrong seed",
+      "depends_on": [
+        "KAN-053"
+      ],
+      "spec": "§12.2",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-054-long-seeds",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/65",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-055",
+      "title": "Bug (low): combat tip says 'That roll catches it!' when the hit only breaks armor / takes one boss catch, and 'bend the dice' when no card can",
+      "depends_on": [
+        "KAN-053"
+      ],
+      "spec": "–",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-055-tip-accuracy",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/66",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-056",
+      "title": "Bug (low): Monster tooltip's catch rule ignores Lucky Coin and Joker rule breaks (no doubles, Gift ±1, double six)",
+      "depends_on": [
+        "KAN-053"
+      ],
+      "spec": "§10 §9.4",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-056-tooltip-catch-rule",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/67",
       "blocker": ""
     }
   ]
