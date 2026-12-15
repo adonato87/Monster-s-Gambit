@@ -14,13 +14,11 @@ _empty_
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-056 – Bug (low): Monster tooltip's catch rule ignores Lucky Coin and Joker rule breaks (no doubles, Gift ±1, double six)**  
-Status: TESTING · Spec: §10 §9.4  
-Depends on: KAN-053  
+_empty_
 
-## PR OPEN (2)
+## PR OPEN (3)
 
 **KAN-054 – Bug (medium): seeds over 2^53 don't survive the JSON save – Continue silently resumes a different run, Past runs replays the wrong seed**  
 Status: PR OPEN · Spec: §12.2  
@@ -31,6 +29,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/65
 Status: PR OPEN · Spec: –  
 Depends on: KAN-053  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/66  
+
+**KAN-056 – Bug (low): Monster tooltip's catch rule ignores Lucky Coin and Joker rule breaks (no doubles, Gift ±1, double six)**  
+Status: PR OPEN · Spec: §10 §9.4  
+Depends on: KAN-053  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/67  
 
 ## COMPLETE (53)
 

@@ -662,9 +662,9 @@
         "KAN-053"
       ],
       "spec": "§10 §9.4",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-056-tooltip-catch-rule",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/67",
       "blocker": ""
     }
   ]
