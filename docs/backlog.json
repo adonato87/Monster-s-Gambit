@@ -650,8 +650,8 @@
         "KAN-053"
       ],
       "spec": "–",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-055-tip-accuracy",
       "pr": "",
       "blocker": ""
     },

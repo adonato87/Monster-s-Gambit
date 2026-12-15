@@ -6,19 +6,17 @@
 
 _empty_
 
-## TO DO (2)
-
-**KAN-055 – Bug (low): combat tip says 'That roll catches it!' when the hit only breaks armor / takes one boss catch, and 'bend the dice' when no card can**  
-Status: TO DO · Spec: –  
-Depends on: KAN-053  
+## TO DO (1)
 
 **KAN-056 – Bug (low): Monster tooltip's catch rule ignores Lucky Coin and Joker rule breaks (no doubles, Gift ±1, double six)**  
 Status: TO DO · Spec: §10 §9.4  
 Depends on: KAN-053  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-055 – Bug (low): combat tip says 'That roll catches it!' when the hit only breaks armor / takes one boss catch, and 'bend the dice' when no card can**  
+Status: IN PROGRESS · Spec: –  
+Depends on: KAN-053  
 
 ## TESTING (0)
 
