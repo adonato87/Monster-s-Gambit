@@ -6,15 +6,15 @@
 
 _empty_
 
-## TO DO (1)
-
-**KAN-060 – Companions UI: keep choice on the reward screen, combat panel, ♠ nudge button, tooltips, rules book**  
-Status: TO DO · Spec: §13  
-Depends on: KAN-058  
-
-## IN PROGRESS (0)
+## TO DO (0)
 
 _empty_
+
+## IN PROGRESS (1)
+
+**KAN-060 – Companions UI: keep choice on the reward screen, combat panel, ♠ nudge button, tooltips, rules book**  
+Status: IN PROGRESS · Spec: §13  
+Depends on: KAN-058  
 
 ## TESTING (0)
 

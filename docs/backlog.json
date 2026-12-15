@@ -710,8 +710,8 @@
         "KAN-058"
       ],
       "spec": "§13",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-060-companions-ui",
       "pr": "",
       "blocker": ""
     }
