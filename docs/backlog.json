@@ -650,9 +650,9 @@
         "KAN-053"
       ],
       "spec": "–",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-055-tip-accuracy",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/66",
       "blocker": ""
     },
     {

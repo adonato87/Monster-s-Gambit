@@ -16,18 +16,21 @@ Depends on: KAN-053
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-055 – Bug (low): combat tip says 'That roll catches it!' when the hit only breaks armor / takes one boss catch, and 'bend the dice' when no card can**  
-Status: TESTING · Spec: –  
-Depends on: KAN-053  
+_empty_
 
-## PR OPEN (1)
+## PR OPEN (2)
 
 **KAN-054 – Bug (medium): seeds over 2^53 don't survive the JSON save – Continue silently resumes a different run, Past runs replays the wrong seed**  
 Status: PR OPEN · Spec: §12.2  
 Depends on: KAN-053  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/65  
+
+**KAN-055 – Bug (low): combat tip says 'That roll catches it!' when the hit only breaks armor / takes one boss catch, and 'bend the dice' when no card can**  
+Status: PR OPEN · Spec: –  
+Depends on: KAN-053  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/66  
 
 ## COMPLETE (53)
 
