@@ -432,9 +432,9 @@
         "KAN-034"
       ],
       "spec": "-",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-035-combat-hints",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/45",
       "blocker": ""
     },
     {
@@ -444,7 +444,7 @@
         "KAN-035"
       ],
       "spec": "§11.2 §11.3",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""

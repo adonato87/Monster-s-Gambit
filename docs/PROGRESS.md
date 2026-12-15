@@ -44,14 +44,15 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-032 | Ruleset card: in-game How to Play reference drawn as pixel-art cards in the deck style (turn steps, catching, Criticals, card powers, traits), opened from a ? button | COMPLETE | KAN-030 | https://github.com/adonato87/Monster-s-Gambit/pull/42 |
 | KAN-033 | Decision: Act 1 difficulty (2 catch attempts, deck 7, lineup 4) – see docs/BALANCE.md | COMPLETE | KAN-023 | https://github.com/adonato87/Monster-s-Gambit/pull/43 |
 | KAN-034 | Save & continue a run (seed + action log replay) | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/44 |
-| KAN-035 | First-run hints in combat | TESTING | KAN-034 | – |
-| KAN-036 | Run history & best results on the title screen | BACKLOG | KAN-035 | – |
+| KAN-035 | First-run hints in combat | PR OPEN | KAN-034 | https://github.com/adonato87/Monster-s-Gambit/pull/45 |
+| KAN-036 | Run history & best results on the title screen | TO DO | KAN-035 | – |
 | KAN-037 | UI-driven full-run playthrough test | BACKLOG | KAN-036 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
 - KAN-034 – Save & continue a run (seed + action log replay): https://github.com/adonato87/Monster-s-Gambit/pull/44 (branch `feature/KAN-034-save-continue`)
+- KAN-035 – First-run hints in combat: https://github.com/adonato87/Monster-s-Gambit/pull/45 (branch `feature/KAN-035-combat-hints`)
 <!-- PRS:END -->
 
 ## Session log
