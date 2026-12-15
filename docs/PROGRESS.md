@@ -61,7 +61,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-049 | Bug (medium): double-clicking End Turn (or E twice) ends two turns – Monsters attack twice | COMPLETE | KAN-048 | https://github.com/adonato87/Monster-s-Gambit/pull/59 |
 | KAN-050 | Bug (medium): a fight that ends behind the pause menu switches screens under it (pause menu over the defeat screen) | PR OPEN | KAN-048 | https://github.com/adonato87/Monster-s-Gambit/pull/61 |
 | KAN-051 | Bug (low): turning Combat tips on/off mid-fight has no effect until the next action | PR OPEN | KAN-048 | https://github.com/adonato87/Monster-s-Gambit/pull/62 |
-| KAN-052 | Bug (low): small polish & hygiene (Past runs 'Keep my run' closes the panel, duplicate signal error, stray files, dead code) | IN PROGRESS | KAN-048 | – |
+| KAN-052 | Bug (low): small polish & hygiene (Past runs 'Keep my run' closes the panel, duplicate signal error, stray files, dead code) | TESTING | KAN-048 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests

@@ -747,3 +747,42 @@ func test_tips_setting_applies_mid_fight() -> void:
 	assert_true(s.hint_frame.visible, "ticking brings it back")
 	_push_key(KEY_ESCAPE)
 	game.queue_free()
+
+# ---- KAN-052: polish & hygiene ----------------------------------------------------------------------------------
+
+func test_past_runs_keep_my_run_returns_to_the_panel() -> void:
+	SaveGame.clear()
+	RunHistory.clear()
+	var tree := Engine.get_main_loop() as SceneTree
+	var a = load("res://scenes/main.tscn").instantiate()
+	tree.root.add_child(a)
+	a.new_run(4040)
+	a._process(0.0)  # a saved run
+	a.queue_free()
+	RunHistory.record({"result": "defeat", "seed": 77, "act": 1, "total_points": 3})
+	var game = load("res://scenes/main.tscn").instantiate()
+	tree.root.add_child(game)
+	var panel := HistoryPanel.open(game)
+	_find_btn(panel, "Play seed 77").pressed.emit()
+	var confirm: Node = _find_btn(game, "Keep my run")
+	assert_true(confirm != null, "asks first (a run is saved)")
+	confirm.pressed.emit()
+	assert_false(panel.is_queued_for_deletion(), "Keep my run: back on Past runs")
+	assert_true(game.run == null)
+	_find_btn(panel, "Play seed 77").pressed.emit()
+	_find_btn(game, "Start new run").pressed.emit()
+	assert_eq(game.run.seed_value, 77)
+	assert_true(panel.is_queued_for_deletion(), "starting the run closes Past runs")
+	assert_false(Modal.any_open(tree), "nothing left over the new run")
+	game.queue_free()
+	SaveGame.clear()
+	RunHistory.clear()
+
+func test_focus_hook_connected_once() -> void:
+	var tree := Engine.get_main_loop() as SceneTree
+	var a = _game_at("map")
+	var b = _game_at("map")
+	var n := tree.node_added.get_connections().filter(func(c): return c.callable.get_method() == "_no_button_focus").size()
+	assert_eq(n, 1, "one shared connection, no 'already connected' error")
+	a.queue_free()
+	b.queue_free()

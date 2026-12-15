@@ -10,15 +10,15 @@ _empty_
 
 _empty_
 
-## IN PROGRESS (1)
-
-**KAN-052 – Bug (low): small polish & hygiene (Past runs 'Keep my run' closes the panel, duplicate signal error, stray files, dead code)**  
-Status: IN PROGRESS · Spec: –  
-Depends on: KAN-048  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-052 – Bug (low): small polish & hygiene (Past runs 'Keep my run' closes the panel, duplicate signal error, stray files, dead code)**  
+Status: TESTING · Spec: –  
+Depends on: KAN-048  
 
 ## PR OPEN (2)
 

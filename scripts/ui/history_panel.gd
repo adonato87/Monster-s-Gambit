@@ -48,9 +48,7 @@ static func open(game: Node) -> Control:
 		play.tooltip_text = "Start a new run with the same seed (same maps and draws if you play the same way)"
 		play.add_theme_font_size_override("font_size", 18)
 		play.custom_minimum_size = Vector2(170, 0)
-		play.pressed.connect(func():
-			shade.queue_free()
-			game.confirm_new_run(run_seed))
+		play.pressed.connect(func(): game.confirm_new_run(run_seed))  # "Keep my run" returns here
 		row.add_child(play)
 	if rows.get_child_count() == 0:
 		var none := Label.new()

@@ -46,7 +46,8 @@ func _ready() -> void:
 	# KAN-038: a clicked button must not keep keyboard focus, or Space/Enter would press it again
 	# (End Turn instead of CATCH!, ? reopening the rules) and arrows would move focus instead of
 	# reaching the screens' shortcuts. Every button is mouse-only; text fields keep focus.
-	get_tree().node_added.connect(_no_button_focus)
+	if not get_tree().node_added.is_connected(_no_button_focus):  # static: shared by every Game
+		get_tree().node_added.connect(_no_button_focus)
 	theme = UITheme.build()
 	size = Vector2(W, H)
 	cfg = GameConfig.default_config()
@@ -107,6 +108,7 @@ func _exit_tree() -> void:
 		get_tree().node_added.disconnect(_no_button_focus)
 
 func new_run(seed_value: int) -> void:
+	_close_game_overlays()
 	run = Run.start(cfg, seed_value)
 	for id in _arg("relics").split(",", false):  # debug/testing
 		Relics.acquire(cfg, run.player, id)
@@ -122,6 +124,13 @@ func confirm_new_run(seed_value: int) -> Control:
 			func(): new_run(seed_value))
 	new_run(seed_value)
 	return null
+
+## A new run replaces whatever was on screen: overlays opened on the game itself (Past runs, a
+## confirm box) close with it (KAN-052).
+func _close_game_overlays() -> void:
+	for n in get_children():
+		if n.is_in_group(Modal.GROUP) and not n.is_queued_for_deletion():
+			n.queue_free()
 
 ## Resumes the saved run. False (and the save is dropped) if it can't be restored.
 func continue_run() -> bool:
