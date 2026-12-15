@@ -2,11 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (3)
-
-**KAN-035 – First-run hints in combat**  
-Status: BACKLOG · Spec: -  
-Depends on: KAN-034  
+## BACKLOG (2)
 
 **KAN-036 – Run history & best results on the title screen**  
 Status: BACKLOG · Spec: §11.2 §11.3  
@@ -16,22 +12,25 @@ Depends on: KAN-035
 Status: BACKLOG · Spec: §12.4  
 Depends on: KAN-036  
 
-## TO DO (0)
+## TO DO (1)
 
-_empty_
+**KAN-035 – First-run hints in combat**  
+Status: TO DO · Spec: -  
+Depends on: KAN-034  
 
 ## IN PROGRESS (0)
 
 _empty_
 
-## TESTING (1)
-
-**KAN-034 – Save & continue a run (seed + action log replay)**  
-Status: TESTING · Spec: §11 §12.2  
-
-## PR OPEN (0)
+## TESTING (0)
 
 _empty_
+
+## PR OPEN (1)
+
+**KAN-034 – Save & continue a run (seed + action log replay)**  
+Status: PR OPEN · Spec: §11 §12.2  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/44  
 
 ## COMPLETE (33)
 
