@@ -614,9 +614,9 @@
         "KAN-048"
       ],
       "spec": "–",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-052-polish-hygiene",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/63",
       "blocker": ""
     }
   ]

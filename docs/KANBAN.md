@@ -14,13 +14,11 @@ _empty_
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-052 – Bug (low): small polish & hygiene (Past runs 'Keep my run' closes the panel, duplicate signal error, stray files, dead code)**  
-Status: TESTING · Spec: –  
-Depends on: KAN-048  
+_empty_
 
-## PR OPEN (2)
+## PR OPEN (3)
 
 **KAN-050 – Bug (medium): a fight that ends behind the pause menu switches screens under it (pause menu over the defeat screen)**  
 Status: PR OPEN · Spec: §3, §11  
@@ -31,6 +29,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/61
 Status: PR OPEN · Spec: –  
 Depends on: KAN-048  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/62  
+
+**KAN-052 – Bug (low): small polish & hygiene (Past runs 'Keep my run' closes the panel, duplicate signal error, stray files, dead code)**  
+Status: PR OPEN · Spec: –  
+Depends on: KAN-048  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/63  
 
 ## COMPLETE (49)
 
