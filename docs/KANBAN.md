@@ -36,12 +36,11 @@ Status: TO DO · Spec: -
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-040 – Bug (high): Settings panel Close button is pushed off-screen**  
-Status: TESTING · Spec: -  
+_empty_
 
-## PR OPEN (2)
+## PR OPEN (3)
 
 **KAN-038 – Bug (high): clicked buttons keep keyboard focus – Space ends the turn instead of catching**  
 Status: PR OPEN · Spec: §3  
@@ -50,6 +49,10 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/48
 **KAN-039 – Bug (high): shortcuts act on the fight behind open overlays; overlays ignore Esc**  
 Status: PR OPEN · Spec: -  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/49  
+
+**KAN-040 – Bug (high): Settings panel Close button is pushed off-screen**  
+Status: PR OPEN · Spec: -  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/50  
 
 ## COMPLETE (37)
 

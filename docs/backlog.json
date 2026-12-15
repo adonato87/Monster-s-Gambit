@@ -486,9 +486,9 @@
       "title": "Bug (high): Settings panel Close button is pushed off-screen",
       "depends_on": [],
       "spec": "-",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-040-settings-layout",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/50",
       "blocker": ""
     },
     {
