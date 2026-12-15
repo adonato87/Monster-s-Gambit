@@ -62,6 +62,10 @@ var hint_frame: Panel
 var hint := {}
 var _hint_t := 0.0
 var dice_views: Array[TextureRect] = []
+## KAN-049: End Turn stands down briefly after use, so a double-click (or E pressed twice) can't
+## end the next turn too. The Monsters' attack plays out in that time.
+const END_TURN_LOCK := 0.5
+var end_turn_locked := false
 var _seen_hand := {}       # card uids already shown in hand (new ones get a deal-in animation)
 var _dealt_this_frame := 0
 
@@ -156,10 +160,16 @@ func _confirm() -> void:
 	_handle(combat.confirm())
 
 func _end_turn() -> void:
-	if rolling:
+	if rolling or end_turn_locked:
 		return
 	_clear_card_selection()
+	end_turn_locked = true
+	get_tree().create_timer(END_TURN_LOCK).timeout.connect(_unlock_end_turn)
 	_handle(combat.end_turn())
+
+func _unlock_end_turn() -> void:
+	end_turn_locked = false
+	_render_controls()
 
 func _on_hand_card_clicked(view: CardView) -> void:
 	if combat.is_over() or rolling:
@@ -543,7 +553,7 @@ func _render_controls() -> void:
 		btn_roll1.tooltip_text = "Roll 1 die at %s: %d%% to catch without cards" % [t.label(), roundi(combat.odds(t.id, 1) * 100)]
 		btn_roll2.tooltip_text = "Roll 2 dice at %s: %d%% to catch without cards" % [t.label(), roundi(combat.odds(t.id, 2) * 100)]
 	btn_catch.disabled = not (active and combat.has_roll())
-	btn_end.disabled = not active
+	btn_end.disabled = not active or end_turn_locked
 	var uses := int(combat.relic_uses.get("loaded_die", 0))
 	btn_relic.visible = player.has_relic("loaded_die")
 	btn_relic.text = "Loaded Die → 6 (%d)" % uses

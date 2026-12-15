@@ -466,7 +466,7 @@
       "title": "Bug (high): clicked buttons keep keyboard focus – Space ends the turn instead of catching",
       "depends_on": [],
       "spec": "§3",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-038-button-focus",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/48",
       "blocker": ""
@@ -476,7 +476,7 @@
       "title": "Bug (high): shortcuts act on the fight behind open overlays; overlays ignore Esc",
       "depends_on": [],
       "spec": "-",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-039-modal-overlays",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/49",
       "blocker": ""
@@ -486,7 +486,7 @@
       "title": "Bug (high): Settings panel Close button is pushed off-screen",
       "depends_on": [],
       "spec": "-",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-040-settings-layout",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/50",
       "blocker": ""
@@ -496,7 +496,7 @@
       "title": "Bug (medium): Joker 'two 6s' rule – preview, odds and tip claim a catch that still needs a second 6",
       "depends_on": [],
       "spec": "§9.4 §3",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-041-joker-double-six",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/51",
       "blocker": ""
@@ -506,7 +506,7 @@
       "title": "Bug (medium): combat tip box covers the Loaded Die button",
       "depends_on": [],
       "spec": "§10",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-042-tip-vs-relic",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/52",
       "blocker": ""
@@ -516,7 +516,7 @@
       "title": "Bug (medium): 5-Monster lineup sits under the ? / Settings buttons",
       "depends_on": [],
       "spec": "§4.1",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-043-lineup-vs-buttons",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/53",
       "blocker": ""
@@ -526,7 +526,7 @@
       "title": "Bug (medium): non-16:9 windows and fullscreen show grey bars",
       "depends_on": [],
       "spec": "-",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-044-letterbox",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/54",
       "blocker": ""
@@ -536,7 +536,7 @@
       "title": "Bug (medium): New Run / Play seed silently overwrite a saved run",
       "depends_on": [],
       "spec": "§11.1",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-045-confirm-overwrite",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/55",
       "blocker": ""
@@ -546,7 +546,7 @@
       "title": "Bug (medium): no in-run menu – can't return to the title without closing the window",
       "depends_on": [],
       "spec": "§11",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-046-pause-menu",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/56",
       "blocker": ""
@@ -556,7 +556,7 @@
       "title": "Bug (low): health shows negative after a lethal hit",
       "depends_on": [],
       "spec": "§7",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-047-health-floor",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/57",
       "blocker": ""
@@ -566,9 +566,57 @@
       "title": "Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health)",
       "depends_on": [],
       "spec": "-",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-048-text-ux-polish",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/58",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-049",
+      "title": "Bug (medium): double-clicking End Turn (or E twice) ends two turns – Monsters attack twice",
+      "depends_on": [
+        "KAN-048"
+      ],
+      "spec": "§3",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-049-end-turn-lockout",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/59",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-050",
+      "title": "Bug (medium): a fight that ends behind the pause menu switches screens under it (pause menu over the defeat screen)",
+      "depends_on": [
+        "KAN-048"
+      ],
+      "spec": "§3, §11",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-050-finish-behind-overlay",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-051",
+      "title": "Bug (low): turning Combat tips on/off mid-fight has no effect until the next action",
+      "depends_on": [
+        "KAN-048"
+      ],
+      "spec": "–",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-052",
+      "title": "Bug (low): small polish & hygiene (Past runs 'Keep my run' closes the panel, duplicate signal error, stray files, dead code)",
+      "depends_on": [
+        "KAN-048"
+      ],
+      "spec": "–",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
       "blocker": ""
     }
   ]

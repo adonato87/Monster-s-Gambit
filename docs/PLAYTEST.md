@@ -57,3 +57,48 @@ Every bug found is a task on the board (KAN-038 – KAN-048), and each is fixed 
 - The Ace and Sharpen-nudge flows and Esc cancel work. The Loaded Die works on 2 dice. Relic tooltips work. The combat log scrolls.
 - Boss rewards (rare pool, relic, heal to full), elite relics, shop prices and no relic duplicates, treasure ranges, and the summaries (§11.2 / §11.3).
 - The Ace upgrade offers only suit changes. Removal can't empty the deck.
+
+---
+
+# Round 2 – 2026-12-14 (Phase 7)
+
+After Phase 6 merged, the owner said "keep going". With the board empty, a second pass looked at what round 1 couldn't cover.
+
+## How it was played
+
+1. **Pause menu and confirm dialog,** with real key events and button presses:
+   - Esc to pause in a fight, then Esc again to cancel a selected card before it pauses;
+   - pause → How to Play → Esc, and pause → Settings;
+   - Menu with the deck view open;
+   - Main Menu → Continue.
+2. **Save/continue at every screen.** On real seeded runs, the probe went to the map, a fight, reward, shop and rest, then did pause → Main Menu → Continue and compared `Run.fingerprint()`.
+3. **Timing windows.** The end of a fight waits 1.1 s before the next screen. The probe paused, went to the title or quit during that wait, and ended the turn during enemy-turn animations.
+4. **Overlays at scale.** Past runs was checked with 30 entries (the maximum). The title record box was checked too.
+5. **Balance.** `./simulate.sh 300 simple|strong`.
+
+## Bugs found
+
+| ID | Severity | Bug | How to reproduce | Evidence |
+|---|---|---|---|---|
+| KAN-049 | Medium | Double-clicking **End Turn**, or pressing E twice quickly, ends two turns: the Monsters attack twice and a whole turn of catches is lost. | The next turn starts instantly and End Turn is enabled again at once. Double-click it. | code: `combat_screen._end_turn` has no lockout |
+| KAN-050 | Medium | A fight that ends while an overlay is open switches screens **under** it. The pause menu then sits over the defeat screen, saying the run is saved, and Resume leaves you on DEFEATED. Leaving to the title during the 1.1 s wait also left a decided fight in the save, which is only finished on Continue. If you start a New Run instead, that lost run never reaches Past runs. | End the turn with 1 health and press Esc at once. | `images/playtest/pause_over_defeat.png` |
+| KAN-051 | Low | Turning **Combat tips** off (or on) in Settings mid-fight changes nothing until your next action. | In a fight with a tip showing: Menu → Settings → untick Combat tips → Close. The tip is still there. | `images/playtest/tips_off_still_shown.png` |
+| KAN-052 | Low | Polish and hygiene, four items. | See each item. | – |
+
+KAN-052 covers:
+- **Keep my run closes Past runs.** In Past runs → Play seed → "Keep my run", the panel has already closed.
+- **Signal error.** A second `Game` instance (only in tests) logs "node_added already connected".
+- **Stray file.** A tracked `placeholder_screen.gd.uid` has no script.
+- **Dead code.** `combat_screen._show_overlay` is never called.
+
+## Checked and fine
+
+- Continue resumes the same run (same fingerprint) from the map, a fight, reward, shop and rest.
+- Leaving to the title during the victory wait is safe: the closed screen's timer never fires, and Continue finishes the fight to the reward screen.
+- Esc order is right:
+  - in a fight, the first Esc cancels a selected card and the second pauses;
+  - Esc closes the pause menu before a deck view under it;
+  - the rules book opened from the pause menu closes alone.
+- Pausing during enemy-turn animations and going to the title raises no errors.
+- Past runs with 30 entries scrolls inside its panel, with Close always visible.
+- Balance is unchanged: simple bot 10.3% (target 10–20%), strong bot 85% (the soft reference noted in `BALANCE.md`).

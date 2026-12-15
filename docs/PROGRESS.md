@@ -47,32 +47,26 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-035 | First-run hints in combat | COMPLETE | KAN-034 | https://github.com/adonato87/Monster-s-Gambit/pull/45 |
 | KAN-036 | Run history & best results on the title screen | COMPLETE | KAN-035 | https://github.com/adonato87/Monster-s-Gambit/pull/46 |
 | KAN-037 | UI-driven full-run playthrough test | COMPLETE | KAN-036 | https://github.com/adonato87/Monster-s-Gambit/pull/47 |
-| KAN-038 | Bug (high): clicked buttons keep keyboard focus – Space ends the turn instead of catching | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/48 |
-| KAN-039 | Bug (high): shortcuts act on the fight behind open overlays; overlays ignore Esc | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/49 |
-| KAN-040 | Bug (high): Settings panel Close button is pushed off-screen | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/50 |
-| KAN-041 | Bug (medium): Joker 'two 6s' rule – preview, odds and tip claim a catch that still needs a second 6 | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/51 |
-| KAN-042 | Bug (medium): combat tip box covers the Loaded Die button | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/52 |
-| KAN-043 | Bug (medium): 5-Monster lineup sits under the ? / Settings buttons | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/53 |
-| KAN-044 | Bug (medium): non-16:9 windows and fullscreen show grey bars | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/54 |
-| KAN-045 | Bug (medium): New Run / Play seed silently overwrite a saved run | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/55 |
-| KAN-046 | Bug (medium): no in-run menu – can't return to the title without closing the window | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/56 |
-| KAN-047 | Bug (low): health shows negative after a lethal hit | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/57 |
-| KAN-048 | Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health) | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/58 |
+| KAN-038 | Bug (high): clicked buttons keep keyboard focus – Space ends the turn instead of catching | COMPLETE | – | https://github.com/adonato87/Monster-s-Gambit/pull/48 |
+| KAN-039 | Bug (high): shortcuts act on the fight behind open overlays; overlays ignore Esc | COMPLETE | – | https://github.com/adonato87/Monster-s-Gambit/pull/49 |
+| KAN-040 | Bug (high): Settings panel Close button is pushed off-screen | COMPLETE | – | https://github.com/adonato87/Monster-s-Gambit/pull/50 |
+| KAN-041 | Bug (medium): Joker 'two 6s' rule – preview, odds and tip claim a catch that still needs a second 6 | COMPLETE | – | https://github.com/adonato87/Monster-s-Gambit/pull/51 |
+| KAN-042 | Bug (medium): combat tip box covers the Loaded Die button | COMPLETE | – | https://github.com/adonato87/Monster-s-Gambit/pull/52 |
+| KAN-043 | Bug (medium): 5-Monster lineup sits under the ? / Settings buttons | COMPLETE | – | https://github.com/adonato87/Monster-s-Gambit/pull/53 |
+| KAN-044 | Bug (medium): non-16:9 windows and fullscreen show grey bars | COMPLETE | – | https://github.com/adonato87/Monster-s-Gambit/pull/54 |
+| KAN-045 | Bug (medium): New Run / Play seed silently overwrite a saved run | COMPLETE | – | https://github.com/adonato87/Monster-s-Gambit/pull/55 |
+| KAN-046 | Bug (medium): no in-run menu – can't return to the title without closing the window | COMPLETE | – | https://github.com/adonato87/Monster-s-Gambit/pull/56 |
+| KAN-047 | Bug (low): health shows negative after a lethal hit | COMPLETE | – | https://github.com/adonato87/Monster-s-Gambit/pull/57 |
+| KAN-048 | Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health) | COMPLETE | – | https://github.com/adonato87/Monster-s-Gambit/pull/58 |
+| KAN-049 | Bug (medium): double-clicking End Turn (or E twice) ends two turns – Monsters attack twice | PR OPEN | KAN-048 | https://github.com/adonato87/Monster-s-Gambit/pull/59 |
+| KAN-050 | Bug (medium): a fight that ends behind the pause menu switches screens under it (pause menu over the defeat screen) | IN PROGRESS | KAN-048 | – |
+| KAN-051 | Bug (low): turning Combat tips on/off mid-fight has no effect until the next action | TO DO | KAN-048 | – |
+| KAN-052 | Bug (low): small polish & hygiene (Past runs 'Keep my run' closes the panel, duplicate signal error, stray files, dead code) | TO DO | KAN-048 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-- KAN-038 – Bug (high): clicked buttons keep keyboard focus – Space ends the turn instead of catching: https://github.com/adonato87/Monster-s-Gambit/pull/48 (branch `feature/KAN-038-button-focus`)
-- KAN-039 – Bug (high): shortcuts act on the fight behind open overlays; overlays ignore Esc: https://github.com/adonato87/Monster-s-Gambit/pull/49 (branch `feature/KAN-039-modal-overlays`)
-- KAN-040 – Bug (high): Settings panel Close button is pushed off-screen: https://github.com/adonato87/Monster-s-Gambit/pull/50 (branch `feature/KAN-040-settings-layout`)
-- KAN-041 – Bug (medium): Joker 'two 6s' rule – preview, odds and tip claim a catch that still needs a second 6: https://github.com/adonato87/Monster-s-Gambit/pull/51 (branch `feature/KAN-041-joker-double-six`)
-- KAN-042 – Bug (medium): combat tip box covers the Loaded Die button: https://github.com/adonato87/Monster-s-Gambit/pull/52 (branch `feature/KAN-042-tip-vs-relic`)
-- KAN-043 – Bug (medium): 5-Monster lineup sits under the ? / Settings buttons: https://github.com/adonato87/Monster-s-Gambit/pull/53 (branch `feature/KAN-043-lineup-vs-buttons`)
-- KAN-044 – Bug (medium): non-16:9 windows and fullscreen show grey bars: https://github.com/adonato87/Monster-s-Gambit/pull/54 (branch `feature/KAN-044-letterbox`)
-- KAN-045 – Bug (medium): New Run / Play seed silently overwrite a saved run: https://github.com/adonato87/Monster-s-Gambit/pull/55 (branch `feature/KAN-045-confirm-overwrite`)
-- KAN-046 – Bug (medium): no in-run menu – can't return to the title without closing the window: https://github.com/adonato87/Monster-s-Gambit/pull/56 (branch `feature/KAN-046-pause-menu`)
-- KAN-047 – Bug (low): health shows negative after a lethal hit: https://github.com/adonato87/Monster-s-Gambit/pull/57 (branch `feature/KAN-047-health-floor`)
-- KAN-048 – Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health): https://github.com/adonato87/Monster-s-Gambit/pull/58 (branch `feature/KAN-048-text-ux-polish`)
+- KAN-049 – Bug (medium): double-clicking End Turn (or E twice) ends two turns – Monsters attack twice: https://github.com/adonato87/Monster-s-Gambit/pull/59 (branch `feature/KAN-049-end-turn-lockout`)
 <!-- PRS:END -->
 
 ## Session log
