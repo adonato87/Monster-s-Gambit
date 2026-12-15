@@ -502,3 +502,11 @@ func test_lineup_clear_of_global_buttons() -> void:
 			assert_true(rr.end.y <= 372, "slot fits above the dice tray")
 		game.queue_free()
 	done()
+
+## KAN-044: every screen is laid out for 1280x720, so other window shapes letterbox (dark bars)
+## instead of expanding the viewport into bare grey space.
+func test_window_letterboxes_instead_of_expanding() -> void:
+	assert_eq(ProjectSettings.get_setting("display/window/stretch/aspect"), "keep")
+	assert_eq(ProjectSettings.get_setting("display/window/stretch/mode"), "canvas_items")
+	var clear: Color = ProjectSettings.get_setting("rendering/environment/defaults/default_clear_color")
+	assert_true(clear.get_luminance() < 0.05, "letterbox bars are near-black, not grey")
