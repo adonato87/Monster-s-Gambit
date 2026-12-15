@@ -212,7 +212,7 @@ static func build_pages(cfg: GameConfig) -> Array:
 		"4. " + _b("End Turn") + ": every Monster still standing hits you. Block soaks damage first.\n" +
 		"5. Your hand is discarded and new Monsters step up.\n\n" +
 		"Catch them all to win the fight.\n" +
-		_c(BLUE, "Keys: 1 / 2 roll · Space catch · E end turn · Tab target")})
+		_c(BLUE, "Keys: 1 / 2 roll · Space catch · E end turn · Tab target · Esc menu")})
 	pages.append({"title": "CATCHING", "suit": "hearts", "text":
 		"A catch works if:\n\n" +
 		_b("EXACT") + " - the dice add up to the Monster's number. J Q K count as %d.\n\n" % face_val +

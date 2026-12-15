@@ -14,14 +14,14 @@ Status: TO DO · Spec: §7
 **KAN-048 – Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health)**  
 Status: TO DO · Spec: -  
 
-## IN PROGRESS (1)
-
-**KAN-046 – Bug (medium): no in-run menu – can't return to the title without closing the window**  
-Status: IN PROGRESS · Spec: §11  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-046 – Bug (medium): no in-run menu – can't return to the title without closing the window**  
+Status: TESTING · Spec: §11  
 
 ## PR OPEN (8)
 

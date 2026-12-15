@@ -116,6 +116,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_E: _end_turn()
 		KEY_TAB: _cycle_target()
 		KEY_ESCAPE:
+			if selected_card_uid < 0 and pending_play.is_empty():
+				return  # nothing to cancel: let Esc open the pause menu (KAN-046)
 			_clear_card_selection()
 			_refresh()
 		_:

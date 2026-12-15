@@ -556,3 +556,55 @@ func _find_btn(root: Node, text: String) -> Button:
 		if b.text == text and not b.is_queued_for_deletion():
 			return b
 	return null
+
+# ---- KAN-046: in-run pause menu -----------------------------------------------------------------------------
+
+func test_esc_opens_pause_menu_during_a_run_only() -> void:
+	var game = _game_at("map")
+	var tree: SceneTree = game.get_tree()
+	assert_eq(game.settings_button.text, "Menu", "top-right button is Menu during a run")
+	_push_key(KEY_ESCAPE)
+	assert_true(game.find_child("PauseMenu", false, false) != null, "Esc opens the pause menu")
+	_push_key(KEY_ESCAPE)
+	assert_false(Modal.any_open(tree), "Esc again resumes")
+	game.show_title()
+	assert_eq(game.settings_button.text, "Settings", "Settings on the title")
+	_push_key(KEY_ESCAPE)
+	assert_false(Modal.any_open(tree), "no pause menu on the title")
+	game.queue_free()
+
+func test_esc_in_combat_cancels_selection_before_pausing() -> void:
+	var game = _game_at("combat")
+	var s = game.current
+	var tree: SceneTree = game.get_tree()
+	s.selected_card_uid = game.run.combat.piles.hand[0].uid
+	s._refresh()
+	_push_key(KEY_ESCAPE)
+	assert_eq(s.selected_card_uid, -1, "first Esc cancels the card")
+	assert_false(Modal.any_open(tree), "and does not pause")
+	_push_key(KEY_ESCAPE)
+	assert_true(Modal.any_open(tree), "second Esc pauses")
+	var turn: int = game.run.combat.turn
+	_push_key(KEY_E)
+	assert_eq(game.run.combat.turn, turn, "the fight is paused behind the menu")
+	game.queue_free()
+
+func test_pause_menu_main_menu_keeps_the_run_for_continue() -> void:
+	SaveGame.clear()
+	var tree := Engine.get_main_loop() as SceneTree
+	var game = load("res://scenes/main.tscn").instantiate()
+	tree.root.add_child(game)
+	game.new_run(9090)
+	game.run.enter_node(game.run.available_nodes()[0])
+	game.show_current()
+	game._process(0.0)
+	var fp: String = game.run.fingerprint()
+	game.settings_button.pressed.emit()
+	var menu: Control = game.find_child("PauseMenu", false, false)
+	(menu.find_child("MainMenu", true, false) as Button).pressed.emit()
+	assert_true(game.current.get("seed_edit") != null, "back on the title")
+	assert_true(game.current.continue_button != null, "Continue offered")
+	game.current._continue()
+	assert_eq(game.run.fingerprint(), fp, "the same run resumes")
+	assert_eq(game.run.screen, "combat")
+	game.queue_free()

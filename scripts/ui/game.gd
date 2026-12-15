@@ -77,7 +77,7 @@ func _ready() -> void:
 	settings_button.text = "Settings"
 	settings_button.add_theme_font_size_override("font_size", 18)
 	settings_button.position = Vector2(W - 96, 6)
-	settings_button.pressed.connect(func(): SettingsPanel.open(self))
+	settings_button.pressed.connect(_on_settings_button)
 	add_child(settings_button)
 	help_button = Button.new()
 	help_button.text = "?"
@@ -151,10 +151,30 @@ func apply_window_mode() -> void:
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if fs else DisplayServer.WINDOW_MODE_WINDOWED)
 
 ## Esc closes the topmost overlay (KAN-039). Screens see keys first and ignore them while one is open.
+## With nothing open, Esc during a run opens the pause menu (KAN-046).
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
 		if Modal.close_top(get_tree()):
 			get_viewport().set_input_as_handled()
+		elif in_run():
+			PauseMenu.open(self)
+			get_viewport().set_input_as_handled()
+
+## A run is on screen (map, fight, reward, shop, rest, treasure), not the title or a summary.
+func in_run() -> bool:
+	return run != null and current != null and not run.is_over() \
+		and current.get_script().resource_path != TITLE
+
+## Top-right button: "Menu" (pause menu) during a run, "Settings" elsewhere.
+func _on_settings_button() -> void:
+	if in_run():
+		PauseMenu.open(self)
+	else:
+		SettingsPanel.open(self)
+
+func _update_settings_button() -> void:
+	settings_button.text = "Menu" if in_run() else "Settings"
+	settings_button.tooltip_text = "Pause menu (Esc)" if in_run() else ""
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
@@ -210,6 +230,7 @@ func _show(script_path: String) -> void:
 	current.size = Vector2(W, H)
 	add_child(current)
 	move_child(settings_button, -1)  # keep Settings and ? above every screen for drawing and input
+	_update_settings_button()
 	move_child(help_button, -1)
 
 # ---- args / screenshots ------------------------------------------------------------------------------
