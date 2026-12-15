@@ -21,12 +21,11 @@ Status: TO DO · Spec: -
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-045 – Bug (medium): New Run / Play seed silently overwrite a saved run**  
-Status: TESTING · Spec: §11.1  
+_empty_
 
-## PR OPEN (7)
+## PR OPEN (8)
 
 **KAN-038 – Bug (high): clicked buttons keep keyboard focus – Space ends the turn instead of catching**  
 Status: PR OPEN · Spec: §3  
@@ -55,6 +54,10 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/53
 **KAN-044 – Bug (medium): non-16:9 windows and fullscreen show grey bars**  
 Status: PR OPEN · Spec: -  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/54  
+
+**KAN-045 – Bug (medium): New Run / Play seed silently overwrite a saved run**  
+Status: PR OPEN · Spec: §11.1  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/55  
 
 ## COMPLETE (37)
 

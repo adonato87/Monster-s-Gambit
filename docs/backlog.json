@@ -536,9 +536,9 @@
       "title": "Bug (medium): New Run / Play seed silently overwrite a saved run",
       "depends_on": [],
       "spec": "§11.1",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-045-confirm-overwrite",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/55",
       "blocker": ""
     },
     {
