@@ -46,7 +46,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-034 | Save & continue a run (seed + action log replay) | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/44 |
 | KAN-035 | First-run hints in combat | PR OPEN | KAN-034 | https://github.com/adonato87/Monster-s-Gambit/pull/45 |
 | KAN-036 | Run history & best results on the title screen | PR OPEN | KAN-035 | https://github.com/adonato87/Monster-s-Gambit/pull/46 |
-| KAN-037 | UI-driven full-run playthrough test | TO DO | KAN-036 | – |
+| KAN-037 | UI-driven full-run playthrough test | IN PROGRESS | KAN-036 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests

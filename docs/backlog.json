@@ -456,8 +456,8 @@
         "KAN-036"
       ],
       "spec": "§12.4",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-037-ui-playthrough",
       "pr": "",
       "blocker": ""
     }
