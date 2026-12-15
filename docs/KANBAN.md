@@ -14,12 +14,11 @@ _empty_
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-048 – Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health)**  
-Status: TESTING · Spec: -  
+_empty_
 
-## PR OPEN (10)
+## PR OPEN (11)
 
 **KAN-038 – Bug (high): clicked buttons keep keyboard focus – Space ends the turn instead of catching**  
 Status: PR OPEN · Spec: §3  
@@ -60,6 +59,10 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/56
 **KAN-047 – Bug (low): health shows negative after a lethal hit**  
 Status: PR OPEN · Spec: §7  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/57  
+
+**KAN-048 – Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health)**  
+Status: PR OPEN · Spec: -  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/58  
 
 ## COMPLETE (37)
 

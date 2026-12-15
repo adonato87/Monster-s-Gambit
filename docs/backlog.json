@@ -566,9 +566,9 @@
       "title": "Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health)",
       "depends_on": [],
       "spec": "-",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-048-text-ux-polish",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/58",
       "blocker": ""
     }
   ]
