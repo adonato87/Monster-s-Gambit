@@ -462,7 +462,10 @@ func _render_dice() -> void:
 		if combat.has_roll() and not rolling:
 			var p := combat.preview()
 			var total := CatchRules.total(combat.dice)
-			if p.success:
+			if p.get("needs_confirm", false) and not p.success:
+				lbl_preview.text = "Total %d · CRITICAL? needs a second 6 (%d%%)" % [total, roundi(float(p.chance) * 100)]
+				lbl_preview.add_theme_color_override("font_color", Color("ffd35a"))
+			elif p.success:
 				lbl_preview.text = "Total %d · %s" % [total, "CRITICAL!" if p.critical else "EXACT!"]
 				lbl_preview.add_theme_color_override("font_color", UITheme.GOOD)
 			else:

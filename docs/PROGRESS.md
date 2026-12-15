@@ -50,7 +50,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-038 | Bug (high): clicked buttons keep keyboard focus – Space ends the turn instead of catching | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/48 |
 | KAN-039 | Bug (high): shortcuts act on the fight behind open overlays; overlays ignore Esc | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/49 |
 | KAN-040 | Bug (high): Settings panel Close button is pushed off-screen | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/50 |
-| KAN-041 | Bug (medium): Joker 'two 6s' rule – preview, odds and tip claim a catch that still needs a second 6 | IN PROGRESS | – | – |
+| KAN-041 | Bug (medium): Joker 'two 6s' rule – preview, odds and tip claim a catch that still needs a second 6 | TESTING | – | – |
 | KAN-042 | Bug (medium): combat tip box covers the Loaded Die button | TO DO | – | – |
 | KAN-043 | Bug (medium): 5-Monster lineup sits under the ? / Settings buttons | TO DO | – | – |
 | KAN-044 | Bug (medium): non-16:9 windows and fullscreen show grey bars | TO DO | – | – |
