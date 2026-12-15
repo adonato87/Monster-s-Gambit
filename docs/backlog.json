@@ -536,7 +536,7 @@
       "title": "Bug (medium): New Run / Play seed silently overwrite a saved run",
       "depends_on": [],
       "spec": "§11.1",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-045-confirm-overwrite",
       "pr": "",
       "blocker": ""

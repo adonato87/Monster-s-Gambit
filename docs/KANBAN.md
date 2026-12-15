@@ -17,14 +17,14 @@ Status: TO DO · Spec: §7
 **KAN-048 – Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health)**  
 Status: TO DO · Spec: -  
 
-## IN PROGRESS (1)
-
-**KAN-045 – Bug (medium): New Run / Play seed silently overwrite a saved run**  
-Status: IN PROGRESS · Spec: §11.1  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-045 – Bug (medium): New Run / Play seed silently overwrite a saved run**  
+Status: TESTING · Spec: §11.1  
 
 ## PR OPEN (7)
 

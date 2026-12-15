@@ -66,7 +66,7 @@ func _ready() -> void:
 		continue_button.add_theme_font_size_override("font_size", 32)
 		continue_button.custom_minimum_size = Vector2(231, 64)
 		continue_button.add_theme_stylebox_override("normal", UITheme.box(Color("2a5a7a"), UITheme.DARK, 4, 8))
-	var play := _button(top, "New Run", func(): game.new_run(randi() % 1000000))
+	var play := _button(top, "New Run", func(): game.confirm_new_run(randi() % 1000000))
 	play.add_theme_font_size_override("font_size", 32 if continue_button else 36)
 	play.custom_minimum_size = Vector2(231 if continue_button else 300, 64)
 	play.add_theme_stylebox_override("normal", UITheme.box(Color("3d7a2a"), UITheme.DARK, 4, 8))
@@ -120,7 +120,7 @@ func start_seeded() -> void:
 	var s := seed_edit.text.strip_edges()
 	if s == "":
 		return
-	game.new_run(int(s) if s.is_valid_int() else Rng.hash_string(s))
+	game.confirm_new_run(int(s) if s.is_valid_int() else Rng.hash_string(s))
 
 func _process(delta: float) -> void:
 	_t += delta

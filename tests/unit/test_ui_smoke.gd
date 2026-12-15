@@ -103,6 +103,7 @@ func test_rest_and_reward_screens() -> void:
 	game.queue_free()
 
 func test_title_screen_starts_runs() -> void:
+	SaveGame.clear()  # with a save, New Run asks first (KAN-045)
 	var game = load("res://scenes/main.tscn").instantiate()
 	(Engine.get_main_loop() as SceneTree).root.add_child(game)
 	assert_true(game.run == null, "no run until the player starts one")
@@ -310,6 +311,7 @@ func test_debug_starts_do_not_autosave() -> void:
 ## KAN-036: finished runs go into the history; the title shows the record and Past runs replays a seed.
 func test_run_history_and_title_record() -> void:
 	RunHistory.clear()
+	SaveGame.clear()
 	var tree := Engine.get_main_loop() as SceneTree
 	var game = load("res://scenes/main.tscn").instantiate()
 	tree.root.add_child(game)
@@ -510,3 +512,47 @@ func test_window_letterboxes_instead_of_expanding() -> void:
 	assert_eq(ProjectSettings.get_setting("display/window/stretch/mode"), "canvas_items")
 	var clear: Color = ProjectSettings.get_setting("rendering/environment/defaults/default_clear_color")
 	assert_true(clear.get_luminance() < 0.05, "letterbox bars are near-black, not grey")
+
+## KAN-045: New Run / Seeded Run / Play seed ask before replacing a saved run.
+func test_new_run_asks_before_replacing_a_save() -> void:
+	SaveGame.clear()
+	var tree := Engine.get_main_loop() as SceneTree
+	var a = load("res://scenes/main.tscn").instantiate()
+	tree.root.add_child(a)
+	a.new_run(111)
+	a._process(0.0)  # autosave
+	assert_true(SaveGame.exists())
+	var saved: String = FileAccess.get_file_as_string(SaveGame.path)
+	a.queue_free()
+	var game = load("res://scenes/main.tscn").instantiate()
+	tree.root.add_child(game)
+	_find_btn(game.current, "New Run").pressed.emit()
+	assert_true(game.run == null, "no new run yet: a question first")
+	assert_true(Modal.any_open(tree))
+	_push_key(KEY_ESCAPE)
+	assert_false(Modal.any_open(tree), "Esc cancels")
+	assert_true(game.run == null and FileAccess.get_file_as_string(SaveGame.path) == saved, "save untouched")
+	game.current.seed_edit.text = "4242"
+	game.current.start_seeded()
+	var box: Control = game.get_children().filter(func(n): return n.is_in_group(Modal.GROUP) and not n.is_queued_for_deletion())[-1]
+	(box.find_child("No", true, false) as Button).pressed.emit()
+	assert_true(game.run == null, "Keep my run cancels")
+	game.current.start_seeded()
+	box = game.get_children().filter(func(n): return n.is_in_group(Modal.GROUP) and not n.is_queued_for_deletion())[-1]
+	(box.find_child("Yes", true, false) as Button).pressed.emit()
+	assert_eq(game.run.seed_value, 4242, "Start new run starts it")
+	game.queue_free()
+
+func test_new_run_without_a_save_starts_at_once() -> void:
+	SaveGame.clear()
+	var game = load("res://scenes/main.tscn").instantiate()
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	assert_eq(game.confirm_new_run(5), null)
+	assert_eq(game.run.seed_value, 5)
+	game.queue_free()
+
+func _find_btn(root: Node, text: String) -> Button:
+	for b in root.find_children("*", "Button", true, false):
+		if b.text == text and not b.is_queued_for_deletion():
+			return b
+	return null

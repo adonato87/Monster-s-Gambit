@@ -114,6 +114,15 @@ func new_run(seed_value: int) -> void:
 	_recorded = false
 	show_current()
 
+## Starts a new run, but first asks before replacing a saved run (KAN-045). Returns the question
+## box, or null when the run started straight away.
+func confirm_new_run(seed_value: int) -> Control:
+	if autosave and SaveGame.exists():
+		return ConfirmBox.open(self, "Start a new run?\nYour saved run will be lost.", "Start new run",
+			func(): new_run(seed_value))
+	new_run(seed_value)
+	return null
+
 ## Resumes the saved run. False (and the save is dropped) if it can't be restored.
 func continue_run() -> bool:
 	var r := SaveGame.read(cfg)
