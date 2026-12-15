@@ -698,8 +698,8 @@
         "KAN-058"
       ],
       "spec": "§13 §12.5",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-059-companions-bots",
       "pr": "",
       "blocker": ""
     },
