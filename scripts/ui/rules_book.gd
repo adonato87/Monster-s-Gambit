@@ -25,6 +25,7 @@ static func open(parent: Node, cfg_in: GameConfig, start := 0) -> RulesBook:
 	book.cfg = cfg_in
 	book.index = start
 	book.z_index = 60
+	Modal.register(book, book.close)
 	parent.add_child(book)
 	return book
 

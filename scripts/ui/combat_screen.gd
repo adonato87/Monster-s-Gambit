@@ -105,8 +105,8 @@ func need_text(m: Monster) -> String:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not (event is InputEventKey and event.pressed and not event.echo) or combat.is_over():
 		return
-	if overlay and is_instance_valid(overlay):
-		return
+	if (overlay and is_instance_valid(overlay)) or Modal.any_open(get_tree()):
+		return  # an overlay is open: leave the key to it (Esc closes it, see game.gd)
 	var handled := true
 	match event.keycode:
 		KEY_1: _roll(1)

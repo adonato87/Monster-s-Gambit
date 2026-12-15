@@ -141,6 +141,12 @@ func apply_window_mode() -> void:
 	var fs := bool(Settings.get_value("fullscreen"))
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if fs else DisplayServer.WINDOW_MODE_WINDOWED)
 
+## Esc closes the topmost overlay (KAN-039). Screens see keys first and ignore them while one is open.
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+		if Modal.close_top(get_tree()):
+			get_viewport().set_input_as_handled()
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		quit_game()

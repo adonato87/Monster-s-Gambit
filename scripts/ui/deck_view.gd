@@ -43,5 +43,6 @@ static func open(parent: Control, run: Run, title := "Your Deck", on_pick: Calla
 	var close := Button.new()
 	close.text = "Close"
 	close.pressed.connect(shade.queue_free)
+	Modal.register(shade)
 	v.add_child(close)
 	return shade

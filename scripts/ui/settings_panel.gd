@@ -58,8 +58,10 @@ static func open(game: Node) -> Control:
 		v.add_child(cb)
 	var close := Button.new()
 	close.text = "Close"
-	close.pressed.connect(func():
+	var do_close := func():
 		Settings.save_settings()
-		shade.queue_free())
+		shade.queue_free()
+	close.pressed.connect(do_close)
+	Modal.register(shade, do_close)
 	v.add_child(close)
 	return shade

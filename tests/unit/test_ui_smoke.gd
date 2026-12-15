@@ -382,3 +382,52 @@ func test_every_button_is_mouse_only() -> void:
 	var bad: Array = game.find_children("*", "BaseButton", true, false).filter(func(b): return b.focus_mode != Control.FOCUS_NONE)
 	assert_eq(bad.size(), 0, "buttons created later are covered too")
 	game.queue_free()
+
+# ---- KAN-039: overlays block the fight's shortcuts; Esc closes them ------------------------------------
+
+func test_shortcuts_do_not_reach_the_fight_behind_overlays() -> void:
+	var game = _game_at("combat")
+	var c: Combat = game.run.combat
+	var turn := c.turn
+	SettingsPanel.open(game)
+	_push_key(KEY_E)
+	_push_key(KEY_1)
+	assert_eq(c.turn, turn, "E behind Settings does nothing")
+	assert_false(c.has_roll(), "1 behind Settings does nothing")
+	_push_key(KEY_ESCAPE)
+	assert_false(Modal.any_open(game.get_tree()), "Esc closes Settings")
+	game.open_rules()
+	_push_key(KEY_E)
+	assert_eq(c.turn, turn, "E behind the rules book does nothing")
+	_push_key(KEY_ESCAPE)
+	assert_false(Modal.any_open(game.get_tree()), "Esc closes the rules book")
+	_push_key(KEY_E)
+	assert_eq(c.turn, turn + 1, "with no overlay, E ends the turn again")
+	game.queue_free()
+
+func test_esc_closes_each_overlay_topmost_first() -> void:
+	var game = _game_at("rest")
+	var tree: SceneTree = game.get_tree()
+	var deck: Control = DeckView.open(game.current, game.run)
+	game.current._upgrade_choice(game.run.player.deck[0], func(_c, _m, _s): return "")
+	HistoryPanel.open(game)
+	assert_true(Modal.any_open(tree))
+	_push_key(KEY_ESCAPE)  # history
+	_push_key(KEY_ESCAPE)  # upgrade dialog
+	assert_false(deck.is_queued_for_deletion(), "deck view still open after two Esc")
+	_push_key(KEY_ESCAPE)  # deck view
+	assert_true(deck.is_queued_for_deletion())
+	assert_false(Modal.any_open(tree), "all closed")
+	assert_eq(game.run.screen, "rest", "Esc never touched the run")
+	game.queue_free()
+
+func test_esc_closing_settings_saves_them() -> void:
+	var game = _game_at("map")
+	SettingsPanel.open(game)
+	Settings.set_value("card_motion", false)
+	_push_key(KEY_ESCAPE)
+	Settings.load_settings()
+	assert_false(bool(Settings.get_value("card_motion")), "saved on Esc like on Close")
+	Settings.set_value("card_motion", true)
+	Settings.save_settings()
+	game.queue_free()

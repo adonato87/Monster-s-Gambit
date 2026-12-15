@@ -476,7 +476,7 @@
       "title": "Bug (high): shortcuts act on the fight behind open overlays; overlays ignore Esc",
       "depends_on": [],
       "spec": "-",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-039-modal-overlays",
       "pr": "",
       "blocker": ""

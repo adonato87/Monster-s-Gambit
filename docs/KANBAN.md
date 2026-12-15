@@ -35,14 +35,14 @@ Status: TO DO · Spec: §7
 **KAN-048 – Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health)**  
 Status: TO DO · Spec: -  
 
-## IN PROGRESS (1)
-
-**KAN-039 – Bug (high): shortcuts act on the fight behind open overlays; overlays ignore Esc**  
-Status: IN PROGRESS · Spec: -  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-039 – Bug (high): shortcuts act on the fight behind open overlays; overlays ignore Esc**  
+Status: TESTING · Spec: -  
 
 ## PR OPEN (1)
 
