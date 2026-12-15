@@ -206,3 +206,26 @@ static func catching_nudge(combat: Combat, target: Monster) -> Dictionary:
 			if nd[i] != combat.dice[i] and CatchRules.evaluate(nd, combat.catch_context(target)).success:
 				return {"slot": slot, "die": i, "delta": delta}
 	return {}
+
+## Bonds progress for display: "●●○" toward the next rank, or "MAX" for an Ace (§13.5).
+static func xp_pips(cfg: GameConfig, player: PlayerState, slot: int) -> String:
+	_sync_bonds(player)
+	if not can_rank_up(player.companions[slot]):
+		return "MAX"
+	var xp := player.companion_xp[slot]
+	return "●".repeat(xp) + "○".repeat(maxi(0, xp_per_level(cfg) - xp))
+
+## Tooltip line for one companion: name, ability and Bonds progress.
+static func tooltip(cfg: GameConfig, player: PlayerState, slot: int) -> String:
+	_sync_bonds(player)
+	var d := get_def(cfg, player.companions[slot])
+	var line := "%s %s: %s" % [d.label, d.name, d.text]
+	if can_rank_up(d.code):
+		var next := Card.from_code(d.code)
+		next.rank_up()
+		line += "\n   XP %d/%d to %s" % [player.companion_xp[slot], xp_per_level(cfg), next.label()]
+	else:
+		line += "\n   Max rank"
+	if player.companion_origin[slot] != d.code:
+		line += " · caught as %s" % Card.from_code(player.companion_origin[slot]).label()
+	return line

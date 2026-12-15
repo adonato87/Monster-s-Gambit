@@ -25,6 +25,8 @@ func _initialize() -> void:
 	var act1_normal := {"fights": 0, "dmg": 0, "turns": 0}
 	var act1_boss := {"fights": 0, "dmg": 0}
 	var kept := {}  # §13: companion name → runs that ended with one
+	var ranks_gained := 0  # §13.5 Bonds: ranks gained by companions still on the team at the end
+	var evolved := 0
 	for i in n:
 		var r := Run.start(cfg, int(args.seed) * 100000 + i)
 		_play_tracked(r, String(args.bot), act1_normal, act1_boss)
@@ -39,6 +41,12 @@ func _initialize() -> void:
 		for code in r.player.companions:
 			var nm: String = Companions.get_def(cfg, code).name
 			kept[nm] = int(kept.get(nm, 0)) + 1
+		for j in mini(r.player.companions.size(), r.player.companion_origin.size()):
+			var now := Card.from_code(r.player.companions[j]).rank
+			var was := Card.from_code(r.player.companion_origin[j]).rank
+			ranks_gained += now - was
+			if Companions.band(cfg, now) != Companions.band(cfg, was):
+				evolved += 1
 	print("bot=%s runs=%d" % [args.bot, n])
 	print("win rate: %.1f%%" % (100.0 * wins / n))
 	print("runs ending in act 1/2/3: %d / %d / %d   victories: %d" % [acts[0], acts[1], acts[2], acts[3]])
@@ -48,6 +56,7 @@ func _initialize() -> void:
 		float(act1_normal.dmg) / maxi(act1_normal.fights, 1), float(act1_normal.turns) / maxi(act1_normal.fights, 1)])
 	print("act 1 boss: avg damage %.2f over %d fights (target ~10-15)" % [float(act1_boss.dmg) / maxi(act1_boss.fights, 1), act1_boss.fights])
 	print("companions at run end: %s" % (str(kept) if not kept.is_empty() else "none"))
+	print("bonds: %.2f ranks gained per run, %d companions evolved" % [float(ranks_gained) / n, evolved])
 	quit()
 
 ## Same as Bots.play_run, but records per-fight numbers for Act 1.

@@ -5,7 +5,8 @@
 ##    alone completes the catch.
 ##  - "strong": picks the best target by expected value, chooses 1 or 2 dice by odds, searches card
 ##    plays (Fix / nudge / Prowler / Loaded Die) for a success, rerolls as a last resort, buys and
-##    upgrades, and keeps the strongest companions (releasing the weakest for a clearly better one).
+##    upgrades, keeps the strongest companions (releasing the weakest for a clearly better one) and
+##    trains a companion at healthy Rests.
 class_name Bots
 extends RefCounted
 
@@ -31,6 +32,9 @@ static func play_run(r: Run, kind: String, max_steps := 600) -> void:
 				r.leave_node()
 			"rest":
 				if kind == "strong" and r.player.health > r.player.max_health * 0.7:
+					var slot := _best_train_target(r)
+					if slot >= 0 and r.rest("train", slot) == "":
+						continue
 					var c := _best_upgrade_target(r.player)
 					if c != null and r.rest("upgrade", c.uid, "rank") == "":
 						continue
@@ -227,6 +231,22 @@ static func _choose_card(r: Run, kind: String) -> String:
 		if s > best_score:
 			best_score = s
 			best = code
+	return best
+
+## §13.5: the companion whose +1 rank gains the most score (evolving counts most), or -1.
+static func _best_train_target(r: Run) -> int:
+	var best := -1
+	var best_gain := 0.0
+	for i in r.player.companions.size():
+		var code: String = r.player.companions[i]
+		if not Companions.can_rank_up(code):
+			continue
+		var c := Card.from_code(code)
+		c.rank_up()
+		var gain := _companion_score(r.cfg, c.code()) - _companion_score(r.cfg, code)
+		if gain > best_gain or best < 0:
+			best_gain = gain
+			best = i
 	return best
 
 static func _best_upgrade_target(p: PlayerState) -> Card:

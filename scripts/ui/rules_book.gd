@@ -283,5 +283,6 @@ static func build_pages(cfg: GameConfig) -> Array:
 		"After a fight you may " + _b("keep one caught Monster") + " as a companion. Team of " +
 		_b(str(Companions.slots(cfg))) + "; when it is full, one leaves.\n\n" +
 		"Its " + _b("suit") + " gives the ability:\n" + comp + "\n" +
-		"Ranks 7-10 and J-A are " + _b("stronger") + ". Hover a companion to read it."})
+		"Ranks 7-10 and J-A are " + _b("stronger") + ". Each fight won gives XP: every %d XP is " % Companions.xp_per_level(cfg) +
+		_b("+1 rank") + ". You can also " + _b("train") + " one at a Rest."})
 	return pages

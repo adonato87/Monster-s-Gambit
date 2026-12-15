@@ -472,8 +472,8 @@ func _render_team() -> void:
 		var left := ""
 		if d.uses > 0 and i < combat.companion_uses.size():
 			left = " (%d left)" % int(combat.companion_uses[i])
-		parts.append("%s %s%s" % [d.label, d.name, left])
-		tips.append("%s %s: %s" % [d.label, d.name, d.text])
+		parts.append("%s %s%s %s" % [d.label, d.name, left, Companions.xp_pips(cfg, player, i)])
+		tips.append(Companions.tooltip(cfg, player, i))
 	lbl_team.visible = not parts.is_empty()
 	lbl_team.text = "Team: " + ", ".join(parts)
 	lbl_team.tooltip_text = "\n".join(tips)

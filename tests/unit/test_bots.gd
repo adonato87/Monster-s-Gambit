@@ -62,3 +62,11 @@ func test_bots_use_a_predator_nudge_that_completes_the_catch() -> void:
 	Bots._improve_roll(c, cfg, t, "simple")
 	assert_eq(c.dice, [5])
 	assert_eq(c.companion_uses[0], 1)
+
+func test_strong_bot_trains_the_companion_that_gains_most() -> void:
+	var r := Run.start(cfg, 1)
+	r.player.companions.append("4D")
+	r.player.companions.append("10S")  # 10 → J evolves a Prowler: the bigger gain
+	assert_eq(Bots._best_train_target(r), 1)
+	r.player.companions[1] = "AS"
+	assert_eq(Bots._best_train_target(r), 0, "an Ace can't train")
