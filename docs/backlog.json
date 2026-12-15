@@ -686,9 +686,9 @@
         "KAN-057"
       ],
       "spec": "§13 §12.2",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-058-companions-core",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/69",
       "blocker": ""
     },
     {
@@ -698,7 +698,7 @@
         "KAN-058"
       ],
       "spec": "§13 §12.5",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
@@ -710,7 +710,7 @@
         "KAN-058"
       ],
       "spec": "§13",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""

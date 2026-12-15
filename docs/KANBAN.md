@@ -2,36 +2,39 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (2)
+## BACKLOG (0)
+
+_empty_
+
+## TO DO (2)
 
 **KAN-059 – Companions: bot picking/using policy + simulator balance pass**  
-Status: BACKLOG · Spec: §13 §12.5  
+Status: TO DO · Spec: §13 §12.5  
 Depends on: KAN-058  
 
 **KAN-060 – Companions UI: keep choice on the reward screen, combat panel, ♠ nudge button, tooltips, rules book**  
-Status: BACKLOG · Spec: §13  
+Status: TO DO · Spec: §13  
 Depends on: KAN-058  
-
-## TO DO (0)
-
-_empty_
 
 ## IN PROGRESS (0)
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-058 – Companions core: keep a caught Monster after a fight; suit/rank passives in combat; saves**  
-Status: TESTING · Spec: §13 §12.2  
-Depends on: KAN-057  
+_empty_
 
-## PR OPEN (1)
+## PR OPEN (2)
 
 **KAN-057 – Companions spec (P-01 → §13) + data/companions.json**  
 Status: PR OPEN · Spec: §13  
 Depends on: KAN-053  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/68  
+
+**KAN-058 – Companions core: keep a caught Monster after a fight; suit/rank passives in combat; saves**  
+Status: PR OPEN · Spec: §13 §12.2  
+Depends on: KAN-057  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/69  
 
 ## COMPLETE (56)
 
