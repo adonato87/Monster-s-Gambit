@@ -578,7 +578,7 @@
         "KAN-048"
       ],
       "spec": "§3",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-049-end-turn-lockout",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/59",
       "blocker": ""
@@ -590,9 +590,9 @@
         "KAN-048"
       ],
       "spec": "§3, §11",
-      "status": "IN PROGRESS",
+      "status": "PR OPEN",
       "branch": "feature/KAN-050-finish-behind-overlay",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/61",
       "blocker": ""
     },
     {
@@ -602,9 +602,9 @@
         "KAN-048"
       ],
       "spec": "–",
-      "status": "TO DO",
-      "branch": "",
-      "pr": "",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-051-tips-toggle-live",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/62",
       "blocker": ""
     },
     {
@@ -614,9 +614,9 @@
         "KAN-048"
       ],
       "spec": "–",
-      "status": "TO DO",
-      "branch": "",
-      "pr": "",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-052-polish-hygiene",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/63",
       "blocker": ""
     }
   ]

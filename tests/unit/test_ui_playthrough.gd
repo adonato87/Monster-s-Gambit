@@ -65,6 +65,10 @@ func _step() -> void:
 	var r: Run = game.run
 	var s = game.current
 	var path: String = s.get_script().resource_path
+	# The run moves on as soon as a fight is decided, but the fight stays on screen for its VICTORY /
+	# DEFEATED moment (KAN-050): like a player, only act on the screen that is actually shown.
+	if r.screen in ["reward", "shop", "rest", "treasure"] and not path.ends_with("node_screen.gd"):
+		return
 	match r.screen:
 		"map":
 			if not path.ends_with("map_screen.gd") or r.available_nodes().is_empty():

@@ -675,3 +675,114 @@ func test_end_turn_double_click_ends_one_turn() -> void:
 		assert_eq(c.turn, turn + 2, "E works again")
 	game.queue_free()
 	done()
+
+# ---- KAN-050: a fight that ends behind an overlay ---------------------------------------------------------------
+
+func _lose_fight(game) -> void:
+	game.run.player.health = 1
+	var guard := 0
+	while not game.run.combat.is_over() and guard < 30:
+		guard += 1
+		game.current._handle(game.run.combat.end_turn())
+
+func test_fight_end_waits_for_the_pause_menu() -> void:
+	pending = true
+	var game = load("res://scenes/main.tscn").instantiate()
+	game.skip_title = true
+	game.autosave = false
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	game.new_run(4242)
+	game.run.enter_node(game.run.available_nodes()[0])
+	game.show_current()
+	await game.get_tree().process_frame
+	var fight = game.current
+	_lose_fight(game)
+	assert_eq(game.run.screen, "defeat", "the result is in the run at once")
+	PauseMenu.open(game)
+	await game.get_tree().create_timer(1.6).timeout
+	assert_eq(game.current, fight, "the fight stays on screen while paused")
+	assert_true(Modal.any_open(game.get_tree()))
+	_push_key(KEY_ESCAPE)
+	await game.get_tree().create_timer(0.1).timeout
+	assert_true(game.current != fight and game.current.get_script().resource_path.ends_with("summary_screen.gd"), "defeat screen after Resume")
+	game.queue_free()
+	done()
+
+func test_leaving_during_the_wait_keeps_the_result() -> void:
+	pending = true
+	SaveGame.clear()
+	RunHistory.clear()
+	var game = load("res://scenes/main.tscn").instantiate()
+	game.skip_title = true
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	game.new_run(4242)
+	game.run.enter_node(game.run.available_nodes()[0])
+	game.show_current()
+	await game.get_tree().process_frame
+	_lose_fight(game)
+	game._process(0.0)
+	assert_eq(RunHistory.best().runs, 1, "the lost run reaches Past runs straight away")
+	assert_false(SaveGame.exists(), "and no save of a finished run is left behind")
+	game.show_title()  # pause → Main Menu during the 1.1 s wait
+	await game.get_tree().create_timer(1.4).timeout
+	assert_true(game.current.get("seed_edit") != null, "still on the title: the old timer does nothing")
+	assert_true(game.current.continue_button == null, "no Continue for a lost run")
+	game.queue_free()
+	RunHistory.clear()
+	done()
+
+## KAN-051: the Combat tips setting takes effect mid-fight straight away.
+func test_tips_setting_applies_mid_fight() -> void:
+	var game = _game_at("combat")
+	Settings.set_value("hints", true)
+	Settings.set_value("hint_wins", 0)
+	var s = game.current
+	s._refresh()
+	assert_true(s.hint_frame.visible, "tip showing")
+	var panel = SettingsPanel.open(game)
+	var cb := panel.find_child("hints", true, false) as CheckBox
+	cb.button_pressed = false
+	assert_false(s.hint_frame.visible or s.hint_panel.visible, "unticking hides the tip at once")
+	cb.button_pressed = true
+	assert_true(s.hint_frame.visible, "ticking brings it back")
+	_push_key(KEY_ESCAPE)
+	game.queue_free()
+
+# ---- KAN-052: polish & hygiene ----------------------------------------------------------------------------------
+
+func test_past_runs_keep_my_run_returns_to_the_panel() -> void:
+	SaveGame.clear()
+	RunHistory.clear()
+	var tree := Engine.get_main_loop() as SceneTree
+	var a = load("res://scenes/main.tscn").instantiate()
+	tree.root.add_child(a)
+	a.new_run(4040)
+	a._process(0.0)  # a saved run
+	a.queue_free()
+	RunHistory.record({"result": "defeat", "seed": 77, "act": 1, "total_points": 3})
+	var game = load("res://scenes/main.tscn").instantiate()
+	tree.root.add_child(game)
+	var panel := HistoryPanel.open(game)
+	_find_btn(panel, "Play seed 77").pressed.emit()
+	var confirm: Node = _find_btn(game, "Keep my run")
+	assert_true(confirm != null, "asks first (a run is saved)")
+	confirm.pressed.emit()
+	assert_false(panel.is_queued_for_deletion(), "Keep my run: back on Past runs")
+	assert_true(game.run == null)
+	_find_btn(panel, "Play seed 77").pressed.emit()
+	_find_btn(game, "Start new run").pressed.emit()
+	assert_eq(game.run.seed_value, 77)
+	assert_true(panel.is_queued_for_deletion(), "starting the run closes Past runs")
+	assert_false(Modal.any_open(tree), "nothing left over the new run")
+	game.queue_free()
+	SaveGame.clear()
+	RunHistory.clear()
+
+func test_focus_hook_connected_once() -> void:
+	var tree := Engine.get_main_loop() as SceneTree
+	var a = _game_at("map")
+	var b = _game_at("map")
+	var n := tree.node_added.get_connections().filter(func(c): return c.callable.get_method() == "_no_button_focus").size()
+	assert_eq(n, 1, "one shared connection, no 'already connected' error")
+	a.queue_free()
+	b.queue_free()

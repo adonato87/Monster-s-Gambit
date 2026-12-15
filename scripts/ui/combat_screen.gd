@@ -53,7 +53,6 @@ var btn_roll1: Button
 var btn_roll2: Button
 var btn_catch: Button
 var btn_end: Button
-var overlay: Control
 ## First-run tips (KAN-035): a tip box in the free bottom-right corner and a pulsing frame around the
 ## control it talks about.
 var hint_panel: PanelContainer
@@ -110,7 +109,7 @@ func need_text(m: Monster) -> String:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not (event is InputEventKey and event.pressed and not event.echo) or combat.is_over():
 		return
-	if (overlay and is_instance_valid(overlay)) or Modal.any_open(get_tree()):
+	if Modal.any_open(get_tree()):
 		return  # an overlay is open: leave the key to it (Esc closes it, see game.gd)
 	var handled := true
 	match event.keycode:
@@ -337,9 +336,16 @@ func _on_defeat() -> void:
 	_float_text("DEFEATED", Vector2(PLAY_X + 300, 200), UITheme.RED, 64)
 	_finish_later()
 
+## KAN-050: the result goes into the run (and so the save and Past runs) the moment the fight is
+## decided; only the screen change waits, for the VICTORY / DEFEATED moment and then for any open
+## overlay (pause menu, Settings, rules) to close, so the next screen never appears under one.
 func _finish_later() -> void:
+	if run.screen == "combat":
+		run.finish_combat()
+		game._update_settings_button()  # a lost run is over: Menu → Settings
 	await get_tree().create_timer(1.1).timeout
-	run.finish_combat()
+	while Modal.any_open(get_tree()):
+		await get_tree().process_frame
 	game.show_current()
 
 # ---- rendering ---------------------------------------------------------------------------------------------
@@ -725,40 +731,6 @@ func _log(text: String) -> void:
 	log_box.append_text(text + "\n")
 
 # ---- overlay -----------------------------------------------------------------------------------------------------
-
-func _show_overlay(title: String, body: String, button: String, action: Callable, card_choices: Array = []) -> void:
-	_close_overlay()
-	overlay = ColorRect.new()
-	overlay.color = Color(0.05, 0.02, 0.02, 0.7)
-	overlay.size = Vector2(W, H)
-	add_child(overlay)
-	var p := PanelContainer.new()
-	p.custom_minimum_size = Vector2(440, 0)
-	overlay.add_child(p)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 14)
-	p.add_child(v)
-	var t := Label.new()
-	t.text = title
-	t.add_theme_font_size_override("font_size", 56)
-	t.add_theme_color_override("font_color", Color("ffd35a"))
-	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(t)
-	var b := Label.new()
-	b.text = body
-	b.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(b)
-	v.add_child(_button(button, action))
-	await get_tree().process_frame
-	p.position = (Vector2(W, H) - p.size) / 2
-	p.pivot_offset = p.size / 2
-	p.scale = Vector2(0.7, 0.7)
-	create_tween().tween_property(p, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-
-func _close_overlay() -> void:
-	if overlay:
-		overlay.queue_free()
-		overlay = null
 
 # ---- construction ------------------------------------------------------------------------------------------------
 
