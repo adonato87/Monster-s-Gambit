@@ -6,26 +6,31 @@
 
 _empty_
 
-## TO DO (0)
+## TO DO (2)
 
-_empty_
+**KAN-055 – Bug (low): combat tip says 'That roll catches it!' when the hit only breaks armor / takes one boss catch, and 'bend the dice' when no card can**  
+Status: TO DO · Spec: –  
+Depends on: KAN-053  
 
-## IN PROGRESS (0)
+**KAN-056 – Bug (low): Monster tooltip's catch rule ignores Lucky Coin and Joker rule breaks (no doubles, Gift ±1, double six)**  
+Status: TO DO · Spec: §10 §9.4  
+Depends on: KAN-053  
 
-_empty_
+## IN PROGRESS (1)
+
+**KAN-054 – Bug (medium): seeds over 2^53 don't survive the JSON save – Continue silently resumes a different run, Past runs replays the wrong seed**  
+Status: IN PROGRESS · Spec: §12.2  
+Depends on: KAN-053  
 
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (1)
+## PR OPEN (0)
 
-**KAN-053 – Docs: design log + P-01 proposal (caught Monsters as companions) – not implemented**  
-Status: PR OPEN · Spec: –  
-Depends on: KAN-052  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/64  
+_empty_
 
-## COMPLETE (52)
+## COMPLETE (53)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -273,6 +278,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/62
 Status: COMPLETE · Spec: –  
 Depends on: KAN-048  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/63  
+
+**KAN-053 – Docs: design log + P-01 proposal (caught Monsters as companions) – not implemented**  
+Status: COMPLETE · Spec: –  
+Depends on: KAN-052  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/64  
 
 ## BLOCKED (0)
 
