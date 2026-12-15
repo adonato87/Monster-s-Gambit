@@ -431,3 +431,18 @@ func test_esc_closing_settings_saves_them() -> void:
 	Settings.set_value("card_motion", true)
 	Settings.save_settings()
 	game.queue_free()
+
+## KAN-040: the whole Settings panel, Close included, fits on the 1280x720 screen.
+func test_settings_panel_fits_on_screen() -> void:
+	pending = true
+	var game = _game_at("map")
+	var shade: Control = SettingsPanel.open(game)
+	await game.get_tree().process_frame
+	await game.get_tree().process_frame
+	var panel: Control = shade.find_child("Panel", true, false)
+	var r := panel.get_global_rect()
+	assert_true(Rect2(0, 0, 1280, 720).encloses(r), "panel %s inside the screen" % r)
+	var close: Button = shade.find_child("Close", true, false)
+	assert_true(Rect2(0, 0, 1280, 720).encloses(close.get_global_rect()), "Close fully visible")
+	game.queue_free()
+	done()

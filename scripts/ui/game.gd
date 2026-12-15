@@ -87,11 +87,11 @@ func _ready() -> void:
 	help_button.position = Vector2(W - 136, 6)
 	help_button.pressed.connect(open_rules)
 	add_child(help_button)
-	if _arg("goto") not in ["", "title", "rules", "history"] or _arg("relics") != "":
+	if _arg("goto") not in ["", "title", "rules", "history", "settings"] or _arg("relics") != "":
 		autosave = false
 	if _arg("continue") != "" and continue_run():
 		pass
-	elif skip_title or (_arg("seed") != "" and _arg("goto") != "title") or (_arg("goto") not in ["", "title", "rules", "history"]):
+	elif skip_title or (_arg("seed") != "" and _arg("goto") != "title") or (_arg("goto") not in ["", "title", "rules", "history", "settings"]):
 		new_run(_seed_from_args())
 	else:
 		show_title()
@@ -231,7 +231,10 @@ func _screenshot_mode(path: String) -> void:
 	if goto == "history":
 		HistoryPanel.open(self)
 		await get_tree().create_timer(0.3).timeout
-	if goto != "" and goto not in ["map", "title", "rules", "history"]:
+	if goto == "settings":
+		SettingsPanel.open(self)
+		await get_tree().create_timer(0.3).timeout
+	if goto != "" and goto not in ["map", "title", "rules", "history", "settings"]:
 		DebugJump.go(self, run, goto)
 		show_current()
 		await get_tree().create_timer(1.7 if goto.begins_with("act") else 0.5).timeout  # let palette fades finish
