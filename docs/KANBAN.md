@@ -42,14 +42,15 @@ Status: TO DO · Spec: -
 
 _empty_
 
-## TESTING (1)
-
-**KAN-038 – Bug (high): clicked buttons keep keyboard focus – Space ends the turn instead of catching**  
-Status: TESTING · Spec: §3  
-
-## PR OPEN (0)
+## TESTING (0)
 
 _empty_
+
+## PR OPEN (1)
+
+**KAN-038 – Bug (high): clicked buttons keep keyboard focus – Space ends the turn instead of catching**  
+Status: PR OPEN · Spec: §3  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/48  
 
 ## COMPLETE (37)
 

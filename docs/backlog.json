@@ -466,9 +466,9 @@
       "title": "Bug (high): clicked buttons keep keyboard focus – Space ends the turn instead of catching",
       "depends_on": [],
       "spec": "§3",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-038-button-focus",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/48",
       "blocker": ""
     },
     {
