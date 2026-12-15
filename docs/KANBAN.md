@@ -2,11 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (3)
-
-**KAN-062 – Companion Bonds core: XP from wins, rank-up levels, Rest 'Train', saves, summary**  
-Status: BACKLOG · Spec: §13.5 §6.4 §12.2  
-Depends on: KAN-061  
+## BACKLOG (2)
 
 **KAN-063 – Companion Bonds: bot training policy + simulator balance pass**  
 Status: BACKLOG · Spec: §13.5 §12.5  
@@ -16,23 +12,26 @@ Depends on: KAN-062
 Status: BACKLOG · Spec: §13.5  
 Depends on: KAN-062  
 
-## TO DO (0)
+## TO DO (1)
 
-_empty_
+**KAN-062 – Companion Bonds core: XP from wins, rank-up levels, Rest 'Train', saves, summary**  
+Status: TO DO · Spec: §13.5 §6.4 §12.2  
+Depends on: KAN-061  
 
 ## IN PROGRESS (0)
 
 _empty_
 
-## TESTING (1)
-
-**KAN-061 – Companion Bonds spec (P-02 → §13.5) + data; log P-03 Bestiary proposal**  
-Status: TESTING · Spec: §13.5  
-Depends on: KAN-060  
-
-## PR OPEN (0)
+## TESTING (0)
 
 _empty_
+
+## PR OPEN (1)
+
+**KAN-061 – Companion Bonds spec (P-02 → §13.5) + data; log P-03 Bestiary proposal**  
+Status: PR OPEN · Spec: §13.5  
+Depends on: KAN-060  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/72  
 
 ## COMPLETE (60)
 
