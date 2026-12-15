@@ -55,7 +55,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-043 | Bug (medium): 5-Monster lineup sits under the ? / Settings buttons | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/53 |
 | KAN-044 | Bug (medium): non-16:9 windows and fullscreen show grey bars | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/54 |
 | KAN-045 | Bug (medium): New Run / Play seed silently overwrite a saved run | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/55 |
-| KAN-046 | Bug (medium): no in-run menu – can't return to the title without closing the window | TO DO | – | – |
+| KAN-046 | Bug (medium): no in-run menu – can't return to the title without closing the window | IN PROGRESS | – | – |
 | KAN-047 | Bug (low): health shows negative after a lethal hit | TO DO | – | – |
 | KAN-048 | Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health) | TO DO | – | – |
 <!-- TASKS:END -->

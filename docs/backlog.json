@@ -546,8 +546,8 @@
       "title": "Bug (medium): no in-run menu – can't return to the title without closing the window",
       "depends_on": [],
       "spec": "§11",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-046-pause-menu",
       "pr": "",
       "blocker": ""
     },

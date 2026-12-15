@@ -6,10 +6,7 @@
 
 _empty_
 
-## TO DO (3)
-
-**KAN-046 – Bug (medium): no in-run menu – can't return to the title without closing the window**  
-Status: TO DO · Spec: §11  
+## TO DO (2)
 
 **KAN-047 – Bug (low): health shows negative after a lethal hit**  
 Status: TO DO · Spec: §7  
@@ -17,9 +14,10 @@ Status: TO DO · Spec: §7
 **KAN-048 – Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health)**  
 Status: TO DO · Spec: -  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-046 – Bug (medium): no in-run menu – can't return to the title without closing the window**  
+Status: IN PROGRESS · Spec: §11  
 
 ## TESTING (0)
 
