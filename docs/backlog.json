@@ -686,8 +686,8 @@
         "KAN-057"
       ],
       "spec": "§13 §12.2",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-058-companions-core",
       "pr": "",
       "blocker": ""
     },
