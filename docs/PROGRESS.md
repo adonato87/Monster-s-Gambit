@@ -57,7 +57,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-045 | Bug (medium): New Run / Play seed silently overwrite a saved run | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/55 |
 | KAN-046 | Bug (medium): no in-run menu – can't return to the title without closing the window | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/56 |
 | KAN-047 | Bug (low): health shows negative after a lethal hit | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/57 |
-| KAN-048 | Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health) | TO DO | – | – |
+| KAN-048 | Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health) | IN PROGRESS | – | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
