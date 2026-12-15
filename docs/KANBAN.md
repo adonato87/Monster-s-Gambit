@@ -39,16 +39,19 @@ Status: TO DO · Spec: -
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-039 – Bug (high): shortcuts act on the fight behind open overlays; overlays ignore Esc**  
-Status: TESTING · Spec: -  
+_empty_
 
-## PR OPEN (1)
+## PR OPEN (2)
 
 **KAN-038 – Bug (high): clicked buttons keep keyboard focus – Space ends the turn instead of catching**  
 Status: PR OPEN · Spec: §3  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/48  
+
+**KAN-039 – Bug (high): shortcuts act on the fight behind open overlays; overlays ignore Esc**  
+Status: PR OPEN · Spec: -  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/49  
 
 ## COMPLETE (37)
 

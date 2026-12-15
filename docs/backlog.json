@@ -476,9 +476,9 @@
       "title": "Bug (high): shortcuts act on the fight behind open overlays; overlays ignore Esc",
       "depends_on": [],
       "spec": "-",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-039-modal-overlays",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/49",
       "blocker": ""
     },
     {

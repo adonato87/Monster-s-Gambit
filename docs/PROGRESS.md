@@ -48,7 +48,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-036 | Run history & best results on the title screen | COMPLETE | KAN-035 | https://github.com/adonato87/Monster-s-Gambit/pull/46 |
 | KAN-037 | UI-driven full-run playthrough test | COMPLETE | KAN-036 | https://github.com/adonato87/Monster-s-Gambit/pull/47 |
 | KAN-038 | Bug (high): clicked buttons keep keyboard focus – Space ends the turn instead of catching | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/48 |
-| KAN-039 | Bug (high): shortcuts act on the fight behind open overlays; overlays ignore Esc | TESTING | – | – |
+| KAN-039 | Bug (high): shortcuts act on the fight behind open overlays; overlays ignore Esc | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/49 |
 | KAN-040 | Bug (high): Settings panel Close button is pushed off-screen | TO DO | – | – |
 | KAN-041 | Bug (medium): Joker 'two 6s' rule – preview, odds and tip claim a catch that still needs a second 6 | TO DO | – | – |
 | KAN-042 | Bug (medium): combat tip box covers the Loaded Die button | TO DO | – | – |
@@ -63,6 +63,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 ## Open pull requests
 <!-- PRS:BEGIN -->
 - KAN-038 – Bug (high): clicked buttons keep keyboard focus – Space ends the turn instead of catching: https://github.com/adonato87/Monster-s-Gambit/pull/48 (branch `feature/KAN-038-button-focus`)
+- KAN-039 – Bug (high): shortcuts act on the fight behind open overlays; overlays ignore Esc: https://github.com/adonato87/Monster-s-Gambit/pull/49 (branch `feature/KAN-039-modal-overlays`)
 <!-- PRS:END -->
 
 ## Session log
