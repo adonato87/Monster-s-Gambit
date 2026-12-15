@@ -62,12 +62,12 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-050 | Bug (medium): a fight that ends behind the pause menu switches screens under it (pause menu over the defeat screen) | COMPLETE | KAN-048 | https://github.com/adonato87/Monster-s-Gambit/pull/61 |
 | KAN-051 | Bug (low): turning Combat tips on/off mid-fight has no effect until the next action | COMPLETE | KAN-048 | https://github.com/adonato87/Monster-s-Gambit/pull/62 |
 | KAN-052 | Bug (low): small polish & hygiene (Past runs 'Keep my run' closes the panel, duplicate signal error, stray files, dead code) | COMPLETE | KAN-048 | https://github.com/adonato87/Monster-s-Gambit/pull/63 |
-| KAN-053 | Docs: design log + P-01 proposal (caught Monsters as companions) – not implemented | TESTING | KAN-052 | – |
+| KAN-053 | Docs: design log + P-01 proposal (caught Monsters as companions) – not implemented | PR OPEN | KAN-052 | https://github.com/adonato87/Monster-s-Gambit/pull/64 |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-_none_
+- KAN-053 – Docs: design log + P-01 proposal (caught Monsters as companions) – not implemented: https://github.com/adonato87/Monster-s-Gambit/pull/64 (branch `feature/KAN-053-design-log`)
 <!-- PRS:END -->
 
 ## Session log

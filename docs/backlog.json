@@ -626,9 +626,9 @@
         "KAN-052"
       ],
       "spec": "–",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-053-design-log",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/64",
       "blocker": ""
     }
   ]

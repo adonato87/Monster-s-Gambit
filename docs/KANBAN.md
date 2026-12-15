@@ -14,15 +14,16 @@ _empty_
 
 _empty_
 
-## TESTING (1)
-
-**KAN-053 – Docs: design log + P-01 proposal (caught Monsters as companions) – not implemented**  
-Status: TESTING · Spec: –  
-Depends on: KAN-052  
-
-## PR OPEN (0)
+## TESTING (0)
 
 _empty_
+
+## PR OPEN (1)
+
+**KAN-053 – Docs: design log + P-01 proposal (caught Monsters as companions) – not implemented**  
+Status: PR OPEN · Spec: –  
+Depends on: KAN-052  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/64  
 
 ## COMPLETE (52)
 
