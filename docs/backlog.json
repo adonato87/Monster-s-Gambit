@@ -456,9 +456,9 @@
         "KAN-036"
       ],
       "spec": "§12.4",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-037-ui-playthrough",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/47",
       "blocker": ""
     }
   ]

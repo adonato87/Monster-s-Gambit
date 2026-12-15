@@ -14,13 +14,11 @@ _empty_
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-037 – UI-driven full-run playthrough test**  
-Status: TESTING · Spec: §12.4  
-Depends on: KAN-036  
+_empty_
 
-## PR OPEN (3)
+## PR OPEN (4)
 
 **KAN-034 – Save & continue a run (seed + action log replay)**  
 Status: PR OPEN · Spec: §11 §12.2  
@@ -35,6 +33,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/45
 Status: PR OPEN · Spec: §11.2 §11.3  
 Depends on: KAN-035  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/46  
+
+**KAN-037 – UI-driven full-run playthrough test**  
+Status: PR OPEN · Spec: §12.4  
+Depends on: KAN-036  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/47  
 
 ## COMPLETE (33)
 
