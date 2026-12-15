@@ -24,12 +24,11 @@ Status: TO DO · Spec: -
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-044 – Bug (medium): non-16:9 windows and fullscreen show grey bars**  
-Status: TESTING · Spec: -  
+_empty_
 
-## PR OPEN (6)
+## PR OPEN (7)
 
 **KAN-038 – Bug (high): clicked buttons keep keyboard focus – Space ends the turn instead of catching**  
 Status: PR OPEN · Spec: §3  
@@ -54,6 +53,10 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/52
 **KAN-043 – Bug (medium): 5-Monster lineup sits under the ? / Settings buttons**  
 Status: PR OPEN · Spec: §4.1  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/53  
+
+**KAN-044 – Bug (medium): non-16:9 windows and fullscreen show grey bars**  
+Status: PR OPEN · Spec: -  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/54  
 
 ## COMPLETE (37)
 

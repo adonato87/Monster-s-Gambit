@@ -526,9 +526,9 @@
       "title": "Bug (medium): non-16:9 windows and fullscreen show grey bars",
       "depends_on": [],
       "spec": "-",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-044-letterbox",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/54",
       "blocker": ""
     },
     {
