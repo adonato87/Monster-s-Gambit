@@ -6,10 +6,7 @@
 
 _empty_
 
-## TO DO (10)
-
-**KAN-039 – Bug (high): shortcuts act on the fight behind open overlays; overlays ignore Esc**  
-Status: TO DO · Spec: -  
+## TO DO (9)
 
 **KAN-040 – Bug (high): Settings panel Close button is pushed off-screen**  
 Status: TO DO · Spec: -  
@@ -38,9 +35,10 @@ Status: TO DO · Spec: §7
 **KAN-048 – Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health)**  
 Status: TO DO · Spec: -  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-039 – Bug (high): shortcuts act on the fight behind open overlays; overlays ignore Esc**  
+Status: IN PROGRESS · Spec: -  
 
 ## TESTING (0)
 
