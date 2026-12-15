@@ -506,9 +506,9 @@
       "title": "Bug (medium): combat tip box covers the Loaded Die button",
       "depends_on": [],
       "spec": "§10",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-042-tip-vs-relic",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/52",
       "blocker": ""
     },
     {
