@@ -546,9 +546,9 @@
       "title": "Bug (medium): no in-run menu – can't return to the title without closing the window",
       "depends_on": [],
       "spec": "§11",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-046-pause-menu",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/56",
       "blocker": ""
     },
     {
