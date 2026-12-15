@@ -5,6 +5,8 @@ Ideas and proposals for Monster's Gambit that are **not rules yet**. `GAME_DESIG
 | ID | Proposal | Status | Logged |
 |---|---|---|---|
 | P-01 | Caught Monsters join your team (companions) | Accepted 2026-12-15 → `GAME_DESIGN.md` §13 (KAN-057–060) | 2026-12-14 |
+| P-02 | Companion Bonds: companions level up by rank | Accepted 2026-12-15 → `GAME_DESIGN.md` §13.5 (KAN-061–064) | 2026-12-15 |
+| P-03 | Bestiary: progress that carries between runs | Proposed – not implemented | 2026-12-15 |
 
 ---
 
@@ -47,3 +49,42 @@ The game is about catching Monsters, but you don't keep them. After each fight, 
 8. **Saves:** keep/release and the Predator nudge are logged actions.
 9. **Changed from the pitch:** the ♠ Predator nudge is limited per encounter (1/2/3 by band), not once per turn, and ♥ Sprout has a cap, since misses are the most common outcome. ♣ Shellback keeps the pitch's ♣-only trigger: a first draft that triggered on any catch more than doubled the simple bot's win rate (KAN-059, `docs/BALANCE.md`). Offers are picked without the RNG so seeds keep playing the same.
 10. **Names (KAN-060):** companions use the Monster family names the art already has (`docs/ART_ASSETS.md`): ♠ Prowler, ♣ Shellback, ♥ Bloomslime, ♦ Gemling. That way a caught "5♠ Prowler" joins as a Prowler. The pitch's Predator, Sprout and Gem are the same companions.
+
+---
+
+## P-02 – Companion Bonds
+
+**Status:** Accepted by the owner on 2026-12-15 and written into `GAME_DESIGN.md` §13.5. Built in KAN-061 (spec, data), KAN-062 (core), KAN-063 (bots, balance) and KAN-064 (UI).
+
+### Pitch
+The owner asked for "something to make it feel like progression, something like leveling up". Companions grow during a run by **going up in rank**. That reuses what already exists:
+- strength already comes from rank bands (§13.3);
+- the Monster art already changes with rank;
+- cards already upgrade by +1 rank (§6.6).
+
+### Design
+- **XP:** 1 per won fight, 2 for Elites and bosses. Every 3 XP gives +1 rank.
+- **Evolving:** crossing 6→7 or 10→J moves the companion into a stronger band. This is the big moment, with a banner on the reward screen.
+- **Rest choice:** "Train a companion" (+1 rank) sits next to Heal and Upgrade a card.
+- **Releasing** a companion loses its progress, so swapping is a real decision.
+- **What the player sees:** XP pips on the team line, "+1 rank" and "evolved" banners, and "caught as 3♥ → finished as Q♥" in the summary.
+
+### Balance note
+Companions get stronger over a run, so the band numbers may need a small cut (KAN-063). The aim: a low card you raised should end up about as strong as a high card caught late.
+
+---
+
+## P-03 – Bestiary (between runs)
+
+**Status:** Proposed; not implemented. Suggested alongside P-02 as an optional second step.
+
+### Pitch
+A record across runs of every Monster you have caught, kept and raised. Milestones unlock small starting options, for example:
+- "raise a Prowler to J" unlocks starting a run with a 2♠ Prowler;
+- "catch every ♥" unlocks a ♥ starting option.
+
+### Open questions
+1. How many milestones there are, and what each unlocks. Unlocks should add choices, not raw power.
+2. Where it lives: a title-screen page next to Past runs.
+3. Seeded runs: does a seed with unlocks play the same as one without? Unlocks probably need to be part of the save.
+4. Whether it can be reset, and whether debug or seeded runs count.

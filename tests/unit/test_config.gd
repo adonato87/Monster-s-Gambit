@@ -55,3 +55,12 @@ func test_companions_data() -> void:
 		for b in bands:
 			assert_true(s.bands.has(b.id), "%s missing band %s" % [letter, b.id])
 			assert_true(int(s.bands[b.id].amount) > 0, letter + " " + b.id)
+
+## §13.5 / KAN-061: Bonds numbers.
+func test_bonds_data() -> void:
+	var cfg := GameConfig.default_config()
+	var b: Dictionary = cfg.get_value("companions.bonds")
+	for t in ["normal", "elite", "boss"]:
+		assert_true(int(b.xp_per_win[t]) > 0, t)
+	assert_eq(int(b.xp_per_level), 3)
+	assert_eq(int(b.rest_train_ranks), 1)

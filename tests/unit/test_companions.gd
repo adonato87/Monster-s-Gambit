@@ -251,3 +251,86 @@ func test_summary_lists_companions() -> void:
 	var r := _to_reward(4)
 	r.keep_companion(r.reward.companion_choices[0])
 	assert_eq(r.summary().companions, r.player.companions)
+
+# ---- Bonds (§13.5, KAN-062) ----------------------------------------------------------------------
+
+func _team(codes: Array) -> PlayerState:
+	var p := PlayerState.new_run(cfg)
+	for code in codes:
+		Companions.keep(cfg, p, code)
+	return p
+
+func test_xp_per_win_and_level_up_every_three() -> void:
+	var p := _team(["5S", "9C"])
+	assert_eq(Companions.grant_xp(cfg, p, "normal"), [])
+	assert_eq(Companions.grant_xp(cfg, p, "normal"), [])
+	assert_eq(p.companion_xp, [2, 2] as Array[int])
+	var ups := Companions.grant_xp(cfg, p, "normal")
+	assert_eq(ups.size(), 2)
+	assert_eq(ups[0], {"slot": 0, "from": "5S", "to": "6S", "evolved": false})
+	assert_eq(p.companions, ["6S", "10C"] as Array[String])
+	assert_eq(p.companion_xp, [0, 0] as Array[int])
+	Companions.grant_xp(cfg, p, "elite")
+	assert_eq(p.companion_xp, [2, 2] as Array[int], "Elites give 2")
+
+func test_crossing_a_band_evolves() -> void:
+	var p := _team(["6H"])
+	p.companion_xp[0] = 2
+	var ups := Companions.grant_xp(cfg, p, "normal")
+	assert_eq(ups[0].to, "7H")
+	assert_true(ups[0].evolved)
+	assert_eq(Companions.get_def(cfg, "7H").band, "mid")
+
+func test_ace_stops_leveling() -> void:
+	var p := _team(["KD"])
+	p.companion_xp[0] = 2
+	assert_eq(Companions.grant_xp(cfg, p, "boss")[0].to, "AD")
+	assert_eq(p.companion_xp[0], 0)
+	assert_eq(Companions.grant_xp(cfg, p, "boss"), [])
+	assert_eq(p.companion_xp[0], 0, "no XP at Ace")
+	assert_ne(Companions.train(cfg, p, 0), "")
+
+func test_train_ranks_up_and_keeps_xp() -> void:
+	var p := _team(["3S"])
+	p.companion_xp[0] = 2
+	assert_eq(Companions.train(cfg, p, 0), "")
+	assert_eq(p.companions[0], "4S")
+	assert_eq(p.companion_xp[0], 2)
+	assert_ne(Companions.train(cfg, p, 1), "", "no such slot")
+
+func test_release_loses_progress() -> void:
+	var p := _team(["3S", "4C"])
+	p.companion_xp[1] = 2
+	Companions.train(cfg, p, 1)
+	assert_eq(Companions.keep(cfg, p, "8H", 1), "")
+	assert_eq(p.companions[1], "8H")
+	assert_eq(p.companion_xp[1], 0)
+	assert_eq(p.companion_origin, ["3S", "8H"] as Array[String])
+
+func test_run_grants_xp_before_the_keep_and_rest_trains() -> void:
+	var r := _to_reward(4)
+	assert_eq(r.reward.companion_levels, [], "nobody on the team yet")
+	var code: String = r.reward.companion_choices[0]
+	r.keep_companion(code)
+	assert_eq(r.player.companion_xp, [0] as Array[int], "kept from this fight: starts at 0")
+	r.take_reward("")
+	for i in 80:  # walk on with the bot until a real Rest node
+		if r.screen == "rest" or r.is_over():
+			break
+		Bots.play_run(r, "strong", 1)
+	assert_eq(r.screen, "rest")
+	var before: String = r.player.companions[0]
+	assert_eq(r.rest("train", 0), "")
+	assert_eq(r.player.companions[0], _up(before))
+	assert_eq(r.screen, "map")
+	assert_eq(r.summary().companions_caught_as, r.player.companion_origin)
+	var b := Run.from_save(cfg, _json(r.to_save()))
+	assert_true(b != null, "a Rest train replays")
+	if b:
+		assert_eq(b.player.companions, r.player.companions)
+		assert_eq(b.player.companion_xp, r.player.companion_xp)
+
+func _up(code: String) -> String:
+	var c := Card.from_code(code)
+	c.rank_up()
+	return c.code()

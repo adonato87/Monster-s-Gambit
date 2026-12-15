@@ -6,9 +6,15 @@
 
 _empty_
 
-## TO DO (0)
+## TO DO (2)
 
-_empty_
+**KAN-063 – Companion Bonds: bot training policy + simulator balance pass**  
+Status: TO DO · Spec: §13.5 §12.5  
+Depends on: KAN-062  
+
+**KAN-064 – Companion Bonds UI: XP pips, level-up/evolve banners, Rest Train choice, summary growth**  
+Status: TO DO · Spec: §13.5  
+Depends on: KAN-062  
 
 ## IN PROGRESS (0)
 
@@ -18,29 +24,19 @@ _empty_
 
 _empty_
 
-## PR OPEN (4)
+## PR OPEN (2)
 
-**KAN-057 – Companions spec (P-01 → §13) + data/companions.json**  
-Status: PR OPEN · Spec: §13  
-Depends on: KAN-053  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/68  
+**KAN-061 – Companion Bonds spec (P-02 → §13.5) + data; log P-03 Bestiary proposal**  
+Status: PR OPEN · Spec: §13.5  
+Depends on: KAN-060  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/72  
 
-**KAN-058 – Companions core: keep a caught Monster after a fight; suit/rank passives in combat; saves**  
-Status: PR OPEN · Spec: §13 §12.2  
-Depends on: KAN-057  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/69  
+**KAN-062 – Companion Bonds core: XP from wins, rank-up levels, Rest 'Train', saves, summary**  
+Status: PR OPEN · Spec: §13.5 §6.4 §12.2  
+Depends on: KAN-061  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/73  
 
-**KAN-059 – Companions: bot picking/using policy + simulator balance pass**  
-Status: PR OPEN · Spec: §13 §12.5  
-Depends on: KAN-058  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/70  
-
-**KAN-060 – Companions UI: keep choice on the reward screen, combat panel, ♠ nudge button, tooltips, rules book**  
-Status: PR OPEN · Spec: §13  
-Depends on: KAN-058  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/71  
-
-## COMPLETE (56)
+## COMPLETE (60)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -308,6 +304,26 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/66
 Status: COMPLETE · Spec: §10 §9.4  
 Depends on: KAN-053  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/67  
+
+**KAN-057 – Companions spec (P-01 → §13) + data/companions.json**  
+Status: COMPLETE · Spec: §13  
+Depends on: KAN-053  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/68  
+
+**KAN-058 – Companions core: keep a caught Monster after a fight; suit/rank passives in combat; saves**  
+Status: COMPLETE · Spec: §13 §12.2  
+Depends on: KAN-057  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/69  
+
+**KAN-059 – Companions: bot picking/using policy + simulator balance pass**  
+Status: COMPLETE · Spec: §13 §12.5  
+Depends on: KAN-058  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/70  
+
+**KAN-060 – Companions UI: keep choice on the reward screen, combat panel, ♠ nudge button, tooltips, rules book**  
+Status: COMPLETE · Spec: §13  
+Depends on: KAN-058  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/71  
 
 ## BLOCKED (0)
 

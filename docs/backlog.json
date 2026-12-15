@@ -674,7 +674,7 @@
         "KAN-053"
       ],
       "spec": "§13",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-057-companions-spec",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/68",
       "blocker": ""
@@ -686,7 +686,7 @@
         "KAN-057"
       ],
       "spec": "§13 §12.2",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-058-companions-core",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/69",
       "blocker": ""
@@ -698,7 +698,7 @@
         "KAN-058"
       ],
       "spec": "§13 §12.5",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-059-companions-bots",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/70",
       "blocker": ""
@@ -710,9 +710,57 @@
         "KAN-058"
       ],
       "spec": "§13",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-060-companions-ui",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/71",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-061",
+      "title": "Companion Bonds spec (P-02 → §13.5) + data; log P-03 Bestiary proposal",
+      "depends_on": [
+        "KAN-060"
+      ],
+      "spec": "§13.5",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-061-bonds-spec",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/72",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-062",
+      "title": "Companion Bonds core: XP from wins, rank-up levels, Rest 'Train', saves, summary",
+      "depends_on": [
+        "KAN-061"
+      ],
+      "spec": "§13.5 §6.4 §12.2",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-062-bonds-core",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/73",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-063",
+      "title": "Companion Bonds: bot training policy + simulator balance pass",
+      "depends_on": [
+        "KAN-062"
+      ],
+      "spec": "§13.5 §12.5",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-064",
+      "title": "Companion Bonds UI: XP pips, level-up/evolve banners, Rest Train choice, summary growth",
+      "depends_on": [
+        "KAN-062"
+      ],
+      "spec": "§13.5",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
       "blocker": ""
     }
   ]
