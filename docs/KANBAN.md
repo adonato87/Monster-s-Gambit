@@ -6,19 +6,17 @@
 
 _empty_
 
-## TO DO (2)
-
-**KAN-063 – Companion Bonds: bot training policy + simulator balance pass**  
-Status: TO DO · Spec: §13.5 §12.5  
-Depends on: KAN-062  
+## TO DO (1)
 
 **KAN-064 – Companion Bonds UI: XP pips, level-up/evolve banners, Rest Train choice, summary growth**  
 Status: TO DO · Spec: §13.5  
 Depends on: KAN-062  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-063 – Companion Bonds: bot training policy + simulator balance pass**  
+Status: IN PROGRESS · Spec: §13.5 §12.5  
+Depends on: KAN-062  
 
 ## TESTING (0)
 
