@@ -578,7 +578,7 @@
         "KAN-048"
       ],
       "spec": "§3",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-049-end-turn-lockout",
       "pr": "",
       "blocker": ""

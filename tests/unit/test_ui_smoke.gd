@@ -655,3 +655,23 @@ func test_mend_at_full_health_says_so() -> void:
 	mend = s._card_options(heart).filter(func(o): return o.play.type == "mend")[0]
 	assert_false(mend.label.contains("full"), "normal label when hurt")
 	game.queue_free()
+
+## KAN-049: a double-click on End Turn (or E twice) ends one turn, not two.
+func test_end_turn_double_click_ends_one_turn() -> void:
+	pending = true
+	var game = _game_at("combat")
+	var s = game.current
+	var c: Combat = game.run.combat
+	var turn := c.turn
+	s.btn_end.pressed.emit()
+	s.btn_end.pressed.emit()
+	_push_key(KEY_E)
+	assert_eq(c.turn, turn + 1, "one turn ended")
+	assert_true(s.btn_end.disabled, "End Turn greyed out while the Monsters attack")
+	await game.get_tree().create_timer(s.END_TURN_LOCK + 0.1).timeout
+	if not c.is_over():
+		assert_false(s.btn_end.disabled, "and back after the lockout")
+		_push_key(KEY_E)
+		assert_eq(c.turn, turn + 2, "E works again")
+	game.queue_free()
+	done()
