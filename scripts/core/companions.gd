@@ -71,12 +71,73 @@ static func offer(cfg: GameConfig, caught: Array) -> Array:
 
 ## Adds a companion; with a full team, `replace_slot` names the one released. Returns "" or a reason.
 static func keep(cfg: GameConfig, player: PlayerState, code: String, replace_slot := -1) -> String:
+	_sync_bonds(player)
 	if player.companions.size() < slots(cfg):
 		player.companions.append(code)
+		player.companion_xp.append(0)
+		player.companion_origin.append(code)
 		return ""
 	if replace_slot < 0 or replace_slot >= player.companions.size():
 		return "team is full: choose a companion to release"
-	player.companions[replace_slot] = code
+	player.companions[replace_slot] = code  # the released one's progress is lost (§13.5)
+	player.companion_xp[replace_slot] = 0
+	player.companion_origin[replace_slot] = code
+	return ""
+
+# ---- Bonds (§13.5) -------------------------------------------------------------------------------
+
+static func xp_per_level(cfg: GameConfig) -> int:
+	return maxi(1, int(cfg.get_value("companions.bonds.xp_per_level", 3)))
+
+## Keeps the per-slot Bonds arrays the same length as the team (a companion added directly, as
+## tests do, starts at 0 XP, caught as its current code).
+static func _sync_bonds(player: PlayerState) -> void:
+	while player.companion_xp.size() < player.companions.size():
+		player.companion_xp.append(0)
+	while player.companion_origin.size() < player.companions.size():
+		player.companion_origin.append(player.companions[player.companion_origin.size()])
+	player.companion_xp.resize(player.companions.size())
+	player.companion_origin.resize(player.companions.size())
+
+static func can_rank_up(code: String) -> bool:
+	return Card.from_code(code).can_rank_up()
+
+## +ranks to the companion in `slot` (capped at Ace). Returns {slot, from, to, evolved} or {}.
+static func rank_up(cfg: GameConfig, player: PlayerState, slot: int, ranks := 1) -> Dictionary:
+	var c := Card.from_code(player.companions[slot])
+	var from := c.code()
+	for i in ranks:
+		c.rank_up()
+	if c.code() == from:
+		return {}
+	player.companions[slot] = c.code()
+	if not c.can_rank_up():
+		player.companion_xp[slot] = 0  # an Ace stops gaining XP
+	var b0 := band(cfg, Card.from_code(from).rank)
+	return {"slot": slot, "from": from, "to": c.code(), "evolved": band(cfg, c.rank) != b0}
+
+## XP for a won encounter of `type` to every companion on the team. Returns the level-ups.
+static func grant_xp(cfg: GameConfig, player: PlayerState, type: String) -> Array:
+	_sync_bonds(player)
+	var gain := int(cfg.get_value("companions.bonds.xp_per_win." + type, 0))
+	var out := []
+	for i in player.companions.size():
+		if gain <= 0 or not can_rank_up(player.companions[i]):
+			continue
+		player.companion_xp[i] += gain
+		while player.companion_xp[i] >= xp_per_level(cfg) and can_rank_up(player.companions[i]):
+			player.companion_xp[i] -= xp_per_level(cfg)
+			out.append(rank_up(cfg, player, i))
+	return out
+
+## Rest: train one companion (+rest_train_ranks). XP is kept. Returns "" or a reason.
+static func train(cfg: GameConfig, player: PlayerState, slot: int) -> String:
+	_sync_bonds(player)
+	if slot < 0 or slot >= player.companions.size():
+		return "no such companion"
+	if not can_rank_up(player.companions[slot]):
+		return "already an Ace"
+	rank_up(cfg, player, slot, int(cfg.get_value("companions.bonds.rest_train_ranks", 1)))
 	return ""
 
 ## Installs every companion's ability into a combat (call before combat.start()).

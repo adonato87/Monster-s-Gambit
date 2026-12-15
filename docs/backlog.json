@@ -734,7 +734,7 @@
         "KAN-061"
       ],
       "spec": "§13.5 §6.4 §12.2",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-062-bonds-core",
       "pr": "",
       "blocker": ""

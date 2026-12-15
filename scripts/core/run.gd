@@ -21,8 +21,8 @@ var treasure := {}    # result of the current treasure
 ## Every action taken this run, in order (KAN-034). Seed + actions replay to the same state (§12.2).
 var actions: Array = []
 
-## 2: companions (KAN-058) add actions and change the fingerprint.
-const SAVE_VERSION := 2
+## 2: companions (KAN-058) add actions and change the fingerprint. 3: Bonds XP (KAN-062).
+const SAVE_VERSION := 3
 ## Largest whole number a JSON (double) value holds exactly (KAN-054).
 const MAX_EXACT_SEED := 9007199254740992.0
 
@@ -127,6 +127,8 @@ func finish_combat() -> void:
 		stats.bosses_defeated += 1
 	reward = Rewards.grant(cfg, rng, player, type, act_index, pts)
 	stats.gold_earned += int(reward.gold)
+	# §13.5 Bonds: the team gains XP first, so a Monster kept from this fight starts at 0.
+	reward["companion_levels"] = Companions.grant_xp(cfg, player, type)
 	# §13.2: keep one caught Monster (not after the final boss: the run ends there).
 	var final_boss := type == Encounter.BOSS and act_index + 1 >= cfg.act_count()
 	reward["companion_choices"] = [] if final_boss else Companions.offer(cfg, combat.caught)
@@ -190,7 +192,7 @@ func shop_buy(kind: String, index_or_uid: int, mode := "", suit := -1) -> String
 		stats.cards_acquired += player.deck.size() - cards_before
 	return err
 
-## Rest: "heal", or "upgrade" a card (one choice, then leave).
+## Rest: "heal", "upgrade" a card, or "train" a companion (uid = its slot, §13.5). One choice, then leave.
 func rest(choice: String, uid := -1, mode := "", suit := -1) -> String:
 	actions.append(["rest", choice, _deck_index(uid) if choice == "upgrade" else uid, mode, suit])
 	if screen != "rest":
@@ -200,6 +202,8 @@ func rest(choice: String, uid := -1, mode := "", suit := -1) -> String:
 		Services.rest_heal(cfg, player)
 	elif choice == "upgrade":
 		err = Services.rest_upgrade(player, uid, mode, suit)
+	elif choice == "train":
+		err = Companions.train(cfg, player, uid)
 	else:
 		err = "unknown choice"
 	if err == "":
@@ -224,6 +228,7 @@ func summary() -> Dictionary:
 		"cards_acquired": stats.cards_acquired,
 		"relics_collected": player.relics.size(),
 		"companions": player.companions.duplicate(),
+		"companions_caught_as": player.companion_origin.duplicate(),
 		"seed": seed_value,
 	}
 	if screen == "victory":
@@ -313,7 +318,8 @@ func fingerprint() -> String:
 	var deck := player.deck.map(func(c): return c.code())
 	return "%s|%d|%d|%d/%d|%d|%d|%s|%s|%s|%d" % [screen, act_index, current_node, player.health, player.max_health,
 		player.gold, int(stats.points), ",".join(PackedStringArray(deck)), ",".join(PackedStringArray(player.relics)),
-		",".join(PackedStringArray(player.companions)), actions.size()]
+		",".join(PackedStringArray(player.companions)) + ":" + ",".join(PackedStringArray(player.companion_xp.map(func(x): return str(x)))),
+		actions.size()]
 
 ## JSON turns every number into a float; logged actions only ever hold whole numbers.
 static func _whole_numbers(v):

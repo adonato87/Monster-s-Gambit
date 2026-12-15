@@ -16,15 +16,15 @@ Depends on: KAN-062
 
 _empty_
 
-## IN PROGRESS (1)
-
-**KAN-062 – Companion Bonds core: XP from wins, rank-up levels, Rest 'Train', saves, summary**  
-Status: IN PROGRESS · Spec: §13.5 §6.4 §12.2  
-Depends on: KAN-061  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-062 – Companion Bonds core: XP from wins, rank-up levels, Rest 'Train', saves, summary**  
+Status: TESTING · Spec: §13.5 §6.4 §12.2  
+Depends on: KAN-061  
 
 ## PR OPEN (1)
 
