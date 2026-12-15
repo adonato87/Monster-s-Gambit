@@ -6,15 +6,15 @@
 
 _empty_
 
-## TO DO (1)
-
-**KAN-056 – Bug (low): Monster tooltip's catch rule ignores Lucky Coin and Joker rule breaks (no doubles, Gift ±1, double six)**  
-Status: TO DO · Spec: §10 §9.4  
-Depends on: KAN-053  
-
-## IN PROGRESS (0)
+## TO DO (0)
 
 _empty_
+
+## IN PROGRESS (1)
+
+**KAN-056 – Bug (low): Monster tooltip's catch rule ignores Lucky Coin and Joker rule breaks (no doubles, Gift ±1, double six)**  
+Status: IN PROGRESS · Spec: §10 §9.4  
+Depends on: KAN-053  
 
 ## TESTING (0)
 

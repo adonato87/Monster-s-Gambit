@@ -662,8 +662,8 @@
         "KAN-053"
       ],
       "spec": "§10 §9.4",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-056-tooltip-catch-rule",
       "pr": "",
       "blocker": ""
     }
