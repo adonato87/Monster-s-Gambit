@@ -33,12 +33,11 @@ Status: TO DO · Spec: -
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-041 – Bug (medium): Joker 'two 6s' rule – preview, odds and tip claim a catch that still needs a second 6**  
-Status: TESTING · Spec: §9.4 §3  
+_empty_
 
-## PR OPEN (3)
+## PR OPEN (4)
 
 **KAN-038 – Bug (high): clicked buttons keep keyboard focus – Space ends the turn instead of catching**  
 Status: PR OPEN · Spec: §3  
@@ -51,6 +50,10 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/49
 **KAN-040 – Bug (high): Settings panel Close button is pushed off-screen**  
 Status: PR OPEN · Spec: -  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/50  
+
+**KAN-041 – Bug (medium): Joker 'two 6s' rule – preview, odds and tip claim a catch that still needs a second 6**  
+Status: PR OPEN · Spec: §9.4 §3  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/51  
 
 ## COMPLETE (37)
 

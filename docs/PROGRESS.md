@@ -50,7 +50,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-038 | Bug (high): clicked buttons keep keyboard focus – Space ends the turn instead of catching | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/48 |
 | KAN-039 | Bug (high): shortcuts act on the fight behind open overlays; overlays ignore Esc | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/49 |
 | KAN-040 | Bug (high): Settings panel Close button is pushed off-screen | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/50 |
-| KAN-041 | Bug (medium): Joker 'two 6s' rule – preview, odds and tip claim a catch that still needs a second 6 | TESTING | – | – |
+| KAN-041 | Bug (medium): Joker 'two 6s' rule – preview, odds and tip claim a catch that still needs a second 6 | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/51 |
 | KAN-042 | Bug (medium): combat tip box covers the Loaded Die button | TO DO | – | – |
 | KAN-043 | Bug (medium): 5-Monster lineup sits under the ? / Settings buttons | TO DO | – | – |
 | KAN-044 | Bug (medium): non-16:9 windows and fullscreen show grey bars | TO DO | – | – |
@@ -65,6 +65,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 - KAN-038 – Bug (high): clicked buttons keep keyboard focus – Space ends the turn instead of catching: https://github.com/adonato87/Monster-s-Gambit/pull/48 (branch `feature/KAN-038-button-focus`)
 - KAN-039 – Bug (high): shortcuts act on the fight behind open overlays; overlays ignore Esc: https://github.com/adonato87/Monster-s-Gambit/pull/49 (branch `feature/KAN-039-modal-overlays`)
 - KAN-040 – Bug (high): Settings panel Close button is pushed off-screen: https://github.com/adonato87/Monster-s-Gambit/pull/50 (branch `feature/KAN-040-settings-layout`)
+- KAN-041 – Bug (medium): Joker 'two 6s' rule – preview, odds and tip claim a catch that still needs a second 6: https://github.com/adonato87/Monster-s-Gambit/pull/51 (branch `feature/KAN-041-joker-double-six`)
 <!-- PRS:END -->
 
 ## Session log
