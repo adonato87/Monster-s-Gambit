@@ -602,8 +602,8 @@
         "KAN-048"
       ],
       "spec": "–",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-051-tips-toggle-live",
       "pr": "",
       "blocker": ""
     },

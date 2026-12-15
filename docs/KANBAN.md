@@ -6,19 +6,17 @@
 
 _empty_
 
-## TO DO (2)
-
-**KAN-051 – Bug (low): turning Combat tips on/off mid-fight has no effect until the next action**  
-Status: TO DO · Spec: –  
-Depends on: KAN-048  
+## TO DO (1)
 
 **KAN-052 – Bug (low): small polish & hygiene (Past runs 'Keep my run' closes the panel, duplicate signal error, stray files, dead code)**  
 Status: TO DO · Spec: –  
 Depends on: KAN-048  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-051 – Bug (low): turning Combat tips on/off mid-fight has no effect until the next action**  
+Status: IN PROGRESS · Spec: –  
+Depends on: KAN-048  
 
 ## TESTING (0)
 
