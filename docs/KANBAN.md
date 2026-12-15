@@ -16,18 +16,21 @@ Depends on: KAN-048
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-051 – Bug (low): turning Combat tips on/off mid-fight has no effect until the next action**  
-Status: TESTING · Spec: –  
-Depends on: KAN-048  
+_empty_
 
-## PR OPEN (1)
+## PR OPEN (2)
 
 **KAN-050 – Bug (medium): a fight that ends behind the pause menu switches screens under it (pause menu over the defeat screen)**  
 Status: PR OPEN · Spec: §3, §11  
 Depends on: KAN-048  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/61  
+
+**KAN-051 – Bug (low): turning Combat tips on/off mid-fight has no effect until the next action**  
+Status: PR OPEN · Spec: –  
+Depends on: KAN-048  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/62  
 
 ## COMPLETE (49)
 
