@@ -12,15 +12,15 @@ Depends on: KAN-036
 
 _empty_
 
-## IN PROGRESS (1)
-
-**KAN-036 – Run history & best results on the title screen**  
-Status: IN PROGRESS · Spec: §11.2 §11.3  
-Depends on: KAN-035  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-036 – Run history & best results on the title screen**  
+Status: TESTING · Spec: §11.2 §11.3  
+Depends on: KAN-035  
 
 ## PR OPEN (2)
 

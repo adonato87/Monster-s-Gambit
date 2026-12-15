@@ -18,6 +18,8 @@ func _process(_delta: float) -> bool:
 func _run_all() -> void:
 	SaveGame.path = "user://test_run_save.json"  # never touch the player's real save
 	SaveGame.clear()
+	RunHistory.path = "user://test_history.json"
+	RunHistory.clear()
 	Settings.path = "user://test_runner_settings.cfg"  # never touch the player's real settings
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Settings.path))
 	Settings.load_settings()

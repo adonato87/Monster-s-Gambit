@@ -31,6 +31,7 @@ var palette_index := -1
 ## Autosave after every action (KAN-034). Off for debug starts (--goto, --relics), which bend the run.
 var autosave := true
 var _saved_actions := -1
+var _recorded := false  # this run's result is in RunHistory (KAN-036)
 
 ## Background palettes (dark, mid, light, accent): title, then one per Act.
 const PALETTES := [
@@ -82,11 +83,11 @@ func _ready() -> void:
 	help_button.position = Vector2(W - 136, 6)
 	help_button.pressed.connect(open_rules)
 	add_child(help_button)
-	if _arg("goto") not in ["", "title", "rules"] or _arg("relics") != "":
+	if _arg("goto") not in ["", "title", "rules", "history"] or _arg("relics") != "":
 		autosave = false
 	if _arg("continue") != "" and continue_run():
 		pass
-	elif skip_title or (_arg("seed") != "" and _arg("goto") != "title") or (_arg("goto") not in ["", "title", "rules"]):
+	elif skip_title or (_arg("seed") != "" and _arg("goto") != "title") or (_arg("goto") not in ["", "title", "rules", "history"]):
 		new_run(_seed_from_args())
 	else:
 		show_title()
@@ -98,6 +99,7 @@ func new_run(seed_value: int) -> void:
 	for id in _arg("relics").split(",", false):  # debug/testing
 		Relics.acquire(cfg, run.player, id)
 	_saved_actions = -1
+	_recorded = false
 	show_current()
 
 ## Resumes the saved run. False (and the save is dropped) if it can't be restored.
@@ -107,6 +109,7 @@ func continue_run() -> bool:
 		return false
 	run = r
 	_saved_actions = run.actions.size()
+	_recorded = false
 	show_current()
 	return true
 
@@ -116,6 +119,9 @@ func _process(_delta: float) -> void:
 	if autosave and run != null and run.actions.size() != _saved_actions:
 		_saved_actions = run.actions.size()
 		SaveGame.write(run)
+		if run.is_over() and not _recorded:
+			_recorded = true
+			RunHistory.record(run.summary(), cfg.act_count())
 
 func apply_window_mode() -> void:
 	if DisplayServer.get_name() == "headless":
@@ -204,7 +210,10 @@ func _screenshot_mode(path: String) -> void:
 	if goto == "rules":
 		open_rules(int(_arg("page")) if _arg("page") != "" else 0)
 		await get_tree().create_timer(0.3).timeout
-	if goto != "" and goto not in ["map", "title", "rules"]:
+	if goto == "history":
+		HistoryPanel.open(self)
+		await get_tree().create_timer(0.3).timeout
+	if goto != "" and goto not in ["map", "title", "rules", "history"]:
 		DebugJump.go(self, run, goto)
 		show_current()
 		await get_tree().create_timer(1.7 if goto.begins_with("act") else 0.5).timeout  # let palette fades finish

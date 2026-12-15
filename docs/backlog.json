@@ -444,7 +444,7 @@
         "KAN-035"
       ],
       "spec": "§11.2 §11.3",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-036-run-history",
       "pr": "",
       "blocker": ""
