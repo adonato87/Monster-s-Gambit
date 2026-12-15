@@ -172,7 +172,7 @@ Encounters are data-driven: `{ id, act, type, monsters: [cards], lineupSize?, ru
 | Upgrade a card | 40 |
 
 ### §6.4 Rest node
-Choose one: **heal 30% of max health** [T] **or** **upgrade a card**.
+Choose one: **heal 30% of max health** [T], **upgrade a card**, or **train a companion** (§13.5).
 
 ### §6.5 Treasure node
 Gives one random reward: a Relic, 30–60 gold, or a rare card [T weights].
@@ -310,8 +310,16 @@ Caught Monsters can join the player as **companions**. Each one gives a passive 
 - Companions stack with relics; neither changes the other.
 
 ### §13.4 Saves and summaries
-- Keeping, releasing and the Prowler nudge are logged actions (KAN-034), so Save and Continue replay them.
-- The victory and defeat summaries list the companions at the end of the run.
+- Keeping, releasing, the Prowler nudge and Rest training are logged actions (KAN-034), so Save and Continue replay them.
+- The victory and defeat summaries list the companions at the end of the run, with the rank each was caught at.
+
+### §13.5 Bonds: companions level up (from P-02)
+A companion levels up by going **up one rank**, the same step as a card upgrade (§6.6). Its ability follows its new rank (§13.3), so crossing 6→7 or 10→J makes it **evolve** into the next band.
+- **XP:** after every won encounter, each companion already on the team gains XP: **1** for a normal fight, **2** for an Elite or boss [T]. A Monster kept from that same fight starts at 0.
+- **Level up:** at **3 XP** [T] the companion gains +1 rank and its XP goes back to 0. Ace is the top rank; an Ace companion stops gaining XP.
+- **Train at a Rest (§6.4):** a third choice next to Heal and Upgrade: +1 rank to one companion that isn't an Ace yet. XP is kept.
+- **Releasing** a companion loses all its progress.
+- Leveling uses no randomness.
 
 ---
 

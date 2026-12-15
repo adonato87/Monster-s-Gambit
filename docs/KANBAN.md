@@ -20,15 +20,15 @@ Depends on: KAN-062
 
 _empty_
 
-## IN PROGRESS (1)
-
-**KAN-061 – Companion Bonds spec (P-02 → §13.5) + data; log P-03 Bestiary proposal**  
-Status: IN PROGRESS · Spec: §13.5  
-Depends on: KAN-060  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-061 – Companion Bonds spec (P-02 → §13.5) + data; log P-03 Bestiary proposal**  
+Status: TESTING · Spec: §13.5  
+Depends on: KAN-060  
 
 ## PR OPEN (0)
 

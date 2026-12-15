@@ -722,7 +722,7 @@
         "KAN-060"
       ],
       "spec": "§13.5",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-061-bonds-spec",
       "pr": "",
       "blocker": ""

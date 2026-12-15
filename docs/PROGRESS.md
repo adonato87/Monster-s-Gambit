@@ -70,7 +70,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-058 | Companions core: keep a caught Monster after a fight; suit/rank passives in combat; saves | COMPLETE | KAN-057 | https://github.com/adonato87/Monster-s-Gambit/pull/69 |
 | KAN-059 | Companions: bot picking/using policy + simulator balance pass | COMPLETE | KAN-058 | https://github.com/adonato87/Monster-s-Gambit/pull/70 |
 | KAN-060 | Companions UI: keep choice on the reward screen, combat panel, ♠ nudge button, tooltips, rules book | COMPLETE | KAN-058 | https://github.com/adonato87/Monster-s-Gambit/pull/71 |
-| KAN-061 | Companion Bonds spec (P-02 → §13.5) + data; log P-03 Bestiary proposal | IN PROGRESS | KAN-060 | – |
+| KAN-061 | Companion Bonds spec (P-02 → §13.5) + data; log P-03 Bestiary proposal | TESTING | KAN-060 | – |
 | KAN-062 | Companion Bonds core: XP from wins, rank-up levels, Rest 'Train', saves, summary | BACKLOG | KAN-061 | – |
 | KAN-063 | Companion Bonds: bot training policy + simulator balance pass | BACKLOG | KAN-062 | – |
 | KAN-064 | Companion Bonds UI: XP pips, level-up/evolve banners, Rest Train choice, summary growth | BACKLOG | KAN-062 | – |
@@ -94,6 +94,9 @@ _none_
 
 ### 2026-12-15 – Companions (P-01 → §13)
 - The owner accepted P-01. Spec §13 and `data/companions.json` (KAN-057), core rules and saves (KAN-058), bots and balance (KAN-059), UI (KAN-060). Decisions are in `docs/DESIGN_LOG.md`.
+
+### 2026-12-15 – Companion Bonds (P-02 → §13.5)
+- The owner asked for a sense of progression. Companions now level up by rank: XP from wins, +1 rank every 3 XP, and a Train choice at Rests. Spec and data (KAN-061), core (KAN-062), bots and balance (KAN-063), UI (KAN-064). P-03 Bestiary (between runs) is logged as a proposal.
 
 ## Next available task
 See the TO DO column of `docs/KANBAN.md`.
