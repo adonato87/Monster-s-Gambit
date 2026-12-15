@@ -516,8 +516,8 @@
       "title": "Bug (medium): 5-Monster lineup sits under the ? / Settings buttons",
       "depends_on": [],
       "spec": "§4.1",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-043-lineup-vs-buttons",
       "pr": "",
       "blocker": ""
     },
