@@ -43,6 +43,10 @@ const PALETTES := [
 
 func _ready() -> void:
 	get_tree().auto_accept_quit = false
+	# KAN-038: a clicked button must not keep keyboard focus, or Space/Enter would press it again
+	# (End Turn instead of CATCH!, ? reopening the rules) and arrows would move focus instead of
+	# reaching the screens' shortcuts. Every button is mouse-only; text fields keep focus.
+	get_tree().node_added.connect(_no_button_focus)
 	theme = UITheme.build()
 	size = Vector2(W, H)
 	cfg = GameConfig.default_config()
@@ -93,6 +97,14 @@ func _ready() -> void:
 		show_title()
 	if _arg("shot") != "":
 		_screenshot_mode(_arg("shot"))
+
+static func _no_button_focus(n: Node) -> void:
+	if n is BaseButton:
+		(n as BaseButton).focus_mode = Control.FOCUS_NONE
+
+func _exit_tree() -> void:
+	if get_tree().node_added.is_connected(_no_button_focus):
+		get_tree().node_added.disconnect(_no_button_focus)
 
 func new_run(seed_value: int) -> void:
 	run = Run.start(cfg, seed_value)

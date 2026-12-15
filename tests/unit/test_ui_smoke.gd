@@ -334,3 +334,51 @@ func test_run_history_and_title_record() -> void:
 	assert_eq(game.run.seed_value, 606, "Play seed starts that seed")
 	assert_eq(game.run.screen, "map")
 	game.queue_free()
+
+# ---- KAN-038: clicked buttons must not keep keyboard focus ----------------------------------------------
+
+func _push_key(code: int) -> void:
+	var root := (Engine.get_main_loop() as SceneTree).root
+	var ev := InputEventKey.new()
+	ev.keycode = code
+	ev.physical_keycode = code
+	ev.pressed = true
+	root.push_input(ev)
+	var up: InputEventKey = ev.duplicate()
+	up.pressed = false
+	root.push_input(up)
+
+func test_space_catches_even_after_clicking_end_turn() -> void:
+	var game = _game_at("combat")
+	var s = game.current
+	var c: Combat = game.run.combat
+	assert_eq(s.btn_end.focus_mode, Control.FOCUS_NONE, "buttons are mouse-only")
+	s.btn_end.grab_focus()  # what a mouse click used to do
+	s._handle(c.select_target(c.lineup[0].id))
+	s._handle(c.roll(2))
+	s.rolling = false
+	var turn := c.turn
+	var attempts := c.attempts_left
+	_push_key(KEY_SPACE)
+	assert_eq(c.turn, turn, "Space does not end the turn")
+	assert_eq(c.attempts_left, attempts - 1, "Space catches")
+	game.queue_free()
+
+func test_space_does_not_reopen_rules_and_arrows_turn_pages() -> void:
+	var game = _game_at("map")
+	game.help_button.grab_focus()
+	var book: RulesBook = game.open_rules()
+	_push_key(KEY_RIGHT)
+	assert_eq(book.index, 1, "→ turns the page")
+	book.close()
+	var n: int = game.get_child_count()
+	_push_key(KEY_SPACE)
+	assert_eq(game.get_child_count(), n, "Space does not press ? again")
+	game.queue_free()
+
+func test_every_button_is_mouse_only() -> void:
+	var game = _game_at("shop")
+	SettingsPanel.open(game)
+	var bad: Array = game.find_children("*", "BaseButton", true, false).filter(func(b): return b.focus_mode != Control.FOCUS_NONE)
+	assert_eq(bad.size(), 0, "buttons created later are covered too")
+	game.queue_free()

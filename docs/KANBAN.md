@@ -38,14 +38,14 @@ Status: TO DO · Spec: §7
 **KAN-048 – Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health)**  
 Status: TO DO · Spec: -  
 
-## IN PROGRESS (1)
-
-**KAN-038 – Bug (high): clicked buttons keep keyboard focus – Space ends the turn instead of catching**  
-Status: IN PROGRESS · Spec: §3  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-038 – Bug (high): clicked buttons keep keyboard focus – Space ends the turn instead of catching**  
+Status: TESTING · Spec: §3  
 
 ## PR OPEN (0)
 

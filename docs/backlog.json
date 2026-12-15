@@ -466,7 +466,7 @@
       "title": "Bug (high): clicked buttons keep keyboard focus – Space ends the turn instead of catching",
       "depends_on": [],
       "spec": "§3",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-038-button-focus",
       "pr": "",
       "blocker": ""
