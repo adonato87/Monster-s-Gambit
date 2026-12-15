@@ -101,6 +101,16 @@ Found in a full playtest; method, repro steps and evidence are in `docs/PLAYTEST
 | KAN-047 | Low | Health shows negative after a lethal hit |
 | KAN-048 | Low | Text & small UX fixes |
 
+### Phase 7 – Playtest round 2 (owner request "keep going", 2026-12-14)
+A second pass after Phase 6 merged, aimed at what round 1 couldn't cover: the new pause menu and confirm dialog, save/continue at every screen, timing windows around the end of a fight, and balance. Details are in `docs/PLAYTEST.md` (Round 2). No rule changes.
+
+| ID | Severity | Bug |
+|---|---|---|
+| KAN-049 | Medium | Double-clicking End Turn (or E twice) ends two turns |
+| KAN-050 | Medium | A fight that ends behind the pause menu switches screens under it |
+| KAN-051 | Low | Combat tips setting has no effect mid-fight until the next action |
+| KAN-052 | Low | Small polish & hygiene |
+
 ## Branch / PR strategy
 Each task gets `feature/KAN-xxx-slug`, branched from the previous task's branch while earlier PRs are
 still open, and **every PR targets `main`**. Until earlier PRs merge, a PR's diff also shows their
