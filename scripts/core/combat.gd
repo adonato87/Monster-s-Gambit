@@ -60,6 +60,10 @@ var turn_start_hooks: Array[Callable] = []
 var catch_context_hooks: Array[Callable] = []
 ## Callables run on a successful catch: func(combat, monster, result) -> Array[events].
 var catch_hooks: Array[Callable] = []
+## Callables run when a catch attempt misses: func(combat, monster, result) -> Array[events] (§13).
+var miss_hooks: Array[Callable] = []
+## Uses left per companion slot (§13): Predator nudges, Sprout heals. Filled by Companions.apply_to_combat.
+var companion_uses: Array = []
 ## Called with every player action as an Array (["roll", 2] …) so a Run can log it for saves (KAN-034).
 ## Monsters and cards are logged by position (lineup / hand index), not by id: ids come from global
 ## counters that anything creating a throwaway Card (UI previews, bots) moves on.
@@ -284,6 +288,29 @@ func use_relic(id: String, die: int) -> Array:
 	relic_uses[id] = int(relic_uses[id]) - 1
 	return [{"type": "relic_used", "relic": id}, {"type": "dice", "dice": dice.duplicate()}]
 
+## §13 Predator: nudges one die by `delta` without a card, using one of the companion's uses.
+func use_companion(slot: int, die: int, delta: int) -> Array:
+	_rec(["companion", slot, die, delta])
+	if phase != Phase.ACTION:
+		return _err("not in action step")
+	if slot < 0 or slot >= player.companions.size() or slot >= companion_uses.size():
+		return _err("no such companion")
+	var d := Companions.get_def(cfg, player.companions[slot])
+	if d.effect != Companions.NUDGE:
+		return _err("this companion has no active ability")
+	if int(companion_uses[slot]) <= 0:
+		return _err("companion not ready")
+	if not has_roll() or die < 0 or die >= dice.size():
+		return _err("roll first")
+	if delta == 0 or absi(delta) > int(d.amount):
+		return _err("nudge must be ±1..%d" % int(d.amount))
+	var nd := clampi(int(dice[die]) + delta, 1, 6)
+	if nd == int(dice[die]):
+		return _err("die cannot move that way")
+	dice[die] = nd
+	companion_uses[slot] = int(companion_uses[slot]) - 1
+	return [{"type": "companion_used", "slot": slot, "code": player.companions[slot]}, {"type": "dice", "dice": dice.duplicate()}]
+
 ## Resolves the current roll against the target (§3.1).
 func confirm() -> Array:
 	_rec(["confirm"])
@@ -310,6 +337,9 @@ func _confirm() -> Array:
 	dice = []
 	if result.success:
 		ev.append_array(_hit(m, result))
+	else:
+		for h in miss_hooks:
+			ev.append_array(h.call(self, m, result))
 	if phase == Phase.ACTION and find_monster(target_id) == null:
 		target_id = -1
 	return ev

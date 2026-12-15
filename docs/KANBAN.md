@@ -16,15 +16,15 @@ Depends on: KAN-058
 
 _empty_
 
-## IN PROGRESS (1)
-
-**KAN-058 – Companions core: keep a caught Monster after a fight; suit/rank passives in combat; saves**  
-Status: IN PROGRESS · Spec: §13 §12.2  
-Depends on: KAN-057  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-058 – Companions core: keep a caught Monster after a fight; suit/rank passives in combat; saves**  
+Status: TESTING · Spec: §13 §12.2  
+Depends on: KAN-057  
 
 ## PR OPEN (1)
 

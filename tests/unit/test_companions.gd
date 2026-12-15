@@ -1,0 +1,219 @@
+## §13 Companions (KAN-058): definitions, the keep offer, combat abilities, run flow and saves.
+extends TestCase
+
+var cfg := GameConfig.default_config()
+
+## A started 1-turn-ready combat against `codes` with the given companions.
+func _combat(companions: Array, codes := ["5S", "2S", "3S", "4S"]) -> Combat:
+	var p := PlayerState.new_run(cfg)
+	for code in companions:
+		p.companions.append(code)
+	p.health = 20
+	var ms: Array[Monster] = []
+	for code in codes:
+		ms.append(Monster.from_code(code, cfg))
+	var c := Combat.new(cfg, Rng.new(1), p, ms, 3)
+	Companions.apply_to_combat(cfg, c)
+	c.start()
+	return c
+
+## Sets the roll directly (tests only) against the first lineup Monster.
+func _set_roll(c: Combat, dice: Array) -> Monster:
+	var m: Monster = c.lineup[0]
+	c.select_target(m.id)
+	c.dice = dice
+	return m
+
+func _mon(code: String, boss := false) -> Monster:
+	var m := Monster.from_code(code, cfg)
+	m.is_boss = boss
+	return m
+
+func _json(d: Dictionary) -> Dictionary:
+	return JSON.parse_string(JSON.stringify(d))
+
+# ---- definitions ---------------------------------------------------------------------------------
+
+func test_bands_and_definitions() -> void:
+	assert_eq([Companions.band(cfg, 2), Companions.band(cfg, 6), Companions.band(cfg, 7), Companions.band(cfg, 10),
+		Companions.band(cfg, Card.J), Companions.band(cfg, Card.A)], ["low", "low", "mid", "mid", "high", "high"])
+	var d := Companions.get_def(cfg, "9S")
+	assert_eq([d.name, d.effect, d.uses, d.per, d.amount], ["Predator", "nudge", 1, "turn", 1])
+	assert_eq(d.text, "Nudge a rolled die ±1 for free, once per turn.")
+	assert_eq(Companions.get_def(cfg, "3S").per, "encounter")
+	assert_eq(Companions.get_def(cfg, "KS").text, "Nudge a rolled die ±1 for free, twice per turn.")
+	assert_eq(Companions.describe(cfg, "QC"), "Q♣ Shellback: Gain 3 Block whenever you catch a Monster.")
+	assert_eq(Companions.get_def(cfg, "4H").text, "Heal 1 when a catch attempt misses, once per turn.")
+	assert_eq(Companions.get_def(cfg, "8D").amount, 3)
+
+# ---- offer and keep ------------------------------------------------------------------------------
+
+func test_offer_best_of_each_suit_highest_first_no_bosses() -> void:
+	var caught := [_mon("3S"), _mon("9S"), _mon("5C"), _mon("KD"), _mon("KH", true)]
+	assert_eq(Companions.offer(cfg, caught), ["KD", "9S", "5C"])
+
+func test_offer_caps_at_offer_count_and_keeps_catch_order_on_ties() -> void:
+	var caught := [_mon("7C"), _mon("2H"), _mon("7S"), _mon("7D")]
+	assert_eq(Companions.offer(cfg, caught), ["7C", "7S", "7D"])
+	assert_eq(Companions.offer(cfg, []), [])
+	assert_eq(Companions.offer(cfg, [_mon("QH", true)]), [], "a boss alone offers nothing")
+
+func test_keep_fills_then_needs_a_slot_to_release() -> void:
+	var p := PlayerState.new_run(cfg)
+	assert_eq(Companions.keep(cfg, p, "3S"), "")
+	assert_eq(Companions.keep(cfg, p, "4C"), "")
+	assert_ne(Companions.keep(cfg, p, "5H"), "", "full team needs a slot")
+	assert_ne(Companions.keep(cfg, p, "5H", 2), "")
+	assert_eq(Companions.keep(cfg, p, "5H", 0), "")
+	assert_eq(p.companions, ["5H", "4C"] as Array[String])
+
+# ---- combat abilities ----------------------------------------------------------------------------
+
+func test_predator_nudge_and_its_rules() -> void:
+	var c := _combat(["9S"])
+	assert_eq(c.use_companion(0, 0, 1)[0].type, "error", "needs a roll")
+	_set_roll(c, [3, 6])
+	assert_eq(c.use_companion(0, 1, 1)[0].type, "error", "6 cannot go up")
+	assert_eq(c.use_companion(0, 0, 2)[0].type, "error", "only ±1")
+	assert_eq(c.use_companion(1, 0, 1)[0].type, "error", "no such slot")
+	var ev := c.use_companion(0, 0, 1)
+	assert_eq(ev[0].type, "companion_used")
+	assert_eq(c.dice, [4, 6])
+	assert_eq(c.use_companion(0, 0, -1)[0].type, "error", "once per turn")
+	c.end_turn()
+	_set_roll(c, [2])
+	assert_eq(c.use_companion(0, 0, -1)[0].type, "companion_used", "turn ability resets each turn")
+
+func test_young_predator_is_once_per_encounter_and_ignores_whetstone() -> void:
+	var c := _combat(["3S"])
+	c.mods.nudge_amount = 2  # Whetstone
+	_set_roll(c, [3])
+	assert_eq(c.use_companion(0, 0, 2)[0].type, "error", "Predator nudge stays ±1")
+	assert_eq(c.use_companion(0, 0, 1)[0].type, "companion_used")
+	c.end_turn()
+	_set_roll(c, [2])
+	assert_eq(c.use_companion(0, 0, 1)[0].type, "error", "spent for the encounter")
+
+func test_non_nudge_companion_has_no_active() -> void:
+	var c := _combat(["9C"])
+	_set_roll(c, [3])
+	assert_eq(c.use_companion(0, 0, 1)[0].type, "error")
+
+func test_shellback_blocks_on_catch_only() -> void:
+	var c := _combat(["9C"])
+	var b0 := c.player.block
+	_set_roll(c, [1])
+	c.confirm()  # miss on 5S
+	assert_eq(c.player.block, b0)
+	_set_roll(c, [5])
+	var ev := c.confirm()
+	assert_eq(c.player.block, b0 + 2)
+	assert_true(ev.any(func(e): return e.type == "block" and e.get("source") == "companion"))
+
+func test_gem_gold_on_exact_catch_only() -> void:
+	var c := _combat(["2D"])
+	var g0 := c.player.gold
+	_set_roll(c, [6])  # Critical, not exact
+	c.confirm()
+	assert_eq(c.player.gold, g0)
+	_set_roll(c, [2])  # 2S exact
+	c.confirm()
+	assert_eq(c.player.gold, g0 + 2)
+	assert_eq(c.gold_gained, 2)
+
+func test_sprout_heals_on_miss_up_to_cap_per_turn() -> void:
+	var c := _combat(["4H"])  # heal 1, once per turn
+	_set_roll(c, [1])
+	var ev := c.confirm()
+	assert_eq(c.player.health, 21)
+	assert_true(ev.any(func(e): return e.type == "heal" and e.get("source") == "companion"))
+	_set_roll(c, [1])
+	c.confirm()
+	assert_eq(c.player.health, 21, "cap of 1 per turn")
+
+func test_sprout_does_not_spend_at_full_health() -> void:
+	var c := _combat(["KH"])  # heal 1, three per turn
+	c.player.health = c.player.max_health
+	_set_roll(c, [1])
+	c.confirm()
+	assert_eq(c.companion_uses[0], 3)
+
+func test_two_companions_stack() -> void:
+	var c := _combat(["9C", "QC"])
+	var b0 := c.player.block
+	_set_roll(c, [5])
+	c.confirm()
+	assert_eq(c.player.block, b0 + 5)
+
+# ---- run flow and saves --------------------------------------------------------------------------
+
+## Plays with the strong bot until the first reward screen.
+func _to_reward(seed: int) -> Run:
+	var r := Run.start(cfg, seed)
+	for i in 50:
+		if r.screen == "reward" or r.is_over():
+			break
+		Bots.play_run(r, "strong", 1)
+	return r
+
+func test_reward_offers_caught_monsters_and_keep_rules() -> void:
+	var r := _to_reward(4)
+	assert_eq(r.screen, "reward")
+	var offer: Array = r.reward.companion_choices
+	assert_true(offer.size() >= 1 and offer.size() <= 3)
+	assert_eq(offer, Companions.offer(cfg, r.combat.caught))
+	assert_ne(r.keep_companion("AS"), "", "not offered")
+	assert_eq(r.keep_companion(offer[0]), "")
+	assert_eq(r.player.companions, [offer[0]] as Array[String])
+	assert_ne(r.keep_companion(offer[-1]), "", "only one per reward")
+	r.take_reward("")
+	assert_ne(r.keep_companion(offer[0]), "", "not on the map")
+
+func test_no_offer_after_the_final_boss() -> void:
+	var r := Run.start(cfg, 1)
+	r.act_index = cfg.act_count() - 1
+	r.encounter_def = Bosses.encounter_def(cfg, r.rng, r.act_index)
+	r._start_combat()
+	r.combat.phase = Combat.Phase.WON
+	r.combat.caught.append(_mon("7S"))
+	r.finish_combat()
+	assert_eq(r.reward.companion_choices, [])
+
+func test_keep_and_predator_nudge_replay_from_a_save() -> void:
+	# Find a seed whose first offer has a ♠ (deterministic search).
+	var r: Run = null
+	var code := ""
+	for seed in range(1, 80):
+		r = _to_reward(seed)
+		if r.screen != "reward":
+			continue
+		for x in r.reward.companion_choices:
+			if x.ends_with("S"):
+				code = x
+		if code != "":
+			break
+	assert_ne(code, "", "some seed offers a ♠")
+	r.keep_companion(code)
+	r.take_reward("")
+	for i in 50:
+		if r.screen == "combat":
+			break
+		Bots.play_run(r, "strong", 1)
+	assert_eq(r.screen, "combat")
+	r.start_combat()
+	r.combat.select_target(r.combat.lineup[0].id)
+	r.combat.roll(1)
+	var delta := 1 if r.combat.dice[0] < 6 else -1
+	assert_eq(r.combat.use_companion(0, 0, delta)[0].type, "companion_used")
+	var b := Run.from_save(cfg, _json(r.to_save()))
+	assert_true(b != null, "save restores")
+	if b:
+		assert_eq(b.fingerprint(), r.fingerprint())
+		assert_eq(b.player.companions, r.player.companions)
+		assert_eq(b.combat.dice, r.combat.dice)
+		assert_eq(b.combat.companion_uses, r.combat.companion_uses)
+
+func test_summary_lists_companions() -> void:
+	var r := _to_reward(4)
+	r.keep_companion(r.reward.companion_choices[0])
+	assert_eq(r.summary().companions, r.player.companions)
