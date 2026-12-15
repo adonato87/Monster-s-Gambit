@@ -16,13 +16,11 @@ Depends on: KAN-058
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-059 – Companions: bot picking/using policy + simulator balance pass**  
-Status: TESTING · Spec: §13 §12.5  
-Depends on: KAN-058  
+_empty_
 
-## PR OPEN (2)
+## PR OPEN (3)
 
 **KAN-057 – Companions spec (P-01 → §13) + data/companions.json**  
 Status: PR OPEN · Spec: §13  
@@ -33,6 +31,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/68
 Status: PR OPEN · Spec: §13 §12.2  
 Depends on: KAN-057  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/69  
+
+**KAN-059 – Companions: bot picking/using policy + simulator balance pass**  
+Status: PR OPEN · Spec: §13 §12.5  
+Depends on: KAN-058  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/70  
 
 ## COMPLETE (56)
 
