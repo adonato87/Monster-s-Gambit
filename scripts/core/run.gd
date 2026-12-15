@@ -22,6 +22,8 @@ var treasure := {}    # result of the current treasure
 var actions: Array = []
 
 const SAVE_VERSION := 1
+## Largest whole number a JSON (double) value holds exactly (KAN-054).
+const MAX_EXACT_SEED := 9007199254740992.0
 
 var stats := {
 	"points": 0, "monsters_caught": 0, "gold_earned": 0, "cards_acquired": 0,
@@ -29,10 +31,20 @@ var stats := {
 	"damage_taken": 0, "turns": 0,
 }
 
+## A seed from typed text (title screen, --seed): whole numbers as they are, anything else (words,
+## or digits too long for a 64-bit number, KAN-054) hashed into a seed.
+static func seed_from_text(text: String) -> int:
+	var s := text.strip_edges()
+	if s.is_valid_int() and s.lstrip("+-").length() <= 18:
+		return int(s)
+	return Rng.hash_string(s)
+
 static func start(cfg_in: GameConfig, seed_in: int) -> Run:
 	var r := Run.new()
 	r.cfg = cfg_in
-	r.seed_value = seed_in
+	# KAN-054: the Rng only uses the low 32 bits, so store the seed in that form. Larger numbers
+	# play the same run but don't survive the JSON save (floats are exact only up to 2^53).
+	r.seed_value = seed_in & Rng.MASK32
 	r.rng = Rng.new(seed_in)
 	r.player = PlayerState.new_run(cfg_in)  # §11.1
 	r._begin_act(0)
@@ -209,6 +221,9 @@ func to_save() -> Dictionary:
 ## Rebuilds a run from to_save() data (also after a JSON round trip). Returns null if it is unusable.
 static func from_save(cfg_in: GameConfig, data: Dictionary) -> Run:
 	if int(data.get("version", 0)) != SAVE_VERSION or not data.has("seed") or not data.get("actions") is Array:
+		return null
+	# KAN-054: a seed above 2^53 was rounded by JSON, so it would replay a different run.
+	if not (data.seed is int or data.seed is float) or absf(float(data.seed)) > MAX_EXACT_SEED:
 		return null
 	var r := Run.start(cfg_in, int(data.seed))
 	for a in _whole_numbers(data.actions):

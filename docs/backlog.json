@@ -638,7 +638,7 @@
         "KAN-053"
       ],
       "spec": "§12.2",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-054-long-seeds",
       "pr": "",
       "blocker": ""

@@ -16,15 +16,15 @@ Depends on: KAN-053
 Status: TO DO · Spec: §10 §9.4  
 Depends on: KAN-053  
 
-## IN PROGRESS (1)
-
-**KAN-054 – Bug (medium): seeds over 2^53 don't survive the JSON save – Continue silently resumes a different run, Past runs replays the wrong seed**  
-Status: IN PROGRESS · Spec: §12.2  
-Depends on: KAN-053  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-054 – Bug (medium): seeds over 2^53 don't survive the JSON save – Continue silently resumes a different run, Past runs replays the wrong seed**  
+Status: TESTING · Spec: §12.2  
+Depends on: KAN-053  
 
 ## PR OPEN (0)
 

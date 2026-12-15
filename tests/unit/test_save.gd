@@ -92,3 +92,45 @@ func test_savegame_file_round_trip() -> void:
 	Bots.play_run(a, "strong")
 	SaveGame.write(a)
 	assert_false(SaveGame.exists(), "a finished run leaves no save")
+
+## KAN-054: a typed seed above 2^53 used to be rounded by the JSON save, so Continue (and Past runs)
+## silently resumed a different run: another map and other draws, with a matching fingerprint.
+func test_long_seed_continues_the_same_run() -> void:
+	var a := Run.start(cfg, 12345678901234567)
+	a.enter_node(a.available_nodes()[0])
+	a.start_combat()
+	var b := Run.from_save(cfg, _json(a.to_save()))
+	assert_true(b != null, "the save restores")
+	if b:
+		assert_eq(b.seed_value, a.seed_value)
+		assert_eq(b.combat.piles.hand.map(func(c): return c.code()), a.combat.piles.hand.map(func(c): return c.code()), "same hand")
+		assert_eq(b.map.nodes.map(func(n): return n.type), a.map.nodes.map(func(n): return n.type), "same map")
+	assert_eq(int(_json(a.summary()).seed), a.seed_value, "Past runs keeps the exact seed")
+
+func test_seed_is_stored_in_rng_form_and_plays_the_same() -> void:
+	for s in [12345678901234567, -5, 4294967296 + 7]:
+		var a := Run.start(cfg, s)
+		var b := Run.start(cfg, s & Rng.MASK32)
+		assert_eq(a.seed_value, s & Rng.MASK32)
+		assert_true(a.seed_value >= 0 and a.seed_value <= Rng.MASK32)
+		Bots.play_run(a, "strong")
+		Bots.play_run(b, "strong")
+		assert_eq(a.fingerprint(), b.fingerprint(), "seed %d plays exactly as its 32-bit form" % s)
+
+func test_seed_from_text() -> void:
+	assert_eq(Run.seed_from_text("1234"), 1234)
+	assert_eq(Run.seed_from_text("  77 "), 77)
+	assert_eq(Run.seed_from_text("-5"), -5)
+	assert_eq(Run.seed_from_text("monster"), Rng.hash_string("monster"))
+	# 20 digits don't fit a 64-bit number: hashed instead of an engine error and a clamped value
+	var big := "99999999999999999999"
+	assert_eq(Run.seed_from_text(big), Rng.hash_string(big))
+	assert_true(Run.seed_from_text("999999999999999999") == 999999999999999999, "18 digits still parse")
+
+func test_old_save_with_rounded_seed_is_refused() -> void:
+	var a := Run.start(cfg, 5)
+	var d := _json(a.to_save())
+	d.seed = 12345678901234568.0  # what an old save of a 17-digit seed holds after JSON
+	assert_true(Run.from_save(cfg, d) == null, "not trusted: it would replay another run")
+	d.seed = "5"
+	assert_true(Run.from_save(cfg, d) == null, "a seed must be a number")

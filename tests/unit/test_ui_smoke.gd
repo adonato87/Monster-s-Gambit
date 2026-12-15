@@ -643,6 +643,26 @@ func test_seed_field_enter_and_empty_feedback() -> void:
 	assert_eq(game.run.seed_value, 31337, "Enter starts the seeded run")
 	game.queue_free()
 
+## KAN-054: a seed too long for a 64-bit number is hashed (no engine error), and a long seed is kept
+## in the 32-bit form that survives the save, so the summary and Past runs show the seed that replays.
+func test_long_typed_seeds() -> void:
+	SaveGame.clear()
+	var game = load("res://scenes/main.tscn").instantiate()
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	var t = game.current
+	t.seed_edit.text = "99999999999999999999"
+	t.start_seeded()
+	assert_eq(game.run.seed_value, Rng.hash_string("99999999999999999999") & Rng.MASK32)
+	game.queue_free()
+	SaveGame.clear()
+	game = load("res://scenes/main.tscn").instantiate()
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	game.current.seed_edit.text = "12345678901234567"
+	game.current.start_seeded()
+	assert_eq(game.run.seed_value, 12345678901234567 & Rng.MASK32)
+	assert_eq(game.run.summary().seed, game.run.seed_value)
+	game.queue_free()
+
 func test_mend_at_full_health_says_so() -> void:
 	var game = _game_at("combat")
 	var s = game.current

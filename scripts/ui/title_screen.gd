@@ -123,7 +123,7 @@ func start_seeded() -> void:
 		seed_edit.placeholder_text = "type a seed first"
 		seed_edit.grab_focus()
 		return
-	game.confirm_new_run(int(s) if s.is_valid_int() else Rng.hash_string(s))
+	game.confirm_new_run(Run.seed_from_text(s))
 
 func _process(delta: float) -> void:
 	_t += delta

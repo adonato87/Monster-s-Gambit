@@ -255,7 +255,7 @@ func _arg(name: String) -> String:
 func _seed_from_args() -> int:
 	var s := _arg("seed")
 	if s != "":
-		return int(s) if s.is_valid_int() else Rng.hash_string(s)
+		return Run.seed_from_text(s)
 	randomize()
 	return randi() % 1000000
 
