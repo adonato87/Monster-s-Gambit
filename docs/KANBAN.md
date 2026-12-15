@@ -27,12 +27,11 @@ Status: TO DO · Spec: -
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-043 – Bug (medium): 5-Monster lineup sits under the ? / Settings buttons**  
-Status: TESTING · Spec: §4.1  
+_empty_
 
-## PR OPEN (5)
+## PR OPEN (6)
 
 **KAN-038 – Bug (high): clicked buttons keep keyboard focus – Space ends the turn instead of catching**  
 Status: PR OPEN · Spec: §3  
@@ -53,6 +52,10 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/51
 **KAN-042 – Bug (medium): combat tip box covers the Loaded Die button**  
 Status: PR OPEN · Spec: §10  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/52  
+
+**KAN-043 – Bug (medium): 5-Monster lineup sits under the ? / Settings buttons**  
+Status: PR OPEN · Spec: §4.1  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/53  
 
 ## COMPLETE (37)
 

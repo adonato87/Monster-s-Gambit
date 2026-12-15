@@ -516,9 +516,9 @@
       "title": "Bug (medium): 5-Monster lineup sits under the ? / Settings buttons",
       "depends_on": [],
       "spec": "§4.1",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-043-lineup-vs-buttons",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/53",
       "blocker": ""
     },
     {

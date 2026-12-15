@@ -52,7 +52,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-040 | Bug (high): Settings panel Close button is pushed off-screen | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/50 |
 | KAN-041 | Bug (medium): Joker 'two 6s' rule – preview, odds and tip claim a catch that still needs a second 6 | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/51 |
 | KAN-042 | Bug (medium): combat tip box covers the Loaded Die button | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/52 |
-| KAN-043 | Bug (medium): 5-Monster lineup sits under the ? / Settings buttons | TESTING | – | – |
+| KAN-043 | Bug (medium): 5-Monster lineup sits under the ? / Settings buttons | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/53 |
 | KAN-044 | Bug (medium): non-16:9 windows and fullscreen show grey bars | TO DO | – | – |
 | KAN-045 | Bug (medium): New Run / Play seed silently overwrite a saved run | TO DO | – | – |
 | KAN-046 | Bug (medium): no in-run menu – can't return to the title without closing the window | TO DO | – | – |
@@ -67,6 +67,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 - KAN-040 – Bug (high): Settings panel Close button is pushed off-screen: https://github.com/adonato87/Monster-s-Gambit/pull/50 (branch `feature/KAN-040-settings-layout`)
 - KAN-041 – Bug (medium): Joker 'two 6s' rule – preview, odds and tip claim a catch that still needs a second 6: https://github.com/adonato87/Monster-s-Gambit/pull/51 (branch `feature/KAN-041-joker-double-six`)
 - KAN-042 – Bug (medium): combat tip box covers the Loaded Die button: https://github.com/adonato87/Monster-s-Gambit/pull/52 (branch `feature/KAN-042-tip-vs-relic`)
+- KAN-043 – Bug (medium): 5-Monster lineup sits under the ? / Settings buttons: https://github.com/adonato87/Monster-s-Gambit/pull/53 (branch `feature/KAN-043-lineup-vs-buttons`)
 <!-- PRS:END -->
 
 ## Session log
