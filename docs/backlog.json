@@ -638,7 +638,7 @@
         "KAN-053"
       ],
       "spec": "§12.2",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-054-long-seeds",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/65",
       "blocker": ""
@@ -650,7 +650,7 @@
         "KAN-053"
       ],
       "spec": "–",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-055-tip-accuracy",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/66",
       "blocker": ""
@@ -662,9 +662,57 @@
         "KAN-053"
       ],
       "spec": "§10 §9.4",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-056-tooltip-catch-rule",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/67",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-057",
+      "title": "Companions spec (P-01 → §13) + data/companions.json",
+      "depends_on": [
+        "KAN-053"
+      ],
+      "spec": "§13",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-057-companions-spec",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-058",
+      "title": "Companions core: keep a caught Monster after a fight; suit/rank passives in combat; saves",
+      "depends_on": [
+        "KAN-057"
+      ],
+      "spec": "§13 §12.2",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-059",
+      "title": "Companions: bot picking/using policy + simulator balance pass",
+      "depends_on": [
+        "KAN-058"
+      ],
+      "spec": "§13 §12.5",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-060",
+      "title": "Companions UI: keep choice on the reward screen, combat panel, ♠ nudge button, tooltips, rules book",
+      "depends_on": [
+        "KAN-058"
+      ],
+      "spec": "§13",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
       "blocker": ""
     }
   ]

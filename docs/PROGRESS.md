@@ -63,16 +63,18 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-051 | Bug (low): turning Combat tips on/off mid-fight has no effect until the next action | COMPLETE | KAN-048 | https://github.com/adonato87/Monster-s-Gambit/pull/62 |
 | KAN-052 | Bug (low): small polish & hygiene (Past runs 'Keep my run' closes the panel, duplicate signal error, stray files, dead code) | COMPLETE | KAN-048 | https://github.com/adonato87/Monster-s-Gambit/pull/63 |
 | KAN-053 | Docs: design log + P-01 proposal (caught Monsters as companions) – not implemented | COMPLETE | KAN-052 | https://github.com/adonato87/Monster-s-Gambit/pull/64 |
-| KAN-054 | Bug (medium): seeds over 2^53 don't survive the JSON save – Continue silently resumes a different run, Past runs replays the wrong seed | PR OPEN | KAN-053 | https://github.com/adonato87/Monster-s-Gambit/pull/65 |
-| KAN-055 | Bug (low): combat tip says 'That roll catches it!' when the hit only breaks armor / takes one boss catch, and 'bend the dice' when no card can | PR OPEN | KAN-053 | https://github.com/adonato87/Monster-s-Gambit/pull/66 |
-| KAN-056 | Bug (low): Monster tooltip's catch rule ignores Lucky Coin and Joker rule breaks (no doubles, Gift ±1, double six) | PR OPEN | KAN-053 | https://github.com/adonato87/Monster-s-Gambit/pull/67 |
+| KAN-054 | Bug (medium): seeds over 2^53 don't survive the JSON save – Continue silently resumes a different run, Past runs replays the wrong seed | COMPLETE | KAN-053 | https://github.com/adonato87/Monster-s-Gambit/pull/65 |
+| KAN-055 | Bug (low): combat tip says 'That roll catches it!' when the hit only breaks armor / takes one boss catch, and 'bend the dice' when no card can | COMPLETE | KAN-053 | https://github.com/adonato87/Monster-s-Gambit/pull/66 |
+| KAN-056 | Bug (low): Monster tooltip's catch rule ignores Lucky Coin and Joker rule breaks (no doubles, Gift ±1, double six) | COMPLETE | KAN-053 | https://github.com/adonato87/Monster-s-Gambit/pull/67 |
+| KAN-057 | Companions spec (P-01 → §13) + data/companions.json | IN PROGRESS | KAN-053 | – |
+| KAN-058 | Companions core: keep a caught Monster after a fight; suit/rank passives in combat; saves | BACKLOG | KAN-057 | – |
+| KAN-059 | Companions: bot picking/using policy + simulator balance pass | BACKLOG | KAN-058 | – |
+| KAN-060 | Companions UI: keep choice on the reward screen, combat panel, ♠ nudge button, tooltips, rules book | BACKLOG | KAN-058 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-- KAN-054 – Bug (medium): seeds over 2^53 don't survive the JSON save – Continue silently resumes a different run, Past runs replays the wrong seed: https://github.com/adonato87/Monster-s-Gambit/pull/65 (branch `feature/KAN-054-long-seeds`)
-- KAN-055 – Bug (low): combat tip says 'That roll catches it!' when the hit only breaks armor / takes one boss catch, and 'bend the dice' when no card can: https://github.com/adonato87/Monster-s-Gambit/pull/66 (branch `feature/KAN-055-tip-accuracy`)
-- KAN-056 – Bug (low): Monster tooltip's catch rule ignores Lucky Coin and Joker rule breaks (no doubles, Gift ±1, double six): https://github.com/adonato87/Monster-s-Gambit/pull/67 (branch `feature/KAN-056-tooltip-catch-rule`)
+_none_
 <!-- PRS:END -->
 
 ## Session log
