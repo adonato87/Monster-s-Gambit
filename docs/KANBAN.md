@@ -12,15 +12,15 @@ _empty_
 Status: TO DO · Spec: §10 §9.4  
 Depends on: KAN-053  
 
-## IN PROGRESS (1)
-
-**KAN-055 – Bug (low): combat tip says 'That roll catches it!' when the hit only breaks armor / takes one boss catch, and 'bend the dice' when no card can**  
-Status: IN PROGRESS · Spec: –  
-Depends on: KAN-053  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-055 – Bug (low): combat tip says 'That roll catches it!' when the hit only breaks armor / takes one boss catch, and 'bend the dice' when no card can**  
+Status: TESTING · Spec: –  
+Depends on: KAN-053  
 
 ## PR OPEN (1)
 

@@ -64,7 +64,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-052 | Bug (low): small polish & hygiene (Past runs 'Keep my run' closes the panel, duplicate signal error, stray files, dead code) | COMPLETE | KAN-048 | https://github.com/adonato87/Monster-s-Gambit/pull/63 |
 | KAN-053 | Docs: design log + P-01 proposal (caught Monsters as companions) – not implemented | COMPLETE | KAN-052 | https://github.com/adonato87/Monster-s-Gambit/pull/64 |
 | KAN-054 | Bug (medium): seeds over 2^53 don't survive the JSON save – Continue silently resumes a different run, Past runs replays the wrong seed | PR OPEN | KAN-053 | https://github.com/adonato87/Monster-s-Gambit/pull/65 |
-| KAN-055 | Bug (low): combat tip says 'That roll catches it!' when the hit only breaks armor / takes one boss catch, and 'bend the dice' when no card can | IN PROGRESS | KAN-053 | – |
+| KAN-055 | Bug (low): combat tip says 'That roll catches it!' when the hit only breaks armor / takes one boss catch, and 'bend the dice' when no card can | TESTING | KAN-053 | – |
 | KAN-056 | Bug (low): Monster tooltip's catch rule ignores Lucky Coin and Joker rule breaks (no doubles, Gift ±1, double six) | TO DO | KAN-053 | – |
 <!-- TASKS:END -->
 

@@ -85,3 +85,43 @@ func test_combat_screen_shows_and_points_tips() -> void:
 	s._refresh()
 	assert_true(s.hint_panel.visible)
 	game.queue_free()
+
+## KAN-055: a successful roll on an Armored Monster or a boss only lands a hit, so the tip says so.
+func _one(code: String) -> Combat:
+	var c := Combat.new(cfg, Rng.new(1), PlayerState.new_run(cfg), [Monster.from_code(code, cfg)] as Array[Monster], 3)
+	c.start()
+	c.select_target(c.lineup[0].id)
+	c.roll(2)
+	return c
+
+func test_catch_tip_on_armor_and_bosses() -> void:
+	var c := _one("5C")
+	c.dice = [2, 3]
+	assert_eq(Hints.pick(c).id, "catch")
+	assert_true(Hints.pick(c).text.contains("breaks its armor"), "Armored: the hit breaks the armor")
+	c.confirm()
+	c.select_target(c.lineup[0].id)
+	c.roll(2)
+	c.dice = [2, 3]
+	assert_true(Hints.pick(c).text.contains("catches it"), "armor gone: this one catches it")
+	var b := _one("5S")
+	b.lineup[0].catches_needed = 3  # boss-style catch health
+	b.dice = [2, 3]
+	assert_true(Hints.pick(b).text.contains("2 more after this"), Hints.pick(b).text)
+
+func test_bend_tip_only_when_a_card_can_change_the_dice() -> void:
+	var c := _one("9S")
+	c.dice = [1, 2]
+	var hand := c.piles.hand
+	hand.clear()
+	hand.append(Card.from_code("8C"))  # Guard only: can't touch the dice
+	hand.append(Card.from_code("9H"))  # Mend only
+	assert_false(Hints.can_bend(c))
+	assert_eq(Hints.pick(c).id, "miss")
+	var fixer := Card.from_code("4D")
+	hand.append(fixer)
+	assert_eq(Hints.pick(c).id, "bend", "a 4 can Fix a die")
+	fixer.cursed = true
+	assert_eq(Hints.pick(c).id, "miss", "a cursed card can't help")
+	hand.append(Card.from_code("8S"))
+	assert_eq(Hints.pick(c).id, "bend", "a spade can reroll or nudge")

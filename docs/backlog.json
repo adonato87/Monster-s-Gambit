@@ -650,7 +650,7 @@
         "KAN-053"
       ],
       "spec": "–",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-055-tip-accuracy",
       "pr": "",
       "blocker": ""

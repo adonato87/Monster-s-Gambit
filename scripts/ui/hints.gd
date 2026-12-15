@@ -19,10 +19,24 @@ static func pick(c: Combat, card_selected := false) -> Dictionary:
 	if p.get("needs_confirm", false) and not p.success:
 		return _h("confirm", "This Critical needs a second 6 (1 in 6). CATCH! rolls for it.", "catch")
 	if bool(p.get("success", false)):
+		# KAN-055: a hit on an Armored Monster or a boss doesn't catch it yet.
+		var m := c.target()
+		if m.armored_intact:
+			return _h("catch", "That roll breaks its armor! It needs one more catch after this. Press CATCH! (Space).", "catch")
+		if m.catches_needed > 1:
+			return _h("catch", "That roll lands a hit! %d more after this to catch it. Press CATCH! (Space)." % (m.catches_needed - 1), "catch")
 		return _h("catch", "That roll catches it! Press CATCH! (Space).", "catch")
-	if not c.piles.hand.is_empty():
+	if can_bend(c):
 		return _h("bend", "Not a catch yet. Click a card in your hand to bend the dice, or CATCH! anyway.", "hand")
-	return _h("miss", "No cards left to help. CATCH! uses up this attempt.", "catch")
+	return _h("miss", "No card in your hand can change these dice. CATCH! uses up this attempt.", "catch")
+
+## Whether a playable (uncursed) hand card can change the current dice: Fix, reroll or nudge (KAN-055).
+static func can_bend(c: Combat) -> bool:
+	for card in c.piles.hand:
+		for play in CardPlay.legal_plays(card, c.dice, c.cfg, int(c.mods.nudge_amount)):
+			if CardPlay.needs_dice(play):
+				return true
+	return false
 
 static func _h(id: String, text: String, focus: String) -> Dictionary:
 	return {"id": id, "text": text, "focus": focus}
