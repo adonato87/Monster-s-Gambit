@@ -526,8 +526,8 @@
       "title": "Bug (medium): non-16:9 windows and fullscreen show grey bars",
       "depends_on": [],
       "spec": "-",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-044-letterbox",
       "pr": "",
       "blocker": ""
     },
