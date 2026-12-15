@@ -474,3 +474,31 @@ func test_tip_box_clear_of_relic_button_and_hand() -> void:
 	assert_true(Rect2(0, 0, 1280, 720).encloses(tip), "tip on screen")
 	game.queue_free()
 	done()
+
+## KAN-043: every lineup (3, 4 and 5 wide, boss fights too) stays left of the ? / Settings buttons.
+func test_lineup_clear_of_global_buttons() -> void:
+	pending = true
+	for setup in [[0, false], [1, false], [2, false], [2, true]]:
+		var game = load("res://scenes/main.tscn").instantiate()
+		game.skip_title = true
+		game.autosave = false
+		(Engine.get_main_loop() as SceneTree).root.add_child(game)
+		var r: Run = game.run
+		if setup[0] > 0:
+			r._begin_act(setup[0])
+		if setup[1]:
+			r.current_node = r.map.rows[6][0]
+			r.enter_node(r.map.boss_id())
+		else:
+			r.enter_node(r.available_nodes()[0])
+		game.show_current()
+		for i in 3:
+			await game.get_tree().process_frame
+		var s = game.current
+		var left: float = minf(game.help_button.get_global_rect().position.x, game.settings_button.get_global_rect().position.x)
+		for slot in s.lineup_box.get_children():
+			var rr: Rect2 = slot.get_global_rect()
+			assert_true(rr.end.x <= left, "act %d boss %s: slot ends at %d, buttons start at %d" % [setup[0] + 1, setup[1], rr.end.x, left])
+			assert_true(rr.end.y <= 372, "slot fits above the dice tray")
+		game.queue_free()
+	done()

@@ -23,14 +23,14 @@ Status: TO DO · Spec: §7
 **KAN-048 – Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health)**  
 Status: TO DO · Spec: -  
 
-## IN PROGRESS (1)
-
-**KAN-043 – Bug (medium): 5-Monster lineup sits under the ? / Settings buttons**  
-Status: IN PROGRESS · Spec: §4.1  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-043 – Bug (medium): 5-Monster lineup sits under the ? / Settings buttons**  
+Status: TESTING · Spec: §4.1  
 
 ## PR OPEN (5)
 

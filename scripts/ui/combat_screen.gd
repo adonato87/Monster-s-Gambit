@@ -13,6 +13,7 @@ const TRAIT_TEXT := {
 const W := 1280
 const H := 720
 const PLAY_X := 280  # left edge of the play area (right of the stats panel)
+const LINEUP_RIGHT := 1128  # right edge of the lineup: the global ? / Settings buttons start at 1144
 
 ## Set by Game before the node enters the tree.
 var game: Node
@@ -413,8 +414,12 @@ func _render_lineup() -> void:
 		v.tooltip_text = _monster_tooltip(m)
 		v.clicked.connect(_on_monster_clicked)
 		slot.add_child(v)
+		# The slot is as wide as its card; the "need" text wraps under it instead of widening the row.
+		var card_w: float = v.custom_minimum_size.x
+		slot.custom_minimum_size.x = card_w
 		var info := HBoxContainer.new()
 		info.alignment = BoxContainer.ALIGNMENT_CENTER
+		info.add_theme_constant_override("separation", 2)
 		for t in m.traits:
 			var icon := TextureRect.new()
 			icon.texture = Art.trait_icon(t)
@@ -428,6 +433,12 @@ func _render_lineup() -> void:
 			need.text += " ×%d" % m.catches_needed
 		need.add_theme_font_size_override("font_size", 22)
 		need.add_theme_color_override("font_color", UITheme.TAN)
+		var room := maxf(56.0, card_w - 34.0 * m.traits.size())
+		var font := need.get_theme_font("font")
+		if font and font.get_string_size(need.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x > room:
+			need.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # too long: wrap under the card
+			need.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			need.custom_minimum_size.x = room
 		info.add_child(need)
 		slot.add_child(info)
 		lineup_box.add_child(slot)
@@ -779,9 +790,11 @@ func _build_ui() -> void:
 	# Monster lineup
 	lineup_box = HBoxContainer.new()
 	lineup_box.position = Vector2(PLAY_X, 8)
-	lineup_box.custom_minimum_size = Vector2(W - PLAY_X - 12, 350)
+	# KAN-043: ends left of the global ? / Settings buttons (top right) so a 5-Monster lineup's
+	# intents are never under them.
+	lineup_box.custom_minimum_size = Vector2(LINEUP_RIGHT - PLAY_X, 350)
 	lineup_box.alignment = BoxContainer.ALIGNMENT_CENTER
-	lineup_box.add_theme_constant_override("separation", 28)
+	lineup_box.add_theme_constant_override("separation", 22)
 	add_child(lineup_box)
 
 	# Dice tray
