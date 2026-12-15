@@ -432,7 +432,7 @@
         "KAN-034"
       ],
       "spec": "-",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-035-combat-hints",
       "pr": "",
       "blocker": ""

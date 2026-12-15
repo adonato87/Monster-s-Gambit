@@ -44,7 +44,8 @@ static func open(game: Node) -> Control:
 		Settings.set_value("fullscreen", on)
 		game.apply_window_mode())
 	v.add_child(fs)
-	for opt in [["crt", "CRT effect", func(): game.apply_post_fx()], ["card_motion", "Card sway", func(): pass]]:
+	for opt in [["crt", "CRT effect", func(): game.apply_post_fx()], ["card_motion", "Card sway", func(): pass],
+			["hints", "Combat tips", func(): Settings.set_value("hint_wins", 0)]]:
 		var cb := CheckBox.new()
 		cb.text = opt[1]
 		cb.name = opt[0]

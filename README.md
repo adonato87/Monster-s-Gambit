@@ -16,7 +16,9 @@ Font: Jersey 10 (SIL OFL, see `Assets/fonts/Jersey10-OFL.txt`).
 
 ## How to play
 
-In the game, press **?** (top right) or **How to Play** on the title screen for the illustrated rule cards.
+In the game, press **?** (top right) or **How to Play** on the title screen for the illustrated rule cards. Your first fights also show **tips** that walk through a turn and highlight the control to use next; they switch off after two won fights (Settings → Combat tips brings them back).
+
+![Combat tips](docs/images/combat_tips.png)
 
 1. Click a Monster to target it. Its card shows the number you need; hover for odds and traits.
 2. Roll 1 or 2 dice. A total equal to the Monster's number catches it; so does a **Critical**

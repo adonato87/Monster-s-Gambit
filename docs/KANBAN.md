@@ -16,15 +16,15 @@ Depends on: KAN-036
 
 _empty_
 
-## IN PROGRESS (1)
-
-**KAN-035 – First-run hints in combat**  
-Status: IN PROGRESS · Spec: -  
-Depends on: KAN-034  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-035 – First-run hints in combat**  
+Status: TESTING · Spec: -  
+Depends on: KAN-034  
 
 ## PR OPEN (1)
 
