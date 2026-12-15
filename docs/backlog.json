@@ -758,9 +758,9 @@
         "KAN-062"
       ],
       "spec": "§13.5",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-064-bonds-ui",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/75",
       "blocker": ""
     }
   ]

@@ -14,18 +14,21 @@ _empty_
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-064 – Companion Bonds UI: XP pips, level-up/evolve banners, Rest Train choice, summary growth**  
-Status: TESTING · Spec: §13.5  
-Depends on: KAN-062  
+_empty_
 
-## PR OPEN (1)
+## PR OPEN (2)
 
 **KAN-063 – Companion Bonds: bot training policy + simulator balance pass**  
 Status: PR OPEN · Spec: §13.5 §12.5  
 Depends on: KAN-062  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/74  
+
+**KAN-064 – Companion Bonds UI: XP pips, level-up/evolve banners, Rest Train choice, summary growth**  
+Status: PR OPEN · Spec: §13.5  
+Depends on: KAN-062  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/75  
 
 ## COMPLETE (62)
 
