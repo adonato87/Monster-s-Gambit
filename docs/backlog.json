@@ -710,7 +710,7 @@
         "KAN-058"
       ],
       "spec": "§13",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-060-companions-ui",
       "pr": "",
       "blocker": ""

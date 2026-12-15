@@ -46,3 +46,4 @@ The game is about catching Monsters, but you don't keep them. After each fight, 
 7. **Balance:** both bots get a keep policy (KAN-059).
 8. **Saves:** keep/release and the Predator nudge are logged actions.
 9. **Changed from the pitch:** the ♠ Predator nudge is limited per encounter (1/2/3 by band), not once per turn, and ♥ Sprout has a cap, since misses are the most common outcome. ♣ Shellback keeps the pitch's ♣-only trigger: a first draft that triggered on any catch more than doubled the simple bot's win rate (KAN-059, `docs/BALANCE.md`). Offers are picked without the RNG so seeds keep playing the same.
+10. **Names (KAN-060):** companions use the Monster family names the art already has (`docs/ART_ASSETS.md`): ♠ Prowler, ♣ Shellback, ♥ Bloomslime, ♦ Gemling. That way a caught "5♠ Prowler" joins as a Prowler. The pitch's Predator, Sprout and Gem are the same companions.

@@ -1,10 +1,10 @@
 ## Bots that play runs through the public Run/Combat API (§12.4). Used by the simulator and tests.
 ##  - "simple": targets the first Monster, rolls 2 dice, only plays a Fix that completes the catch,
 ##    dumps leftover cards into their suit power, always takes the first reward / heals at rests,
-##    keeps the first offered companion while a slot is free and uses a Predator nudge only when it
+##    keeps the first offered companion while a slot is free and uses a Prowler nudge only when it
 ##    alone completes the catch.
 ##  - "strong": picks the best target by expected value, chooses 1 or 2 dice by odds, searches card
-##    plays (Fix / nudge / Predator / Loaded Die) for a success, rerolls as a last resort, buys and
+##    plays (Fix / nudge / Prowler / Loaded Die) for a success, rerolls as a last resort, buys and
 ##    upgrades, and keeps the strongest companions (releasing the weakest for a clearly better one).
 class_name Bots
 extends RefCounted
@@ -120,8 +120,8 @@ static func _improve_roll(c: Combat, cfg: GameConfig, t: Monster, kind: String) 
 						c.play_card(a.uid, pa)
 						c.play_card(b.uid, pb)
 						return
-	# A card play followed by a Predator nudge.
-	if _companion_slot(c) >= 0:
+	# A card play followed by a Prowler nudge.
+	if Companions.ready_nudge_slot(c) >= 0:
 		for a in c.piles.hand.duplicate():
 			for pa in CardPlay.legal_plays(a, c.dice, cfg, nudge):
 				if pa.type == "reroll" or not CardPlay.needs_dice(pa):
@@ -133,7 +133,7 @@ static func _improve_roll(c: Combat, cfg: GameConfig, t: Monster, kind: String) 
 						nd[i] = clampi(nd[i] + delta, 1, 6)
 						if nd[i] != d1[i] and CatchRules.evaluate(nd, c.catch_context(t)).success:
 							c.play_card(a.uid, pa)
-							c.use_companion(_companion_slot(c), i, delta)
+							c.use_companion(Companions.ready_nudge_slot(c), i, delta)
 							return
 	if int(c.relic_uses.get("loaded_die", 0)) > 0:
 		for i in c.dice.size():
@@ -147,27 +147,13 @@ static func _improve_roll(c: Combat, cfg: GameConfig, t: Monster, kind: String) 
 			c.play_card(card.uid, {"type": "reroll", "die": 0})
 			return
 
-## A companion slot with a Predator nudge ready, or -1.
-static func _companion_slot(c: Combat) -> int:
-	for i in c.player.companions.size():
-		if i < c.companion_uses.size() and int(c.companion_uses[i]) > 0 \
-				and Companions.get_def(c.cfg, c.player.companions[i]).effect == Companions.NUDGE:
-			return i
-	return -1
-
-## Uses a Predator nudge if that alone turns the roll into a success.
+## Uses a Prowler nudge if that alone turns the roll into a success.
 static func _companion_nudge(c: Combat, t: Monster) -> bool:
-	var slot := _companion_slot(c)
-	if slot < 0:
+	var n := Companions.catching_nudge(c, t)
+	if n.is_empty():
 		return false
-	for i in c.dice.size():
-		for delta in [-1, 1]:
-			var nd := c.dice.duplicate()
-			nd[i] = clampi(nd[i] + delta, 1, 6)
-			if nd[i] != c.dice[i] and CatchRules.evaluate(nd, c.catch_context(t)).success:
-				c.use_companion(slot, i, delta)
-				return true
-	return false
+	c.use_companion(n.slot, n.die, n.delta)
+	return true
 
 ## §13 keep policy. Simple: first offer while a slot is free. Strong: best by _companion_score,
 ## releasing the weakest companion only for a clearly better one.

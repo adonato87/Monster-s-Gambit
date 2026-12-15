@@ -38,7 +38,7 @@ func test_bands_and_definitions() -> void:
 	assert_eq([Companions.band(cfg, 2), Companions.band(cfg, 6), Companions.band(cfg, 7), Companions.band(cfg, 10),
 		Companions.band(cfg, Card.J), Companions.band(cfg, Card.A)], ["low", "low", "mid", "mid", "high", "high"])
 	var d := Companions.get_def(cfg, "9S")
-	assert_eq([d.name, d.effect, d.uses, d.per, d.amount], ["Predator", "nudge", 2, "encounter", 1])
+	assert_eq([d.name, d.effect, d.uses, d.per, d.amount], ["Prowler", "nudge", 2, "encounter", 1])
 	assert_eq(d.text, "Nudge a rolled die ±1 for free, twice per encounter.")
 	assert_eq(Companions.get_def(cfg, "KS").text, "Nudge a rolled die ±1 for free, 3 times per encounter.")
 	assert_eq(Companions.describe(cfg, "QC"), "Q♣ Shellback: Gain 3 Block whenever you catch a ♣ Monster.")
@@ -98,7 +98,7 @@ func test_predator_ignores_whetstone() -> void:
 	var c := _combat(["3S"])
 	c.mods.nudge_amount = 2  # Whetstone
 	_set_roll(c, [3])
-	assert_eq(c.use_companion(0, 0, 2)[0].type, "error", "Predator nudge stays ±1")
+	assert_eq(c.use_companion(0, 0, 2)[0].type, "error", "Prowler nudge stays ±1")
 	assert_eq(c.use_companion(0, 0, 1)[0].type, "companion_used")
 
 func test_non_nudge_companion_has_no_active() -> void:

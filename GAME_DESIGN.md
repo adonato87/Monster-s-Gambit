@@ -283,7 +283,7 @@ Total Monster points, Monsters caught, highest Act reached, encounters completed
 
 ## §13 Companions (from P-01)
 
-Caught Monsters can join the player as **companions**. Each one gives a passive ability set by its suit, with a strength set by its rank band.
+Caught Monsters can join the player as **companions**. Each one gives a passive ability set by its suit, with a strength set by its rank band. Companions carry their Monster family name (♠ Prowler, ♣ Shellback, ♥ Bloomslime, ♦ Gemling).
 
 ### §13.1 Team
 - Up to **2** companions [T `companions.slots`]. They last for the whole run.
@@ -300,17 +300,17 @@ Caught Monsters can join the player as **companions**. Each one gives a passive 
 
 | Suit | Companion | Ability | 2–6 | 7–10 | J–A |
 |---|---|---|---|---|---|
-| ♠ | Predator | Nudge one rolled die ±1 for free (no card). | once per encounter | twice per encounter | 3 times per encounter |
+| ♠ | Prowler | Nudge one rolled die ±1 for free (no card). | once per encounter | twice per encounter | 3 times per encounter |
 | ♣ | Shellback | Gain Block whenever you catch a ♣ Monster. | +1 | +2 | +3 |
-| ♥ | Sprout | Heal 1 when a catch attempt misses. | twice per encounter | once per turn | twice per turn |
-| ♦ | Gem | Gain gold for every exact-match catch (§3.1). | +2 | +3 | +4 |
+| ♥ | Bloomslime | Heal 1 when a catch attempt misses. | twice per encounter | once per turn | twice per turn |
+| ♦ | Gemling | Gain gold for every exact-match catch (§3.1). | +2 | +3 | +4 |
 
 - "Catch" means the Monster is caught (moved to the Trophy Collection), not a hit on armor or boss health.
-- The Predator nudge follows the dice rules of a ♠ nudge (clamped 1–6, the die must change) but always moves ±1: Whetstone does not affect it.
+- The Prowler nudge follows the dice rules of a ♠ nudge (clamped 1–6, the die must change) but always moves ±1: Whetstone does not affect it.
 - Companions stack with relics; neither changes the other.
 
 ### §13.4 Saves and summaries
-- Keeping, releasing and the Predator nudge are logged actions (KAN-034), so Save and Continue replay them.
+- Keeping, releasing and the Prowler nudge are logged actions (KAN-034), so Save and Continue replay them.
 - The victory and defeat summaries list the companions at the end of the run.
 
 ---

@@ -9,6 +9,8 @@ const POWER_TEXT := {
 	"Diamonds": "Loot: gain gold",
 }
 const AREA_X := 290.0
+## Width of a companion row: fits beside the 3-card draft on the reward screen (§13).
+const COMPANION_W := 390.0
 
 var game: Node
 var run: Run
@@ -63,11 +65,97 @@ func _reward() -> void:
 		_relic_panel(body, r.relic, "New Relic!")
 	if boss and r.get("heal_next_act", false):
 		_label(body, "You will heal to full as you travel to the next Act.", 22, UITheme.GOOD)
-	_label(body, "Choose a card to add to your deck:", 26)
-	var row := _row(body, 40)
+	# Card draft on the left, the §13 companion keep offer on the right.
+	var split := _row(body, 36)
+	var left := VBoxContainer.new()
+	left.add_theme_constant_override("separation", 14)
+	split.add_child(left)
+	_label(left, "Choose a card to add to your deck:", 26)
+	var row := _row(left, 40)
 	for code in r.card_choices:
 		_card_offer(row, Card.from_code(code), "", func(): _ok(run.take_reward(code)))
-	_button(body, "Skip card", func(): _ok(run.take_reward("")), 260)
+	_button(left, "Skip card", func(): _ok(run.take_reward("")), 260)
+	_companion_offer(split, r)
+
+# ---- companions (§13) -------------------------------------------------------------------------------
+
+func _companion_offer(parent: Control, r: Dictionary) -> void:
+	var offer: Array = r.get("companion_choices", [])
+	if offer.is_empty():
+		return
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 8)
+	parent.add_child(col)
+	var kept := str(r.get("companion_kept", ""))
+	if kept != "":
+		_label(col, "Joined your team!", 26, UITheme.GOOD)
+		_companion_row(col, kept, "", Callable())
+		return
+	var full := run.player.companions.size() >= Companions.slots(run.cfg)
+	_label(col, "Keep one as a companion?", 26)
+	if full:
+		_label(col, "Your team is full: one will leave.", 18, UITheme.TAN)
+	for code in offer:
+		_companion_row(col, code, "Keep", func(): _keep(code))
+
+func _companion_title(code: String) -> String:
+	var d := Companions.get_def(run.cfg, code)
+	return "%s %s" % [d.label, d.name]
+
+## One companion: Monster art, name, ability and an optional button.
+func _companion_row(parent: Control, code: String, button: String, action: Callable) -> PanelContainer:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", UITheme.box(Color("1d3320"), Color("8fd18f"), 2, 8))
+	p.custom_minimum_size = Vector2(COMPANION_W, 0)
+	parent.add_child(p)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 10)
+	p.add_child(h)
+	var art := TextureRect.new()
+	art.texture = Art.monster_card(Card.from_code(code))
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	art.custom_minimum_size = Vector2(44, 62)
+	h.add_child(art)
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(v)
+	_label(v, _companion_title(code), 20, Color("8fd18f"))
+	var t := _label(v, Companions.get_def(run.cfg, code).text, 16)
+	t.autowrap_mode = TextServer.AUTOWRAP_WORD
+	t.custom_minimum_size = Vector2(COMPANION_W - 160, 0)
+	if button != "":
+		var b := _button(h, button, action, 84)
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	return p
+
+func _keep(code: String) -> void:
+	if run.player.companions.size() < Companions.slots(run.cfg):
+		_act_keep(run.keep_companion(code))
+		return
+	# Full team: choose who leaves.
+	var shade := ColorRect.new()
+	shade.color = Color(0.05, 0.02, 0.02, 0.85)
+	shade.size = Vector2(1280, 720)
+	add_child(shade)
+	Modal.register(shade)
+	var v := VBoxContainer.new()
+	v.position = Vector2(390, 140)
+	v.add_theme_constant_override("separation", 12)
+	shade.add_child(v)
+	_label(v, "Keep %s?" % _companion_title(code), 36, Color("ffd35a"))
+	_label(v, "Your team is full. Who leaves to make room?", 24)
+	for i in run.player.companions.size():
+		var slot := i
+		_companion_row(v, run.player.companions[i], "Release", func():
+			shade.queue_free()
+			_act_keep(run.keep_companion(code, slot)))
+	_button(v, "Cancel", shade.queue_free, 0)
+
+func _act_keep(err: String) -> void:
+	game.audio.play("catch" if err == "" else "miss")
+	_refresh()
+	_say(err)
 
 # ---- shop -------------------------------------------------------------------------------------------
 

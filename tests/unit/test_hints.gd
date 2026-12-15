@@ -125,3 +125,22 @@ func test_bend_tip_only_when_a_card_can_change_the_dice() -> void:
 	assert_eq(Hints.pick(c).id, "miss", "a cursed card can't help")
 	hand.append(Card.from_code("8S"))
 	assert_eq(Hints.pick(c).id, "bend", "a spade can reroll or nudge")
+
+## KAN-060 (§13): a ready Prowler nudge is suggested, first when it alone catches.
+func test_prowler_tip() -> void:
+	var p := PlayerState.new_run(cfg)
+	p.companions.append("9S")
+	var ms: Array[Monster] = [Monster.from_code("5S", cfg), Monster.from_code("2S", cfg)]
+	var c := Combat.new(cfg, Rng.new(1), p, ms, 3)
+	Companions.apply_to_combat(cfg, c)
+	c.start()
+	c.piles.discard_hand()
+	c.select_target(c.lineup[0].id)
+	c.dice = [4]
+	assert_eq(Hints.pick(c).id, "companion")
+	assert_eq(Hints.pick(c).focus, "companion")
+	c.dice = [1]
+	assert_eq(Hints.pick(c).id, "bend", "a nudge can still change the dice")
+	assert_eq(Hints.pick(c).focus, "companion")
+	c.companion_uses[0] = 0
+	assert_eq(Hints.pick(c).id, "miss")

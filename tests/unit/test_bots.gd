@@ -43,7 +43,7 @@ func test_strong_bot_keeps_the_best_and_releases_the_weakest_for_a_clear_upgrade
 	assert_eq(r.player.companions, ["KS"] as Array[String])
 	r = _reward_run(["KS"], ["9H", "2D"])
 	Bots._keep_companion(r, "strong")
-	assert_eq(r.player.companions, ["9H", "KS"] as Array[String], "the Gem goes")
+	assert_eq(r.player.companions, ["9H", "KS"] as Array[String], "the Gemling goes")
 	r = _reward_run(["3D"], ["9H", "2D"])
 	Bots._keep_companion(r, "strong")
 	assert_eq(r.player.companions, ["9H", "2D"] as Array[String], "not worth a swap")

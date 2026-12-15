@@ -25,8 +25,12 @@ static func monster(m: Monster) -> Texture2D:
 		var b := tex("res://Assets/Monsters/bosses/boss-%s.png" % m.boss_id.replace("_", "-"))
 		if b:
 			return b
-	var t := tex("res://Assets/Monsters/cards/monster-%s-%d.png" % [SUIT_FILE[m.card.suit], _rank_num(m.card)])
-	return t if t else card(m.card)
+	return monster_card(m.card)
+
+## Monster art for a plain card (companions, §13), falling back to the playing card.
+static func monster_card(c: Card) -> Texture2D:
+	var t := tex("res://Assets/Monsters/cards/monster-%s-%d.png" % [SUIT_FILE[c.suit], _rank_num(c)])
+	return t if t else card(c)
 
 static func die(value: int, color := DICE_COLOR) -> Texture2D:
 	return tex("res://Assets/dice/faces_128px/%s_%d.png" % [color, clampi(value, 1, 6)])

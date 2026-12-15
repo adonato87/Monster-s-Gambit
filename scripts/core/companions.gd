@@ -40,7 +40,7 @@ static func _times(n: int) -> String:
 		2: return "twice"
 	return "%d times" % n
 
-## "9♠ Predator: Nudge a rolled die ±1 for free, once per turn."
+## "9♠ Prowler: Nudge a rolled die ±1 for free, once per turn."
 static func describe(cfg: GameConfig, code: String) -> String:
 	var d := get_def(cfg, code)
 	return "%s %s: %s" % [d.label, d.name, d.text]
@@ -114,3 +114,34 @@ static func apply_to_combat(cfg: GameConfig, combat: Combat) -> void:
 			combat.turn_start_hooks.append(func(c: Combat) -> Array:
 				c.companion_uses[slot] = d.uses
 				return [])
+
+## A slot whose Prowler nudge is ready in this combat, or -1 (§13).
+static func ready_nudge_slot(combat: Combat) -> int:
+	for i in combat.player.companions.size():
+		if i < combat.companion_uses.size() and int(combat.companion_uses[i]) > 0 \
+				and get_def(combat.cfg, combat.player.companions[i]).effect == NUDGE:
+			return i
+	return -1
+
+## Nudges left across all Prowlers this combat (for the UI).
+static func nudges_left(combat: Combat) -> int:
+	var n := 0
+	for i in mini(combat.player.companions.size(), combat.companion_uses.size()):
+		if get_def(combat.cfg, combat.player.companions[i]).effect == NUDGE:
+			n += int(combat.companion_uses[i])
+	return n
+
+## A ready Prowler nudge that alone turns the current roll into a success against `target`:
+## {slot, die, delta}, or {} if there is none.
+static func catching_nudge(combat: Combat, target: Monster) -> Dictionary:
+	var slot := ready_nudge_slot(combat)
+	if slot < 0 or target == null or combat.dice.is_empty():
+		return {}
+	var amount := int(get_def(combat.cfg, combat.player.companions[slot]).amount)
+	for i in combat.dice.size():
+		for delta in [-amount, amount]:
+			var nd: Array = combat.dice.duplicate()
+			nd[i] = clampi(int(nd[i]) + delta, 1, 6)
+			if nd[i] != combat.dice[i] and CatchRules.evaluate(nd, combat.catch_context(target)).success:
+				return {"slot": slot, "die": i, "delta": delta}
+	return {}

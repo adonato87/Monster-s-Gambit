@@ -1,6 +1,6 @@
 ## First-run combat tips (KAN-035): what to do next, from the combat state alone.
 ## pick() returns {} or {id, text, focus}; focus names the control the combat screen highlights:
-## "lineup", "roll", "hand", "options", "catch" or "end".
+## "lineup", "roll", "hand", "options", "companion", "catch" or "end".
 class_name Hints
 extends RefCounted
 
@@ -26,8 +26,13 @@ static func pick(c: Combat, card_selected := false) -> Dictionary:
 		if m.catches_needed > 1:
 			return _h("catch", "That roll lands a hit! %d more after this to catch it. Press CATCH! (Space)." % (m.catches_needed - 1), "catch")
 		return _h("catch", "That roll catches it! Press CATCH! (Space).", "catch")
+	# §13: a free Prowler nudge that catches beats spending a card.
+	if not Companions.catching_nudge(c, c.target()).is_empty():
+		return _h("companion", "Your Prowler can nudge a die ±1 for free, and that catches it! Use the Prowler buttons.", "companion")
 	if can_bend(c):
 		return _h("bend", "Not a catch yet. Click a card in your hand to bend the dice, or CATCH! anyway.", "hand")
+	if Companions.ready_nudge_slot(c) >= 0:
+		return _h("bend", "Not a catch yet. Your Prowler can nudge a die ±1 for free, or CATCH! anyway.", "companion")
 	return _h("miss", "No card in your hand can change these dice. CATCH! uses up this attempt.", "catch")
 
 ## Whether a playable (uncursed) hand card can change the current dice: Fix, reroll or nudge (KAN-055).

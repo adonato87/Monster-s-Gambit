@@ -62,7 +62,7 @@ var catch_context_hooks: Array[Callable] = []
 var catch_hooks: Array[Callable] = []
 ## Callables run when a catch attempt misses: func(combat, monster, result) -> Array[events] (§13).
 var miss_hooks: Array[Callable] = []
-## Uses left per companion slot (§13): Predator nudges, Sprout heals. Filled by Companions.apply_to_combat.
+## Uses left per companion slot (§13): Prowler nudges, Bloomslime heals. Filled by Companions.apply_to_combat.
 var companion_uses: Array = []
 ## Called with every player action as an Array (["roll", 2] …) so a Run can log it for saves (KAN-034).
 ## Monsters and cards are logged by position (lineup / hand index), not by id: ids come from global
@@ -288,7 +288,7 @@ func use_relic(id: String, die: int) -> Array:
 	relic_uses[id] = int(relic_uses[id]) - 1
 	return [{"type": "relic_used", "relic": id}, {"type": "dice", "dice": dice.duplicate()}]
 
-## §13 Predator: nudges one die by `delta` without a card, using one of the companion's uses.
+## §13 Prowler: nudges one die by `delta` without a card, using one of the companion's uses.
 func use_companion(slot: int, die: int, delta: int) -> Array:
 	_rec(["companion", slot, die, delta])
 	if phase != Phase.ACTION:

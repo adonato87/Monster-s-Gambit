@@ -8,7 +8,7 @@
     {"id": "high", "min_rank": 11, "max_rank": 14}
   ],
   "suits": {
-    "S": {"name": "Predator", "effect": "nudge",
+    "S": {"name": "Prowler", "effect": "nudge",
           "text": "Nudge a rolled die ±{amount} for free, {uses} per {per}.",
           "bands": {
                     "low": {"amount": 1, "uses": 1, "per": "encounter"},
@@ -20,13 +20,13 @@
                     "low": {"amount": 1},
                     "mid": {"amount": 2},
                     "high": {"amount": 3}}},
-    "H": {"name": "Sprout", "effect": "heal_on_miss",
+    "H": {"name": "Bloomslime", "effect": "heal_on_miss",
           "text": "Heal {amount} when a catch attempt misses, {uses} per {per}.",
           "bands": {
                     "low": {"amount": 1, "uses": 2, "per": "encounter"},
                     "mid": {"amount": 1, "uses": 1, "per": "turn"},
                     "high": {"amount": 1, "uses": 2, "per": "turn"}}},
-    "D": {"name": "Gem", "effect": "gold_on_exact",
+    "D": {"name": "Gemling", "effect": "gold_on_exact",
           "text": "Gain {amount} gold for every exact-match catch.",
           "bands": {
                     "low": {"amount": 2},

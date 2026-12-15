@@ -43,19 +43,19 @@ The simple bot sits right at the bottom of its 10–20% band, so later tuning ha
 
 ## Companions (KAN-059, §13)
 
-Both bots now keep companions. The simple bot keeps the first one offered while a slot is free. The strong bot keeps the best by a rough score and releases its weakest for a clearly better one. Both use a free Predator nudge when it alone turns a roll into a catch; the strong bot also pairs it with a card.
+Both bots now keep companions. The simple bot keeps the first one offered while a slot is free. The strong bot keeps the best by a rough score and releases its weakest for a clearly better one. Both use a free Prowler nudge when it alone turns a roll into a catch; the strong bot also pairs it with a card.
 
 ### One companion at a time (simple bot, 300 runs, the run starts with it, 1 slot)
 For scale, relics measured the same way: Thick Shell 27.7%, Steady Hand 27.7%, Whetstone 12.0%, Lucky Coin 8.0%. No companion: **10.3%**.
 
 | Companion | First draft (any-catch ♣, per-turn ♠/♥) 2–6 / 7–10 / J–A | Shipped 2–6 / 7–10 / J–A |
 |---|---|---|
-| ♠ Predator | 17.3 / 25.3 / 38.0 | 17.3 / 25.0 / 35.3 |
+| ♠ Prowler | 17.3 / 25.3 / 38.0 | 17.3 / 25.0 / 35.3 |
 | ♣ Shellback | 29.7 / 49.0 / 59.0 ❌ | 15.7 / 19.3 / 24.7 |
-| ♥ Sprout | 19.0 / 21.7 / 22.3 | 17.0 / 19.0 / 21.7 |
-| ♦ Gem | 10.3 / 10.3 / 10.3 | 10.3 / 10.3 / 10.3 (the simple bot never shops) |
+| ♥ Bloomslime | 19.0 / 21.7 / 22.3 | 17.0 / 19.0 / 21.7 |
+| ♦ Gemling | 10.3 / 10.3 / 10.3 | 10.3 / 10.3 / 10.3 (the simple bot never shops) |
 
-Every ability now gets stronger with rank. All but a J–A Predator stay below a common relic. A J–A Predator only comes from face cards and Aces (Act 2 onwards, or an Elite) and is the best companion in the game.
+Every ability now gets stronger with rank. All but a J–A Prowler stay below a common relic. A J–A Prowler only comes from face cards and Aces (Act 2 onwards, or an Elite) and is the best companion in the game.
 
 ### Whole runs (400 runs, seed 1, 2 slots)
 
