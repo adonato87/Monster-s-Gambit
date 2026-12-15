@@ -6,10 +6,7 @@
 
 _empty_
 
-## TO DO (4)
-
-**KAN-045 – Bug (medium): New Run / Play seed silently overwrite a saved run**  
-Status: TO DO · Spec: §11.1  
+## TO DO (3)
 
 **KAN-046 – Bug (medium): no in-run menu – can't return to the title without closing the window**  
 Status: TO DO · Spec: §11  
@@ -20,9 +17,10 @@ Status: TO DO · Spec: §7
 **KAN-048 – Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health)**  
 Status: TO DO · Spec: -  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-045 – Bug (medium): New Run / Play seed silently overwrite a saved run**  
+Status: IN PROGRESS · Spec: §11.1  
 
 ## TESTING (0)
 
