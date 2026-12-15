@@ -20,15 +20,15 @@ Depends on: KAN-058
 
 _empty_
 
-## IN PROGRESS (1)
-
-**KAN-057 – Companions spec (P-01 → §13) + data/companions.json**  
-Status: IN PROGRESS · Spec: §13  
-Depends on: KAN-053  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-057 – Companions spec (P-01 → §13) + data/companions.json**  
+Status: TESTING · Spec: §13  
+Depends on: KAN-053  
 
 ## PR OPEN (0)
 

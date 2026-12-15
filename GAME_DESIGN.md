@@ -269,7 +269,7 @@ Total Monster points, Monsters caught, highest Act reached, encounters completed
 - All randomness (dice, shuffles, map, rewards) goes through one seeded RNG. The same seed and the same actions must give the same run.
 
 ### §12.3 Config
-- Every number marked [T] lives in data files (e.g. `data/balance.json`, `data/encounters.json`, `data/relics.json`, `data/bosses.json`).
+- Every number marked [T] lives in data files (e.g. `data/balance.json`, `data/encounters.json`, `data/relics.json`, `data/bosses.json`, `data/companions.json`).
 - Changing balance must not require changing code.
 
 ### §12.4 Testing
@@ -281,6 +281,38 @@ Total Monster points, Monsters caught, highest Act reached, encounters completed
 - Act 1 boss: about 10–15 damage taken.
 - Simple bot win rate: 10–20%. Strong bot: about 50%.
 
+## §13 Companions (from P-01)
+
+Caught Monsters can join the player as **companions**. Each one gives a passive ability set by its suit, with a strength set by its rank band.
+
+### §13.1 Team
+- Up to **2** companions [T `companions.slots`]. They last for the whole run.
+- When the team is full, keeping a new one means choosing a companion to **release** (it leaves for good).
+- The same suit, or even the same card, may appear twice; their abilities stack.
+
+### §13.2 The keep offer
+- After every won encounter except the final boss, the reward screen also offers to keep **one** of the Monsters caught in that fight. Keeping is optional.
+- Up to **3** are offered [T `companions.offer_count`]. Bosses are never offered. Elite Monsters and boss minions are.
+- Which ones: the highest-ranked caught Monster of each suit, then highest rank first, ties in catch order. No randomness, so offers never change the run's dice (§12.2).
+- Only the card counts: traits (Armored, Fierce, the Elite's second trait…) do not carry over.
+
+### §13.3 Abilities [T]
+
+| Suit | Companion | Ability | 2–6 | 7–10 | J–A |
+|---|---|---|---|---|---|
+| ♠ | Predator | Nudge one rolled die ±1 for free (no card). | once per encounter | once per turn | twice per turn |
+| ♣ | Shellback | Gain Block whenever you catch a Monster. | +1 | +2 | +3 |
+| ♥ | Sprout | Heal 1 when a catch attempt misses, up to N times per turn. | 1 | 2 | 3 |
+| ♦ | Gem | Gain gold for every exact-match catch (§3.1). | +2 | +3 | +4 |
+
+- "Catch" means the Monster is caught (moved to the Trophy Collection), not a hit on armor or boss health.
+- The Predator nudge follows the dice rules of a ♠ nudge (clamped 1–6, the die must change) but always moves ±1: Whetstone does not affect it.
+- Companions stack with relics; neither changes the other.
+
+### §13.4 Saves and summaries
+- Keeping, releasing and the Predator nudge are logged actions (KAN-034), so Save and Continue replay them.
+- The victory and defeat summaries list the companions at the end of the run.
+
 ---
 
-*Not part of the rules:* ideas and proposals that are not yet rules (for example P-01, caught Monsters as companions) are kept in `docs/DESIGN_LOG.md`. They take effect only once written into this spec.
+*Not part of the rules:* ideas and proposals that are not yet rules are kept in `docs/DESIGN_LOG.md`. They take effect only once written into this spec.

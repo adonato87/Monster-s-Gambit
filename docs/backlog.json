@@ -674,7 +674,7 @@
         "KAN-053"
       ],
       "spec": "§13",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-057-companions-spec",
       "pr": "",
       "blocker": ""

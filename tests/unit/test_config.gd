@@ -35,3 +35,23 @@ func test_array_path_and_fallback() -> void:
 	var cfg := GameConfig.default_config()
 	assert_eq(cfg.get_value("balance.acts.2.name"), "The Monster Realm")
 	assert_eq(cfg.get_value("balance.nope.nothing", 7), 7)
+
+## §13 / KAN-057: companions data covers every suit and every rank exactly once.
+func test_companions_data() -> void:
+	var cfg := GameConfig.default_config()
+	assert_eq(int(cfg.get_value("companions.slots")), 2)
+	assert_eq(int(cfg.get_value("companions.offer_count")), 3)
+	var bands: Array = cfg.get_value("companions.bands")
+	var covered := {}
+	for b in bands:
+		for r in range(int(b.min_rank), int(b.max_rank) + 1):
+			assert_false(covered.has(r), "rank %d in two bands" % r)
+			covered[r] = b.id
+	for r in range(Card.MIN_RANK, Card.MAX_RANK + 1):
+		assert_true(covered.has(r), "rank %d has no band" % r)
+	for letter in Card.SUIT_LETTERS:
+		var s: Dictionary = cfg.get_value("companions.suits." + letter)
+		assert_true(s.has("name") and s.has("effect") and s.has("text"), letter)
+		for b in bands:
+			assert_true(s.bands.has(b.id), "%s missing band %s" % [letter, b.id])
+			assert_true(int(s.bands[b.id].amount) > 0, letter + " " + b.id)

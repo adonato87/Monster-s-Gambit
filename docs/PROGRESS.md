@@ -66,7 +66,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-054 | Bug (medium): seeds over 2^53 don't survive the JSON save – Continue silently resumes a different run, Past runs replays the wrong seed | COMPLETE | KAN-053 | https://github.com/adonato87/Monster-s-Gambit/pull/65 |
 | KAN-055 | Bug (low): combat tip says 'That roll catches it!' when the hit only breaks armor / takes one boss catch, and 'bend the dice' when no card can | COMPLETE | KAN-053 | https://github.com/adonato87/Monster-s-Gambit/pull/66 |
 | KAN-056 | Bug (low): Monster tooltip's catch rule ignores Lucky Coin and Joker rule breaks (no doubles, Gift ±1, double six) | COMPLETE | KAN-053 | https://github.com/adonato87/Monster-s-Gambit/pull/67 |
-| KAN-057 | Companions spec (P-01 → §13) + data/companions.json | IN PROGRESS | KAN-053 | – |
+| KAN-057 | Companions spec (P-01 → §13) + data/companions.json | TESTING | KAN-053 | – |
 | KAN-058 | Companions core: keep a caught Monster after a fight; suit/rank passives in combat; saves | BACKLOG | KAN-057 | – |
 | KAN-059 | Companions: bot picking/using policy + simulator balance pass | BACKLOG | KAN-058 | – |
 | KAN-060 | Companions UI: keep choice on the reward screen, combat panel, ♠ nudge button, tooltips, rules book | BACKLOG | KAN-058 | – |
@@ -87,6 +87,9 @@ _none_
 - Board was lagging: merged PRs (#5, #6) still showed PR OPEN, unblocked tasks stayed in BACKLOG, and IN PROGRESS was never shown.
 - `update_board.py` now syncs merged PRs from GitHub (`--sync`), auto-promotes BACKLOG → TO DO when dependencies are COMPLETE/PR OPEN, and supports `--add` for newly found tasks. `tools/start_task.sh` pushes an IN PROGRESS commit at task start.
 - Added KAN-027 (BLOCKED on owner decision) for the §3.2 odds-table discrepancy.
+
+### 2026-12-15 – Companions (P-01 → §13)
+- The owner accepted P-01. Spec §13 and `data/companions.json` (KAN-057), core rules and saves (KAN-058), bots and balance (KAN-059), UI (KAN-060). Decisions are in `docs/DESIGN_LOG.md`.
 
 ## Next available task
 See the TO DO column of `docs/KANBAN.md`.
