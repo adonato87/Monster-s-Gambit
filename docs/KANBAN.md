@@ -20,14 +20,14 @@ Depends on: KAN-036
 
 _empty_
 
-## IN PROGRESS (1)
-
-**KAN-034 – Save & continue a run (seed + action log replay)**  
-Status: IN PROGRESS · Spec: §11 §12.2  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-034 – Save & continue a run (seed + action log replay)**  
+Status: TESTING · Spec: §11 §12.2  
 
 ## PR OPEN (0)
 

@@ -16,6 +16,8 @@ func _process(_delta: float) -> bool:
 	return false
 
 func _run_all() -> void:
+	SaveGame.path = "user://test_run_save.json"  # never touch the player's real save
+	SaveGame.clear()
 	var filter := ""
 	var args := OS.get_cmdline_user_args()
 	if args.size() > 0:

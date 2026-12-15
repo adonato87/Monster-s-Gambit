@@ -420,7 +420,7 @@
       "title": "Save & continue a run (seed + action log replay)",
       "depends_on": [],
       "spec": "§11 §12.2",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-034-save-continue",
       "pr": "",
       "blocker": ""

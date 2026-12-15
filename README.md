@@ -7,6 +7,7 @@ A single-player roguelike deck-builder built in Godot 4: roll dice, bend them wi
 
 ## Running
 - `./play.sh` opens the title screen; `./play.sh 1234` jumps straight into a run with seed 1234. A run is three Acts: map, fights, rewards, shops, rests, treasure and bosses.
+- Runs save automatically after every action (`user://run_save.json`); **Continue** on the title screen picks up exactly where you left off, even mid-roll. `./play.sh continue` resumes straight away. A save is the seed plus the action log, replayed through the deterministic core.
 - `./simulate.sh [runs] [simple|strong]` runs headless bot runs and prints balance stats (see `docs/BALANCE.md`).
 - Open the folder in Godot 4.8+ and press Play.
 - Tests: `./run_tests.sh` (needs `godot4` on PATH, or set `GODOT=/path/to/godot`).
@@ -22,11 +23,12 @@ In the game, press **?** (top right) or **How to Play** on the title screen for 
    (a 6 on one die, or doubles). Aces can only be caught with a Critical.
 3. Click hand cards to bend the roll: **Fix** a die to the card's rank (2–6, Aces any face), or use the
    suit power: ♠ reroll/nudge, ♣ Block, ♥ heal, ♦ gold. Each card is used once.
-4. **CATCH!** resolves the roll. You get 3 catches per turn; then **End Turn** and every Monster still in
+4. **CATCH!** resolves the roll. You get 3 catches per turn (2 in Act 1); then **End Turn** and every Monster still in
    the lineup hits you for its ⚔ number (Block absorbs first).
 5. Clear the lineup and the encounter deck to win the fight. Health carries over between fights.
 
 ![Title](docs/images/title_screen.png)
+![Continue](docs/images/title_continue.png)
 ![Combat](docs/images/first_playable.png)
 
 ## Building

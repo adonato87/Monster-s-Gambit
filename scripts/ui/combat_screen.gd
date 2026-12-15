@@ -68,7 +68,13 @@ func _ready() -> void:
 	_build_ui()
 	var node_type: String = run.map.node(run.current_node).type if run.current_node >= 0 else "fight"
 	_log("[color=#c08b4c]— %s · Act %d —[/color]" % [node_type.capitalize(), run.act_index + 1])
-	_handle(run.start_combat())
+	if combat.phase == Combat.Phase.NOT_STARTED:
+		_handle(run.start_combat())
+	else:  # continued from a save (KAN-034)
+		_log("[color=#c08b4c]Continued[/color]")
+		_refresh()
+		if combat.is_over():
+			_finish_later()
 
 ## What it takes to catch `m` under the current rules (boss overrides, Joker rule breaks, relics).
 func need_text(m: Monster) -> String:

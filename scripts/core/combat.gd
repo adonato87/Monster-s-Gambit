@@ -60,6 +60,10 @@ var turn_start_hooks: Array[Callable] = []
 var catch_context_hooks: Array[Callable] = []
 ## Callables run on a successful catch: func(combat, monster, result) -> Array[events].
 var catch_hooks: Array[Callable] = []
+## Called with every player action as an Array (["roll", 2] …) so a Run can log it for saves (KAN-034).
+## Monsters and cards are logged by position (lineup / hand index), not by id: ids come from global
+## counters that anything creating a throwaway Card (UI previews, bots) moves on.
+var recorder: Callable = Callable()
 
 func _init(cfg_in: GameConfig, rng_in: Rng, player_in: PlayerState, monsters: Array[Monster], lineup_size_in: int) -> void:
 	cfg = cfg_in
@@ -180,7 +184,12 @@ func _refill_lineup() -> Array:
 static func _err(reason: String) -> Array:
 	return [{"type": "error", "reason": reason}]
 
+func _rec(action: Array) -> void:
+	if recorder.is_valid():
+		recorder.call(action)
+
 func select_target(monster_id: int) -> Array:
+	_rec(["target", lineup.find(find_monster(monster_id)) if find_monster(monster_id) else -1])
 	if phase != Phase.ACTION:
 		return _err("not in action step")
 	if has_roll():
@@ -191,6 +200,7 @@ func select_target(monster_id: int) -> Array:
 	return [{"type": "target", "monster": monster_id}]
 
 func roll(dice_count: int) -> Array:
+	_rec(["roll", dice_count])
 	if phase != Phase.ACTION:
 		return _err("not in action step")
 	if target() == null:
@@ -205,6 +215,7 @@ func roll(dice_count: int) -> Array:
 	return [{"type": "roll", "dice": dice.duplicate()}]
 
 func play_card(card_uid: int, play: Dictionary) -> Array:
+	_rec(["card", piles.hand.find(piles.find_in_hand(card_uid)) if piles.find_in_hand(card_uid) else -1, play.duplicate()])
 	if phase != Phase.ACTION:
 		return _err("not in action step")
 	var card := piles.find_in_hand(card_uid)
@@ -234,6 +245,7 @@ func play_card(card_uid: int, play: Dictionary) -> Array:
 
 ## Uses an active relic (e.g. Loaded Die: set one die to 6, once per encounter).
 func use_relic(id: String, die: int) -> Array:
+	_rec(["relic", id, die])
 	if phase != Phase.ACTION:
 		return _err("not in action step")
 	if int(relic_uses.get(id, 0)) <= 0:
@@ -251,6 +263,10 @@ func use_relic(id: String, die: int) -> Array:
 
 ## Resolves the current roll against the target (§3.1).
 func confirm() -> Array:
+	_rec(["confirm"])
+	return _confirm()
+
+func _confirm() -> Array:
 	if phase != Phase.ACTION:
 		return _err("not in action step")
 	if not has_roll():
@@ -308,11 +324,12 @@ func _win(reason: String) -> Array:
 ## Ends the Action step (resolving any pending roll), then runs Enemy response and Cleanup, and
 ## starts the next turn unless the encounter is over.
 func end_turn() -> Array:
+	_rec(["end_turn"])
 	if phase != Phase.ACTION:
 		return _err("not in action step")
 	var ev := []
 	if has_roll():
-		ev.append_array(confirm())
+		ev.append_array(_confirm())
 		if is_over():
 			return ev
 	# 4. Enemy response

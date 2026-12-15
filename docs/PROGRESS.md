@@ -43,7 +43,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-031 | Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look | COMPLETE | KAN-030, KAN-024 | https://github.com/adonato87/Monster-s-Gambit/pull/41 |
 | KAN-032 | Ruleset card: in-game How to Play reference drawn as pixel-art cards in the deck style (turn steps, catching, Criticals, card powers, traits), opened from a ? button | COMPLETE | KAN-030 | https://github.com/adonato87/Monster-s-Gambit/pull/42 |
 | KAN-033 | Decision: Act 1 difficulty (2 catch attempts, deck 7, lineup 4) – see docs/BALANCE.md | COMPLETE | KAN-023 | https://github.com/adonato87/Monster-s-Gambit/pull/43 |
-| KAN-034 | Save & continue a run (seed + action log replay) | IN PROGRESS | – | – |
+| KAN-034 | Save & continue a run (seed + action log replay) | TESTING | – | – |
 | KAN-035 | First-run hints in combat | BACKLOG | KAN-034 | – |
 | KAN-036 | Run history & best results on the title screen | BACKLOG | KAN-035 | – |
 | KAN-037 | UI-driven full-run playthrough test | BACKLOG | KAN-036 | – |
