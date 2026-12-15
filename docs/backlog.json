@@ -486,8 +486,8 @@
       "title": "Bug (high): Settings panel Close button is pushed off-screen",
       "depends_on": [],
       "spec": "-",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-040-settings-layout",
       "pr": "",
       "blocker": ""
     },
