@@ -432,8 +432,8 @@
         "KAN-034"
       ],
       "spec": "-",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-035-combat-hints",
       "pr": "",
       "blocker": ""
     },

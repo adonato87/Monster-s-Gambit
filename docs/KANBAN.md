@@ -12,15 +12,15 @@ Depends on: KAN-035
 Status: BACKLOG · Spec: §12.4  
 Depends on: KAN-036  
 
-## TO DO (1)
-
-**KAN-035 – First-run hints in combat**  
-Status: TO DO · Spec: -  
-Depends on: KAN-034  
-
-## IN PROGRESS (0)
+## TO DO (0)
 
 _empty_
+
+## IN PROGRESS (1)
+
+**KAN-035 – First-run hints in combat**  
+Status: IN PROGRESS · Spec: -  
+Depends on: KAN-034  
 
 ## TESTING (0)
 
