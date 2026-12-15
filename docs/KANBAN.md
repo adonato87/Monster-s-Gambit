@@ -6,17 +6,15 @@
 
 _empty_
 
-## TO DO (2)
-
-**KAN-047 – Bug (low): health shows negative after a lethal hit**  
-Status: TO DO · Spec: §7  
+## TO DO (1)
 
 **KAN-048 – Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health)**  
 Status: TO DO · Spec: -  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-047 – Bug (low): health shows negative after a lethal hit**  
+Status: IN PROGRESS · Spec: §7  
 
 ## TESTING (0)
 

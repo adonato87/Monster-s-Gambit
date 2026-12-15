@@ -556,8 +556,8 @@
       "title": "Bug (low): health shows negative after a lethal hit",
       "depends_on": [],
       "spec": "§7",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-047-health-floor",
       "pr": "",
       "blocker": ""
     },
