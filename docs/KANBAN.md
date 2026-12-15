@@ -6,10 +6,7 @@
 
 _empty_
 
-## TO DO (8)
-
-**KAN-041 – Bug (medium): Joker 'two 6s' rule – preview, odds and tip claim a catch that still needs a second 6**  
-Status: TO DO · Spec: §9.4 §3  
+## TO DO (7)
 
 **KAN-042 – Bug (medium): combat tip box covers the Loaded Die button**  
 Status: TO DO · Spec: §10  
@@ -32,9 +29,10 @@ Status: TO DO · Spec: §7
 **KAN-048 – Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health)**  
 Status: TO DO · Spec: -  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-041 – Bug (medium): Joker 'two 6s' rule – preview, odds and tip claim a catch that still needs a second 6**  
+Status: IN PROGRESS · Spec: §9.4 §3  
 
 ## TESTING (0)
 

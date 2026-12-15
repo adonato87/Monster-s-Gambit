@@ -496,8 +496,8 @@
       "title": "Bug (medium): Joker 'two 6s' rule – preview, odds and tip claim a catch that still needs a second 6",
       "depends_on": [],
       "spec": "§9.4 §3",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-041-joker-double-six",
       "pr": "",
       "blocker": ""
     },
