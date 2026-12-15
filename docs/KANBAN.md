@@ -12,15 +12,15 @@ _empty_
 Status: TO DO · Spec: –  
 Depends on: KAN-048  
 
-## IN PROGRESS (1)
-
-**KAN-051 – Bug (low): turning Combat tips on/off mid-fight has no effect until the next action**  
-Status: IN PROGRESS · Spec: –  
-Depends on: KAN-048  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-051 – Bug (low): turning Combat tips on/off mid-fight has no effect until the next action**  
+Status: TESTING · Spec: –  
+Depends on: KAN-048  
 
 ## PR OPEN (1)
 

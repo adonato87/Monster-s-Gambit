@@ -730,3 +730,20 @@ func test_leaving_during_the_wait_keeps_the_result() -> void:
 	game.queue_free()
 	RunHistory.clear()
 	done()
+
+## KAN-051: the Combat tips setting takes effect mid-fight straight away.
+func test_tips_setting_applies_mid_fight() -> void:
+	var game = _game_at("combat")
+	Settings.set_value("hints", true)
+	Settings.set_value("hint_wins", 0)
+	var s = game.current
+	s._refresh()
+	assert_true(s.hint_frame.visible, "tip showing")
+	var panel = SettingsPanel.open(game)
+	var cb := panel.find_child("hints", true, false) as CheckBox
+	cb.button_pressed = false
+	assert_false(s.hint_frame.visible or s.hint_panel.visible, "unticking hides the tip at once")
+	cb.button_pressed = true
+	assert_true(s.hint_frame.visible, "ticking brings it back")
+	_push_key(KEY_ESCAPE)
+	game.queue_free()

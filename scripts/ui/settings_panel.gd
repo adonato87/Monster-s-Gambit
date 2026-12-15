@@ -57,7 +57,10 @@ static func open(game: Node) -> Control:
 		game.apply_window_mode())
 	toggles.add_child(fs)
 	for opt in [["crt", "CRT effect", func(): game.apply_post_fx()], ["card_motion", "Card sway", func(): pass],
-			["hints", "Combat tips", func(): Settings.set_value("hint_wins", 0)]]:
+			["hints", "Combat tips", func():
+				Settings.set_value("hint_wins", 0)
+				if game.current and game.current.has_method("_render_hint"):  # KAN-051: show / hide now
+					game.current._render_hint()]]:
 		var cb := CheckBox.new()
 		cb.text = opt[1]
 		cb.name = opt[0]

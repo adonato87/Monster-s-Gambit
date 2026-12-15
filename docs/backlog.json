@@ -602,7 +602,7 @@
         "KAN-048"
       ],
       "spec": "–",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-051-tips-toggle-live",
       "pr": "",
       "blocker": ""
