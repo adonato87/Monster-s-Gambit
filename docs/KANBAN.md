@@ -15,12 +15,11 @@ Status: TO DO · Spec: -
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-047 – Bug (low): health shows negative after a lethal hit**  
-Status: TESTING · Spec: §7  
+_empty_
 
-## PR OPEN (9)
+## PR OPEN (10)
 
 **KAN-038 – Bug (high): clicked buttons keep keyboard focus – Space ends the turn instead of catching**  
 Status: PR OPEN · Spec: §3  
@@ -57,6 +56,10 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/55
 **KAN-046 – Bug (medium): no in-run menu – can't return to the title without closing the window**  
 Status: PR OPEN · Spec: §11  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/56  
+
+**KAN-047 – Bug (low): health shows negative after a lethal hit**  
+Status: PR OPEN · Spec: §7  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/57  
 
 ## COMPLETE (37)
 

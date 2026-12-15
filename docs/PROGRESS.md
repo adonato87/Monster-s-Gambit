@@ -56,7 +56,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-044 | Bug (medium): non-16:9 windows and fullscreen show grey bars | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/54 |
 | KAN-045 | Bug (medium): New Run / Play seed silently overwrite a saved run | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/55 |
 | KAN-046 | Bug (medium): no in-run menu – can't return to the title without closing the window | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/56 |
-| KAN-047 | Bug (low): health shows negative after a lethal hit | TESTING | – | – |
+| KAN-047 | Bug (low): health shows negative after a lethal hit | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/57 |
 | KAN-048 | Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health) | TO DO | – | – |
 <!-- TASKS:END -->
 
@@ -71,6 +71,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 - KAN-044 – Bug (medium): non-16:9 windows and fullscreen show grey bars: https://github.com/adonato87/Monster-s-Gambit/pull/54 (branch `feature/KAN-044-letterbox`)
 - KAN-045 – Bug (medium): New Run / Play seed silently overwrite a saved run: https://github.com/adonato87/Monster-s-Gambit/pull/55 (branch `feature/KAN-045-confirm-overwrite`)
 - KAN-046 – Bug (medium): no in-run menu – can't return to the title without closing the window: https://github.com/adonato87/Monster-s-Gambit/pull/56 (branch `feature/KAN-046-pause-menu`)
+- KAN-047 – Bug (low): health shows negative after a lethal hit: https://github.com/adonato87/Monster-s-Gambit/pull/57 (branch `feature/KAN-047-health-floor`)
 <!-- PRS:END -->
 
 ## Session log

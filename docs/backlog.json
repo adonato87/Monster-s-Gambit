@@ -556,9 +556,9 @@
       "title": "Bug (low): health shows negative after a lethal hit",
       "depends_on": [],
       "spec": "§7",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-047-health-floor",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/57",
       "blocker": ""
     },
     {
