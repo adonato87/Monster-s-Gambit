@@ -6,40 +6,52 @@
 
 _empty_
 
-## TO DO (0)
+## TO DO (10)
 
-_empty_
+**KAN-039 – Bug (high): shortcuts act on the fight behind open overlays; overlays ignore Esc**  
+Status: TO DO · Spec: -  
 
-## IN PROGRESS (0)
+**KAN-040 – Bug (high): Settings panel Close button is pushed off-screen**  
+Status: TO DO · Spec: -  
 
-_empty_
+**KAN-041 – Bug (medium): Joker 'two 6s' rule – preview, odds and tip claim a catch that still needs a second 6**  
+Status: TO DO · Spec: §9.4 §3  
+
+**KAN-042 – Bug (medium): combat tip box covers the Loaded Die button**  
+Status: TO DO · Spec: §10  
+
+**KAN-043 – Bug (medium): 5-Monster lineup sits under the ? / Settings buttons**  
+Status: TO DO · Spec: §4.1  
+
+**KAN-044 – Bug (medium): non-16:9 windows and fullscreen show grey bars**  
+Status: TO DO · Spec: -  
+
+**KAN-045 – Bug (medium): New Run / Play seed silently overwrite a saved run**  
+Status: TO DO · Spec: §11.1  
+
+**KAN-046 – Bug (medium): no in-run menu – can't return to the title without closing the window**  
+Status: TO DO · Spec: §11  
+
+**KAN-047 – Bug (low): health shows negative after a lethal hit**  
+Status: TO DO · Spec: §7  
+
+**KAN-048 – Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health)**  
+Status: TO DO · Spec: -  
+
+## IN PROGRESS (1)
+
+**KAN-038 – Bug (high): clicked buttons keep keyboard focus – Space ends the turn instead of catching**  
+Status: IN PROGRESS · Spec: §3  
 
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (4)
+## PR OPEN (0)
 
-**KAN-034 – Save & continue a run (seed + action log replay)**  
-Status: PR OPEN · Spec: §11 §12.2  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/44  
+_empty_
 
-**KAN-035 – First-run hints in combat**  
-Status: PR OPEN · Spec: -  
-Depends on: KAN-034  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/45  
-
-**KAN-036 – Run history & best results on the title screen**  
-Status: PR OPEN · Spec: §11.2 §11.3  
-Depends on: KAN-035  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/46  
-
-**KAN-037 – UI-driven full-run playthrough test**  
-Status: PR OPEN · Spec: §12.4  
-Depends on: KAN-036  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/47  
-
-## COMPLETE (33)
+## COMPLETE (37)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -204,6 +216,25 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/42
 Status: COMPLETE · Spec: §3 §12.5  
 Depends on: KAN-023  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/43  
+
+**KAN-034 – Save & continue a run (seed + action log replay)**  
+Status: COMPLETE · Spec: §11 §12.2  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/44  
+
+**KAN-035 – First-run hints in combat**  
+Status: COMPLETE · Spec: -  
+Depends on: KAN-034  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/45  
+
+**KAN-036 – Run history & best results on the title screen**  
+Status: COMPLETE · Spec: §11.2 §11.3  
+Depends on: KAN-035  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/46  
+
+**KAN-037 – UI-driven full-run playthrough test**  
+Status: COMPLETE · Spec: §12.4  
+Depends on: KAN-036  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/47  
 
 ## BLOCKED (0)
 
