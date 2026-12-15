@@ -10,15 +10,15 @@ _empty_
 
 _empty_
 
-## IN PROGRESS (1)
-
-**KAN-053 – Docs: design log + P-01 proposal (caught Monsters as companions) – not implemented**  
-Status: IN PROGRESS · Spec: –  
-Depends on: KAN-052  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-053 – Docs: design log + P-01 proposal (caught Monsters as companions) – not implemented**  
+Status: TESTING · Spec: –  
+Depends on: KAN-052  
 
 ## PR OPEN (0)
 

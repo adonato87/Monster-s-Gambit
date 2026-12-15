@@ -626,7 +626,7 @@
         "KAN-052"
       ],
       "spec": "–",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-053-design-log",
       "pr": "",
       "blocker": ""
