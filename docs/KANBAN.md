@@ -12,15 +12,15 @@ _empty_
 Status: TO DO · Spec: §13.5  
 Depends on: KAN-062  
 
-## IN PROGRESS (1)
-
-**KAN-063 – Companion Bonds: bot training policy + simulator balance pass**  
-Status: IN PROGRESS · Spec: §13.5 §12.5  
-Depends on: KAN-062  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-063 – Companion Bonds: bot training policy + simulator balance pass**  
+Status: TESTING · Spec: §13.5 §12.5  
+Depends on: KAN-062  
 
 ## PR OPEN (2)
 

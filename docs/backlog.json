@@ -746,7 +746,7 @@
         "KAN-062"
       ],
       "spec": "§13.5 §12.5",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-063-bonds-bots",
       "pr": "",
       "blocker": ""

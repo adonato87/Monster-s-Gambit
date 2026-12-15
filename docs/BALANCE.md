@@ -65,3 +65,22 @@ Every ability now gets stronger with rank. All but a J–A Prowler stay below a 
 | Strong | 85.5% | 96.8% | **95.5%** ❌ | ~50% |
 
 The strong bot was already well above its ~50% target before companions (85.5%), so companions don't create that gap; they widen it. Bringing it down is a separate decision about the base game (see the KAN-023 findings above). The strong bot gains less than ~10 points from any one companion because it already wins most runs.
+
+## Companion Bonds (KAN-063, §13.5)
+
+The strong bot now trains a companion at a Rest when its health is above 70%, choosing the companion whose next rank adds the most value. The simple bot still always heals. Levels from XP happen for both bots.
+
+### XP needed per level (simple bot, 400 runs)
+
+| `xp_per_level` | Win rate (seed 1) | Ranks gained per run | Companions evolved (per 400 runs) |
+|---|---|---|---|
+| Bonds off | 15.0% (seed 2: 15.8%) | 0 | 0 |
+| **3 (shipped)** | **19.2%** (seed 2: **17.2%**) | 6.6 | 618 |
+| 4 | 18.0% | 4.6 | 520 |
+| 5 | 15.5% | 3.5 | 424 |
+
+**Choice: 3.** It stays inside the simple bot's 10–20% target on both seeds, and leveling happens often enough to feel like progression: each kept companion gains about 3 ranks per run, and about 1.5 companions evolve per run. At 5, leveling would barely show. The band numbers didn't need the cut P-02 allowed for.
+
+**Strong bot:** 94.2% with Bonds off, 94.0% with them on. It's at its ceiling, so Bonds don't move it.
+
+`simulate.gd` now also prints ranks gained and companions evolved per run. `companions.bonds.xp_per_level=999` turns leveling off for comparisons.
