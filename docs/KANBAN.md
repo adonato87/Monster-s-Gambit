@@ -16,15 +16,15 @@ Depends on: KAN-048
 Status: TO DO · Spec: –  
 Depends on: KAN-048  
 
-## IN PROGRESS (1)
-
-**KAN-050 – Bug (medium): a fight that ends behind the pause menu switches screens under it (pause menu over the defeat screen)**  
-Status: IN PROGRESS · Spec: §3, §11  
-Depends on: KAN-048  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-050 – Bug (medium): a fight that ends behind the pause menu switches screens under it (pause menu over the defeat screen)**  
+Status: TESTING · Spec: §3, §11  
+Depends on: KAN-048  
 
 ## PR OPEN (1)
 

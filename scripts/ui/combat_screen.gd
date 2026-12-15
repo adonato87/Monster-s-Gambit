@@ -337,9 +337,16 @@ func _on_defeat() -> void:
 	_float_text("DEFEATED", Vector2(PLAY_X + 300, 200), UITheme.RED, 64)
 	_finish_later()
 
+## KAN-050: the result goes into the run (and so the save and Past runs) the moment the fight is
+## decided; only the screen change waits, for the VICTORY / DEFEATED moment and then for any open
+## overlay (pause menu, Settings, rules) to close, so the next screen never appears under one.
 func _finish_later() -> void:
+	if run.screen == "combat":
+		run.finish_combat()
+		game._update_settings_button()  # a lost run is over: Menu → Settings
 	await get_tree().create_timer(1.1).timeout
-	run.finish_combat()
+	while Modal.any_open(get_tree()):
+		await get_tree().process_frame
 	game.show_current()
 
 # ---- rendering ---------------------------------------------------------------------------------------------

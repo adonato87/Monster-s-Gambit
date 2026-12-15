@@ -590,7 +590,7 @@
         "KAN-048"
       ],
       "spec": "§3, §11",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-050-finish-behind-overlay",
       "pr": "",
       "blocker": ""
