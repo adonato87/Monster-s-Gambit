@@ -288,7 +288,7 @@
         "KAN-017"
       ],
       "spec": "§12.5",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-023-balance-tuning",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/37",
       "blocker": ""
@@ -300,7 +300,7 @@
         "KAN-019"
       ],
       "spec": "-",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-024-juice-feedback",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/38",
       "blocker": ""
@@ -312,7 +312,7 @@
         "KAN-018"
       ],
       "spec": "-",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-025-audio-settings",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/39",
       "blocker": ""
@@ -324,7 +324,7 @@
         "KAN-022"
       ],
       "spec": "-",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-026-export-presets",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/40",
       "blocker": ""
@@ -386,7 +386,7 @@
         "KAN-024"
       ],
       "spec": "-",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-031-polish-shaders",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/41",
       "blocker": ""
@@ -398,7 +398,7 @@
         "KAN-030"
       ],
       "spec": "§2 §3 §4",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-032-ruleset-cards",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/42",
       "blocker": ""
@@ -410,9 +410,55 @@
         "KAN-023"
       ],
       "spec": "§3 §12.5",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-033-act1-difficulty",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/43",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-034",
+      "title": "Save & continue a run (seed + action log replay)",
+      "depends_on": [],
+      "spec": "§11 §12.2",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-034-save-continue",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/44",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-035",
+      "title": "First-run hints in combat",
+      "depends_on": [
+        "KAN-034"
+      ],
+      "spec": "-",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-035-combat-hints",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/45",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-036",
+      "title": "Run history & best results on the title screen",
+      "depends_on": [
+        "KAN-035"
+      ],
+      "spec": "§11.2 §11.3",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-036-run-history",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/46",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-037",
+      "title": "UI-driven full-run playthrough test",
+      "depends_on": [
+        "KAN-036"
+      ],
+      "spec": "§12.4",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-037-ui-playthrough",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/47",
       "blocker": ""
     }
   ]

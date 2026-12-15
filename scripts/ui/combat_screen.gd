@@ -53,6 +53,13 @@ var btn_roll2: Button
 var btn_catch: Button
 var btn_end: Button
 var overlay: Control
+## First-run tips (KAN-035): a tip box in the free bottom-right corner and a pulsing frame around the
+## control it talks about.
+var hint_panel: PanelContainer
+var lbl_tip: Label
+var hint_frame: Panel
+var hint := {}
+var _hint_t := 0.0
 var dice_views: Array[TextureRect] = []
 var _seen_hand := {}       # card uids already shown in hand (new ones get a deal-in animation)
 var _dealt_this_frame := 0
@@ -68,7 +75,13 @@ func _ready() -> void:
 	_build_ui()
 	var node_type: String = run.map.node(run.current_node).type if run.current_node >= 0 else "fight"
 	_log("[color=#c08b4c]— %s · Act %d —[/color]" % [node_type.capitalize(), run.act_index + 1])
-	_handle(run.start_combat())
+	if combat.phase == Combat.Phase.NOT_STARTED:
+		_handle(run.start_combat())
+	else:  # continued from a save (KAN-034)
+		_log("[color=#c08b4c]Continued[/color]")
+		_refresh()
+		if combat.is_over():
+			_finish_later()
 
 ## What it takes to catch `m` under the current rules (boss overrides, Joker rule breaks, relics).
 func need_text(m: Monster) -> String:
@@ -301,6 +314,7 @@ func _handle(events: Array) -> void:
 	_refresh()
 
 func _on_victory() -> void:
+	Hints.record_win()
 	_log("[color=#7ed957]Victory![/color]")
 	_float_text("VICTORY!", Vector2(PLAY_X + 300, 200), Color("ffd35a"), 64)
 	_finish_later()
@@ -323,6 +337,41 @@ func _refresh() -> void:
 	_render_dice()
 	_render_hand()
 	_render_controls()
+	_render_hint()
+
+func _render_hint() -> void:
+	hint = Hints.pick(combat, selected_card_uid >= 0) if Hints.enabled() and not rolling else {}
+	# The card-play buttons open where the tip box sits, so that step only gets the frame.
+	hint_panel.visible = not hint.is_empty() and hint.focus != "options"
+	hint_frame.visible = not hint.is_empty()
+	if hint_frame.visible:
+		lbl_tip.text = hint.text
+		_place_hint_frame()
+
+## The control a tip points at ("lineup", "roll", "hand", "options", "catch", "end").
+func hint_focus() -> Control:
+	match hint.get("focus", ""):
+		"lineup": return lineup_box
+		"roll": return btn_roll1.get_parent()
+		"hand": return hand_box
+		"options": return options_box
+		"catch": return btn_catch
+		"end": return btn_end
+	return null
+
+func _place_hint_frame() -> void:
+	var f := hint_focus()
+	if f == null or not hint_frame.visible:
+		return
+	var r := f.get_global_rect().grow(6)
+	hint_frame.position = r.position - get_global_rect().position
+	hint_frame.size = r.size
+
+func _process(delta: float) -> void:
+	if hint_frame and hint_frame.visible:  # containers lay out late: follow the target, and pulse
+		_hint_t += delta
+		_place_hint_frame()
+		hint_frame.modulate.a = 0.55 + 0.45 * sin(_hint_t * 5.0)
 
 func _render_stats() -> void:
 	var floor_no: int = run.map.node(run.current_node).row + 1 if run.current_node >= 0 else 1
@@ -553,6 +602,7 @@ func _monster_tooltip(m: Monster) -> String:
 func _animate_roll() -> void:
 	rolling = true
 	_render_controls()
+	_render_hint()
 	for step in 9:
 		for i in combat.dice.size():
 			dice_views[i].texture = Art.die(randi_range(1, 6))
@@ -813,6 +863,43 @@ func _build_ui() -> void:
 	lbl_rule.add_theme_color_override("font_color", Color("ffd35a"))
 	lbl_rule.visible = false
 	add_child(lbl_rule)
+
+	hint_frame = Panel.new()
+	var fs := StyleBoxFlat.new()
+	fs.draw_center = false
+	fs.border_color = Color("ffd35a")
+	fs.set_border_width_all(4)
+	fs.set_corner_radius_all(10)
+	hint_frame.add_theme_stylebox_override("panel", fs)
+	hint_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hint_frame.visible = false
+	add_child(hint_frame)
+	hint_panel = PanelContainer.new()
+	hint_panel.position = Vector2(PLAY_X + 730, 548)
+	hint_panel.custom_minimum_size = Vector2(250, 0)
+	hint_panel.add_theme_stylebox_override("panel", UITheme.box(Color("2b2140"), Color("ffd35a"), 3, 10))
+	hint_panel.visible = false
+	add_child(hint_panel)
+	var hv := VBoxContainer.new()
+	hv.add_theme_constant_override("separation", 0)
+	hint_panel.add_child(hv)
+	var head := HBoxContainer.new()
+	hv.add_child(head)
+	var tip_title := _label(head, 18, Color("ffd35a"))
+	tip_title.text = "TIP"
+	tip_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var hide := Button.new()
+	hide.text = "Hide tips"
+	hide.name = "HideTips"
+	hide.flat = true
+	hide.add_theme_font_size_override("font_size", 16)
+	hide.pressed.connect(func():
+		Hints.hide_for_good()
+		_render_hint())
+	head.add_child(hide)
+	lbl_tip = _label(hv, 19)
+	lbl_tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lbl_tip.custom_minimum_size = Vector2(234, 0)
 
 	fx_layer = Control.new()
 	fx_layer.size = Vector2(W, H)

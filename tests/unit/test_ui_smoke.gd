@@ -261,3 +261,76 @@ func test_rules_book_opens_turns_and_closes() -> void:
 	book._unhandled_key_input(ev)
 	assert_true(book.is_queued_for_deletion(), "Esc closes")
 	game.queue_free()
+
+## KAN-034: the game autosaves after actions; the title offers Continue, which resumes mid-combat.
+func test_autosave_and_continue() -> void:
+	SaveGame.clear()
+	var tree := Engine.get_main_loop() as SceneTree
+	var game = load("res://scenes/main.tscn").instantiate()
+	tree.root.add_child(game)
+	assert_true(game.current.continue_button == null, "no Continue without a save")
+	game.new_run(4321)
+	game._process(0.0)
+	assert_true(SaveGame.exists(), "a new run is saved")
+	var run: Run = game.run
+	run.enter_node(run.available_nodes()[0])
+	game.show_current()  # combat screen starts the combat
+	run.combat.select_target(run.combat.lineup[1].id)
+	run.combat.roll(2)
+	game._process(0.0)
+	var fp := run.fingerprint()
+	var dice: Array = run.combat.dice.duplicate()
+	game.queue_free()
+	var game2 = load("res://scenes/main.tscn").instantiate()
+	tree.root.add_child(game2)
+	assert_true(game2.current.continue_button != null, "title offers Continue")
+	game2.current._continue()
+	assert_eq(game2.run.fingerprint(), fp, "same run restored")
+	assert_eq(game2.run.screen, "combat")
+	assert_eq(game2.run.combat.dice, dice, "mid-roll dice restored")
+	assert_true(game2.current.get("lbl_attempts") != null, "combat screen shown without restarting the fight")
+	while not game2.run.combat.is_over():
+		game2.run.combat.end_turn()
+	game2.run.finish_combat()
+	Bots.play_run(game2.run, "simple")
+	game2._process(0.0)
+	assert_false(SaveGame.exists(), "the save is removed when the run ends")
+	game2.queue_free()
+
+func test_debug_starts_do_not_autosave() -> void:
+	var game = _game_at("map")
+	assert_true(game.autosave, "tests/plain starts autosave")
+	game.autosave = false
+	SaveGame.clear()
+	game.run.enter_node(game.run.available_nodes()[0])
+	game._process(0.0)
+	assert_false(SaveGame.exists())
+	game.queue_free()
+
+## KAN-036: finished runs go into the history; the title shows the record and Past runs replays a seed.
+func test_run_history_and_title_record() -> void:
+	RunHistory.clear()
+	var tree := Engine.get_main_loop() as SceneTree
+	var game = load("res://scenes/main.tscn").instantiate()
+	tree.root.add_child(game)
+	assert_true(game.current.record_label == null, "no record before any run ends")
+	game.new_run(606)
+	Bots.play_run(game.run, "simple")
+	assert_true(game.run.is_over())
+	game._process(0.0)
+	game._process(0.0)
+	var list := RunHistory.runs()
+	assert_eq(list.size(), 1, "recorded once")
+	assert_eq(int(list[0].seed), 606)
+	assert_eq(str(list[0].result), game.run.screen)
+	game.show_title()
+	assert_true(game.current.record_label != null)
+	assert_true(game.current.record_label.text.contains("Runs 1"))
+	var panel: Control = HistoryPanel.open(game)
+	var rows: Node = panel.find_child("Rows", true, false)
+	assert_eq(rows.get_child_count(), 1)
+	var play: Button = rows.get_child(0).get_child(1)
+	play.emit_signal("pressed")
+	assert_eq(game.run.seed_value, 606, "Play seed starts that seed")
+	assert_eq(game.run.screen, "map")
+	game.queue_free()

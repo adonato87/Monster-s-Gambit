@@ -16,6 +16,13 @@ func _process(_delta: float) -> bool:
 	return false
 
 func _run_all() -> void:
+	SaveGame.path = "user://test_run_save.json"  # never touch the player's real save
+	SaveGame.clear()
+	RunHistory.path = "user://test_history.json"
+	RunHistory.clear()
+	Settings.path = "user://test_runner_settings.cfg"  # never touch the player's real settings
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(Settings.path))
+	Settings.load_settings()
 	var filter := ""
 	var args := OS.get_cmdline_user_args()
 	if args.size() > 0:
@@ -40,6 +47,8 @@ func _run_all() -> void:
 			var inst: TestCase = script.new()
 			inst.before_each()
 			inst.call(name)
+			if inst.pending and not inst.is_done:
+				await inst.finished
 			total_assertions += inst.assertions
 			if inst.failures.is_empty():
 				passed += 1

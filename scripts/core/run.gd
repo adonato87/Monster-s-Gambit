@@ -18,6 +18,10 @@ var encounter_def := {}
 var reward := {}      # pending reward from Rewards.grant (card_choices etc.)
 var shop := {}        # current shop stock
 var treasure := {}    # result of the current treasure
+## Every action taken this run, in order (KAN-034). Seed + actions replay to the same state (§12.2).
+var actions: Array = []
+
+const SAVE_VERSION := 1
 
 var stats := {
 	"points": 0, "monsters_caught": 0, "gold_earned": 0, "cards_acquired": 0,
@@ -52,6 +56,7 @@ func is_over() -> bool:
 
 ## Moves onto a node and opens its screen. Returns "" or a reason.
 func enter_node(id: int) -> String:
+	actions.append(["enter", id])
 	if not available_nodes().has(id):
 		return "not reachable"
 	current_node = id
@@ -80,15 +85,18 @@ func enter_node(id: int) -> String:
 
 func _start_combat() -> void:
 	combat = Encounter.make_combat(cfg, rng, player, encounter_def)
+	combat.recorder = func(a: Array): actions.append(["c"] + a)
 	Relics.apply_to_combat(cfg, combat)
 	screen = "combat"
 
 ## Starts the combat (returns its first events). Separate so the UI can animate them.
 func start_combat() -> Array:
+	actions.append(["start_combat"])
 	return combat.start()
 
 ## Call after the combat reports victory or defeat.
 func finish_combat() -> void:
+	actions.append(["finish_combat"])
 	stats.turns += combat.turn
 	stats.damage_taken += combat.damage_taken
 	stats.gold_earned += combat.gold_gained
@@ -109,6 +117,7 @@ func finish_combat() -> void:
 
 ## Takes a drafted card ("" = skip) and continues.
 func take_reward(code: String) -> String:
+	actions.append(["reward", code])
 	if screen != "reward":
 		return "no reward"
 	if code != "":
@@ -131,6 +140,8 @@ func take_reward(code: String) -> String:
 # ---- non-combat nodes -------------------------------------------------------------------------
 
 func shop_buy(kind: String, index_or_uid: int, mode := "", suit := -1) -> String:
+	# remove/upgrade name a deck card: logged by deck position (see Combat.recorder)
+	actions.append(["shop", kind, _deck_index(index_or_uid) if kind in ["remove", "upgrade"] else index_or_uid, mode, suit])
 	if screen != "shop":
 		return "not in a shop"
 	var cards_before := player.deck.size()
@@ -148,6 +159,7 @@ func shop_buy(kind: String, index_or_uid: int, mode := "", suit := -1) -> String
 
 ## Rest: "heal", or "upgrade" a card (one choice, then leave).
 func rest(choice: String, uid := -1, mode := "", suit := -1) -> String:
+	actions.append(["rest", choice, _deck_index(uid) if choice == "upgrade" else uid, mode, suit])
 	if screen != "rest":
 		return "not resting"
 	var err := ""
@@ -162,6 +174,7 @@ func rest(choice: String, uid := -1, mode := "", suit := -1) -> String:
 	return err
 
 func leave_node() -> String:
+	actions.append(["leave"])
 	if screen in ["shop", "treasure"]:
 		screen = "map"
 		return ""
@@ -185,3 +198,93 @@ func summary() -> Dictionary:
 	else:
 		s["highest_act"] = stats.highest_act
 	return s
+
+# ---- save / continue (KAN-034) ------------------------------------------------------------------
+
+## A save is the seed plus the action log; loading replays it. `check` catches a save that no longer
+## replays to the same state (e.g. the balance data changed since it was written).
+func to_save() -> Dictionary:
+	return {"version": SAVE_VERSION, "seed": seed_value, "actions": actions.duplicate(true), "check": fingerprint()}
+
+## Rebuilds a run from to_save() data (also after a JSON round trip). Returns null if it is unusable.
+static func from_save(cfg_in: GameConfig, data: Dictionary) -> Run:
+	if int(data.get("version", 0)) != SAVE_VERSION or not data.has("seed") or not data.get("actions") is Array:
+		return null
+	var r := Run.start(cfg_in, int(data.seed))
+	for a in _whole_numbers(data.actions):
+		if not a is Array or a.is_empty() or not r.apply(a):
+			return null
+	if r.fingerprint() != str(data.get("check", "")):
+		return null
+	return r
+
+## Applies one logged action. False if it can't apply in the current state.
+func apply(a: Array) -> bool:
+	match [str(a[0]), a.size()]:
+		["enter", 2]: enter_node(int(a[1]))
+		["start_combat", 1]:
+			if screen != "combat" or combat == null or combat.phase != Combat.Phase.NOT_STARTED:
+				return false
+			start_combat()
+		["finish_combat", 1]:
+			if screen != "combat" or combat == null or not combat.is_over():
+				return false
+			finish_combat()
+		["reward", 2]: take_reward(str(a[1]))
+		["shop", 5]:
+			var kind := str(a[1])
+			shop_buy(kind, _deck_uid(int(a[2])) if kind in ["remove", "upgrade"] else int(a[2]), str(a[3]), int(a[4]))
+		["rest", 5]: rest(str(a[1]), _deck_uid(int(a[2])) if str(a[1]) == "upgrade" else int(a[2]), str(a[3]), int(a[4]))
+		["leave", 1]: leave_node()
+		_:
+			if a[0] != "c" or screen != "combat" or combat == null or combat.phase == Combat.Phase.NOT_STARTED:
+				return false
+			return _apply_combat(a.slice(1))
+	return true
+
+func _apply_combat(a: Array) -> bool:
+	match [str(a[0]) if a.size() > 0 else "", a.size()]:
+		["target", 2]:
+			var i := int(a[1])
+			combat.select_target(combat.lineup[i].id if i >= 0 and i < combat.lineup.size() else -1)
+		["roll", 2]: combat.roll(int(a[1]))
+		["card", 3]:
+			if not a[2] is Dictionary:
+				return false
+			var i := int(a[1])
+			var hand := combat.piles.hand
+			combat.play_card(hand[i].uid if i >= 0 and i < hand.size() else -1, a[2])
+		["relic", 3]: combat.use_relic(str(a[1]), int(a[2]))
+		["confirm", 1]: combat.confirm()
+		["end_turn", 1]: combat.end_turn()
+		_: return false
+	return true
+
+func _deck_index(uid: int) -> int:
+	for i in player.deck.size():
+		if player.deck[i].uid == uid:
+			return i
+	return -1
+
+func _deck_uid(i: int) -> int:
+	return player.deck[i].uid if i >= 0 and i < player.deck.size() else -1
+
+## A short summary of the run state used to check a replay.
+func fingerprint() -> String:
+	var deck := player.deck.map(func(c): return c.code())
+	return "%s|%d|%d|%d/%d|%d|%d|%s|%s|%d" % [screen, act_index, current_node, player.health, player.max_health,
+		player.gold, int(stats.points), ",".join(PackedStringArray(deck)), ",".join(PackedStringArray(player.relics)),
+		actions.size()]
+
+## JSON turns every number into a float; logged actions only ever hold whole numbers.
+static func _whole_numbers(v):
+	if v is float and v == floorf(v):
+		return int(v)
+	if v is Array:
+		return v.map(func(x): return _whole_numbers(x))
+	if v is Dictionary:
+		var d := {}
+		for k in v:
+			d[k] = _whole_numbers(v[k])
+		return d
+	return v
