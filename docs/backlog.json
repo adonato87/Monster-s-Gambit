@@ -614,8 +614,8 @@
         "KAN-048"
       ],
       "spec": "–",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-052-polish-hygiene",
       "pr": "",
       "blocker": ""
     }
