@@ -280,3 +280,7 @@ Total Monster points, Monsters caught, highest Act reached, encounters completed
 - Act 1 normal fight: about 4–5 turns, about 5–8 damage taken.
 - Act 1 boss: about 10–15 damage taken.
 - Simple bot win rate: 10–20%. Strong bot: about 50%.
+
+---
+
+*Not part of the rules:* ideas and proposals that are not yet rules (for example P-01, caught Monsters as companions) are kept in `docs/DESIGN_LOG.md`. They take effect only once written into this spec.

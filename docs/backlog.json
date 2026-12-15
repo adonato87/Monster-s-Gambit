@@ -590,7 +590,7 @@
         "KAN-048"
       ],
       "spec": "§3, §11",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-050-finish-behind-overlay",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/61",
       "blocker": ""
@@ -602,7 +602,7 @@
         "KAN-048"
       ],
       "spec": "–",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-051-tips-toggle-live",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/62",
       "blocker": ""
@@ -614,9 +614,21 @@
         "KAN-048"
       ],
       "spec": "–",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-052-polish-hygiene",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/63",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-053",
+      "title": "Docs: design log + P-01 proposal (caught Monsters as companions) – not implemented",
+      "depends_on": [
+        "KAN-052"
+      ],
+      "spec": "–",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-053-design-log",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/64",
       "blocker": ""
     }
   ]
