@@ -12,15 +12,15 @@ _empty_
 Status: TO DO · Spec: §13  
 Depends on: KAN-058  
 
-## IN PROGRESS (1)
-
-**KAN-059 – Companions: bot picking/using policy + simulator balance pass**  
-Status: IN PROGRESS · Spec: §13 §12.5  
-Depends on: KAN-058  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-059 – Companions: bot picking/using policy + simulator balance pass**  
+Status: TESTING · Spec: §13 §12.5  
+Depends on: KAN-058  
 
 ## PR OPEN (2)
 

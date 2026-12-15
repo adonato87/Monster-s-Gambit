@@ -45,4 +45,4 @@ The game is about catching Monsters, but you don't keep them. After each fight, 
 6. **Display:** combat side panel with tooltips; the ♠ nudge is a button like Loaded Die (KAN-060).
 7. **Balance:** both bots get a keep policy (KAN-059).
 8. **Saves:** keep/release and the Predator nudge are logged actions.
-9. **Changed from the pitch:** ♣ Shellback triggers on any catch, not only ♣ catches (a ♣-only trigger was too rare to matter). ♥ Sprout has a per-turn cap, since misses are the most common outcome. Offers are picked without the RNG so seeds keep playing the same.
+9. **Changed from the pitch:** the ♠ Predator nudge is limited per encounter (1/2/3 by band), not once per turn, and ♥ Sprout has a cap, since misses are the most common outcome. ♣ Shellback keeps the pitch's ♣-only trigger: a first draft that triggered on any catch more than doubled the simple bot's win rate (KAN-059, `docs/BALANCE.md`). Offers are picked without the RNG so seeds keep playing the same.

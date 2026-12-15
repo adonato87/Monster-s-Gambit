@@ -300,9 +300,9 @@ Caught Monsters can join the player as **companions**. Each one gives a passive 
 
 | Suit | Companion | Ability | 2–6 | 7–10 | J–A |
 |---|---|---|---|---|---|
-| ♠ | Predator | Nudge one rolled die ±1 for free (no card). | once per encounter | once per turn | twice per turn |
-| ♣ | Shellback | Gain Block whenever you catch a Monster. | +1 | +2 | +3 |
-| ♥ | Sprout | Heal 1 when a catch attempt misses, up to N times per turn. | 1 | 2 | 3 |
+| ♠ | Predator | Nudge one rolled die ±1 for free (no card). | once per encounter | twice per encounter | 3 times per encounter |
+| ♣ | Shellback | Gain Block whenever you catch a ♣ Monster. | +1 | +2 | +3 |
+| ♥ | Sprout | Heal 1 when a catch attempt misses. | twice per encounter | once per turn | twice per turn |
 | ♦ | Gem | Gain gold for every exact-match catch (§3.1). | +2 | +3 | +4 |
 
 - "Catch" means the Monster is caught (moved to the Trophy Collection), not a hit on armor or boss health.

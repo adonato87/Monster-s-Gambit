@@ -68,7 +68,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-056 | Bug (low): Monster tooltip's catch rule ignores Lucky Coin and Joker rule breaks (no doubles, Gift ±1, double six) | COMPLETE | KAN-053 | https://github.com/adonato87/Monster-s-Gambit/pull/67 |
 | KAN-057 | Companions spec (P-01 → §13) + data/companions.json | PR OPEN | KAN-053 | https://github.com/adonato87/Monster-s-Gambit/pull/68 |
 | KAN-058 | Companions core: keep a caught Monster after a fight; suit/rank passives in combat; saves | PR OPEN | KAN-057 | https://github.com/adonato87/Monster-s-Gambit/pull/69 |
-| KAN-059 | Companions: bot picking/using policy + simulator balance pass | IN PROGRESS | KAN-058 | – |
+| KAN-059 | Companions: bot picking/using policy + simulator balance pass | TESTING | KAN-058 | – |
 | KAN-060 | Companions UI: keep choice on the reward screen, combat panel, ♠ nudge button, tooltips, rules book | TO DO | KAN-058 | – |
 <!-- TASKS:END -->
 

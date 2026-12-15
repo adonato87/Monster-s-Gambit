@@ -18,7 +18,8 @@ static func band(cfg: GameConfig, rank: int) -> String:
 			return b.id
 	return ""
 
-## Everything about one companion: {code, label, name, effect, amount, uses, per, band, text}.
+## Everything about one companion: {code, label, name, effect, amount, uses, per, suit, band, text}.
+## `uses` 0 = unlimited.
 static func get_def(cfg: GameConfig, code: String) -> Dictionary:
 	var card := Card.from_code(code)
 	var s: Dictionary = cfg.get_value("companions.suits." + Card.SUIT_LETTERS[card.suit])
@@ -27,6 +28,8 @@ static func get_def(cfg: GameConfig, code: String) -> Dictionary:
 	var d := {
 		"code": card.code(), "label": card.label(), "name": s.name, "effect": s.effect, "band": b,
 		"amount": int(p.get("amount", 0)), "uses": int(p.get("uses", 0)), "per": str(p.get("per", "")),
+		# Optional trigger filter: only catches of this suit count (-1 = any).
+		"suit": Card.SUIT_LETTERS.find(str(s.get("trigger_suit", ""))),
 	}
 	d["text"] = str(s.text).format({"amount": d.amount, "uses": _times(d.uses), "per": d.per})
 	return d
@@ -85,7 +88,13 @@ static func apply_to_combat(cfg: GameConfig, combat: Combat) -> void:
 		var slot := i
 		match d.effect:
 			BLOCK_ON_CATCH:
-				combat.catch_hooks.append(func(c: Combat, _m: Monster, _r: Dictionary) -> Array:
+				combat.catch_hooks.append(func(c: Combat, m: Monster, _r: Dictionary) -> Array:
+					if d.suit >= 0 and m.card.suit != d.suit:
+						return []
+					if d.uses > 0:
+						if int(c.companion_uses[slot]) <= 0:
+							return []
+						c.companion_uses[slot] = int(c.companion_uses[slot]) - 1
 					c.player.block += d.amount
 					return [{"type": "block", "amount": d.amount, "source": "companion", "slot": slot}])
 			GOLD_ON_EXACT:

@@ -38,12 +38,14 @@ func test_bands_and_definitions() -> void:
 	assert_eq([Companions.band(cfg, 2), Companions.band(cfg, 6), Companions.band(cfg, 7), Companions.band(cfg, 10),
 		Companions.band(cfg, Card.J), Companions.band(cfg, Card.A)], ["low", "low", "mid", "mid", "high", "high"])
 	var d := Companions.get_def(cfg, "9S")
-	assert_eq([d.name, d.effect, d.uses, d.per, d.amount], ["Predator", "nudge", 1, "turn", 1])
-	assert_eq(d.text, "Nudge a rolled die ±1 for free, once per turn.")
-	assert_eq(Companions.get_def(cfg, "3S").per, "encounter")
-	assert_eq(Companions.get_def(cfg, "KS").text, "Nudge a rolled die ±1 for free, twice per turn.")
-	assert_eq(Companions.describe(cfg, "QC"), "Q♣ Shellback: Gain 3 Block whenever you catch a Monster.")
-	assert_eq(Companions.get_def(cfg, "4H").text, "Heal 1 when a catch attempt misses, once per turn.")
+	assert_eq([d.name, d.effect, d.uses, d.per, d.amount], ["Predator", "nudge", 2, "encounter", 1])
+	assert_eq(d.text, "Nudge a rolled die ±1 for free, twice per encounter.")
+	assert_eq(Companions.get_def(cfg, "KS").text, "Nudge a rolled die ±1 for free, 3 times per encounter.")
+	assert_eq(Companions.describe(cfg, "QC"), "Q♣ Shellback: Gain 3 Block whenever you catch a ♣ Monster.")
+	assert_eq(Companions.get_def(cfg, "QC").suit, Card.Suit.CLUBS)
+	assert_eq(Companions.get_def(cfg, "QS").suit, -1)
+	assert_eq(Companions.get_def(cfg, "4H").text, "Heal 1 when a catch attempt misses, twice per encounter.")
+	assert_eq(Companions.get_def(cfg, "9H").text, "Heal 1 when a catch attempt misses, once per turn.")
 	assert_eq(Companions.get_def(cfg, "8D").amount, 3)
 
 # ---- offer and keep ------------------------------------------------------------------------------
@@ -70,7 +72,7 @@ func test_keep_fills_then_needs_a_slot_to_release() -> void:
 # ---- combat abilities ----------------------------------------------------------------------------
 
 func test_predator_nudge_and_its_rules() -> void:
-	var c := _combat(["9S"])
+	var c := _combat(["3S"])
 	assert_eq(c.use_companion(0, 0, 1)[0].type, "error", "needs a roll")
 	_set_roll(c, [3, 6])
 	assert_eq(c.use_companion(0, 1, 1)[0].type, "error", "6 cannot go up")
@@ -79,36 +81,49 @@ func test_predator_nudge_and_its_rules() -> void:
 	var ev := c.use_companion(0, 0, 1)
 	assert_eq(ev[0].type, "companion_used")
 	assert_eq(c.dice, [4, 6])
-	assert_eq(c.use_companion(0, 0, -1)[0].type, "error", "once per turn")
+	assert_eq(c.use_companion(0, 0, -1)[0].type, "error", "once per encounter")
 	c.end_turn()
 	_set_roll(c, [2])
-	assert_eq(c.use_companion(0, 0, -1)[0].type, "companion_used", "turn ability resets each turn")
+	assert_eq(c.use_companion(0, 0, -1)[0].type, "error", "still spent next turn")
 
-func test_young_predator_is_once_per_encounter_and_ignores_whetstone() -> void:
+func test_stronger_predator_has_more_uses() -> void:
+	var c := _combat(["9S"])
+	_set_roll(c, [3])
+	assert_eq(c.use_companion(0, 0, 1)[0].type, "companion_used")
+	assert_eq(c.use_companion(0, 0, 1)[0].type, "companion_used")
+	assert_eq(c.use_companion(0, 0, 1)[0].type, "error")
+	assert_eq(c.dice, [5])
+
+func test_predator_ignores_whetstone() -> void:
 	var c := _combat(["3S"])
 	c.mods.nudge_amount = 2  # Whetstone
 	_set_roll(c, [3])
 	assert_eq(c.use_companion(0, 0, 2)[0].type, "error", "Predator nudge stays ±1")
 	assert_eq(c.use_companion(0, 0, 1)[0].type, "companion_used")
-	c.end_turn()
-	_set_roll(c, [2])
-	assert_eq(c.use_companion(0, 0, 1)[0].type, "error", "spent for the encounter")
 
 func test_non_nudge_companion_has_no_active() -> void:
 	var c := _combat(["9C"])
 	_set_roll(c, [3])
 	assert_eq(c.use_companion(0, 0, 1)[0].type, "error")
 
-func test_shellback_blocks_on_catch_only() -> void:
-	var c := _combat(["9C"])
+func test_shellback_blocks_on_clubs_catch_only() -> void:
+	var c := _combat(["9C"], ["5C", "5S", "3S"])  # 5C is Armored: 2 catches
 	var b0 := c.player.block
 	_set_roll(c, [1])
-	c.confirm()  # miss on 5S
+	c.confirm()  # miss
+	assert_eq(c.player.block, b0)
+	_set_roll(c, [5])
+	c.confirm()  # breaks the armor: a hit, not a catch
 	assert_eq(c.player.block, b0)
 	_set_roll(c, [5])
 	var ev := c.confirm()
-	assert_eq(c.player.block, b0 + 2)
+	assert_eq(c.player.block, b0 + 2, "♣ caught")
 	assert_true(ev.any(func(e): return e.type == "block" and e.get("source") == "companion"))
+	c.end_turn()
+	b0 = c.player.block
+	_set_roll(c, [5])  # 5S
+	c.confirm()
+	assert_eq(c.player.block, b0, "♠ catch gives nothing")
 
 func test_gem_gold_on_exact_catch_only() -> void:
 	var c := _combat(["2D"])
@@ -122,7 +137,7 @@ func test_gem_gold_on_exact_catch_only() -> void:
 	assert_eq(c.gold_gained, 2)
 
 func test_sprout_heals_on_miss_up_to_cap_per_turn() -> void:
-	var c := _combat(["4H"])  # heal 1, once per turn
+	var c := _combat(["9H"])  # heal 1, once per turn
 	_set_roll(c, [1])
 	var ev := c.confirm()
 	assert_eq(c.player.health, 21)
@@ -130,18 +145,37 @@ func test_sprout_heals_on_miss_up_to_cap_per_turn() -> void:
 	_set_roll(c, [1])
 	c.confirm()
 	assert_eq(c.player.health, 21, "cap of 1 per turn")
+	c.end_turn()
+	var h := c.player.health
+	_set_roll(c, [1])
+	c.confirm()
+	assert_eq(c.player.health, mini(h + 1, c.player.max_health), "resets next turn")
+
+func test_young_sprout_twice_per_encounter() -> void:
+	var c := _combat(["4H"], ["5S", "4S", "3S"])
+	for i in 2:
+		_set_roll(c, [1])
+		c.confirm()
+	assert_eq(c.player.health, 22)
+	c.end_turn()
+	var h := c.player.health
+	_set_roll(c, [1])
+	c.confirm()
+	assert_eq(c.player.health, h, "spent for the encounter")
 
 func test_sprout_does_not_spend_at_full_health() -> void:
-	var c := _combat(["KH"])  # heal 1, three per turn
+	var c := _combat(["KH"])  # heal 1, twice per turn
 	c.player.health = c.player.max_health
 	_set_roll(c, [1])
 	c.confirm()
-	assert_eq(c.companion_uses[0], 3)
+	assert_eq(c.companion_uses[0], 2)
 
 func test_two_companions_stack() -> void:
-	var c := _combat(["9C", "QC"])
+	var c := _combat(["9C", "QC"], ["4C", "5S"])
+	c.lineup[0].armored_intact = false
+	c.lineup[0].catches_needed = 1
 	var b0 := c.player.block
-	_set_roll(c, [5])
+	_set_roll(c, [4])
 	c.confirm()
 	assert_eq(c.player.block, b0 + 5)
 
