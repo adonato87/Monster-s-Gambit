@@ -12,15 +12,15 @@ Depends on: KAN-062
 Status: BACKLOG · Spec: §13.5  
 Depends on: KAN-062  
 
-## TO DO (1)
-
-**KAN-062 – Companion Bonds core: XP from wins, rank-up levels, Rest 'Train', saves, summary**  
-Status: TO DO · Spec: §13.5 §6.4 §12.2  
-Depends on: KAN-061  
-
-## IN PROGRESS (0)
+## TO DO (0)
 
 _empty_
+
+## IN PROGRESS (1)
+
+**KAN-062 – Companion Bonds core: XP from wins, rank-up levels, Rest 'Train', saves, summary**  
+Status: IN PROGRESS · Spec: §13.5 §6.4 §12.2  
+Depends on: KAN-061  
 
 ## TESTING (0)
 
