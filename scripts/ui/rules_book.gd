@@ -25,6 +25,7 @@ static func open(parent: Node, cfg_in: GameConfig, start := 0) -> RulesBook:
 	book.cfg = cfg_in
 	book.index = start
 	book.z_index = 60
+	Modal.register(book, book.close)
 	parent.add_child(book)
 	return book
 
@@ -173,6 +174,28 @@ static func _trait(t: String) -> String:
 	return "[img={icon}x{icon}]res://Assets/Monsters/traits/trait-%s.png[/img]" % t
 
 ## The rule pages, with every number taken from cfg (public so tests can check them).
+## Which number of dice is better for which targets, worked out from the catch rules and config
+## (KAN-048: the old fixed text said "2 dice for 6-8", but 2 dice win for every target from 6 up).
+static func dice_tip(cfg: GameConfig) -> String:
+	var one := []
+	var two := []
+	for v in range(2, 11):
+		var ctx := CatchRules.context(cfg, v)
+		var p1 := CatchRules.success_probability(1, ctx)
+		var p2 := CatchRules.success_probability(2, ctx)
+		(one if p1 >= p2 else two).append(v)
+	var span := func(a: Array) -> String:
+		if a.is_empty():
+			return ""
+		var top := "10 and J Q K" if a[-1] == 10 else str(a[-1])
+		return str(a[0]) if a.size() == 1 and a[0] != 10 else "%d-%s" % [a[0], top] if a[0] != a[-1] else top
+	var parts := []
+	if not one.is_empty():
+		parts.append("1 die is best for %s" % span.call(one))
+	if not two.is_empty():
+		parts.append("2 dice for %s" % span.call(two))
+	return ", ".join(parts) + "."
+
 static func build_pages(cfg: GameConfig) -> Array:
 	var hand := cfg.num("player.hand_size")
 	var attempts := cfg.num("player.catch_attempts")
@@ -211,14 +234,14 @@ static func build_pages(cfg: GameConfig) -> Array:
 		"4. " + _b("End Turn") + ": every Monster still standing hits you. Block soaks damage first.\n" +
 		"5. Your hand is discarded and new Monsters step up.\n\n" +
 		"Catch them all to win the fight.\n" +
-		_c(BLUE, "Keys: 1 / 2 roll · Space catch · E end turn · Tab target")})
+		_c(BLUE, "Keys: 1 / 2 roll · Space catch · E end turn · Tab target · Esc menu")})
 	pages.append({"title": "CATCHING", "suit": "hearts", "text":
 		"A catch works if:\n\n" +
 		_b("EXACT") + " - the dice add up to the Monster's number. J Q K count as %d.\n\n" % face_val +
 		_b("CRITICAL") + " - one die shows " + crit + "  " + _die(int(crit_faces[0])) + "\n\n" +
 		_b("CRITICAL") + " - two dice show doubles  " + _die(3) + _die(3) + "\n\n" +
 		_b("Aces") + " can only be caught with a Critical.\n\n" +
-		"Tip: 1 die is best for 2-5, 2 dice for 6-8. The odds are shown before you roll."})
+		"Tip: " + dice_tip(cfg) + " The odds are shown before you roll."})
 	pages.append({"title": "YOUR CARDS", "suit": "diamonds", "text":
 		"Each card is played once, as " + _b("one") + " of:\n\n" +
 		_b("FIX") + " (2-%d): set a die to the card's number. An " % fix_max + _b("Ace") + " sets any face.\n\n" +
@@ -241,7 +264,7 @@ static func build_pages(cfg: GameConfig) -> Array:
 		_b("ELITE") + ": tougher. Adds a Relic.\n" +
 		_b("REST") + ": heal %d%% or upgrade a card.\n" % rest_pct +
 		_b("SHOP") + ": cards, Relics, healing, card removal and upgrades.\n" +
-		_b("LOOT") + ": a Relic, gold or a rare card.\n" +
+		_b("TREASURE") + ": a Relic, gold or a rare card.\n" +
 		_b("BOSS") + ": ends the Act. Win to heal to full.\n\n" +
 		_b("Upgrade") + " = +1 rank, or change a card's suit.\n\n" +
 		_b("Relics") + " are lasting bonuses. Hover them to read them."})

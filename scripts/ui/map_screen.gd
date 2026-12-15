@@ -6,7 +6,7 @@ const TYPE_STYLE := {
 	"elite": {"label": "ELITE", "bg": "7a2a1a", "tip": "Elite fight: a face-card Monster with two traits. Reward: +15 gold, a card and a Relic."},
 	"rest": {"label": "REST", "bg": "3d6b2a", "tip": "Rest: heal 30% of max health, or upgrade a card."},
 	"shop": {"label": "SHOP", "bg": "3f3b93", "tip": "Shop: buy cards and Relics, heal, remove or upgrade cards."},
-	"treasure": {"label": "LOOT", "bg": "95714b", "tip": "Treasure: a Relic, gold, or a rare card."},
+	"treasure": {"label": "TREASURE", "bg": "95714b", "tip": "Treasure: a Relic, gold, or a rare card."},
 	"boss": {"label": "BOSS", "bg": "bf1929", "tip": "Boss fight."},
 }
 const AREA := Rect2(300, 30, 960, 660)
@@ -44,7 +44,7 @@ func _ready() -> void:
 		if n.type == "boss":
 			b.text = Bosses.get_def(run.cfg, Bosses.for_act(run.cfg, run.act_index)).name.to_upper()
 		b.tooltip_text = st.tip
-		b.custom_minimum_size = Vector2(96 if n.type != "boss" else 260, 44)
+		b.custom_minimum_size = Vector2(112 if n.type != "boss" else 260, 44)
 		var bg := Color(st.bg)
 		var reachable := avail.has(id)
 		if not reachable and not visited.has(id):

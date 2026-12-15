@@ -84,6 +84,23 @@ No rule changes; these make the finished game nicer to come back to.
 | KAN-036 | Run history & best results on the title screen | KAN-035 | §11.2, §11.3 |
 | KAN-037 | UI-driven full-run playthrough test (bot clicks the real screens) | KAN-036 | §12.4 |
 
+### Phase 6 – Playtest bug bash (owner request, 2026-12-14)
+Found in a full playtest; method, repro steps and evidence are in `docs/PLAYTEST.md`. No rule changes.
+
+| ID | Severity | Bug |
+|---|---|---|
+| KAN-038 | High | Clicked buttons keep keyboard focus – Space ends the turn instead of catching |
+| KAN-039 | High | Shortcuts act on the fight behind open overlays; overlays ignore Esc |
+| KAN-040 | High | Settings panel Close button pushed off-screen |
+| KAN-041 | Medium | Joker "two 6s" rule – preview, odds and tip overstate the catch |
+| KAN-042 | Medium | Combat tip box covers the Loaded Die button |
+| KAN-043 | Medium | 5-Monster lineup sits under the ? / Settings buttons |
+| KAN-044 | Medium | Non-16:9 windows and fullscreen show grey bars |
+| KAN-045 | Medium | New Run / Play seed silently overwrite a saved run |
+| KAN-046 | Medium | No in-run menu to return to the title |
+| KAN-047 | Low | Health shows negative after a lethal hit |
+| KAN-048 | Low | Text & small UX fixes |
+
 ## Branch / PR strategy
 Each task gets `feature/KAN-xxx-slug`, branched from the previous task's branch while earlier PRs are
 still open, and **every PR targets `main`**. Until earlier PRs merge, a PR's diff also shows their

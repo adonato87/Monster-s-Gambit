@@ -7,7 +7,7 @@ A single-player roguelike deck-builder built in Godot 4: roll dice, bend them wi
 
 ## Running
 - `./play.sh` opens the title screen; `./play.sh 1234` jumps straight into a run with seed 1234. A run is three Acts: map, fights, rewards, shops, rests, treasure and bosses.
-- Runs save automatically after every action (`user://run_save.json`); **Continue** on the title screen picks up exactly where you left off, even mid-roll. `./play.sh continue` resumes straight away. A save is the seed plus the action log, replayed through the deterministic core.
+- Runs save automatically after every action (`user://run_save.json`); **Continue** on the title screen picks up exactly where you left off, even mid-roll. `./play.sh continue` resumes straight away. During a run, **Esc** (or the top-right **Menu** button) pauses: Resume, How to Play, Settings, Main Menu (the run stays saved) or Quit. A save is the seed plus the action log, replayed through the deterministic core.
 - Finished runs are kept in `user://history.json`: the title screen shows your record (runs, wins, best points, furthest Act) and **Past runs** lists recent results with a button to play any run's seed again.
 - `./simulate.sh [runs] [simple|strong]` runs headless bot runs and prints balance stats (see `docs/BALANCE.md`).
 - Open the folder in Godot 4.8+ and press Play.

@@ -130,3 +130,39 @@ func test_boss_never_regenerated() -> void:
 	var b := _boss(c)
 	_hit_boss(c, [6])
 	assert_false(c.caught.has(b), "boss not caught after one hit")
+
+## KAN-041: under "6 rolled twice", odds and the preview count the confirmation roll.
+func test_double_six_odds_and_preview() -> void:
+	var c := _boss_combat(2)
+	c.mods.one_die_crit_needs_confirm = true
+	var joker := _boss(c)
+	assert_near(c.odds(joker.id, 1), 1.0 / 36.0, 0.0001, "Joker: a 6, then another 6")
+	assert_near(c.odds(joker.id, 2), CatchRules.success_probability(2, c.catch_context(joker)), 0.0001, "2 dice unaffected")
+	c.select_target(joker.id)
+	c.roll(1)
+	c.dice = [6]
+	var p := c.preview()
+	assert_true(p.needs_confirm)
+	assert_false(p.success, "not a sure catch")
+	assert_near(p.chance, 1.0 / 6.0, 0.0001)
+	assert_eq(Hints.pick(c).id, "confirm", "the tip explains the second 6")
+	c.mods.one_die_crit_needs_confirm = false
+	assert_true(c.preview().success, "without the rule a 6 is a Critical")
+	assert_false(c.preview().has("needs_confirm"))
+
+func test_double_six_exact_six_is_still_sure() -> void:
+	var c := _boss_combat(2)
+	c.mods.one_die_crit_needs_confirm = true
+	var six := Monster.from_code("6D", cfg, [])
+	c.lineup.append(six)
+	c.intents[six.id] = 0
+	# faces 1-5 miss, a 6 is exact (sure); so 1 die = 1/6
+	assert_near(c.odds(six.id, 1), 1.0 / 6.0, 0.0001)
+	var three := Monster.from_code("3D", cfg, [])
+	c.lineup.append(three)
+	# a 3 is exact (1/6), a 6 is a Critical that needs a second 6 (1/36)
+	assert_near(c.odds(three.id, 1), 7.0 / 36.0, 0.0001)
+	c.select_target(six.id)
+	c.roll(1)
+	c.dice = [6]
+	assert_true(c.preview().success, "exact 6 succeeds whatever the second roll")

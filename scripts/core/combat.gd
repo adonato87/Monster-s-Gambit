@@ -122,12 +122,35 @@ func preview() -> Dictionary:
 	var m := target()
 	if m == null or dice.is_empty():
 		return {}
-	return CatchRules.evaluate(dice, catch_context(m))
+	var r := CatchRules.evaluate(dice, catch_context(m))
+	# Joker "6 twice in a row" (A-11, KAN-041): a one-die Critical is only a chance until the
+	# confirmation roll, so `success` stays true only when the roll is also an exact match.
+	if _needs_confirm(r):
+		r["needs_confirm"] = true
+		r["chance"] = 1.0 if r.exact else 1.0 / 6.0
+		r.success = r.exact
+	return r
+
+func _needs_confirm(result: Dictionary) -> bool:
+	return bool(mods.one_die_crit_needs_confirm) and dice.size() == 1 and bool(result.critical)
 
 ## Success chance if the target were rolled now with n dice and no cards (UI hint).
 func odds(monster_id: int, dice_count: int) -> float:
 	var m := find_monster(monster_id)
-	return 0.0 if m == null else CatchRules.success_probability(dice_count, catch_context(m))
+	if m == null:
+		return 0.0
+	var ctx := catch_context(m)
+	if dice_count == 1 and bool(mods.one_die_crit_needs_confirm):
+		# KAN-041: a one-die Critical also needs a 6 on the confirmation roll (unless it is exact too).
+		var p := 0.0
+		for face in range(1, 7):
+			var r := CatchRules.evaluate([face], ctx)
+			if r.critical and not r.exact:
+				p += 1.0 / 36.0
+			elif r.success:
+				p += 1.0 / 6.0
+		return p
+	return CatchRules.success_probability(dice_count, ctx)
 
 func total_intent() -> int:
 	var t := 0
@@ -276,7 +299,7 @@ func _confirm() -> Array:
 	attempts_left -= 1
 	var ev := []
 	# Joker "6 twice in a row" (A-11): a one-die Critical needs a confirmation 6.
-	if bool(mods.one_die_crit_needs_confirm) and dice.size() == 1 and result.critical:
+	if _needs_confirm(result):
 		var confirm_die := rng.roll_die()
 		ev.append({"type": "confirm_roll", "die": confirm_die})
 		if confirm_die != 6:

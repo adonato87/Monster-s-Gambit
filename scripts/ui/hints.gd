@@ -15,7 +15,10 @@ static func pick(c: Combat, card_selected := false) -> Dictionary:
 		return _h("target", "Click a Monster to target it. Its number is what your dice must add up to.", "lineup")
 	if not c.has_roll():
 		return _h("roll", "Roll 1 die or 2 dice. Hover a button to see your chance to catch.", "roll")
-	if bool(c.preview().get("success", false)):
+	var p := c.preview()
+	if p.get("needs_confirm", false) and not p.success:
+		return _h("confirm", "This Critical needs a second 6 (1 in 6). CATCH! rolls for it.", "catch")
+	if bool(p.get("success", false)):
 		return _h("catch", "That roll catches it! Press CATCH! (Space).", "catch")
 	if not c.piles.hand.is_empty():
 		return _h("bend", "Not a catch yet. Click a card in your hand to bend the dice, or CATCH! anyway.", "hand")

@@ -103,6 +103,7 @@ func test_rest_and_reward_screens() -> void:
 	game.queue_free()
 
 func test_title_screen_starts_runs() -> void:
+	SaveGame.clear()  # with a save, New Run asks first (KAN-045)
 	var game = load("res://scenes/main.tscn").instantiate()
 	(Engine.get_main_loop() as SceneTree).root.add_child(game)
 	assert_true(game.run == null, "no run until the player starts one")
@@ -310,6 +311,7 @@ func test_debug_starts_do_not_autosave() -> void:
 ## KAN-036: finished runs go into the history; the title shows the record and Past runs replays a seed.
 func test_run_history_and_title_record() -> void:
 	RunHistory.clear()
+	SaveGame.clear()
 	var tree := Engine.get_main_loop() as SceneTree
 	var game = load("res://scenes/main.tscn").instantiate()
 	tree.root.add_child(game)
@@ -333,4 +335,323 @@ func test_run_history_and_title_record() -> void:
 	play.emit_signal("pressed")
 	assert_eq(game.run.seed_value, 606, "Play seed starts that seed")
 	assert_eq(game.run.screen, "map")
+	game.queue_free()
+
+# ---- KAN-038: clicked buttons must not keep keyboard focus ----------------------------------------------
+
+func _push_key(code: int) -> void:
+	var root := (Engine.get_main_loop() as SceneTree).root
+	var ev := InputEventKey.new()
+	ev.keycode = code
+	ev.physical_keycode = code
+	ev.pressed = true
+	root.push_input(ev)
+	var up: InputEventKey = ev.duplicate()
+	up.pressed = false
+	root.push_input(up)
+
+func test_space_catches_even_after_clicking_end_turn() -> void:
+	var game = _game_at("combat")
+	var s = game.current
+	var c: Combat = game.run.combat
+	assert_eq(s.btn_end.focus_mode, Control.FOCUS_NONE, "buttons are mouse-only")
+	s.btn_end.grab_focus()  # what a mouse click used to do
+	s._handle(c.select_target(c.lineup[0].id))
+	s._handle(c.roll(2))
+	s.rolling = false
+	var turn := c.turn
+	var attempts := c.attempts_left
+	_push_key(KEY_SPACE)
+	assert_eq(c.turn, turn, "Space does not end the turn")
+	assert_eq(c.attempts_left, attempts - 1, "Space catches")
+	game.queue_free()
+
+func test_space_does_not_reopen_rules_and_arrows_turn_pages() -> void:
+	var game = _game_at("map")
+	game.help_button.grab_focus()
+	var book: RulesBook = game.open_rules()
+	_push_key(KEY_RIGHT)
+	assert_eq(book.index, 1, "→ turns the page")
+	book.close()
+	var n: int = game.get_child_count()
+	_push_key(KEY_SPACE)
+	assert_eq(game.get_child_count(), n, "Space does not press ? again")
+	game.queue_free()
+
+func test_every_button_is_mouse_only() -> void:
+	var game = _game_at("shop")
+	SettingsPanel.open(game)
+	var bad: Array = game.find_children("*", "BaseButton", true, false).filter(func(b): return b.focus_mode != Control.FOCUS_NONE)
+	assert_eq(bad.size(), 0, "buttons created later are covered too")
+	game.queue_free()
+
+# ---- KAN-039: overlays block the fight's shortcuts; Esc closes them ------------------------------------
+
+func test_shortcuts_do_not_reach_the_fight_behind_overlays() -> void:
+	var game = _game_at("combat")
+	var c: Combat = game.run.combat
+	var turn := c.turn
+	SettingsPanel.open(game)
+	_push_key(KEY_E)
+	_push_key(KEY_1)
+	assert_eq(c.turn, turn, "E behind Settings does nothing")
+	assert_false(c.has_roll(), "1 behind Settings does nothing")
+	_push_key(KEY_ESCAPE)
+	assert_false(Modal.any_open(game.get_tree()), "Esc closes Settings")
+	game.open_rules()
+	_push_key(KEY_E)
+	assert_eq(c.turn, turn, "E behind the rules book does nothing")
+	_push_key(KEY_ESCAPE)
+	assert_false(Modal.any_open(game.get_tree()), "Esc closes the rules book")
+	_push_key(KEY_E)
+	assert_eq(c.turn, turn + 1, "with no overlay, E ends the turn again")
+	game.queue_free()
+
+func test_esc_closes_each_overlay_topmost_first() -> void:
+	var game = _game_at("rest")
+	var tree: SceneTree = game.get_tree()
+	var deck: Control = DeckView.open(game.current, game.run)
+	game.current._upgrade_choice(game.run.player.deck[0], func(_c, _m, _s): return "")
+	HistoryPanel.open(game)
+	assert_true(Modal.any_open(tree))
+	_push_key(KEY_ESCAPE)  # history
+	_push_key(KEY_ESCAPE)  # upgrade dialog
+	assert_false(deck.is_queued_for_deletion(), "deck view still open after two Esc")
+	_push_key(KEY_ESCAPE)  # deck view
+	assert_true(deck.is_queued_for_deletion())
+	assert_false(Modal.any_open(tree), "all closed")
+	assert_eq(game.run.screen, "rest", "Esc never touched the run")
+	game.queue_free()
+
+func test_esc_closing_settings_saves_them() -> void:
+	var game = _game_at("map")
+	SettingsPanel.open(game)
+	Settings.set_value("card_motion", false)
+	_push_key(KEY_ESCAPE)
+	Settings.load_settings()
+	assert_false(bool(Settings.get_value("card_motion")), "saved on Esc like on Close")
+	Settings.set_value("card_motion", true)
+	Settings.save_settings()
+	game.queue_free()
+
+## KAN-040: the whole Settings panel, Close included, fits on the 1280x720 screen.
+func test_settings_panel_fits_on_screen() -> void:
+	pending = true
+	var game = _game_at("map")
+	var shade: Control = SettingsPanel.open(game)
+	await game.get_tree().process_frame
+	await game.get_tree().process_frame
+	var panel: Control = shade.find_child("Panel", true, false)
+	var r := panel.get_global_rect()
+	assert_true(Rect2(0, 0, 1280, 720).encloses(r), "panel %s inside the screen" % r)
+	var close: Button = shade.find_child("Close", true, false)
+	assert_true(Rect2(0, 0, 1280, 720).encloses(close.get_global_rect()), "Close fully visible")
+	game.queue_free()
+	done()
+
+## KAN-042: the tip box never covers the Loaded Die button or a full (4-card) hand.
+func test_tip_box_clear_of_relic_button_and_hand() -> void:
+	pending = true
+	Settings.set_value("hints", true)
+	var game = load("res://scenes/main.tscn").instantiate()
+	game.skip_title = true
+	game.autosave = false
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	Relics.acquire(game.run.cfg, game.run.player, "loaded_die")
+	Relics.acquire(game.run.cfg, game.run.player, "deep_pockets")
+	game.run.enter_node(game.run.available_nodes()[0])
+	game.show_current()
+	Settings.set_value("hints", true)  # game._ready reloaded the settings file
+	game.current._refresh()
+	for i in 3:
+		await game.get_tree().process_frame
+	var s = game.current
+	assert_true(s.hint_panel.visible, "tip shown (hint %s)" % str(s.hint))
+	assert_true(s.btn_relic.visible, "relic button shown")
+	var tip: Rect2 = s.hint_panel.get_global_rect()
+	assert_false(tip.intersects(s.btn_relic.get_global_rect()), "tip %s vs relic %s" % [tip, s.btn_relic.get_global_rect()])
+	assert_eq(game.run.combat.piles.hand.size(), 4)
+	for v in s.hand_box.get_children():
+		assert_false(tip.intersects(v.get_global_rect()), "tip clear of hand card %s" % v.get_global_rect())
+	assert_true(Rect2(0, 0, 1280, 720).encloses(tip), "tip on screen")
+	game.queue_free()
+	done()
+
+## KAN-043: every lineup (3, 4 and 5 wide, boss fights too) stays left of the ? / Settings buttons.
+func test_lineup_clear_of_global_buttons() -> void:
+	pending = true
+	for setup in [[0, false], [1, false], [2, false], [2, true]]:
+		var game = load("res://scenes/main.tscn").instantiate()
+		game.skip_title = true
+		game.autosave = false
+		(Engine.get_main_loop() as SceneTree).root.add_child(game)
+		var r: Run = game.run
+		if setup[0] > 0:
+			r._begin_act(setup[0])
+		if setup[1]:
+			r.current_node = r.map.rows[6][0]
+			r.enter_node(r.map.boss_id())
+		else:
+			r.enter_node(r.available_nodes()[0])
+		game.show_current()
+		for i in 3:
+			await game.get_tree().process_frame
+		var s = game.current
+		var left: float = minf(game.help_button.get_global_rect().position.x, game.settings_button.get_global_rect().position.x)
+		for slot in s.lineup_box.get_children():
+			var rr: Rect2 = slot.get_global_rect()
+			assert_true(rr.end.x <= left, "act %d boss %s: slot ends at %d, buttons start at %d" % [setup[0] + 1, setup[1], rr.end.x, left])
+			assert_true(rr.end.y <= 372, "slot fits above the dice tray")
+		game.queue_free()
+	done()
+
+## KAN-044: every screen is laid out for 1280x720, so other window shapes letterbox (dark bars)
+## instead of expanding the viewport into bare grey space.
+func test_window_letterboxes_instead_of_expanding() -> void:
+	assert_eq(ProjectSettings.get_setting("display/window/stretch/aspect"), "keep")
+	assert_eq(ProjectSettings.get_setting("display/window/stretch/mode"), "canvas_items")
+	var clear: Color = ProjectSettings.get_setting("rendering/environment/defaults/default_clear_color")
+	assert_true(clear.get_luminance() < 0.05, "letterbox bars are near-black, not grey")
+
+## KAN-045: New Run / Seeded Run / Play seed ask before replacing a saved run.
+func test_new_run_asks_before_replacing_a_save() -> void:
+	SaveGame.clear()
+	var tree := Engine.get_main_loop() as SceneTree
+	var a = load("res://scenes/main.tscn").instantiate()
+	tree.root.add_child(a)
+	a.new_run(111)
+	a._process(0.0)  # autosave
+	assert_true(SaveGame.exists())
+	var saved: String = FileAccess.get_file_as_string(SaveGame.path)
+	a.queue_free()
+	var game = load("res://scenes/main.tscn").instantiate()
+	tree.root.add_child(game)
+	_find_btn(game.current, "New Run").pressed.emit()
+	assert_true(game.run == null, "no new run yet: a question first")
+	assert_true(Modal.any_open(tree))
+	_push_key(KEY_ESCAPE)
+	assert_false(Modal.any_open(tree), "Esc cancels")
+	assert_true(game.run == null and FileAccess.get_file_as_string(SaveGame.path) == saved, "save untouched")
+	game.current.seed_edit.text = "4242"
+	game.current.start_seeded()
+	var box: Control = game.get_children().filter(func(n): return n.is_in_group(Modal.GROUP) and not n.is_queued_for_deletion())[-1]
+	(box.find_child("No", true, false) as Button).pressed.emit()
+	assert_true(game.run == null, "Keep my run cancels")
+	game.current.start_seeded()
+	box = game.get_children().filter(func(n): return n.is_in_group(Modal.GROUP) and not n.is_queued_for_deletion())[-1]
+	(box.find_child("Yes", true, false) as Button).pressed.emit()
+	assert_eq(game.run.seed_value, 4242, "Start new run starts it")
+	game.queue_free()
+
+func test_new_run_without_a_save_starts_at_once() -> void:
+	SaveGame.clear()
+	var game = load("res://scenes/main.tscn").instantiate()
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	assert_eq(game.confirm_new_run(5), null)
+	assert_eq(game.run.seed_value, 5)
+	game.queue_free()
+
+func _find_btn(root: Node, text: String) -> Button:
+	for b in root.find_children("*", "Button", true, false):
+		if b.text == text and not b.is_queued_for_deletion():
+			return b
+	return null
+
+# ---- KAN-046: in-run pause menu -----------------------------------------------------------------------------
+
+func test_esc_opens_pause_menu_during_a_run_only() -> void:
+	var game = _game_at("map")
+	var tree: SceneTree = game.get_tree()
+	assert_eq(game.settings_button.text, "Menu", "top-right button is Menu during a run")
+	_push_key(KEY_ESCAPE)
+	assert_true(game.find_child("PauseMenu", false, false) != null, "Esc opens the pause menu")
+	_push_key(KEY_ESCAPE)
+	assert_false(Modal.any_open(tree), "Esc again resumes")
+	game.show_title()
+	assert_eq(game.settings_button.text, "Settings", "Settings on the title")
+	_push_key(KEY_ESCAPE)
+	assert_false(Modal.any_open(tree), "no pause menu on the title")
+	game.queue_free()
+
+func test_esc_in_combat_cancels_selection_before_pausing() -> void:
+	var game = _game_at("combat")
+	var s = game.current
+	var tree: SceneTree = game.get_tree()
+	s.selected_card_uid = game.run.combat.piles.hand[0].uid
+	s._refresh()
+	_push_key(KEY_ESCAPE)
+	assert_eq(s.selected_card_uid, -1, "first Esc cancels the card")
+	assert_false(Modal.any_open(tree), "and does not pause")
+	_push_key(KEY_ESCAPE)
+	assert_true(Modal.any_open(tree), "second Esc pauses")
+	var turn: int = game.run.combat.turn
+	_push_key(KEY_E)
+	assert_eq(game.run.combat.turn, turn, "the fight is paused behind the menu")
+	game.queue_free()
+
+func test_pause_menu_main_menu_keeps_the_run_for_continue() -> void:
+	SaveGame.clear()
+	var tree := Engine.get_main_loop() as SceneTree
+	var game = load("res://scenes/main.tscn").instantiate()
+	tree.root.add_child(game)
+	game.new_run(9090)
+	game.run.enter_node(game.run.available_nodes()[0])
+	game.show_current()
+	game._process(0.0)
+	var fp: String = game.run.fingerprint()
+	game.settings_button.pressed.emit()
+	var menu: Control = game.find_child("PauseMenu", false, false)
+	(menu.find_child("MainMenu", true, false) as Button).pressed.emit()
+	assert_true(game.current.get("seed_edit") != null, "back on the title")
+	assert_true(game.current.continue_button != null, "Continue offered")
+	game.current._continue()
+	assert_eq(game.run.fingerprint(), fp, "the same run resumes")
+	assert_eq(game.run.screen, "combat")
+	game.queue_free()
+
+# ---- KAN-048: text & small UX fixes ----------------------------------------------------------------------------
+
+func test_dice_tip_matches_the_odds() -> void:
+	var cfg := GameConfig.default_config()
+	var tip := RulesBook.dice_tip(cfg)
+	assert_eq(tip, "1 die is best for 2-5, 2 dice for 6-10 and J Q K.")
+	for v in range(2, 11):
+		var ctx := CatchRules.context(cfg, v)
+		var better_one := CatchRules.success_probability(1, ctx) >= CatchRules.success_probability(2, ctx)
+		assert_eq(better_one, v <= 5, "target %d" % v)
+	assert_true(RulesBook.build_pages(cfg)[2].text.contains(tip), "shown on the CATCHING card")
+
+func test_treasure_is_called_treasure_everywhere() -> void:
+	var game = _game_at("map")
+	var labels: Array = game.current.find_children("*", "Button", true, false).map(func(b): return b.text)
+	assert_false(labels.has("LOOT"), "no LOOT node label")
+	var pages := RulesBook.build_pages(game.cfg)
+	assert_false(pages[5].text.contains("LOOT"), "map rule card says TREASURE")
+	assert_true(pages[5].text.contains("TREASURE"))
+	game.queue_free()
+
+func test_seed_field_enter_and_empty_feedback() -> void:
+	SaveGame.clear()
+	var game = load("res://scenes/main.tscn").instantiate()
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	var t = game.current
+	t.start_seeded()
+	assert_true(game.run == null)
+	assert_eq(t.seed_edit.placeholder_text, "type a seed first", "empty seed explains itself")
+	t.seed_edit.text = "31337"
+	t.seed_edit.text_submitted.emit("31337")
+	assert_eq(game.run.seed_value, 31337, "Enter starts the seeded run")
+	game.queue_free()
+
+func test_mend_at_full_health_says_so() -> void:
+	var game = _game_at("combat")
+	var s = game.current
+	var heart := Card.from_code("5H")
+	var opts: Array = s._card_options(heart)
+	var mend: Dictionary = opts.filter(func(o): return o.play.type == "mend")[0]
+	assert_true(mend.label.contains("(full health)"), mend.label)
+	assert_true(mend.enabled, "still playable (the rules allow it)")
+	game.run.player.health -= 5
+	mend = s._card_options(heart).filter(func(o): return o.play.type == "mend")[0]
+	assert_false(mend.label.contains("full"), "normal label when hurt")
 	game.queue_free()

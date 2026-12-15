@@ -43,18 +43,36 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-031 | Polish: animated shader background + game feel (card wobble/tilt, hover lift, juicy score pops, screen shake, CRT/pixel post-fx) - original look | COMPLETE | KAN-030, KAN-024 | https://github.com/adonato87/Monster-s-Gambit/pull/41 |
 | KAN-032 | Ruleset card: in-game How to Play reference drawn as pixel-art cards in the deck style (turn steps, catching, Criticals, card powers, traits), opened from a ? button | COMPLETE | KAN-030 | https://github.com/adonato87/Monster-s-Gambit/pull/42 |
 | KAN-033 | Decision: Act 1 difficulty (2 catch attempts, deck 7, lineup 4) – see docs/BALANCE.md | COMPLETE | KAN-023 | https://github.com/adonato87/Monster-s-Gambit/pull/43 |
-| KAN-034 | Save & continue a run (seed + action log replay) | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/44 |
-| KAN-035 | First-run hints in combat | PR OPEN | KAN-034 | https://github.com/adonato87/Monster-s-Gambit/pull/45 |
-| KAN-036 | Run history & best results on the title screen | PR OPEN | KAN-035 | https://github.com/adonato87/Monster-s-Gambit/pull/46 |
-| KAN-037 | UI-driven full-run playthrough test | PR OPEN | KAN-036 | https://github.com/adonato87/Monster-s-Gambit/pull/47 |
+| KAN-034 | Save & continue a run (seed + action log replay) | COMPLETE | – | https://github.com/adonato87/Monster-s-Gambit/pull/44 |
+| KAN-035 | First-run hints in combat | COMPLETE | KAN-034 | https://github.com/adonato87/Monster-s-Gambit/pull/45 |
+| KAN-036 | Run history & best results on the title screen | COMPLETE | KAN-035 | https://github.com/adonato87/Monster-s-Gambit/pull/46 |
+| KAN-037 | UI-driven full-run playthrough test | COMPLETE | KAN-036 | https://github.com/adonato87/Monster-s-Gambit/pull/47 |
+| KAN-038 | Bug (high): clicked buttons keep keyboard focus – Space ends the turn instead of catching | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/48 |
+| KAN-039 | Bug (high): shortcuts act on the fight behind open overlays; overlays ignore Esc | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/49 |
+| KAN-040 | Bug (high): Settings panel Close button is pushed off-screen | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/50 |
+| KAN-041 | Bug (medium): Joker 'two 6s' rule – preview, odds and tip claim a catch that still needs a second 6 | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/51 |
+| KAN-042 | Bug (medium): combat tip box covers the Loaded Die button | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/52 |
+| KAN-043 | Bug (medium): 5-Monster lineup sits under the ? / Settings buttons | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/53 |
+| KAN-044 | Bug (medium): non-16:9 windows and fullscreen show grey bars | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/54 |
+| KAN-045 | Bug (medium): New Run / Play seed silently overwrite a saved run | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/55 |
+| KAN-046 | Bug (medium): no in-run menu – can't return to the title without closing the window | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/56 |
+| KAN-047 | Bug (low): health shows negative after a lethal hit | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/57 |
+| KAN-048 | Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health) | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/58 |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-- KAN-034 – Save & continue a run (seed + action log replay): https://github.com/adonato87/Monster-s-Gambit/pull/44 (branch `feature/KAN-034-save-continue`)
-- KAN-035 – First-run hints in combat: https://github.com/adonato87/Monster-s-Gambit/pull/45 (branch `feature/KAN-035-combat-hints`)
-- KAN-036 – Run history & best results on the title screen: https://github.com/adonato87/Monster-s-Gambit/pull/46 (branch `feature/KAN-036-run-history`)
-- KAN-037 – UI-driven full-run playthrough test: https://github.com/adonato87/Monster-s-Gambit/pull/47 (branch `feature/KAN-037-ui-playthrough`)
+- KAN-038 – Bug (high): clicked buttons keep keyboard focus – Space ends the turn instead of catching: https://github.com/adonato87/Monster-s-Gambit/pull/48 (branch `feature/KAN-038-button-focus`)
+- KAN-039 – Bug (high): shortcuts act on the fight behind open overlays; overlays ignore Esc: https://github.com/adonato87/Monster-s-Gambit/pull/49 (branch `feature/KAN-039-modal-overlays`)
+- KAN-040 – Bug (high): Settings panel Close button is pushed off-screen: https://github.com/adonato87/Monster-s-Gambit/pull/50 (branch `feature/KAN-040-settings-layout`)
+- KAN-041 – Bug (medium): Joker 'two 6s' rule – preview, odds and tip claim a catch that still needs a second 6: https://github.com/adonato87/Monster-s-Gambit/pull/51 (branch `feature/KAN-041-joker-double-six`)
+- KAN-042 – Bug (medium): combat tip box covers the Loaded Die button: https://github.com/adonato87/Monster-s-Gambit/pull/52 (branch `feature/KAN-042-tip-vs-relic`)
+- KAN-043 – Bug (medium): 5-Monster lineup sits under the ? / Settings buttons: https://github.com/adonato87/Monster-s-Gambit/pull/53 (branch `feature/KAN-043-lineup-vs-buttons`)
+- KAN-044 – Bug (medium): non-16:9 windows and fullscreen show grey bars: https://github.com/adonato87/Monster-s-Gambit/pull/54 (branch `feature/KAN-044-letterbox`)
+- KAN-045 – Bug (medium): New Run / Play seed silently overwrite a saved run: https://github.com/adonato87/Monster-s-Gambit/pull/55 (branch `feature/KAN-045-confirm-overwrite`)
+- KAN-046 – Bug (medium): no in-run menu – can't return to the title without closing the window: https://github.com/adonato87/Monster-s-Gambit/pull/56 (branch `feature/KAN-046-pause-menu`)
+- KAN-047 – Bug (low): health shows negative after a lethal hit: https://github.com/adonato87/Monster-s-Gambit/pull/57 (branch `feature/KAN-047-health-floor`)
+- KAN-048 – Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health): https://github.com/adonato87/Monster-s-Gambit/pull/58 (branch `feature/KAN-048-text-ux-polish`)
 <!-- PRS:END -->
 
 ## Session log

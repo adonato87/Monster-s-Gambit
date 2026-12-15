@@ -143,6 +143,7 @@ func _upgrade_choice(c: Card, apply: Callable) -> void:
 	shade.color = Color(0.05, 0.02, 0.02, 0.85)
 	shade.size = Vector2(1280, 720)
 	add_child(shade)
+	Modal.register(shade)
 	var v := VBoxContainer.new()
 	v.position = Vector2(400, 120)
 	v.custom_minimum_size = Vector2(480, 0)

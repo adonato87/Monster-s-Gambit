@@ -13,6 +13,7 @@ const TRAIT_TEXT := {
 const W := 1280
 const H := 720
 const PLAY_X := 280  # left edge of the play area (right of the stats panel)
+const LINEUP_RIGHT := 1128  # right edge of the lineup: the global ? / Settings buttons start at 1144
 
 ## Set by Game before the node enters the tree.
 var game: Node
@@ -105,8 +106,8 @@ func need_text(m: Monster) -> String:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not (event is InputEventKey and event.pressed and not event.echo) or combat.is_over():
 		return
-	if overlay and is_instance_valid(overlay):
-		return
+	if (overlay and is_instance_valid(overlay)) or Modal.any_open(get_tree()):
+		return  # an overlay is open: leave the key to it (Esc closes it, see game.gd)
 	var handled := true
 	match event.keycode:
 		KEY_1: _roll(1)
@@ -115,6 +116,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_E: _end_turn()
 		KEY_TAB: _cycle_target()
 		KEY_ESCAPE:
+			if selected_card_uid < 0 and pending_play.is_empty():
+				return  # nothing to cancel: let Esc open the pause menu (KAN-046)
 			_clear_card_selection()
 			_refresh()
 		_:
@@ -413,8 +416,12 @@ func _render_lineup() -> void:
 		v.tooltip_text = _monster_tooltip(m)
 		v.clicked.connect(_on_monster_clicked)
 		slot.add_child(v)
+		# The slot is as wide as its card; the "need" text wraps under it instead of widening the row.
+		var card_w: float = v.custom_minimum_size.x
+		slot.custom_minimum_size.x = card_w
 		var info := HBoxContainer.new()
 		info.alignment = BoxContainer.ALIGNMENT_CENTER
+		info.add_theme_constant_override("separation", 2)
 		for t in m.traits:
 			var icon := TextureRect.new()
 			icon.texture = Art.trait_icon(t)
@@ -428,6 +435,12 @@ func _render_lineup() -> void:
 			need.text += " ×%d" % m.catches_needed
 		need.add_theme_font_size_override("font_size", 22)
 		need.add_theme_color_override("font_color", UITheme.TAN)
+		var room := maxf(56.0, card_w - 34.0 * m.traits.size())
+		var font := need.get_theme_font("font")
+		if font and font.get_string_size(need.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x > room:
+			need.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # too long: wrap under the card
+			need.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			need.custom_minimum_size.x = room
 		info.add_child(need)
 		slot.add_child(info)
 		lineup_box.add_child(slot)
@@ -462,7 +475,10 @@ func _render_dice() -> void:
 		if combat.has_roll() and not rolling:
 			var p := combat.preview()
 			var total := CatchRules.total(combat.dice)
-			if p.success:
+			if p.get("needs_confirm", false) and not p.success:
+				lbl_preview.text = "Total %d · CRITICAL? needs a second 6 (%d%%)" % [total, roundi(float(p.chance) * 100)]
+				lbl_preview.add_theme_color_override("font_color", Color("ffd35a"))
+			elif p.success:
 				lbl_preview.text = "Total %d · %s" % [total, "CRITICAL!" if p.critical else "EXACT!"]
 				lbl_preview.add_theme_color_override("font_color", UITheme.GOOD)
 			else:
@@ -557,7 +573,9 @@ func _card_options(card: Card) -> Array:
 		Card.Suit.CLUBS:
 			opts.append({"label": "Guard +%d Block" % CardPlay.guard_amount(card, cfg), "play": {"type": "guard"}, "enabled": true})
 		Card.Suit.HEARTS:
-			opts.append({"label": "Mend +%d HP" % CardPlay.mend_amount(card, cfg), "play": {"type": "mend"}, "enabled": true})
+			var full := player.health >= player.max_health  # KAN-048: playable, but say it heals nothing
+			opts.append({"label": "Mend +%d HP" % CardPlay.mend_amount(card, cfg) + (" (full health)" if full else ""),
+				"play": {"type": "mend"}, "enabled": true, "why": "You are at full health: this heals nothing" if full else ""})
 		Card.Suit.DIAMONDS:
 			opts.append({"label": "Loot +%d Gold" % CardPlay.loot_amount(card, cfg), "play": {"type": "loot"}, "enabled": true})
 	if card.cursed:
@@ -776,9 +794,11 @@ func _build_ui() -> void:
 	# Monster lineup
 	lineup_box = HBoxContainer.new()
 	lineup_box.position = Vector2(PLAY_X, 8)
-	lineup_box.custom_minimum_size = Vector2(W - PLAY_X - 12, 350)
+	# KAN-043: ends left of the global ? / Settings buttons (top right) so a 5-Monster lineup's
+	# intents are never under them.
+	lineup_box.custom_minimum_size = Vector2(LINEUP_RIGHT - PLAY_X, 350)
 	lineup_box.alignment = BoxContainer.ALIGNMENT_CENTER
-	lineup_box.add_theme_constant_override("separation", 28)
+	lineup_box.add_theme_constant_override("separation", 22)
 	add_child(lineup_box)
 
 	# Dice tray
@@ -875,7 +895,9 @@ func _build_ui() -> void:
 	hint_frame.visible = false
 	add_child(hint_frame)
 	hint_panel = PanelContainer.new()
-	hint_panel.position = Vector2(PLAY_X + 730, 548)
+	# KAN-042: between the hand (at most 4 cards) and the right column, so it never covers the
+	# Loaded Die button (bottom right). Card options open here too, but the box hides while they show.
+	hint_panel.position = Vector2(PLAY_X + 455, 556)
 	hint_panel.custom_minimum_size = Vector2(250, 0)
 	hint_panel.add_theme_stylebox_override("panel", UITheme.box(Color("2b2140"), Color("ffd35a"), 3, 10))
 	hint_panel.visible = false

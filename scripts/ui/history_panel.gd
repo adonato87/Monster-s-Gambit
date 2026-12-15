@@ -50,7 +50,7 @@ static func open(game: Node) -> Control:
 		play.custom_minimum_size = Vector2(170, 0)
 		play.pressed.connect(func():
 			shade.queue_free()
-			game.new_run(run_seed))
+			game.confirm_new_run(run_seed))
 		row.add_child(play)
 	if rows.get_child_count() == 0:
 		var none := Label.new()
@@ -59,5 +59,6 @@ static func open(game: Node) -> Control:
 	var close := Button.new()
 	close.text = "Close"
 	close.pressed.connect(shade.queue_free)
+	Modal.register(shade)
 	v.add_child(close)
 	return shade

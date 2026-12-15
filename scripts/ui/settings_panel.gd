@@ -8,18 +8,30 @@ static func open(game: Node) -> Control:
 	shade.size = Vector2(1280, 720)
 	shade.z_index = 50
 	game.add_child(shade)
+	# KAN-040: two columns (volumes | toggles) so the panel fits the 720 px screen with room to grow.
 	var panel := PanelContainer.new()
-	panel.position = Vector2(440, 170)
-	panel.custom_minimum_size = Vector2(400, 0)
+	panel.name = "Panel"
+	panel.position = Vector2(290, 150)
+	panel.custom_minimum_size = Vector2(700, 0)
 	shade.add_child(panel)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 12)
-	panel.add_child(v)
+	var outer := VBoxContainer.new()
+	outer.add_theme_constant_override("separation", 16)
+	panel.add_child(outer)
 	var title := Label.new()
 	title.text = "SETTINGS"
 	title.add_theme_font_size_override("font_size", 44)
 	title.add_theme_color_override("font_color", Color("ffd35a"))
-	v.add_child(title)
+	outer.add_child(title)
+	var cols := HBoxContainer.new()
+	cols.add_theme_constant_override("separation", 28)
+	outer.add_child(cols)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 12)
+	cols.add_child(v)
+	var toggles := VBoxContainer.new()
+	toggles.add_theme_constant_override("separation", 12)
+	toggles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cols.add_child(toggles)
 	for key in ["master", "music", "sfx"]:
 		var l := Label.new()
 		l.text = {"master": "Master volume", "music": "Music", "sfx": "Sound effects"}[key]
@@ -30,7 +42,7 @@ static func open(game: Node) -> Control:
 		s.max_value = 1.0
 		s.step = 0.05
 		s.value = float(Settings.get_value(key))
-		s.custom_minimum_size = Vector2(360, 24)
+		s.custom_minimum_size = Vector2(330, 24)
 		s.value_changed.connect(func(val):
 			Settings.set_value(key, val)
 			game.audio.apply_settings()
@@ -43,7 +55,7 @@ static func open(game: Node) -> Control:
 	fs.toggled.connect(func(on):
 		Settings.set_value("fullscreen", on)
 		game.apply_window_mode())
-	v.add_child(fs)
+	toggles.add_child(fs)
 	for opt in [["crt", "CRT effect", func(): game.apply_post_fx()], ["card_motion", "Card sway", func(): pass],
 			["hints", "Combat tips", func(): Settings.set_value("hint_wins", 0)]]:
 		var cb := CheckBox.new()
@@ -55,11 +67,14 @@ static func open(game: Node) -> Control:
 		cb.toggled.connect(func(on):
 			Settings.set_value(key, on)
 			after.call())
-		v.add_child(cb)
+		toggles.add_child(cb)
 	var close := Button.new()
 	close.text = "Close"
-	close.pressed.connect(func():
+	var do_close := func():
 		Settings.save_settings()
-		shade.queue_free())
-	v.add_child(close)
+		shade.queue_free()
+	close.pressed.connect(do_close)
+	Modal.register(shade, do_close)
+	close.name = "Close"
+	outer.add_child(close)
 	return shade

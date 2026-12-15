@@ -43,6 +43,10 @@ const PALETTES := [
 
 func _ready() -> void:
 	get_tree().auto_accept_quit = false
+	# KAN-038: a clicked button must not keep keyboard focus, or Space/Enter would press it again
+	# (End Turn instead of CATCH!, ? reopening the rules) and arrows would move focus instead of
+	# reaching the screens' shortcuts. Every button is mouse-only; text fields keep focus.
+	get_tree().node_added.connect(_no_button_focus)
 	theme = UITheme.build()
 	size = Vector2(W, H)
 	cfg = GameConfig.default_config()
@@ -73,7 +77,7 @@ func _ready() -> void:
 	settings_button.text = "Settings"
 	settings_button.add_theme_font_size_override("font_size", 18)
 	settings_button.position = Vector2(W - 96, 6)
-	settings_button.pressed.connect(func(): SettingsPanel.open(self))
+	settings_button.pressed.connect(_on_settings_button)
 	add_child(settings_button)
 	help_button = Button.new()
 	help_button.text = "?"
@@ -83,16 +87,24 @@ func _ready() -> void:
 	help_button.position = Vector2(W - 136, 6)
 	help_button.pressed.connect(open_rules)
 	add_child(help_button)
-	if _arg("goto") not in ["", "title", "rules", "history"] or _arg("relics") != "":
+	if _arg("goto") not in ["", "title", "rules", "history", "settings"] or _arg("relics") != "":
 		autosave = false
 	if _arg("continue") != "" and continue_run():
 		pass
-	elif skip_title or (_arg("seed") != "" and _arg("goto") != "title") or (_arg("goto") not in ["", "title", "rules", "history"]):
+	elif skip_title or (_arg("seed") != "" and _arg("goto") != "title") or (_arg("goto") not in ["", "title", "rules", "history", "settings"]):
 		new_run(_seed_from_args())
 	else:
 		show_title()
 	if _arg("shot") != "":
 		_screenshot_mode(_arg("shot"))
+
+static func _no_button_focus(n: Node) -> void:
+	if n is BaseButton:
+		(n as BaseButton).focus_mode = Control.FOCUS_NONE
+
+func _exit_tree() -> void:
+	if get_tree().node_added.is_connected(_no_button_focus):
+		get_tree().node_added.disconnect(_no_button_focus)
 
 func new_run(seed_value: int) -> void:
 	run = Run.start(cfg, seed_value)
@@ -101,6 +113,15 @@ func new_run(seed_value: int) -> void:
 	_saved_actions = -1
 	_recorded = false
 	show_current()
+
+## Starts a new run, but first asks before replacing a saved run (KAN-045). Returns the question
+## box, or null when the run started straight away.
+func confirm_new_run(seed_value: int) -> Control:
+	if autosave and SaveGame.exists():
+		return ConfirmBox.open(self, "Start a new run?\nYour saved run will be lost.", "Start new run",
+			func(): new_run(seed_value))
+	new_run(seed_value)
+	return null
 
 ## Resumes the saved run. False (and the save is dropped) if it can't be restored.
 func continue_run() -> bool:
@@ -128,6 +149,32 @@ func apply_window_mode() -> void:
 		return
 	var fs := bool(Settings.get_value("fullscreen"))
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if fs else DisplayServer.WINDOW_MODE_WINDOWED)
+
+## Esc closes the topmost overlay (KAN-039). Screens see keys first and ignore them while one is open.
+## With nothing open, Esc during a run opens the pause menu (KAN-046).
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+		if Modal.close_top(get_tree()):
+			get_viewport().set_input_as_handled()
+		elif in_run():
+			PauseMenu.open(self)
+			get_viewport().set_input_as_handled()
+
+## A run is on screen (map, fight, reward, shop, rest, treasure), not the title or a summary.
+func in_run() -> bool:
+	return run != null and current != null and not run.is_over() \
+		and current.get_script().resource_path != TITLE
+
+## Top-right button: "Menu" (pause menu) during a run, "Settings" elsewhere.
+func _on_settings_button() -> void:
+	if in_run():
+		PauseMenu.open(self)
+	else:
+		SettingsPanel.open(self)
+
+func _update_settings_button() -> void:
+	settings_button.text = "Menu" if in_run() else "Settings"
+	settings_button.tooltip_text = "Pause menu (Esc)" if in_run() else ""
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
@@ -183,6 +230,7 @@ func _show(script_path: String) -> void:
 	current.size = Vector2(W, H)
 	add_child(current)
 	move_child(settings_button, -1)  # keep Settings and ? above every screen for drawing and input
+	_update_settings_button()
 	move_child(help_button, -1)
 
 # ---- args / screenshots ------------------------------------------------------------------------------
@@ -213,7 +261,10 @@ func _screenshot_mode(path: String) -> void:
 	if goto == "history":
 		HistoryPanel.open(self)
 		await get_tree().create_timer(0.3).timeout
-	if goto != "" and goto not in ["map", "title", "rules", "history"]:
+	if goto == "settings":
+		SettingsPanel.open(self)
+		await get_tree().create_timer(0.3).timeout
+	if goto != "" and goto not in ["map", "title", "rules", "history", "settings"]:
 		DebugJump.go(self, run, goto)
 		show_current()
 		await get_tree().create_timer(1.7 if goto.begins_with("act") else 0.5).timeout  # let palette fades finish
