@@ -74,6 +74,7 @@ func _ready() -> void:
 	col.add_child(h)
 	seed_edit = LineEdit.new()
 	seed_edit.placeholder_text = "seed"
+	seed_edit.text_submitted.connect(func(_t): start_seeded())  # KAN-048: Enter starts the run
 	seed_edit.custom_minimum_size = Vector2(150, 44)
 	h.add_child(seed_edit)
 	_button(h, "Seeded Run", start_seeded)
@@ -118,7 +119,9 @@ func _continue() -> void:
 
 func start_seeded() -> void:
 	var s := seed_edit.text.strip_edges()
-	if s == "":
+	if s == "":  # KAN-048: say why nothing happened
+		seed_edit.placeholder_text = "type a seed first"
+		seed_edit.grab_focus()
 		return
 	game.confirm_new_run(int(s) if s.is_valid_int() else Rng.hash_string(s))
 

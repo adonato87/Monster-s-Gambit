@@ -573,7 +573,9 @@ func _card_options(card: Card) -> Array:
 		Card.Suit.CLUBS:
 			opts.append({"label": "Guard +%d Block" % CardPlay.guard_amount(card, cfg), "play": {"type": "guard"}, "enabled": true})
 		Card.Suit.HEARTS:
-			opts.append({"label": "Mend +%d HP" % CardPlay.mend_amount(card, cfg), "play": {"type": "mend"}, "enabled": true})
+			var full := player.health >= player.max_health  # KAN-048: playable, but say it heals nothing
+			opts.append({"label": "Mend +%d HP" % CardPlay.mend_amount(card, cfg) + (" (full health)" if full else ""),
+				"play": {"type": "mend"}, "enabled": true, "why": "You are at full health: this heals nothing" if full else ""})
 		Card.Suit.DIAMONDS:
 			opts.append({"label": "Loot +%d Gold" % CardPlay.loot_amount(card, cfg), "play": {"type": "loot"}, "enabled": true})
 	if card.cursed:

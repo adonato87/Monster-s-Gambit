@@ -608,3 +608,50 @@ func test_pause_menu_main_menu_keeps_the_run_for_continue() -> void:
 	assert_eq(game.run.fingerprint(), fp, "the same run resumes")
 	assert_eq(game.run.screen, "combat")
 	game.queue_free()
+
+# ---- KAN-048: text & small UX fixes ----------------------------------------------------------------------------
+
+func test_dice_tip_matches_the_odds() -> void:
+	var cfg := GameConfig.default_config()
+	var tip := RulesBook.dice_tip(cfg)
+	assert_eq(tip, "1 die is best for 2-5, 2 dice for 6-10 and J Q K.")
+	for v in range(2, 11):
+		var ctx := CatchRules.context(cfg, v)
+		var better_one := CatchRules.success_probability(1, ctx) >= CatchRules.success_probability(2, ctx)
+		assert_eq(better_one, v <= 5, "target %d" % v)
+	assert_true(RulesBook.build_pages(cfg)[2].text.contains(tip), "shown on the CATCHING card")
+
+func test_treasure_is_called_treasure_everywhere() -> void:
+	var game = _game_at("map")
+	var labels: Array = game.current.find_children("*", "Button", true, false).map(func(b): return b.text)
+	assert_false(labels.has("LOOT"), "no LOOT node label")
+	var pages := RulesBook.build_pages(game.cfg)
+	assert_false(pages[5].text.contains("LOOT"), "map rule card says TREASURE")
+	assert_true(pages[5].text.contains("TREASURE"))
+	game.queue_free()
+
+func test_seed_field_enter_and_empty_feedback() -> void:
+	SaveGame.clear()
+	var game = load("res://scenes/main.tscn").instantiate()
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	var t = game.current
+	t.start_seeded()
+	assert_true(game.run == null)
+	assert_eq(t.seed_edit.placeholder_text, "type a seed first", "empty seed explains itself")
+	t.seed_edit.text = "31337"
+	t.seed_edit.text_submitted.emit("31337")
+	assert_eq(game.run.seed_value, 31337, "Enter starts the seeded run")
+	game.queue_free()
+
+func test_mend_at_full_health_says_so() -> void:
+	var game = _game_at("combat")
+	var s = game.current
+	var heart := Card.from_code("5H")
+	var opts: Array = s._card_options(heart)
+	var mend: Dictionary = opts.filter(func(o): return o.play.type == "mend")[0]
+	assert_true(mend.label.contains("(full health)"), mend.label)
+	assert_true(mend.enabled, "still playable (the rules allow it)")
+	game.run.player.health -= 5
+	mend = s._card_options(heart).filter(func(o): return o.play.type == "mend")[0]
+	assert_false(mend.label.contains("full"), "normal label when hurt")
+	game.queue_free()

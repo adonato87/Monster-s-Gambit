@@ -10,14 +10,14 @@ _empty_
 
 _empty_
 
-## IN PROGRESS (1)
-
-**KAN-048 – Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health)**  
-Status: IN PROGRESS · Spec: -  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-048 – Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health)**  
+Status: TESTING · Spec: -  
 
 ## PR OPEN (10)
 

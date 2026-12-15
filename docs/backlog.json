@@ -566,7 +566,7 @@
       "title": "Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health)",
       "depends_on": [],
       "spec": "-",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-048-text-ux-polish",
       "pr": "",
       "blocker": ""
