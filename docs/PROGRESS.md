@@ -73,7 +73,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-061 | Companion Bonds spec (P-02 → §13.5) + data; log P-03 Bestiary proposal | COMPLETE | KAN-060 | https://github.com/adonato87/Monster-s-Gambit/pull/72 |
 | KAN-062 | Companion Bonds core: XP from wins, rank-up levels, Rest 'Train', saves, summary | COMPLETE | KAN-061 | https://github.com/adonato87/Monster-s-Gambit/pull/73 |
 | KAN-063 | Companion Bonds: bot training policy + simulator balance pass | PR OPEN | KAN-062 | https://github.com/adonato87/Monster-s-Gambit/pull/74 |
-| KAN-064 | Companion Bonds UI: XP pips, level-up/evolve banners, Rest Train choice, summary growth | TO DO | KAN-062 | – |
+| KAN-064 | Companion Bonds UI: XP pips, level-up/evolve banners, Rest Train choice, summary growth | IN PROGRESS | KAN-062 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests

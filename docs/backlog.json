@@ -758,8 +758,8 @@
         "KAN-062"
       ],
       "spec": "§13.5",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-064-bonds-ui",
       "pr": "",
       "blocker": ""
     }

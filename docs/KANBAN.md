@@ -6,15 +6,15 @@
 
 _empty_
 
-## TO DO (1)
-
-**KAN-064 – Companion Bonds UI: XP pips, level-up/evolve banners, Rest Train choice, summary growth**  
-Status: TO DO · Spec: §13.5  
-Depends on: KAN-062  
-
-## IN PROGRESS (0)
+## TO DO (0)
 
 _empty_
+
+## IN PROGRESS (1)
+
+**KAN-064 – Companion Bonds UI: XP pips, level-up/evolve banners, Rest Train choice, summary growth**  
+Status: IN PROGRESS · Spec: §13.5  
+Depends on: KAN-062  
 
 ## TESTING (0)
 
