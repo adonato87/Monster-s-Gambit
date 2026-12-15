@@ -274,4 +274,14 @@ static func build_pages(cfg: GameConfig) -> Array:
 		boss_text += _b("%s" % d.name) + " (Act %d, catch %dx): %s\n\n" % [i + 1, int(d.catch_health), d.get("text", "")]
 	pages.append({"title": "BOSSES", "suit": "hearts", "text":
 		boss_text + "Catch the Boss to win the fight - its minions don't matter."})
+	# §13 companions, from data/companions.json (the 2-6 band; higher ranks are stronger).
+	var comp := ""
+	for i in Card.SUIT_LETTERS.size():
+		var d := Companions.get_def(cfg, "2" + Card.SUIT_LETTERS[i])
+		comp += _c(BLUE if i < 2 else RED, "%s %s" % [Card.SUIT_SYMBOLS[i], d.name]) + ": " + d.text + "\n"
+	pages.append({"title": "COMPANIONS", "suit": "diamonds", "text":
+		"After a fight you may " + _b("keep one caught Monster") + " as a companion. Team of " +
+		_b(str(Companions.slots(cfg))) + "; when it is full, one leaves.\n\n" +
+		"Its " + _b("suit") + " gives the ability:\n" + comp + "\n" +
+		"Ranks 7-10 and J-A are " + _b("stronger") + ". Hover a companion to read it."})
 	return pages

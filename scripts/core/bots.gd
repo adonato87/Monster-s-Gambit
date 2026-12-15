@@ -1,8 +1,11 @@
 ## Bots that play runs through the public Run/Combat API (§12.4). Used by the simulator and tests.
 ##  - "simple": targets the first Monster, rolls 2 dice, only plays a Fix that completes the catch,
-##    dumps leftover cards into their suit power, always takes the first reward / heals at rests.
+##    dumps leftover cards into their suit power, always takes the first reward / heals at rests,
+##    keeps the first offered companion while a slot is free and uses a Prowler nudge only when it
+##    alone completes the catch.
 ##  - "strong": picks the best target by expected value, chooses 1 or 2 dice by odds, searches card
-##    plays (Fix / nudge / Loaded Die) for a success, rerolls as a last resort, buys and upgrades.
+##    plays (Fix / nudge / Prowler / Loaded Die) for a success, rerolls as a last resort, buys and
+##    upgrades, and keeps the strongest companions (releasing the weakest for a clearly better one).
 class_name Bots
 extends RefCounted
 
@@ -18,6 +21,7 @@ static func play_run(r: Run, kind: String, max_steps := 600) -> void:
 				play_combat(r.combat, r.cfg, kind)
 				r.finish_combat()
 			"reward":
+				_keep_companion(r, kind)
 				r.take_reward(_choose_card(r, kind))
 			"shop":
 				if kind == "strong":
@@ -86,6 +90,8 @@ static func _fixable(c: Combat, cfg: GameConfig, m: Monster) -> bool:
 static func _improve_roll(c: Combat, cfg: GameConfig, t: Monster, kind: String) -> void:
 	if c.preview().success:
 		return
+	if _companion_nudge(c, t):  # free, so tried before spending a card
+		return
 	var nudge := int(c.mods.nudge_amount)
 	# Search single plays, then pairs, for a success (deterministic plays only).
 	for card in c.piles.hand.duplicate():
@@ -114,6 +120,21 @@ static func _improve_roll(c: Combat, cfg: GameConfig, t: Monster, kind: String) 
 						c.play_card(a.uid, pa)
 						c.play_card(b.uid, pb)
 						return
+	# A card play followed by a Prowler nudge.
+	if Companions.ready_nudge_slot(c) >= 0:
+		for a in c.piles.hand.duplicate():
+			for pa in CardPlay.legal_plays(a, c.dice, cfg, nudge):
+				if pa.type == "reroll" or not CardPlay.needs_dice(pa):
+					continue
+				var d1 := CardPlay.apply_dice(a, pa, c.dice, Rng.new(0))
+				for i in d1.size():
+					for delta in [-1, 1]:
+						var nd := d1.duplicate()
+						nd[i] = clampi(nd[i] + delta, 1, 6)
+						if nd[i] != d1[i] and CatchRules.evaluate(nd, c.catch_context(t)).success:
+							c.play_card(a.uid, pa)
+							c.use_companion(Companions.ready_nudge_slot(c), i, delta)
+							return
 	if int(c.relic_uses.get("loaded_die", 0)) > 0:
 		for i in c.dice.size():
 			var nd := c.dice.duplicate()
@@ -125,6 +146,51 @@ static func _improve_roll(c: Combat, cfg: GameConfig, t: Monster, kind: String) 
 		if card.suit == Card.Suit.SPADES and not card.cursed:
 			c.play_card(card.uid, {"type": "reroll", "die": 0})
 			return
+
+## Uses a Prowler nudge if that alone turns the roll into a success.
+static func _companion_nudge(c: Combat, t: Monster) -> bool:
+	var n := Companions.catching_nudge(c, t)
+	if n.is_empty():
+		return false
+	c.use_companion(n.slot, n.die, n.delta)
+	return true
+
+## §13 keep policy. Simple: first offer while a slot is free. Strong: best by _companion_score,
+## releasing the weakest companion only for a clearly better one.
+static func _keep_companion(r: Run, kind: String) -> void:
+	var offer: Array = r.reward.get("companion_choices", [])
+	if offer.is_empty():
+		return
+	var free := r.player.companions.size() < Companions.slots(r.cfg)
+	if kind != "strong":
+		if free:
+			r.keep_companion(offer[0])
+		return
+	var best: String = offer[0]
+	for code in offer:
+		if _companion_score(r.cfg, code) > _companion_score(r.cfg, best):
+			best = code
+	if free:
+		r.keep_companion(best)
+		return
+	var worst := 0
+	for i in r.player.companions.size():
+		if _companion_score(r.cfg, r.player.companions[i]) < _companion_score(r.cfg, r.player.companions[worst]):
+			worst = i
+	if _companion_score(r.cfg, best) > _companion_score(r.cfg, r.player.companions[worst]) + 1.0:
+		r.keep_companion(best, worst)
+
+## Rough value of a companion for the strong bot: per-use worth × uses (per turn counts ~4×;
+## a catch trigger limited to one suit fires ~1.5 times a fight, any catch ~6).
+static func _companion_score(cfg: GameConfig, code: String) -> float:
+	var d := Companions.get_def(cfg, code)
+	var per_turn := 4.0 if d.per == "turn" else 1.0
+	match d.effect:
+		Companions.NUDGE: return 2.5 * d.uses * per_turn
+		Companions.HEAL_ON_MISS: return 1.5 * d.amount * d.uses * per_turn
+		Companions.BLOCK_ON_CATCH: return 1.0 * d.amount * (1.5 if d.suit >= 0 else 6.0)
+		Companions.GOLD_ON_EXACT: return 0.3 * d.amount * 3.0
+	return 0.0
 
 static func _choose_node(r: Run, kind: String) -> int:
 	var opts := r.available_nodes()

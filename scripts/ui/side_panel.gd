@@ -1,4 +1,4 @@
-## Shared left-hand run panel for non-combat screens: title, act, health, gold, deck, relics.
+## Shared left-hand run panel for non-combat screens: title, act, health, gold, deck, relics, team.
 class_name SidePanel
 extends RefCounted
 
@@ -29,6 +29,13 @@ static func build(game: Node, run: Run, parent: Control) -> PanelContainer:
 	rl.custom_minimum_size = Vector2(230, 0)
 	rl.mouse_filter = Control.MOUSE_FILTER_STOP
 	rl.tooltip_text = "\n".join(p.relics.map(func(id): return "%s: %s" % [Relics.get_def(run.cfg, id).name, Relics.get_def(run.cfg, id).text]))
+	if not p.companions.is_empty():  # §13
+		var defs := p.companions.map(func(code): return Companions.get_def(run.cfg, code))
+		var tl := _l(col, "Team: " + ", ".join(defs.map(func(d): return "%s %s" % [d.label, d.name])), 20, Color("8fd18f"))
+		tl.autowrap_mode = TextServer.AUTOWRAP_WORD
+		tl.custom_minimum_size = Vector2(230, 0)
+		tl.mouse_filter = Control.MOUSE_FILTER_STOP
+		tl.tooltip_text = "\n".join(defs.map(func(d): return "%s %s: %s" % [d.label, d.name, d.text]))
 	var b := Button.new()
 	b.text = "View Deck"
 	b.pressed.connect(func(): DeckView.open(parent, run))

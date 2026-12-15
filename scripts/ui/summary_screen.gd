@@ -57,6 +57,7 @@ func _ready() -> void:
 		if s.has(k):
 			_cell(grid, LABELS[k], UITheme.TAN)
 			_cell(grid, str(s[k]), Color("ffd35a") if k == "total_points" else UITheme.CREAM)
+	_team()
 	var deck := HBoxContainer.new()
 	deck.position = Vector2(80, 520)
 	deck.add_theme_constant_override("separation", -40)
@@ -86,3 +87,31 @@ func _cell(parent: Control, text: String, color: Color) -> void:
 	l.add_theme_font_size_override("font_size", 30)
 	l.add_theme_color_override("font_color", color)
 	parent.add_child(l)
+
+## §13.4: the companions at the end of the run, right of the stats.
+func _team() -> void:
+	var codes: Array = run.summary().get("companions", [])
+	if codes.is_empty():
+		return
+	var v := VBoxContainer.new()
+	v.position = Vector2(930, 200)
+	v.add_theme_constant_override("separation", 8)
+	add_child(v)
+	_cell(v, "Team", UITheme.TAN)
+	for code in codes:
+		var d := Companions.get_def(run.cfg, code)
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 10)
+		h.tooltip_text = d.text
+		v.add_child(h)
+		var art := TextureRect.new()
+		art.texture = Art.monster_card(Card.from_code(code))
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		art.custom_minimum_size = Vector2(60, 84)
+		h.add_child(art)
+		var l := Label.new()
+		l.text = "%s\n%s" % [d.label, d.name]
+		l.add_theme_font_size_override("font_size", 26)
+		l.add_theme_color_override("font_color", Color("8fd18f"))
+		h.add_child(l)

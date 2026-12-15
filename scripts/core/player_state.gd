@@ -1,4 +1,4 @@
-## Run-level player state (§7, §6.2, §11): health, gold, permanent deck, relics.
+## Run-level player state (§7, §6.2, §11, §13): health, gold, permanent deck, relics, companions.
 class_name PlayerState
 extends RefCounted
 
@@ -7,6 +7,8 @@ var health: int
 var gold := 0
 var deck: Array[Card] = []
 var relics: Array[String] = []
+## Kept companions as card codes (§13), in slot order.
+var companions: Array[String] = []
 ## Cards removed at shops this run (each removal costs more, §6.3).
 var removals := 0
 ## Block only exists during combat; reset at Cleanup (§7).

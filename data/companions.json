@@ -1,0 +1,36 @@
+{
+  "_doc": "Companions (§13). A kept Monster's suit picks its ability; its rank picks the band (strength). Text templates fill {amount}, {uses} ('once', 'twice', 'N times') and {per} ('turn' or 'encounter'). No 'uses' = unlimited. 'trigger_suit' limits a catch trigger to Monsters of that suit.",
+  "slots": 2,
+  "offer_count": 3,
+  "bands": [
+    {"id": "low", "min_rank": 2, "max_rank": 6},
+    {"id": "mid", "min_rank": 7, "max_rank": 10},
+    {"id": "high", "min_rank": 11, "max_rank": 14}
+  ],
+  "suits": {
+    "S": {"name": "Prowler", "effect": "nudge",
+          "text": "Nudge a rolled die ±{amount} for free, {uses} per {per}.",
+          "bands": {
+                    "low": {"amount": 1, "uses": 1, "per": "encounter"},
+                    "mid": {"amount": 1, "uses": 2, "per": "encounter"},
+                    "high": {"amount": 1, "uses": 3, "per": "encounter"}}},
+    "C": {"name": "Shellback", "effect": "block_on_catch", "trigger_suit": "C",
+          "text": "Gain {amount} Block whenever you catch a ♣ Monster.",
+          "bands": {
+                    "low": {"amount": 1},
+                    "mid": {"amount": 2},
+                    "high": {"amount": 3}}},
+    "H": {"name": "Bloomslime", "effect": "heal_on_miss",
+          "text": "Heal {amount} when a catch attempt misses, {uses} per {per}.",
+          "bands": {
+                    "low": {"amount": 1, "uses": 2, "per": "encounter"},
+                    "mid": {"amount": 1, "uses": 1, "per": "turn"},
+                    "high": {"amount": 1, "uses": 2, "per": "turn"}}},
+    "D": {"name": "Gemling", "effect": "gold_on_exact",
+          "text": "Gain {amount} gold for every exact-match catch.",
+          "bands": {
+                    "low": {"amount": 2},
+                    "mid": {"amount": 3},
+                    "high": {"amount": 4}}}
+  }
+}

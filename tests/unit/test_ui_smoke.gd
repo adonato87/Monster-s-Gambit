@@ -230,7 +230,7 @@ func test_palettes_post_fx_and_card_motion() -> void:
 func test_rules_book_pages_follow_config() -> void:
 	var cfg := GameConfig.default_config().duplicate_config()
 	var pages := RulesBook.build_pages(cfg)
-	assert_eq(pages.size(), 7)
+	assert_eq(pages.size(), 8)
 	for p in pages:
 		assert_true(p.title != "" and p.suit in ["spades", "clubs", "hearts", "diamonds"], p.title)
 		assert_true(ResourceLoader.exists("res://Assets/Rules/rule-card-%s.png" % p.suit))
@@ -832,3 +832,98 @@ func test_monster_tooltip_catch_rule_follows_mods() -> void:
 	c.lineup.append(ace)
 	assert_eq(s.catch_rule_text(ace), "Catch: Critical only (6 on one die / doubles)")
 	game.queue_free()
+
+# ---- companions (KAN-060, §13) ---------------------------------------------------------------------
+
+func _game_with_team(team: Array, where: String):
+	var game = load("res://scenes/main.tscn").instantiate()
+	game.skip_title = true
+	game.autosave = false
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	for code in team:
+		game.run.player.companions.append(code)
+	DebugJump.go(game, game.run, where)
+	game.show_current()
+	return game
+
+## Buttons with this text that aren't on their way out (screens rebuild by freeing their children).
+func _live_buttons(node: Node, text: String) -> Array:
+	return node.find_children("*", "Button", true, false).filter(func(b): return b.text == text and Modal._alive(b))
+
+func test_reward_screen_keeps_a_companion() -> void:
+	var game = _game_with_team([], "reward")
+	var offer: Array = game.run.reward.companion_choices
+	assert_false(offer.is_empty(), "the first fight's catches are offered")
+	var keeps := _live_buttons(game.current, "Keep")
+	assert_eq(keeps.size(), offer.size())
+	keeps[0].pressed.emit()
+	assert_eq(game.run.player.companions, [offer[0]] as Array[String])
+	assert_eq(game.run.screen, "reward", "the card pick is still open")
+	assert_eq(_live_buttons(game.current, "Keep").size(), 0, "only one per reward")
+	game.current._ok(game.run.take_reward(""))
+	assert_eq(game.run.screen, "map")
+	var team_labels: Array = game.current.find_children("*", "Label", true, false).filter(func(l): return l.text.begins_with("Team:"))
+	assert_eq(team_labels.size(), 1, "map side panel shows the team")
+	game.queue_free()
+
+func test_full_team_asks_who_leaves() -> void:
+	var game = _game_with_team(["2D", "3D"], "reward")
+	var offer: Array = game.run.reward.companion_choices
+	game.current._keep(offer[0])
+	assert_eq(game.run.player.companions, ["2D", "3D"] as Array[String], "nothing changes until one is released")
+	var release := _live_buttons(game.current, "Release")
+	assert_eq(release.size(), 2)
+	release[1].pressed.emit()
+	assert_eq(game.run.player.companions, ["2D", offer[0]] as Array[String])
+	assert_eq(_live_buttons(game.current, "Release").size(), 0, "dialog closed")
+	game.queue_free()
+
+func test_prowler_buttons_nudge_and_fit() -> void:
+	pending = true
+	Settings.set_value("hints", true)
+	var game = _game_with_team(["9S", "JC"], "combat")
+	Settings.set_value("hints", true)
+	for i in 3:
+		await game.get_tree().process_frame
+	var s = game.current
+	var c: Combat = game.run.combat
+	assert_true(s.nudge_box.visible, "a Prowler shows the nudge buttons")
+	assert_true(s.btn_nudge_up.disabled, "no roll yet")
+	assert_true(s.lbl_team.text.contains("9♠ Prowler (2 left)"), s.lbl_team.text)
+	assert_true(s.lbl_team.tooltip_text.contains("Shellback"))
+	s._handle(c.select_target(c.lineup[0].id))
+	c.roll(2)
+	c.dice = [3, 6]
+	s._refresh()
+	assert_false(s.btn_nudge_up.disabled)
+	s.btn_nudge_up.pressed.emit()
+	assert_eq(c.dice, [3, 6], "two dice: waits for a die click")
+	s._on_die_clicked(0)
+	assert_eq(c.dice, [4, 6])
+	assert_eq(c.companion_uses[0], 1)
+	var box: Rect2 = s.nudge_box.get_global_rect()
+	assert_true(Rect2(0, 0, 1280, 720).encloses(box), "nudge buttons on screen: %s" % box)
+	assert_false(box.intersects(s.btn_relic.get_global_rect()), "clear of the Loaded Die button")
+	assert_false(box.intersects(s.hint_panel.get_global_rect()), "clear of the tip box")
+	game.queue_free()
+	done()
+
+func test_no_prowler_no_buttons() -> void:
+	var game = _game_with_team(["9C"], "combat")
+	assert_false(game.current.nudge_box.visible)
+	assert_true(game.current.lbl_team.visible)
+	game.queue_free()
+
+func test_summary_shows_the_team() -> void:
+	var game = _game_with_team(["KS", "7H"], "map")
+	game.run.screen = "victory"
+	game.show_current()
+	var texts: Array = game.current.find_children("*", "Label", true, false).map(func(l): return l.text)
+	assert_true(texts.has("K♠\nProwler") and texts.has("7♥\nBloomslime"), str(texts))
+	game.queue_free()
+
+func test_rules_book_companions_page_follows_data() -> void:
+	var page: Dictionary = RulesBook.build_pages(GameConfig.default_config())[7]
+	assert_eq(page.title, "COMPANIONS")
+	for n in ["Prowler", "Shellback", "Bloomslime", "Gemling"]:
+		assert_true(page.text.contains(n), n)

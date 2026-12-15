@@ -40,3 +40,28 @@ KAN-023 adds an optional per-Act override, `acts[i].catch_attempts` (absent = `p
 | Strong | 80.8% | 4.7 / 3.8 | 11.4 | 8 / 26 / 81 |
 
 The simple bot sits right at the bottom of its 10–20% band, so later tuning has room to make the game slightly easier, not harder.
+
+## Companions (KAN-059, §13)
+
+Both bots now keep companions. The simple bot keeps the first one offered while a slot is free. The strong bot keeps the best by a rough score and releases its weakest for a clearly better one. Both use a free Prowler nudge when it alone turns a roll into a catch; the strong bot also pairs it with a card.
+
+### One companion at a time (simple bot, 300 runs, the run starts with it, 1 slot)
+For scale, relics measured the same way: Thick Shell 27.7%, Steady Hand 27.7%, Whetstone 12.0%, Lucky Coin 8.0%. No companion: **10.3%**.
+
+| Companion | First draft (any-catch ♣, per-turn ♠/♥) 2–6 / 7–10 / J–A | Shipped 2–6 / 7–10 / J–A |
+|---|---|---|
+| ♠ Prowler | 17.3 / 25.3 / 38.0 | 17.3 / 25.0 / 35.3 |
+| ♣ Shellback | 29.7 / 49.0 / 59.0 ❌ | 15.7 / 19.3 / 24.7 |
+| ♥ Bloomslime | 19.0 / 21.7 / 22.3 | 17.0 / 19.0 / 21.7 |
+| ♦ Gemling | 10.3 / 10.3 / 10.3 | 10.3 / 10.3 / 10.3 (the simple bot never shops) |
+
+Every ability now gets stronger with rank. All but a J–A Prowler stay below a common relic. A J–A Prowler only comes from face cards and Aces (Act 2 onwards, or an Elite) and is the best companion in the game.
+
+### Whole runs (400 runs, seed 1, 2 slots)
+
+| Bot | Companions off (`companions.slots=0`) | First draft | Shipped | Target |
+|---|---|---|---|---|
+| Simple | 10.0% | 27.5% ❌ | **15.0%** ✅ | 10–20% |
+| Strong | 85.5% | 96.8% | **95.5%** ❌ | ~50% |
+
+The strong bot was already well above its ~50% target before companions (85.5%), so companions don't create that gap; they widen it. Bringing it down is a separate decision about the base game (see the KAN-023 findings above). The strong bot gains less than ~10 points from any one companion because it already wins most runs.

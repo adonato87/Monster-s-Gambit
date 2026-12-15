@@ -43,6 +43,11 @@ var lbl_attempts: Label
 var lbl_piles: Label
 var lbl_relics: Label
 var btn_relic: Button
+## §13 companions: team line in the stats panel and the Prowler's free nudge buttons.
+var lbl_team: Label
+var nudge_box: HBoxContainer
+var btn_nudge_down: Button
+var btn_nudge_up: Button
 var lbl_fight: Label
 var lbl_target: Label
 var lbl_preview: Label
@@ -235,6 +240,12 @@ func _on_die_clicked(index: int) -> void:
 		pending_play = {}
 		_handle(combat.use_relic(rid, index))
 		return
+	if pending_play.has("_companion"):
+		var slot := int(pending_play._companion)
+		var delta := int(pending_play.delta)
+		pending_play = {}
+		_handle(combat.use_companion(slot, index, delta))
+		return
 	var play := pending_play.duplicate()
 	play.erase("_await")
 	play["die"] = index
@@ -254,6 +265,21 @@ func _use_relic(id: String) -> void:
 		_handle(combat.use_relic(id, 0))
 	else:
 		pending_play = {"_relic": id, "_await": "die"}
+		_refresh()
+
+## §13 Prowler: a free ±1 nudge. With two dice, the next die click picks which one.
+func _use_companion_nudge(delta: int) -> void:
+	if rolling or not combat.has_roll():
+		return
+	var slot := Companions.ready_nudge_slot(combat)
+	if slot < 0:
+		return
+	selected_card_uid = -1
+	if combat.dice.size() == 1:
+		pending_play = {}
+		_handle(combat.use_companion(slot, 0, delta))
+	else:
+		pending_play = {"_companion": slot, "delta": delta, "_await": "die"}
 		_refresh()
 
 func _clear_card_selection() -> void:
@@ -282,14 +308,21 @@ func _handle(events: Array) -> void:
 			"block":
 				_sfx("block")
 				_float_text("+%d Block" % e.amount, Vector2(140, 230), Color("9fb3c6"))
+				if e.get("source") == "companion":
+					_log("%s: +%d Block" % [_companion_name(e.slot), e.amount])
 			"heal":
 				if e.amount > 0:
 					_sfx("heal")
 					_float_text("+%d HP" % e.amount, Vector2(140, 190), UITheme.GOOD)
+					if e.get("source") == "companion":
+						_log("%s: +%d HP" % [_companion_name(e.slot), e.amount])
+			"companion_used":
+				_sfx("card")
+				_log("%s nudged a die" % _companion_name(e.slot))
 			"gold":
 				_sfx("coin")
 				_float_text("+%d Gold" % e.amount, Vector2(140, 270), Color("ffd35a"))
-				_log("+%d gold (%s)" % [e.amount, e.source])
+				_log("+%d gold (%s)" % [e.amount, _companion_name(e.slot) if e.source == "companion" else e.source])
 			"catch_attempt":
 				var m := _monster_by_id(e.monster)
 				var name := m.label() if m else "?"
@@ -394,6 +427,7 @@ func hint_focus() -> Control:
 		"roll": return btn_roll1.get_parent()
 		"hand": return hand_box
 		"options": return options_box
+		"companion": return nudge_box
 		"catch": return btn_catch
 		"end": return btn_end
 	return null
@@ -427,6 +461,28 @@ func _render_stats() -> void:
 	var names := player.relics.map(func(id): return Relics.get_def(cfg, id).get("name", id))
 	lbl_relics.text = "Relics: " + (", ".join(names) if not names.is_empty() else "none")
 	lbl_relics.tooltip_text = "\n".join(player.relics.map(func(id): return "%s: %s" % [Relics.get_def(cfg, id).name, Relics.get_def(cfg, id).text]))
+	_render_team()
+
+## §13: "Team: 9♠ Prowler (2 left), 4♦ Gemling"; the tooltip has each ability.
+func _render_team() -> void:
+	var parts := []
+	var tips := []
+	for i in player.companions.size():
+		var d := Companions.get_def(cfg, player.companions[i])
+		var left := ""
+		if d.uses > 0 and i < combat.companion_uses.size():
+			left = " (%d left)" % int(combat.companion_uses[i])
+		parts.append("%s %s%s" % [d.label, d.name, left])
+		tips.append("%s %s: %s" % [d.label, d.name, d.text])
+	lbl_team.visible = not parts.is_empty()
+	lbl_team.text = "Team: " + ", ".join(parts)
+	lbl_team.tooltip_text = "\n".join(tips)
+
+func _companion_name(slot) -> String:
+	var i := int(slot)
+	if i < 0 or i >= player.companions.size():
+		return "Companion"
+	return Companions.get_def(cfg, player.companions[i]).name
 
 func _render_lineup() -> void:
 	for c in lineup_box.get_children():
@@ -523,7 +579,7 @@ func _render_dice() -> void:
 		else:
 			lbl_preview.text = ""
 	if awaiting_die:
-		lbl_hint.text = "Click a die" + (" for the Loaded Die" if pending_play.has("_relic") else "")
+		lbl_hint.text = "Click a die" + (" for the Loaded Die" if pending_play.has("_relic") else (" for the Prowler" if pending_play.has("_companion") else ""))
 	elif pending_play.get("_await", "") == "face":
 		lbl_hint.text = "Ace: choose a face"
 	elif combat.has_roll():
@@ -584,6 +640,16 @@ func _render_controls() -> void:
 	btn_relic.visible = player.has_relic("loaded_die")
 	btn_relic.text = "Loaded Die → 6 (%d)" % uses
 	btn_relic.disabled = not (active and combat.has_roll() and uses > 0)
+	var has_prowler := player.companions.any(func(code): return Companions.get_def(cfg, code).effect == Companions.NUDGE)
+	nudge_box.visible = has_prowler
+	if has_prowler:
+		var left := Companions.nudges_left(combat)
+		var ready := active and combat.has_roll() and Companions.ready_nudge_slot(combat) >= 0
+		for pair in [[btn_nudge_down, -1], [btn_nudge_up, 1]]:
+			var b: Button = pair[0]
+			var delta: int = pair[1]
+			b.disabled = not (ready and combat.dice.any(func(v): return clampi(int(v) + delta, 1, 6) != int(v)))
+			b.tooltip_text = "Free nudge: move a die %s1. %d left this fight." % ["−" if delta < 0 else "+", left]
 
 # ---- card options -------------------------------------------------------------------------------------------
 
@@ -784,6 +850,11 @@ func _build_ui() -> void:
 	lbl_relics.autowrap_mode = TextServer.AUTOWRAP_WORD
 	lbl_relics.custom_minimum_size = Vector2(230, 0)
 	lbl_relics.mouse_filter = Control.MOUSE_FILTER_STOP
+	lbl_team = _label(col, 20, Color("8fd18f"))
+	lbl_team.autowrap_mode = TextServer.AUTOWRAP_WORD
+	lbl_team.custom_minimum_size = Vector2(230, 0)
+	lbl_team.mouse_filter = Control.MOUSE_FILTER_STOP
+	lbl_team.visible = false
 	log_box = RichTextLabel.new()
 	log_box.bbcode_enabled = true
 	log_box.scroll_following = true
@@ -861,6 +932,18 @@ func _build_ui() -> void:
 	btn_relic.position = Vector2(PLAY_X + 730, 664)
 	btn_relic.visible = false
 	add_child(btn_relic)
+	nudge_box = HBoxContainer.new()
+	nudge_box.position = Vector2(PLAY_X + 730, 612)
+	nudge_box.add_theme_constant_override("separation", 6)
+	nudge_box.visible = false
+	add_child(nudge_box)
+	btn_nudge_down = _button("Prowler −1", func(): _use_companion_nudge(-1))
+	btn_nudge_up = _button("Prowler +1", func(): _use_companion_nudge(1))
+	for b in [btn_nudge_down, btn_nudge_up]:
+		b.custom_minimum_size = Vector2(122, 44)
+		b.add_theme_font_size_override("font_size", 18)
+		b.clip_text = true
+		nudge_box.add_child(b)
 
 	# Hand + card options
 	hand_box = HBoxContainer.new()
