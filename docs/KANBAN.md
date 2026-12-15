@@ -20,20 +20,18 @@ Depends on: KAN-048
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-050 – Bug (medium): a fight that ends behind the pause menu switches screens under it (pause menu over the defeat screen)**  
-Status: TESTING · Spec: §3, §11  
-Depends on: KAN-048  
+_empty_
 
 ## PR OPEN (1)
 
-**KAN-049 – Bug (medium): double-clicking End Turn (or E twice) ends two turns – Monsters attack twice**  
-Status: PR OPEN · Spec: §3  
+**KAN-050 – Bug (medium): a fight that ends behind the pause menu switches screens under it (pause menu over the defeat screen)**  
+Status: PR OPEN · Spec: §3, §11  
 Depends on: KAN-048  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/59  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/61  
 
-## COMPLETE (48)
+## COMPLETE (49)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -261,6 +259,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/57
 **KAN-048 – Bug (low): text & small UX fixes (dice tip, LOOT/TREASURE naming, seed field Enter, Mend at full health)**  
 Status: COMPLETE · Spec: -  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/58  
+
+**KAN-049 – Bug (medium): double-clicking End Turn (or E twice) ends two turns – Monsters attack twice**  
+Status: COMPLETE · Spec: §3  
+Depends on: KAN-048  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/59  
 
 ## BLOCKED (0)
 
