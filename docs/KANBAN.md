@@ -6,11 +6,7 @@
 
 _empty_
 
-## TO DO (3)
-
-**KAN-050 – Bug (medium): a fight that ends behind the pause menu switches screens under it (pause menu over the defeat screen)**  
-Status: TO DO · Spec: §3, §11  
-Depends on: KAN-048  
+## TO DO (2)
 
 **KAN-051 – Bug (low): turning Combat tips on/off mid-fight has no effect until the next action**  
 Status: TO DO · Spec: –  
@@ -20,9 +16,11 @@ Depends on: KAN-048
 Status: TO DO · Spec: –  
 Depends on: KAN-048  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-050 – Bug (medium): a fight that ends behind the pause menu switches screens under it (pause menu over the defeat screen)**  
+Status: IN PROGRESS · Spec: §3, §11  
+Depends on: KAN-048  
 
 ## TESTING (0)
 

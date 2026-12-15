@@ -590,8 +590,8 @@
         "KAN-048"
       ],
       "spec": "§3, §11",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-050-finish-behind-overlay",
       "pr": "",
       "blocker": ""
     },
