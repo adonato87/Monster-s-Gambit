@@ -30,7 +30,7 @@ func take_damage(amount: int) -> Dictionary:
 	var blocked := mini(block, amount)
 	block -= blocked
 	var taken := amount - blocked
-	health -= taken
+	health = maxi(0, health - taken)  # KAN-047: health bottoms out at 0 (§7); `taken` is the full hit
 	return {"blocked": blocked, "taken": taken}
 
 func is_dead() -> bool:

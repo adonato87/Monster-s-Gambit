@@ -220,3 +220,13 @@ func test_deterministic_replay() -> void:
 				log.append(c.end_turn().map(func(e): return e.type))
 		logs.append(str(log))
 	assert_eq(logs[0], logs[1])
+
+## KAN-047: a lethal hit leaves health at 0, never negative; `taken` still reports the whole hit.
+func test_health_never_negative() -> void:
+	var p := PlayerState.new_run(GameConfig.default_config())
+	p.health = 3
+	p.block = 1
+	var r := p.take_damage(10)
+	assert_eq(r, {"blocked": 1, "taken": 9})
+	assert_eq(p.health, 0)
+	assert_true(p.is_dead())
