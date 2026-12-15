@@ -710,9 +710,9 @@
         "KAN-058"
       ],
       "spec": "§13",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-060-companions-ui",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/71",
       "blocker": ""
     }
   ]

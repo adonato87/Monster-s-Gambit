@@ -14,13 +14,11 @@ _empty_
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-060 – Companions UI: keep choice on the reward screen, combat panel, ♠ nudge button, tooltips, rules book**  
-Status: TESTING · Spec: §13  
-Depends on: KAN-058  
+_empty_
 
-## PR OPEN (3)
+## PR OPEN (4)
 
 **KAN-057 – Companions spec (P-01 → §13) + data/companions.json**  
 Status: PR OPEN · Spec: §13  
@@ -36,6 +34,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/69
 Status: PR OPEN · Spec: §13 §12.5  
 Depends on: KAN-058  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/70  
+
+**KAN-060 – Companions UI: keep choice on the reward screen, combat panel, ♠ nudge button, tooltips, rules book**  
+Status: PR OPEN · Spec: §13  
+Depends on: KAN-058  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/71  
 
 ## COMPLETE (56)
 

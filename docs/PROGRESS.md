@@ -69,7 +69,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-057 | Companions spec (P-01 → §13) + data/companions.json | PR OPEN | KAN-053 | https://github.com/adonato87/Monster-s-Gambit/pull/68 |
 | KAN-058 | Companions core: keep a caught Monster after a fight; suit/rank passives in combat; saves | PR OPEN | KAN-057 | https://github.com/adonato87/Monster-s-Gambit/pull/69 |
 | KAN-059 | Companions: bot picking/using policy + simulator balance pass | PR OPEN | KAN-058 | https://github.com/adonato87/Monster-s-Gambit/pull/70 |
-| KAN-060 | Companions UI: keep choice on the reward screen, combat panel, ♠ nudge button, tooltips, rules book | TESTING | KAN-058 | – |
+| KAN-060 | Companions UI: keep choice on the reward screen, combat panel, ♠ nudge button, tooltips, rules book | PR OPEN | KAN-058 | https://github.com/adonato87/Monster-s-Gambit/pull/71 |
 <!-- TASKS:END -->
 
 ## Open pull requests
@@ -77,6 +77,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 - KAN-057 – Companions spec (P-01 → §13) + data/companions.json: https://github.com/adonato87/Monster-s-Gambit/pull/68 (branch `feature/KAN-057-companions-spec`)
 - KAN-058 – Companions core: keep a caught Monster after a fight; suit/rank passives in combat; saves: https://github.com/adonato87/Monster-s-Gambit/pull/69 (branch `feature/KAN-058-companions-core`)
 - KAN-059 – Companions: bot picking/using policy + simulator balance pass: https://github.com/adonato87/Monster-s-Gambit/pull/70 (branch `feature/KAN-059-companions-bots`)
+- KAN-060 – Companions UI: keep choice on the reward screen, combat panel, ♠ nudge button, tooltips, rules book: https://github.com/adonato87/Monster-s-Gambit/pull/71 (branch `feature/KAN-060-companions-ui`)
 <!-- PRS:END -->
 
 ## Session log
