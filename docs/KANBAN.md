@@ -28,30 +28,29 @@ Depends on: KAN-076, KAN-077
 Status: BACKLOG · Spec: P-07  
 Depends on: KAN-078, KAN-079  
 
-## TO DO (1)
+## TO DO (0)
 
-**KAN-075 – P-07 spec + data: Essence, companion actives, Trophy hands (settle open questions)**  
-Status: TO DO · Spec: P-07 §6.2 §13.3  
-Depends on: KAN-072  
+_empty_
 
-## IN PROGRESS (1)
+## IN PROGRESS (2)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
+**KAN-075 – P-07 spec + data: Essence, companion actives, Trophy hands (settle open questions)**  
+Status: IN PROGRESS · Spec: P-07 §6.2 §13.3  
+Depends on: KAN-072  
+
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (1)
+## PR OPEN (0)
 
-**KAN-072 – Title: Trainer level, New Run setup (starter companion, Challenge), Bestiary page, rules page**  
-Status: PR OPEN · Spec: §14.4 §14.5  
-Depends on: KAN-071  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/85  
+_empty_
 
-## COMPLETE (71)
+## COMPLETE (72)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -394,6 +393,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/83
 Status: COMPLETE · Spec: §14.1 §14.2 §14.3  
 Depends on: KAN-070  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/84  
+
+**KAN-072 – Title: Trainer level, New Run setup (starter companion, Challenge), Bestiary page, rules page**  
+Status: COMPLETE · Spec: §14.4 §14.5  
+Depends on: KAN-071  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/85  
 
 ## BLOCKED (0)
 

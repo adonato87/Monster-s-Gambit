@@ -854,7 +854,7 @@
         "KAN-071"
       ],
       "spec": "§14.4 §14.5",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-072-title-setup-bestiary",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/85",
       "blocker": ""
@@ -892,8 +892,8 @@
         "KAN-072"
       ],
       "spec": "P-07 §6.2 §13.3",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-075-essence-spec",
       "pr": "",
       "blocker": ""
     },
