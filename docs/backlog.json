@@ -1028,6 +1028,18 @@
       "branch": "feature/KAN-086-no-repeat-rests",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/94",
       "blocker": ""
+    },
+    {
+      "id": "KAN-087",
+      "title": "Companion offer ratings (Common / Good Value / Rare) + bosses strike on every catch attempt",
+      "depends_on": [
+        "KAN-086"
+      ],
+      "spec": "§9 §13.2",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }
