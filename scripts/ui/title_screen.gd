@@ -66,7 +66,7 @@ func _ready() -> void:
 		continue_button.add_theme_font_size_override("font_size", 32)
 		continue_button.custom_minimum_size = Vector2(231, 64)
 		continue_button.add_theme_stylebox_override("normal", UITheme.box(Color("2a5a7a"), UITheme.DARK, 4, 8))
-	var play := _button(top, "New Run", func(): game.confirm_new_run(randi() % 1000000))
+	var play := _button(top, "New Run", func(): game.choose_and_start(randi() % 1000000))
 	play.add_theme_font_size_override("font_size", 32 if continue_button else 36)
 	play.custom_minimum_size = Vector2(231 if continue_button else 300, 64)
 	play.add_theme_stylebox_override("normal", UITheme.box(Color("3d7a2a"), UITheme.DARK, 4, 8))
@@ -81,6 +81,7 @@ func _ready() -> void:
 	var rules := _button(col, "How to Play", func(): game.open_rules())
 	var quit := _button(col, "Quit", func(): game.quit_game())
 	_build_record()
+	_build_trainer()
 	if continue_button:  # the column is wider: keep the other rows at their usual 300 px, centred
 		for c: Control in [h, rules, quit]:
 			c.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -104,6 +105,36 @@ func _build_record() -> void:
 	past.custom_minimum_size = Vector2(140, 34)
 	past.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 
+## Bottom-right: Trainer level and XP, and the Bestiary (§14).
+var trainer_label: Label
+func _build_trainer() -> void:
+	var cfg: GameConfig = game.cfg
+	var p := Profile.load_profile()
+	var xp := int(p.trainer_xp)
+	var lv := Meta.level_for(cfg, xp)
+	var box := VBoxContainer.new()
+	box.name = "Trainer"
+	box.position = Vector2(1030, 596)
+	box.custom_minimum_size = Vector2(226, 0)
+	box.add_theme_constant_override("separation", 2)
+	add_child(box)
+	trainer_label = _label_in(box, "TRAINER Lv %d" % lv, 22, Color("ffd35a"))
+	var bar := ProgressBar.new()
+	bar.show_percentage = false
+	bar.custom_minimum_size = Vector2(220, 12)
+	var lo := int(Meta.levels(cfg)[lv - 1].xp)
+	var hi := Meta.next_level_xp(cfg, lv)
+	bar.max_value = maxf(1.0, float(hi - lo)) if hi > 0 else 1.0
+	bar.value = float(xp - lo) if hi > 0 else 1.0
+	bar.tooltip_text = ("%d / %d Trainer XP" % [xp, hi]) if hi > 0 else "%d Trainer XP · %s" % [xp, Meta.perks(cfg, lv).title]
+	bar.mouse_filter = Control.MOUSE_FILTER_STOP
+	box.add_child(bar)
+	var best := _button(box, "Bestiary  %d/52" % Meta.caught_count(p), func(): BestiaryPanel.open(game))
+	best.name = "BestiaryButton"
+	best.add_theme_font_size_override("font_size", 18)
+	best.custom_minimum_size = Vector2(160, 34)
+	best.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+
 func _label_in(parent: Control, text: String, font_px: int, color: Color) -> Label:
 	var l := Label.new()
 	l.text = text
@@ -123,7 +154,7 @@ func start_seeded() -> void:
 		seed_edit.placeholder_text = "type a seed first"
 		seed_edit.grab_focus()
 		return
-	game.confirm_new_run(Run.seed_from_text(s))
+	game.choose_and_start(Run.seed_from_text(s))
 
 func _process(delta: float) -> void:
 	_t += delta

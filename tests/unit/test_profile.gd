@@ -107,3 +107,102 @@ func test_settings_reset_progress_asks_first() -> void:
 	yes[0].pressed.emit()
 	assert_eq(Profile.load_profile(), Meta.empty_profile())
 	game.queue_free()
+
+# ---- KAN-072: title, run setup, Bestiary, Past runs, rules ----------------------------------------
+
+func _title():
+	var game = load("res://scenes/main.tscn").instantiate()
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	return game
+
+func _unlocked_profile() -> Dictionary:
+	var p := Meta.empty_profile()
+	p.trainer_xp = 80  # level 4: starter rank 4, 15 gold
+	p.challenge_unlocked = 2
+	p.bestiary.kept["9S"] = 1
+	p.bestiary.kept["3D"] = 1
+	p.bestiary.caught["9S"] = 2
+	p.milestones = ["evolve_S"]
+	return p
+
+func test_title_shows_trainer_and_bestiary() -> void:
+	Profile.save_profile(_unlocked_profile())
+	var game = _title()
+	var t = game.current
+	assert_eq(t.trainer_label.text, "TRAINER Lv 4")
+	var b: Button = t.find_child("BestiaryButton", true, false)
+	assert_eq(b.text, "Bestiary  1/52")
+	b.pressed.emit()
+	var panel: Control = game.find_child("Bestiary", true, false)
+	assert_true(panel != null, "Bestiary opens")
+	var caught: TextureRect = panel.find_child("Card_9S", true, false)
+	var missing: TextureRect = panel.find_child("Card_9H", true, false)
+	assert_true(caught.tooltip_text.contains("caught 2×"), caught.tooltip_text)
+	assert_true(missing.modulate.r < 0.2, "uncaught is a silhouette")
+	var ms: Label = panel.find_child("Milestone_evolve_S", true, false)
+	assert_true(ms.text.begins_with("⭑"), ms.text)
+	assert_false(ms.is_visible_in_tree(), "on the Milestones tab")
+	(panel.find_child("TabMilestones", true, false) as Button).pressed.emit()
+	assert_true(ms.is_visible_in_tree())
+	game.queue_free()
+
+func test_new_run_opens_setup_only_when_something_is_unlocked() -> void:
+	var game = _title()
+	game.choose_and_start(5)
+	assert_true(game.find_child("RunSetup", true, false) == null, "nothing unlocked: straight in")
+	assert_eq(game.run.seed_value, 5)
+	game.queue_free()
+	Profile.save_profile(_unlocked_profile())
+	game = _title()
+	game.choose_and_start(6)
+	var panel: Control = game.find_child("RunSetup", true, false)
+	assert_true(panel != null, "setup panel")
+	assert_true(game.run == null, "no run until Start")
+	(panel.find_child("Starter_S", true, false) as Button).pressed.emit()
+	(panel.find_child("Challenge_2", true, false) as Button).pressed.emit()
+	assert_true(panel.find_child("Starter_H", true, false) == null, "never kept a Bloomslime")
+	assert_true(panel.find_child("Challenge_3", true, false) == null, "not unlocked")
+	(panel.find_child("Start", true, false) as Button).pressed.emit()
+	var r: Run = game.run
+	assert_eq([r.seed_value, r.setup.challenge, r.setup.starter], [6, 2, "S"])
+	assert_eq(r.player.companions, ["4S"] as Array[String])
+	assert_eq(r.player.gold, 15)
+	assert_eq(Profile.load_profile().last_setup, {"challenge": 2, "starter": "S"}, "remembered")
+	game.queue_free()
+
+func test_setup_panel_remembers_and_cancel_starts_nothing() -> void:
+	var p := _unlocked_profile()
+	p.last_setup = {"challenge": 1, "starter": "D"}
+	Profile.save_profile(p)
+	var game = _title()
+	game.choose_and_start(9)
+	var panel: Control = game.find_child("RunSetup", true, false)
+	(panel.find_child("Start", true, false) as Button).pressed.emit()
+	assert_eq([game.run.setup.challenge, game.run.setup.starter], [1, "D"], "last choice preselected")
+	game.queue_free()
+	game = _title()
+	game.choose_and_start(9)
+	panel = game.find_child("RunSetup", true, false)
+	var cancel: Array = panel.find_children("*", "Button", true, false).filter(func(b): return b.text == "Cancel")
+	cancel[0].pressed.emit()
+	assert_true(game.run == null)
+	game.queue_free()
+
+func test_past_runs_replays_the_recorded_setup() -> void:
+	Profile.save_profile(_unlocked_profile())
+	var s := {"result": "defeat", "seed": 321, "highest_act": 1, "total_points": 3, "monsters_caught": 1,
+		"setup": {"challenge": 2, "starter": "S"}}
+	RunHistory.record(s)
+	var game = _title()
+	var panel := HistoryPanel.open(game)
+	var play: Array = panel.find_children("*", "Button", true, false).filter(func(b): return b.text == "Play seed 321")
+	play[0].pressed.emit()
+	assert_eq([game.run.seed_value, game.run.setup.challenge, game.run.setup.starter], [321, 2, "S"])
+	game.queue_free()
+	RunHistory.clear()
+
+func test_rules_book_progression_page() -> void:
+	var page: Dictionary = RulesBook.build_pages(GameConfig.default_config())[8]
+	assert_eq(page.title, "PROGRESSION")
+	for w in ["Trainer XP", "Bestiary", "Challenge", "Sharp Claws", "starter companion"]:
+		assert_true(page.text.contains(w), w)

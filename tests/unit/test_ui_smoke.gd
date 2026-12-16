@@ -254,7 +254,7 @@ func test_palettes_post_fx_and_card_motion() -> void:
 func test_rules_book_pages_follow_config() -> void:
 	var cfg := GameConfig.default_config().duplicate_config()
 	var pages := RulesBook.build_pages(cfg)
-	assert_eq(pages.size(), 8)
+	assert_eq(pages.size(), 9)
 	for p in pages:
 		assert_true(p.title != "" and p.suit in ["spades", "clubs", "hearts", "diamonds"], p.title)
 		assert_true(ResourceLoader.exists("res://Assets/Rules/rule-card-%s.png" % p.suit))

@@ -130,12 +130,20 @@ func default_setup() -> Dictionary:
 
 ## Starts a new run, but first asks before replacing a saved run (KAN-045). Returns the question
 ## box, or null when the run started straight away.
-func confirm_new_run(seed_value: int) -> Control:
+func confirm_new_run(seed_value: int, setup = null) -> Control:
 	if autosave and SaveGame.exists():
 		return ConfirmBox.open(self, "Start a new run?\nYour saved run will be lost.", "Start new run",
-			func(): new_run(seed_value))
-	new_run(seed_value)
+			func(): new_run(seed_value, setup))
+	new_run(seed_value, setup)
 	return null
+
+## New Run / Seeded Run / the summary's New Run (§14.5): the setup panel when there is a choice to
+## make, otherwise straight to the run (with the perks).
+func choose_and_start(seed_value: int) -> void:
+	if autosave and RunSetup.needed(cfg, Profile.load_profile()):
+		RunSetup.open(self, seed_value)
+	else:
+		confirm_new_run(seed_value)
 
 ## A new run replaces whatever was on screen: overlays opened on the game itself (Past runs, a
 ## confirm box) close with it (KAN-052).
