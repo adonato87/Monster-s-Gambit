@@ -10,6 +10,7 @@ Ideas and proposals for Monster's Gambit that are **not rules yet**. `GAME_DESIG
 | P-04 | Growth you can see: XP fill on every win, evolution forms, Mastery stars after Ace | Accepted 2026-12-15 → §13.6–§13.8 (KAN-067–069) | 2026-12-15 |
 | P-05 | Trainer Level: XP between runs unlocks starting perks | Accepted 2026-12-15 → §14.1, §14.2, §14.5 (KAN-067, 070–072) | 2026-12-15 |
 | P-06 | Challenge levels unlocked by winning | Accepted 2026-12-15 → §14.4 (KAN-067, 070, 072, 073) | 2026-12-15 |
+| P-07 | Essence and Trophy hands: catches pay for companion actives; each turn's catches score as a poker hand | Proposed (KAN-075–080 on the board) | 2026-12-16 |
 
 ---
 
@@ -121,3 +122,64 @@ Every run, won or lost, earns Trainer XP. Levels unlock starting perks: a starte
 **Status:** Accepted 2026-12-15 → §14.4.
 
 The strong bot wins about 94%, so a good player runs out of challenge. Winning unlocks the next of 5 levels. Each one stacks a data-driven change (more damage, less health, shorter rests, higher prices, bigger lineups) and pays more Trainer XP. KAN-073 tunes them with the simulator.
+
+---
+
+## P-07 – Essence and Trophy hands
+
+**Status:** Proposed 2026-12-16. The owner said the mechanics feel too plain, "almost like when you catch a monster you need to collect gold, to be able to spend on abilities". This is not a rule yet. KAN-075 settles the open questions below and writes the result into the spec.
+
+### Problem
+A catch removes a threat and adds points, and those points become gold only after the fight. Every companion ability is passive (§13.3). So inside a fight, the only question is "which target has the best odds?" The suit of the Monster you catch hardly matters unless it has a trait.
+
+### Part A – Essence: catches pay for companion actives
+- **Earning.** Each catch (§13.3 meaning: the Monster goes to the Trophy Collection) gives **Essence of that Monster's suit** equal to its Monster points (§2.2): 2–10 → 1, J/Q/K → 2, A → 3 [T].
+- **Pool.** Essence is tracked per suit and lasts for one encounter. It is shown next to the companions.
+- **Spending.** Each companion family gains one **active ability**, paid with its own suit's Essence and usable during the Action step (§3), like a suit power. Its passive (§13.3) stays.
+
+| Family | Active (draft) | Cost [T] | Effect |
+|---|---|---|---|
+| ♠ Prowler | Pounce | 2♠ | Set one rolled die to any face 1–6. |
+| ♣ Shellback | Brace | 2♣ | Gain 4 Block. (Alternative: cancel one Monster's damage this turn.) |
+| ♥ Bloomslime | Second Wind | 2♥ | Get back one catch attempt this turn that missed. |
+| ♦ Gemling | Appraise | 2♦ | Your next catch this encounter gives double Monster points. |
+
+- **Band scaling.** Rank band (2–6 / 7–10 / J–A) and Mastery stars lower the cost or raise the effect, e.g. Brace 4 / 5 / 6 Block [T].
+- **Leftovers.** Essence left at the end of a won encounter becomes gold at **1 gold per Essence** [T], so saving it is never wasted.
+- **Why.** The lineup becomes a menu. Taking the riskier 9♠ over a safe 3♦ can pay for a Pounce on the Ace. Monster suits now matter for what you earn, not only for their traits.
+
+### Part B – Trophy hands
+At the end of the Action step, the Monsters caught **this turn** are read as a poker hand, and the best hand that matches pays out once [T `trophy_hands`]:
+
+| Hand | Needs | Bonus (draft) |
+|---|---|---|
+| Pair | 2 of one rank | +2 Essence of either suit in the pair |
+| Flush | 3 of one suit | +3 Block and heal 3 |
+| Straight | 3 ranks in a row (A low or high) | +1 catch attempt next turn |
+| Three of a kind | 3 of one rank | Points from this turn give double gold |
+
+- **Why.** A turn's catches add up to a combo: "I caught a 7♥ and a 7♣. Do I risk the 7♦ for three of a kind, or take the safe 4?" It reuses the 52-card deck and needs very little UI: a hand name and a payout banner.
+
+### Fit with the current rules
+- **§6.2 Gold is the only currency.** Essence lives only inside a fight and becomes gold at the end, so gold stays the only run currency. §6.2 needs a one-line amendment.
+- **§12.2 Randomness.** Neither part rolls anything. Pounce sets a die and Second Wind gives back an attempt, so the dice stream does not change.
+- **§13.4 Saves.** Using an active is a logged action, like the Prowler nudge (KAN-034), so Save and Continue replay it.
+- **Armor and bosses.** Hitting armor or boss health is not a catch, so it gives no Essence and does not count toward hands. Defeating the boss could pay a fixed amount; see open question 4.
+- **Regenerate (§4.4).** A Monster that leaves the Trophy Collection keeps the Essence it already gave and still counts toward the hand for that turn.
+- **Relics and Challenge levels.** These are new hooks for relics (e.g. "+1 ♠ Essence per ♠ catch", "Trophy hands also count Jokers"). Challenge levels (§14.4) could raise costs.
+
+### Open questions (settle in KAN-075)
+1. **No companion.** Essence is useless with no companion until it turns into gold. Should there be a basic **Trainer** active (e.g. any 3 Essence: reroll one die) so Essence always matters?
+2. **Act 1 has 2 attempts** (KAN-033), so a flush, straight or three of a kind needs 3 catches in a turn and is only possible with Steady Hand or Second Wind. Should Act 1 hands count across the whole encounter instead, or add a 2-card "Suited pair" (2 of one suit, small bonus)?
+3. **Which suit pays.** Should an Elite Monster's second trait (§5.3) also give that suit's Essence?
+4. **Bosses.** Should landing a hit on a boss give a little Essence, so boss fights are not dry?
+5. **Gold balance.** Essence-to-gold plus Appraise plus three-of-a-kind adds gold. The shop prices (§6.3) and §4.5 point gold may need a cut. KAN-078 measures it.
+6. **Prowler overlap.** Pounce and the free Prowler nudge both fix dice. Is Prowler too strong, or should Pounce be "reroll both dice, keep either"?
+
+### Planned tasks
+- **KAN-075** Spec and data: settle the open questions, write §15 (Essence, actives, Trophy hands), amend §6.2, add `data/essence.json` [T].
+- **KAN-076** Core: Essence pool, earning on catch, companion actives, end-of-fight conversion, logged actions.
+- **KAN-077** Core: Trophy hand detection (exhaustive tests) and payouts.
+- **KAN-078** Bots and simulator: a policy for spending Essence and choosing targets for hands; balance pass (§12.5).
+- **KAN-079** UI: Essence counters, active buttons with a preview, the hand banner, and the rules book.
+- **KAN-080** Playtest round 6: does catching feel like a choice now?

@@ -2,15 +2,37 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (1)
+## BACKLOG (6)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: BACKLOG · Spec: §13 §14  
 Depends on: KAN-069, KAN-072, KAN-073  
 
-## TO DO (0)
+**KAN-076 – Core: Essence pool, earn on catch, companion actives, end-of-fight gold conversion, logged actions**  
+Status: BACKLOG · Spec: P-07 §3 §13.4  
+Depends on: KAN-075  
 
-_empty_
+**KAN-077 – Core: Trophy hand detection + payouts (exhaustive tests)**  
+Status: BACKLOG · Spec: P-07  
+Depends on: KAN-075  
+
+**KAN-078 – Bots/simulator: Essence spending + hand-aware targeting; balance pass**  
+Status: BACKLOG · Spec: P-07 §12.5  
+Depends on: KAN-073, KAN-076, KAN-077  
+
+**KAN-079 – UI: Essence counters, active buttons with preview, Trophy hand banner, rules book**  
+Status: BACKLOG · Spec: P-07  
+Depends on: KAN-076, KAN-077  
+
+**KAN-080 – Playtest round 6: Essence and Trophy hands (bugs → own tasks)**  
+Status: BACKLOG · Spec: P-07  
+Depends on: KAN-078, KAN-079  
+
+## TO DO (1)
+
+**KAN-075 – P-07 spec + data: Essence, companion actives, Trophy hands (settle open questions)**  
+Status: TO DO · Spec: P-07 §6.2 §13.3  
+Depends on: KAN-072  
 
 ## IN PROGRESS (1)
 
