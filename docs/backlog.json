@@ -1036,8 +1036,8 @@
         "KAN-086"
       ],
       "spec": "§9 §13.2",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-087-ratings-boss-strike",
       "pr": "",
       "blocker": ""
     }
