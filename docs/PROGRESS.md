@@ -74,12 +74,12 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-062 | Companion Bonds core: XP from wins, rank-up levels, Rest 'Train', saves, summary | COMPLETE | KAN-061 | https://github.com/adonato87/Monster-s-Gambit/pull/73 |
 | KAN-063 | Companion Bonds: bot training policy + simulator balance pass | COMPLETE | KAN-062 | https://github.com/adonato87/Monster-s-Gambit/pull/74 |
 | KAN-064 | Companion Bonds UI: XP pips, level-up/evolve banners, Rest Train choice, summary growth | COMPLETE | KAN-062 | https://github.com/adonato87/Monster-s-Gambit/pull/75 |
-| KAN-065 | Fix: Rest 'Upgrade' leaves a blank screen (run moves to map, UI never switches) | IN PROGRESS | KAN-064 | – |
+| KAN-065 | Fix: Rest 'Upgrade' leaves a blank screen (run moves to map, UI never switches) | PR OPEN | KAN-064 | https://github.com/adonato87/Monster-s-Gambit/pull/76 |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-_none_
+- KAN-065 – Fix: Rest 'Upgrade' leaves a blank screen (run moves to map, UI never switches): https://github.com/adonato87/Monster-s-Gambit/pull/76 (branch `feature/KAN-065-rest-upgrade-softlock`)
 <!-- PRS:END -->
 
 ## Session log

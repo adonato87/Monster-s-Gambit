@@ -770,9 +770,9 @@
         "KAN-064"
       ],
       "spec": "§6.4",
-      "status": "IN PROGRESS",
+      "status": "PR OPEN",
       "branch": "feature/KAN-065-rest-upgrade-softlock",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/76",
       "blocker": ""
     }
   ]
