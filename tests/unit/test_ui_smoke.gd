@@ -1285,3 +1285,35 @@ func test_target_has_gold_outline() -> void:
 		stack.append_array(n.get_children())
 	assert_eq(outlined, [c.lineup[1].id])
 	game.queue_free()
+
+## KAN-092: open card options never sit on top of the companion nudge / Loaded Die buttons.
+func test_card_options_do_not_cover_nudge_or_relic() -> void:
+	var game = load("res://scenes/main.tscn").instantiate()
+	game.skip_title = true
+	game.autosave = false
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	var r: Run = game.run
+	Relics.acquire(r.cfg, r.player, "loaded_die")
+	Companions.keep(r.cfg, r.player, "QS")
+	r.enter_node(r.available_nodes()[0])
+	game.show_current()
+	var s = game.current
+	var c: Combat = s.combat
+	c.piles.hand.clear()
+	for code in ["3S", "3H"]:
+		c.piles.hand.append(Card.from_code(code))
+	c.select_target(c.lineup[0].id)
+	c.roll(2)
+	c.dice = [1, 2]
+	s.rolling = false
+	s._refresh()
+	assert_true(s.nudge_box.visible and s.btn_relic.visible, "shown with no card selected")
+	s.selected_card_uid = c.piles.hand[0].uid
+	s._refresh()
+	var opts := Rect2(s.options_box.position, s.options_box.get_combined_minimum_size())
+	for ctl in [s.nudge_box, s.btn_relic]:
+		assert_false(ctl.visible and opts.intersects(ctl.get_rect()), "%s is not under the options" % ctl.name)
+	s.selected_card_uid = -1
+	s._refresh()
+	assert_true(s.nudge_box.visible and s.btn_relic.visible, "back once the card is deselected")
+	game.queue_free()
