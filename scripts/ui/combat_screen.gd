@@ -489,7 +489,8 @@ func _render_stats() -> void:
 	lbl_points.text = "Points  %d" % (int(run.stats.points) + combat.points_earned())
 	lbl_attempts.text = "Catches left  " + "●".repeat(combat.attempts_left) + "○".repeat(maxi(0, combat.attempts_per_turn() - combat.attempts_left))
 	lbl_piles.text = "Deck %d · Discard %d\nMonsters left %d" % [combat.piles.draw_pile.size(), combat.piles.discard_pile.size(), combat.encounter_deck.size()]
-	lbl_turn.text = "Incoming damage  %d" % combat.total_intent()
+	# KAN-088: once the fight is over nothing is incoming (a boss strike can end it mid-turn).
+	lbl_turn.text = "" if combat.is_over() else "Incoming damage  %d" % combat.total_intent()
 	var names := player.relics.map(func(id): return Relics.get_def(cfg, id).get("name", id))
 	lbl_relics.text = "Relics: " + (", ".join(names) if not names.is_empty() else "none")
 	lbl_relics.tooltip_text = "\n".join(player.relics.map(func(id): return "%s: %s" % [Relics.get_def(cfg, id).name, Relics.get_def(cfg, id).text]))
@@ -623,7 +624,9 @@ func _render_dice() -> void:
 				lbl_preview.add_theme_color_override("font_color", Color("ff9a7a"))
 		else:
 			lbl_preview.text = ""
-	if awaiting_die:
+	if combat.is_over():
+		lbl_hint.text = ""  # KAN-088: no "Roll 1 or 2 dice" after the fight has ended
+	elif awaiting_die:
 		lbl_hint.text = "Click a die" + (" for the Loaded Die" if pending_play.has("_relic") else (" for the " + _companion_name(pending_play._companion) if pending_play.has("_companion") else ""))
 	elif pending_play.get("_await", "") == "face":
 		lbl_hint.text = "Ace: choose a face"

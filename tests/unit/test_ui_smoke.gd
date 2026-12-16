@@ -1235,3 +1235,20 @@ func test_boss_need_text_order() -> void:
 		stack.append_array(n.get_children())
 	assert_true(texts.has("need 10 ×3\n⚔ 4 per try"), str(texts.filter(func(t): return t.contains("per try"))))
 	game.queue_free()
+
+## KAN-088: when a boss strike ends the fight, the panel no longer shows incoming damage or roll help.
+func test_no_incoming_damage_after_defeat() -> void:
+	var game = _game_at("boss")
+	var s = game.current
+	var c: Combat = s.combat
+	c.player.health = 3
+	s._handle(c.select_target(c.lineup[0].id))
+	c.roll(2)
+	c.dice = [1, 2]
+	s.rolling = false
+	s._handle(c.confirm())
+	assert_eq(c.phase, Combat.Phase.LOST)
+	s._refresh()
+	assert_eq(s.lbl_turn.text, "")
+	assert_eq(s.lbl_hint.text, "")
+	game.queue_free()
