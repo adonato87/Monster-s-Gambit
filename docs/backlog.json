@@ -1096,8 +1096,8 @@
         "KAN-091"
       ],
       "spec": "§11",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-092-options-overlap",
       "pr": "",
       "blocker": ""
     }
