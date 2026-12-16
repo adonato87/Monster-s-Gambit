@@ -468,7 +468,7 @@ func _render_team() -> void:
 	var parts := []
 	var tips := []
 	for i in player.companions.size():
-		var d := Companions.get_def(cfg, player.companions[i])
+		var d := Companions.slot_def(cfg, player, i)
 		var left := ""
 		if d.uses > 0 and i < combat.companion_uses.size():
 			left = " (%d left)" % int(combat.companion_uses[i])
@@ -482,7 +482,7 @@ func _companion_name(slot) -> String:
 	var i := int(slot)
 	if i < 0 or i >= player.companions.size():
 		return "Companion"
-	return Companions.get_def(cfg, player.companions[i]).name
+	return Companions.slot_def(cfg, player, i).name
 
 func _render_lineup() -> void:
 	for c in lineup_box.get_children():
@@ -579,7 +579,7 @@ func _render_dice() -> void:
 		else:
 			lbl_preview.text = ""
 	if awaiting_die:
-		lbl_hint.text = "Click a die" + (" for the Loaded Die" if pending_play.has("_relic") else (" for the Prowler" if pending_play.has("_companion") else ""))
+		lbl_hint.text = "Click a die" + (" for the Loaded Die" if pending_play.has("_relic") else (" for the " + _companion_name(pending_play._companion) if pending_play.has("_companion") else ""))
 	elif pending_play.get("_await", "") == "face":
 		lbl_hint.text = "Ace: choose a face"
 	elif combat.has_roll():
@@ -644,10 +644,14 @@ func _render_controls() -> void:
 	nudge_box.visible = has_prowler
 	if has_prowler:
 		var left := Companions.nudges_left(combat)
-		var ready := active and combat.has_roll() and Companions.ready_nudge_slot(combat) >= 0
+		var slot := Companions.ready_nudge_slot(combat)
+		var ready := active and combat.has_roll() and slot >= 0
+		# §13.6: the button carries the form name of the companion that will nudge.
+		var who: String = _companion_name(slot) if slot >= 0 else str(Companions.get_def(cfg, "2S").family)
 		for pair in [[btn_nudge_down, -1], [btn_nudge_up, 1]]:
 			var b: Button = pair[0]
 			var delta: int = pair[1]
+			b.text = "%s %s1" % [who, "−" if delta < 0 else "+"]
 			b.disabled = not (ready and combat.dice.any(func(v): return clampi(int(v) + delta, 1, 6) != int(v)))
 			b.tooltip_text = "Free nudge: move a die %s1. %d left this fight." % ["−" if delta < 0 else "+", left]
 

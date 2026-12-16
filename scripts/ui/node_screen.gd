@@ -33,6 +33,7 @@ func _ready() -> void:
 
 func _build() -> void:
 	shown_screen = run.screen
+	Companions.sync_bonds(run.player)
 	for ch in get_children():
 		if ch != level_banner:  # the level-up banner outlives a refresh, e.g. keeping a companion (KAN-066)
 			ch.queue_free()
@@ -74,7 +75,12 @@ func _reward() -> void:
 		lines.append("Bonus  +%d gold" % r.bonus_gold)
 	if r.relic_gold > 0:
 		lines.append("Trophy Case  +%d gold" % r.relic_gold)
-	_label(body, "\n".join(lines), 28, Color("ffd35a"))
+	# §13.8: the gold lines with the team's XP fill beside them.
+	var top := _row(body, 30)
+	var gold := _label(top, "\n".join(lines), 28, Color("ffd35a"))
+	gold.custom_minimum_size = Vector2(500, 0)
+	gold.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	_team_growth(top, r.get("companion_growth", []))
 	if r.relic != "":
 		_relic_panel(body, r.relic, "New Relic!")
 	if boss and r.get("heal_next_act", false):
@@ -112,12 +118,79 @@ func _companion_offer(parent: Control, r: Dictionary) -> void:
 	for code in offer:
 		_companion_row(col, code, "Keep", func(): _keep(code))
 
-func _companion_title(code: String) -> String:
-	var d := Companions.get_def(run.cfg, code)
-	return "%s %s" % [d.label, d.name]
+func _companion_title(code: String, stars := 0) -> String:
+	return Companions.title(Companions.get_def(run.cfg, code, stars))
+
+## §13.8: each companion's XP filling up after the win, one pip at a time. Plays once per reward;
+## a refresh (keeping a companion) shows the end state.
+var growth_played := false
+var growth_rows: Array = []
+
+func _team_growth(parent: Control, growth: Array) -> void:
+	growth_rows.clear()
+	if growth.is_empty():
+		return
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 4)
+	col.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	parent.add_child(col)
+	_label(col, "Your team", 20, UITheme.TAN)
+	var delay := 0.3
+	for g in growth:
+		var steps := Companions.growth_steps(run.cfg, g)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 10)
+		col.add_child(row)
+		var art := TextureRect.new()
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		art.custom_minimum_size = Vector2(32, 44)
+		row.add_child(art)
+		var name_l := _label(row, "", 20, Color("8fd18f"))
+		var pips_l := _label(row, "", 20, Color("ffd35a"))
+		var note := _label(row, "", 18, UITheme.CREAM)
+		growth_rows.append({"name": name_l, "pips": pips_l, "note": note, "art": art})
+		var show := func(st: Dictionary, text: String) -> void:
+			if not is_instance_valid(name_l):
+				return
+			art.texture = Art.monster_card(Card.from_code(st.code))
+			name_l.text = _companion_title(st.code)  # the pips show the stars
+			pips_l.text = Companions.pips(run.cfg, st.code, st.xp, st.stars)
+			note.text = text
+		var gain := int(g.gain)
+		var final_note := ("+%d XP" % gain) if gain > 0 else "Fully mastered"
+		var last: Dictionary = steps.back()
+		var events := steps.filter(func(x): return x.event != "")
+		if not events.is_empty():
+			final_note += "  " + _growth_note(events.back())
+		if growth_played:
+			show.call(last, final_note)
+			continue
+		show.call(steps[0], "")
+		var tw := create_tween()
+		tw.tween_interval(delay)
+		for k in range(1, steps.size()):
+			var st: Dictionary = steps[k]
+			var txt := "+%d XP" % k
+			if st.event != "":
+				txt += "  " + _growth_note(st)
+			tw.tween_callback(func():
+				show.call(st, txt)
+				game.audio.play("coin" if st.event == "" else "catch"))
+			tw.tween_interval(0.35)
+		tw.tween_callback(func(): show.call(last, final_note))
+		delay += 0.2
+	growth_played = true
+
+func _growth_note(st: Dictionary) -> String:
+	match st.event:
+		"evolve": return "EVOLVED into %s!" % Companions.get_def(run.cfg, st.code).name
+		"level": return "LEVEL UP → %s" % Card.from_code(st.code).label()
+		"star": return "MASTERY ⭑%d!" % int(st.stars)
+	return ""
 
 ## One companion: Monster art, name, ability and an optional button.
-func _companion_row(parent: Control, code: String, button: String, action: Callable) -> PanelContainer:
+func _companion_row(parent: Control, code: String, button: String, action: Callable, stars := 0) -> PanelContainer:
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", UITheme.box(Color("1d3320"), Color("8fd18f"), 2, 8))
 	p.custom_minimum_size = Vector2(COMPANION_W, 0)
@@ -134,8 +207,8 @@ func _companion_row(parent: Control, code: String, button: String, action: Calla
 	var v := VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(v)
-	_label(v, _companion_title(code), 20, Color("8fd18f"))
-	var t := _label(v, Companions.get_def(run.cfg, code).text, 16)
+	_label(v, _companion_title(code, stars), 20, Color("8fd18f"))
+	var t := _label(v, Companions.get_def(run.cfg, code, stars).text, 16)
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD
 	t.custom_minimum_size = Vector2(COMPANION_W - 160, 0)
 	if button != "":
@@ -163,7 +236,7 @@ func _keep(code: String) -> void:
 		var slot := i
 		_companion_row(v, run.player.companions[i], "Release", func():
 			shade.queue_free()
-			_act_keep(run.keep_companion(code, slot)))
+			_act_keep(run.keep_companion(code, slot)), run.player.companion_stars[i])
 	_button(v, "Cancel", shade.queue_free, 0)
 
 ## §13.5: a banner for this fight's level-ups that fades out by itself and never blocks clicks.
@@ -178,7 +251,8 @@ func _level_banner(levels: Array) -> void:
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	p.add_child(v)
 	var evolved := levels.any(func(e): return e.evolved)
-	var head := _label(v, "EVOLVED!" if evolved else "LEVEL UP!", 44, Color("ffd35a"))
+	var mastery := levels.all(func(e): return e.has("star"))
+	var head := _label(v, "EVOLVED!" if evolved else ("MASTERY!" if mastery else "LEVEL UP!"), 44, Color("ffd35a"))
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	for e in levels:
 		var d := Companions.get_def(run.cfg, e.to)
@@ -193,7 +267,12 @@ func _level_banner(levels: Array) -> void:
 		h.add_child(art)
 		var col := VBoxContainer.new()
 		h.add_child(col)
-		_label(col, "%s %s  →  %s%s" % [Card.from_code(e.from).label(), d.name, d.label, "  (evolved!)" if e.evolved else ""], 24, Color("8fd18f"))
+		var from_d := Companions.get_def(run.cfg, e.from)
+		var line := "%s %s  →  %s %s%s" % [from_d.label, from_d.name, d.label, d.name, "  (evolved!)" if e.evolved else ""]
+		if e.has("star"):
+			d = Companions.get_def(run.cfg, e.to, int(e.star))
+			line = "%s  →  %s" % [Companions.title(Companions.get_def(run.cfg, e.to, int(e.star) - 1)), Companions.title(d)]
+		_label(col, line, 24, Color("8fd18f"))
 		var t := _label(col, d.text, 18)
 		t.autowrap_mode = TextServer.AUTOWRAP_WORD
 		t.custom_minimum_size = Vector2(360, 0)
@@ -257,8 +336,9 @@ func _rest() -> void:
 		func(): _pick_upgrade(func(c, mode, suit): return run.rest("upgrade", c.uid, mode, suit)))
 	if not run.player.companions.is_empty():  # §13.5
 		var t := _big_choice(row, "TRAIN", "+1 rank for\na companion", Color("1d3320"), _pick_train)
-		t.disabled = not run.player.companions.any(func(code): return Companions.can_rank_up(code))
-		t.tooltip_text = "Every companion is already an Ace" if t.disabled else ""
+		var any := range(run.player.companions.size()).any(func(i): return Companions.can_grow(run.cfg, run.player, i))
+		t.disabled = not any
+		t.tooltip_text = "Every companion is fully mastered" if t.disabled else "An Ace gains a Mastery star instead (§13.7)"
 	if run.player.health >= run.player.max_health:
 		_button(body, "Leave (already at full health)", func(): _ok(run.rest("heal")), 380)
 
@@ -277,18 +357,20 @@ func _pick_train() -> void:
 	for i in run.player.companions.size():
 		var slot := i
 		var code: String = run.player.companions[i]
-		var label := "Train"
+		var stars: int = run.player.companion_stars[i]
+		var label := "Max"
 		if Companions.can_rank_up(code):
 			var next := Card.from_code(code)
 			next.rank_up()
 			label = "→ " + next.label()
+		elif Companions.can_grow(run.cfg, run.player, i):
+			label = "→ ⭑%d" % (stars + 1)
 		var row := _companion_row(v, code, label, func():
 			shade.queue_free()
-			_ok(run.rest("train", slot)))
-		if not Companions.can_rank_up(code):
+			_ok(run.rest("train", slot)), stars)
+		if label == "Max":
 			for b in row.find_children("*", "Button", true, false):
 				b.disabled = true
-				b.text = "Max"
 	_button(v, "Cancel", shade.queue_free, 0)
 
 # ---- treasure ---------------------------------------------------------------------------------------
