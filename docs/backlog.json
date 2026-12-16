@@ -1132,8 +1132,8 @@
         "KAN-094"
       ],
       "spec": "§14.2",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-095-starter-tooltip",
       "pr": "",
       "blocker": ""
     }
