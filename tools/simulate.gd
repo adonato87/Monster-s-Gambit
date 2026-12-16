@@ -24,12 +24,13 @@ func _initialize() -> void:
 	var turns := 0
 	var act1_normal := {"fights": 0, "dmg": 0, "turns": 0}
 	var act1_boss := {"fights": 0, "dmg": 0}
+	var by_row := {}  # KAN-082: "act:row" → {fights, dmg, turns, sevens} for every fight (rows 1-based, boss = B)
 	var kept := {}  # §13: companion name → runs that ended with one
 	var ranks_gained := 0  # §13.5 Bonds: ranks gained by companions still on the team at the end
 	var evolved := 0
 	for i in n:
 		var r := Run.start(cfg, int(args.seed) * 100000 + i)
-		_play_tracked(r, String(args.bot), act1_normal, act1_boss)
+		_play_tracked(r, String(args.bot), act1_normal, act1_boss, by_row)
 		if r.screen == "victory":
 			wins += 1
 			acts[3] += 1
@@ -55,18 +56,30 @@ func _initialize() -> void:
 	print("act 1 normal fights: avg damage %.2f, avg turns %.2f (target ~5-8 dmg, 4-5 turns)" % [
 		float(act1_normal.dmg) / maxi(act1_normal.fights, 1), float(act1_normal.turns) / maxi(act1_normal.fights, 1)])
 	print("act 1 boss: avg damage %.2f over %d fights (target ~10-15)" % [float(act1_boss.dmg) / maxi(act1_boss.fights, 1), act1_boss.fights])
+	_print_rows(by_row, cfg)
 	print("companions at run end: %s" % (str(kept) if not kept.is_empty() else "none"))
 	print("bonds: %.2f ranks gained per run, %d companions evolved" % [float(ranks_gained) / n, evolved])
 	quit()
 
 ## Same as Bots.play_run, but records per-fight numbers for Act 1.
-func _play_tracked(r: Run, kind: String, a1n: Dictionary, a1b: Dictionary) -> void:
+func _play_tracked(r: Run, kind: String, a1n: Dictionary, a1b: Dictionary, by_row: Dictionary) -> void:
 	for step in 600:
 		if r.is_over():
 			return
 		if r.screen == "combat":
 			r.start_combat()
+			var sevens := 0
+			for code in r.encounter_def.get("monsters", []):
+				if Card.from_code(code).rank == 7:
+					sevens += 1
 			Bots.play_combat(r.combat, r.cfg, kind)
+			var key := "%d:%d" % [r.act_index, int(r.map.node(r.current_node).row)]
+			var row: Dictionary = by_row.get(key, {"fights": 0, "dmg": 0, "turns": 0, "sevens": 0})
+			row.fights += 1
+			row.dmg += r.combat.damage_taken
+			row.turns += r.combat.turn
+			row.sevens += sevens
+			by_row[key] = row
 			if r.act_index == 0:
 				var t: String = r.encounter_def.get("type", "normal")
 				if t == "normal":
@@ -82,3 +95,18 @@ func _play_tracked(r: Run, kind: String, a1n: Dictionary, a1b: Dictionary) -> vo
 
 func _step_non_combat(r: Run, kind: String) -> void:
 	Bots.play_run(r, kind, 1)  # one non-combat step
+
+## KAN-082: damage and turns per fight for every map row, to see the difficulty steps.
+func _print_rows(by_row: Dictionary, cfg: GameConfig) -> void:
+	print("per row (all fights reached): dmg / turns / 7s in deck   [fights]")
+	var rows := cfg.num("map.rows")
+	for a in cfg.act_count():
+		var parts := []
+		for r in rows + 1:
+			var row: Dictionary = by_row.get("%d:%d" % [a, r], {})
+			if row.is_empty():
+				continue
+			var f := maxi(int(row.fights), 1)
+			parts.append("%s %.1f/%.1f/%.1f [%d]" % ["B" if r == rows else str(r + 1),
+				float(row.dmg) / f, float(row.turns) / f, float(row.sevens) / f, int(row.fights)])
+		print("  act %d: %s" % [a + 1, "  ".join(parts)])

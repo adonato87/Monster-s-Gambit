@@ -26,7 +26,8 @@ var setup := {}
 
 ## 2: companions (KAN-058) add actions and change the fingerprint. 3: Bonds XP (KAN-062).
 ## 4: Mastery stars (KAN-068) change the fingerprint. 5: run setup (KAN-070, §14.5).
-const SAVE_VERSION := 5
+## 6: stage ladder (KAN-082) changes generated encounter decks.
+const SAVE_VERSION := 6
 ## Largest whole number a JSON (double) value holds exactly (KAN-054).
 const MAX_EXACT_SEED := 9007199254740992.0
 
@@ -87,7 +88,7 @@ func enter_node(id: int) -> String:
 	match t:
 		"normal", "elite":
 			var first: bool = act_index == 0 and map.node(id).row == 0 and bool(cfg.get_value("encounters.use_first_fight", false))
-			encounter_def = Encounter.fixed(cfg, "first_fight") if first else Encounter.generate(cfg, rng, act_index, t)
+			encounter_def = Encounter.fixed(cfg, "first_fight") if first else Encounter.generate(cfg, rng, act_index, t, "", int(map.node(id).row))
 			_start_combat()
 		"boss":
 			encounter_def = Bosses.encounter_def(cfg, rng, act_index)

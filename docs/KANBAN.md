@@ -2,7 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (4)
+## BACKLOG (5)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: BACKLOG · Spec: §13 §14  
@@ -20,6 +20,10 @@ Depends on: KAN-076, KAN-077
 Status: BACKLOG · Spec: P-07  
 Depends on: KAN-078, KAN-079  
 
+**KAN-083 – Stage ladder for Acts 2-3: later rows harder (rank weights), bring simple bot back to 10-20%**  
+Status: BACKLOG · Spec: §5.4 §12.5  
+Depends on: KAN-082  
+
 ## TO DO (2)
 
 **KAN-076 – Core: Essence pool, earn on catch, companion actives, end-of-fight gold conversion, logged actions**  
@@ -30,18 +34,16 @@ Depends on: KAN-075
 Status: TO DO · Spec: P-07  
 Depends on: KAN-075  
 
-## IN PROGRESS (2)
+## IN PROGRESS (1)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
+## TESTING (1)
+
 **KAN-082 – Stage ladder: guaranteed 7s early in each fight deck, tapering to hard (spec, data, generator, per-row sim report)**  
-Status: IN PROGRESS · Spec: §5.1 §12.5  
-
-## TESTING (0)
-
-_empty_
+Status: TESTING · Spec: §5.1 §12.5  
 
 ## PR OPEN (0)
 

@@ -976,8 +976,20 @@
       "title": "Stage ladder: guaranteed 7s early in each fight deck, tapering to hard (spec, data, generator, per-row sim report)",
       "depends_on": [],
       "spec": "§5.1 §12.5",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-082-stage-ladder",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-083",
+      "title": "Stage ladder for Acts 2-3: later rows harder (rank weights), bring simple bot back to 10-20%",
+      "depends_on": [
+        "KAN-082"
+      ],
+      "spec": "§5.4 §12.5",
+      "status": "BACKLOG",
+      "branch": "",
       "pr": "",
       "blocker": ""
     }

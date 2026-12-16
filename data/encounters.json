@@ -6,7 +6,7 @@
       "id": "first_fight",
       "act": 0,
       "type": "normal",
-      "monsters": ["3D", "5S", "2D", "6D", "4S"],
+      "monsters": ["3D", "7C", "5S", "2D", "7H"],
       "lineupSize": 3
     }
   ]

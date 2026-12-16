@@ -84,3 +84,21 @@ The strong bot now trains a companion at a Rest when its health is above 70%, ch
 **Strong bot:** 94.2% with Bonds off, 94.0% with them on. It's at its ceiling, so Bonds don't move it.
 
 `simulate.gd` now also prints ranks gained and companions evolved per run. `companions.bonds.xp_per_level=999` turns leveling off for comparisons.
+
+## Stage ladder (KAN-082, §5.4)
+
+The owner wanted the run to start easy and climb in steps, with 7s (the easiest 2-dice catch) handed out early and getting rarer. The simulator now prints **damage / turns / 7s per deck for every map row** (rows 1–6, B = boss; row 7 is always a Rest).
+
+**Before (400 runs, seed 1):** inside each Act, fights got *easier* row by row. The player grows stronger while decks stay the same. Act 1 row 2 was the hardest normal fight of the Act.
+
+| Strong bot, dmg per fight | A1 r2 | A1 r3 | A1 r4 | A1 r5 | A1 r6 | A1 boss | Act 1 deaths (simple) | Win simple / strong |
+|---|---|---|---|---|---|---|---|---|
+| Before | 5.5 | 5.3 | 4.9 | 4.7 | 4.5 | 10.2 | 51 | 19.2% / 94.0% |
+| Two 7s + a 6/8, rest of pool unchanged | 7.0 | 6.4 | 5.7 | 5.7 | 5.7 | 11.7 | 23 | 32.5% / 91.2% |
+| Two 7s, rest 6/8 half/none | 5.8 | 5.5 | 5.9 | 5.5 | 5.8 | 11.5 | 25 | 30.2% / 93.0% |
+| **Two 7s, rest 2–5 (shipped)** | **5.2** | **4.9** | **6.1** | **5.3** | **5.5** | **11.4** | **19** | **29.8% / 90.5%** |
+
+- A 7 hits for 2 and a 2–5 for 1, so extra 7s alone made the warm-up *hurt more*. Pairing them with low ranks is what makes rows 1–3 the easy step.
+- Act 1 deaths dropped from 51 to 19 (simple bot), so the player gets further before the wall.
+- **Open:** the simple bot (29.8%) is now above its 10–20% band. Act 2 (strong bot ≈ 3.3–4.4 dmg per fight, 3 attempts) is still easier than late Act 1, and within Acts 2–3 fights still ease off row by row. Follow-up KAN-083 adds an in-Act climb for Acts 2–3 and retunes the totals.
+
