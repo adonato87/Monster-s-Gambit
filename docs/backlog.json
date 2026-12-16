@@ -1024,7 +1024,7 @@
         "KAN-085"
       ],
       "spec": "§8",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-086-no-repeat-rests",
       "pr": "",
       "blocker": ""

@@ -30,19 +30,17 @@ Depends on: KAN-075
 Status: TO DO · Spec: P-07  
 Depends on: KAN-075  
 
-## IN PROGRESS (2)
+## IN PROGRESS (1)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
+## TESTING (1)
+
 **KAN-086 – Map: no Rest→Rest or Shop→Shop on any path (incl. the row before the pre-boss Rest row)**  
-Status: IN PROGRESS · Spec: §8  
+Status: TESTING · Spec: §8  
 Depends on: KAN-085  
-
-## TESTING (0)
-
-_empty_
 
 ## PR OPEN (0)
 

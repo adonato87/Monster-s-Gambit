@@ -218,6 +218,7 @@ An upgraded card keeps its identity (it is the same card object) and is marked a
 - Each row has 2–4 nodes. Each node connects to 1–2 nodes in the next row. There are no dead ends.
 - Node type weights per Act [T]. Act 1 has no Elites. Each Act has at least one Rest and one Shop.
 - Row 1 is always a Normal encounter. The row before the boss is always a Rest.
+- No path has two Rests in a row, or two Shops in a row (KAN-086) [T `map.no_repeat_types`]. So the row before the Rest row never holds a Rest.
 - The map is generated from the run seed.
 
 ---

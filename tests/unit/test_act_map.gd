@@ -65,3 +65,17 @@ func test_act1_no_elites() -> void:
 
 func test_deterministic() -> void:
 	assert_eq(ActMap.generate(cfg, Rng.new(5), 1).to_dict(), ActMap.generate(cfg, Rng.new(5), 1).to_dict())
+
+## KAN-086: no path has two Rests or two Shops in a row.
+func test_no_back_to_back_rests_or_shops() -> void:
+	var checked := 0
+	for act in 3:
+		for m in _maps(act, 120):
+			for n in m.nodes:
+				if not ["rest", "shop"].has(n.type):
+					continue
+				for nid in n.next:
+					assert_ne(m.node(nid).type, n.type, "act %d: %s → %s" % [act + 1, n.type, m.node(nid).type])
+					checked += 1
+			assert_true(m.count_type("shop") >= 1, "still a shop")
+	assert_true(checked > 100)

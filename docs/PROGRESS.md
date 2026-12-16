@@ -95,7 +95,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-083 | Stage ladder for Acts 2-3: later rows harder (rank weights), bring simple bot back to 10-20% | COMPLETE | KAN-082 | https://github.com/adonato87/Monster-s-Gambit/pull/89 |
 | KAN-084 | Early fights: more 7s and 6/8s (owner playtest), clearer odds text for 1 vs 2 dice | COMPLETE | KAN-083 | https://github.com/adonato87/Monster-s-Gambit/pull/91 |
 | KAN-085 | Fix both ways: 2-6 cards may shift a die ±rank; highlight cards that make a sure catch; rebalance | COMPLETE | KAN-084 | https://github.com/adonato87/Monster-s-Gambit/pull/93 |
-| KAN-086 | Map: no Rest→Rest or Shop→Shop on any path (incl. the row before the pre-boss Rest row) | IN PROGRESS | KAN-085 | – |
+| KAN-086 | Map: no Rest→Rest or Shop→Shop on any path (incl. the row before the pre-boss Rest row) | TESTING | KAN-085 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
