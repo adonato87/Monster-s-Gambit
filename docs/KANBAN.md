@@ -36,15 +36,16 @@ Depends on: KAN-075
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## TESTING (1)
-
-**KAN-084 – Early fights: more 7s and 6/8s (owner playtest), clearer odds text for 1 vs 2 dice**  
-Status: TESTING · Spec: §5.4 §3.2  
-Depends on: KAN-083  
-
-## PR OPEN (0)
+## TESTING (0)
 
 _empty_
+
+## PR OPEN (1)
+
+**KAN-084 – Early fights: more 7s and 6/8s (owner playtest), clearer odds text for 1 vs 2 dice**  
+Status: PR OPEN · Spec: §5.4 §3.2  
+Depends on: KAN-083  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/91  
 
 ## COMPLETE (76)
 
