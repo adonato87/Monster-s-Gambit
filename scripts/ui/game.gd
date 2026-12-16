@@ -31,7 +31,9 @@ var palette_index := -1
 ## Autosave after every action (KAN-034). Off for debug starts (--goto, --relics), which bend the run.
 var autosave := true
 var _saved_actions := -1
-var _recorded := false  # this run's result is in RunHistory (KAN-036)
+var _recorded := false  # this run's result is in RunHistory (KAN-036) and the profile (KAN-071)
+## §14: what this finished run did for the profile (Meta.record_run's report), for the summary.
+var _report := {}
 
 ## Background palettes (dark, mid, light, accent): title, then one per Act.
 const PALETTES := [
@@ -107,14 +109,24 @@ func _exit_tree() -> void:
 	if get_tree().node_added.is_connected(_no_button_focus):
 		get_tree().node_added.disconnect(_no_button_focus)
 
-func new_run(seed_value: int) -> void:
+## `setup` (§14.5) comes from the New Run panel. Left out, a real game uses the profile's perks and
+## last choices; debug starts and tests play the plain game.
+func new_run(seed_value: int, setup = null) -> void:
 	_close_game_overlays()
-	run = Run.start(cfg, seed_value)
+	if setup == null:
+		setup = default_setup() if autosave else {}
+	run = Run.start(cfg, seed_value, setup)
 	for id in _arg("relics").split(",", false):  # debug/testing
 		Relics.acquire(cfg, run.player, id)
 	_saved_actions = -1
 	_recorded = false
+	_report = {}
 	show_current()
+
+## The setup a new run gets without the panel: Trainer perks plus the last Challenge/starter choice.
+func default_setup() -> Dictionary:
+	var p := Profile.load_profile()
+	return Meta.make_setup(cfg, p, int(p.last_setup.get("challenge", 0)), str(p.last_setup.get("starter", "")))
 
 ## Starts a new run, but first asks before replacing a saved run (KAN-045). Returns the question
 ## box, or null when the run started straight away.
@@ -140,6 +152,7 @@ func continue_run() -> bool:
 	run = r
 	_saved_actions = run.actions.size()
 	_recorded = false
+	_report = {}
 	show_current()
 	return true
 
@@ -149,9 +162,23 @@ func _process(_delta: float) -> void:
 	if autosave and run != null and run.actions.size() != _saved_actions:
 		_saved_actions = run.actions.size()
 		SaveGame.write(run)
-		if run.is_over() and not _recorded:
-			_recorded = true
-			RunHistory.record(run.summary(), cfg.act_count())
+		if run.is_over():
+			progress_report()
+
+## Records a finished run once (history + profile, §14.1) and returns its progress report. Debug
+## starts and tests get a preview that is never saved.
+func progress_report() -> Dictionary:
+	if run == null or not run.is_over():
+		return {}
+	if not _recorded:
+		_recorded = true
+		var s := run.summary()
+		if autosave:
+			RunHistory.record(s, cfg.act_count())
+			_report = Profile.record(cfg, s)
+		else:
+			_report = Profile.preview(cfg, s)
+	return _report
 
 func apply_window_mode() -> void:
 	if DisplayServer.get_name() == "headless":

@@ -71,6 +71,15 @@ static func open(game: Node) -> Control:
 			Settings.set_value(key, on)
 			after.call())
 		toggles.add_child(cb)
+	# §14.1: clears Trainer XP, the Bestiary and Challenge unlocks (not the run history).
+	var reset := Button.new()
+	reset.name = "ResetProgress"
+	reset.text = "Reset progress"
+	reset.tooltip_text = "Clear Trainer level, Bestiary and Challenge unlocks"
+	reset.pressed.connect(func():
+		ConfirmBox.open(game, "Reset all progress?\nTrainer level, Bestiary and Challenge\nunlocks will be lost.", "Reset",
+			func(): Profile.reset()))
+	toggles.add_child(reset)
 	var close := Button.new()
 	close.text = "Close"
 	var do_close := func():
