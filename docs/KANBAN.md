@@ -36,13 +36,11 @@ Depends on: KAN-075
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-094 – Three more soundtrack sets + per-screen music picks (data/music.json)**  
-Status: TESTING · Spec: §11  
-Depends on: KAN-093  
+_empty_
 
-## PR OPEN (3)
+## PR OPEN (4)
 
 **KAN-091 – Act 3 landing zone: 4 catches, 5-wide lineup in the first 4 fights**  
 Status: PR OPEN · Spec: §5.4  
@@ -58,6 +56,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/100
 Status: PR OPEN · Spec: §11  
 Depends on: KAN-092  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/101  
+
+**KAN-094 – Three more soundtrack sets + per-screen music picks (data/music.json)**  
+Status: PR OPEN · Spec: §11  
+Depends on: KAN-093  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/102  
 
 ## COMPLETE (83)
 
