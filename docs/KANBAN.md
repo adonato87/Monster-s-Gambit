@@ -10,22 +10,25 @@ _empty_
 
 _empty_
 
-## IN PROGRESS (1)
+## IN PROGRESS (0)
 
-**KAN-066 – Fix: keeping a companion wipes the level-up/evolve banner instantly**  
-Status: IN PROGRESS · Spec: §13.5  
-Depends on: KAN-064  
+_empty_
 
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (1)
+## PR OPEN (2)
 
 **KAN-065 – Fix: Rest 'Upgrade' leaves a blank screen (run moves to map, UI never switches)**  
 Status: PR OPEN · Spec: §6.4  
 Depends on: KAN-064  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/76  
+
+**KAN-066 – Fix: keeping a companion wipes the level-up/evolve banner instantly**  
+Status: PR OPEN · Spec: §13.5  
+Depends on: KAN-064  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/77  
 
 ## COMPLETE (64)
 

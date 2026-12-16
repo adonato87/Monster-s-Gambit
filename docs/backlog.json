@@ -782,9 +782,9 @@
         "KAN-064"
       ],
       "spec": "§13.5",
-      "status": "IN PROGRESS",
+      "status": "PR OPEN",
       "branch": "feature/KAN-066-banner-survives-keep",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/77",
       "blocker": ""
     }
   ]
