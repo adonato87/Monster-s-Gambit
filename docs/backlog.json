@@ -830,8 +830,8 @@
         "KAN-068"
       ],
       "spec": "§14",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-070-meta-core",
       "pr": "",
       "blocker": ""
     },
