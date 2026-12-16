@@ -36,18 +36,21 @@ Depends on: KAN-075
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-087 – Companion offer ratings (Common / Good Value / Rare) + bosses strike on every catch attempt**  
-Status: TESTING · Spec: §9 §13.2  
-Depends on: KAN-086  
+_empty_
 
-## PR OPEN (1)
+## PR OPEN (2)
 
 **KAN-086 – Map: no Rest→Rest or Shop→Shop on any path (incl. the row before the pre-boss Rest row)**  
 Status: PR OPEN · Spec: §8  
 Depends on: KAN-085  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/94  
+
+**KAN-087 – Companion offer ratings (Common / Good Value / Rare) + bosses strike on every catch attempt**  
+Status: PR OPEN · Spec: §9 §13.2  
+Depends on: KAN-086  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/95  
 
 ## COMPLETE (78)
 

@@ -96,12 +96,13 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-084 | Early fights: more 7s and 6/8s (owner playtest), clearer odds text for 1 vs 2 dice | COMPLETE | KAN-083 | https://github.com/adonato87/Monster-s-Gambit/pull/91 |
 | KAN-085 | Fix both ways: 2-6 cards may shift a die ±rank; highlight cards that make a sure catch; rebalance | COMPLETE | KAN-084 | https://github.com/adonato87/Monster-s-Gambit/pull/93 |
 | KAN-086 | Map: no Rest→Rest or Shop→Shop on any path (incl. the row before the pre-boss Rest row) | PR OPEN | KAN-085 | https://github.com/adonato87/Monster-s-Gambit/pull/94 |
-| KAN-087 | Companion offer ratings (Common / Good Value / Rare) + bosses strike on every catch attempt | TESTING | KAN-086 | – |
+| KAN-087 | Companion offer ratings (Common / Good Value / Rare) + bosses strike on every catch attempt | PR OPEN | KAN-086 | https://github.com/adonato87/Monster-s-Gambit/pull/95 |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
 - KAN-086 – Map: no Rest→Rest or Shop→Shop on any path (incl. the row before the pre-boss Rest row): https://github.com/adonato87/Monster-s-Gambit/pull/94 (branch `feature/KAN-086-no-repeat-rests`)
+- KAN-087 – Companion offer ratings (Common / Good Value / Rare) + bosses strike on every catch attempt: https://github.com/adonato87/Monster-s-Gambit/pull/95 (branch `feature/KAN-087-ratings-boss-strike`)
 <!-- PRS:END -->
 
 ## Session log
