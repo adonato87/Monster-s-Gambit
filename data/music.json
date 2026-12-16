@@ -1,16 +1,16 @@
 {
   "_doc": "KAN-094: which music file each screen plays. Values are '<set>/<mix>' under Assets/Audio/music/ (sets: lounge, velvet, drift, jackpot; mixes: main, combat, boss, calm). Mixes of one set stay in sync, so moving between them crossfades mid-song; a different set fades in on its own timeline. Previews: build/music_preview/<set>/<mix>.mp3. Rebuild with tools/audio/generate_music.py.",
   "screens": {
-    "title": "velvet/main",
-    "map": "velvet/main",
+    "title": "drift/calm",
+    "map": "drift/calm",
     "combat": "velvet/combat",
-    "elite": "velvet/combat",
-    "boss": "jackpot/boss",
-    "shop": "drift/calm",
-    "rest": "drift/calm",
+    "elite": "jackpot/combat",
+    "boss": "lounge/main",
+    "shop": "drift/main",
+    "rest": "lounge/calm",
     "reward": "velvet/calm",
     "treasure": "velvet/calm",
-    "victory": "velvet/main",
-    "defeat": "drift/calm"
+    "victory": "jackpot/main",
+    "defeat": "lounge/calm"
   }
 }
