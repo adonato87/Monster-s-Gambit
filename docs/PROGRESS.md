@@ -75,6 +75,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-063 | Companion Bonds: bot training policy + simulator balance pass | COMPLETE | KAN-062 | https://github.com/adonato87/Monster-s-Gambit/pull/74 |
 | KAN-064 | Companion Bonds UI: XP pips, level-up/evolve banners, Rest Train choice, summary growth | COMPLETE | KAN-062 | https://github.com/adonato87/Monster-s-Gambit/pull/75 |
 | KAN-065 | Fix: Rest 'Upgrade' leaves a blank screen (run moves to map, UI never switches) | PR OPEN | KAN-064 | https://github.com/adonato87/Monster-s-Gambit/pull/76 |
+| KAN-066 | Fix: keeping a companion wipes the level-up/evolve banner instantly | IN PROGRESS | KAN-064 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests

@@ -10,9 +10,11 @@ _empty_
 
 _empty_
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-066 – Fix: keeping a companion wipes the level-up/evolve banner instantly**  
+Status: IN PROGRESS · Spec: §13.5  
+Depends on: KAN-064  
 
 ## TESTING (0)
 
