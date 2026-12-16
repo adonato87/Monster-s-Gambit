@@ -1060,7 +1060,7 @@
         "KAN-088"
       ],
       "spec": "§14.5",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-089-rules-challenge-numbers",
       "pr": "",
       "blocker": ""

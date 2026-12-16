@@ -1252,3 +1252,19 @@ func test_no_incoming_damage_after_defeat() -> void:
 	assert_eq(s.lbl_turn.text, "")
 	assert_eq(s.lbl_hint.text, "")
 	game.queue_free()
+
+## KAN-089: during a Challenge run the rules book shows that run's numbers; on the title, the plain game's.
+func test_rules_book_uses_challenge_numbers() -> void:
+	var game = load("res://scenes/main.tscn").instantiate()
+	game.skip_title = true
+	game.autosave = false
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	game.new_run(5, Meta.normalize_setup(game.cfg, {"challenge": 3}))
+	var book = game.open_rules()
+	var all := "\n".join(book.pages.map(func(p): return str(p.text)))
+	assert_true(all.contains("heal 20%"), "Short Rests shows 20%")
+	assert_true(all.contains("25 health"), "Lean Rations shows 25 health")
+	book.close()
+	game.show_title()
+	assert_eq(game.rules_cfg(), game.cfg, "the title shows the plain rules")
+	game.queue_free()
