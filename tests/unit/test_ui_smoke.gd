@@ -505,7 +505,8 @@ func test_tip_box_clear_of_relic_button_and_hand() -> void:
 ## KAN-083: Act 3 is 6 wide; [2, false, 1] adds Crowded Wilds' extra Monster (7).
 func test_lineup_clear_of_global_buttons() -> void:
 	pending = true
-	for setup in [[0, false], [1, false], [2, false], [2, true], [2, false, 1]]:
+	# [2, false, 2]: Act 3's first fight is a landing-zone fight (lineup 5, KAN-091), so +2 makes it 7 wide.
+	for setup in [[0, false], [1, false], [2, false], [2, true], [2, false, 2]]:
 		var game = load("res://scenes/main.tscn").instantiate()
 		game.skip_title = true
 		game.autosave = false

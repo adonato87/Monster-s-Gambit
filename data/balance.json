@@ -75,7 +75,8 @@
       "elite_deck_size": 8,
       "rank_pool": ["6", "7", "8", "9", "10", "J", "Q", "K", "A"],
       "stages": [
-        {"name": "Hard", "rows": [1, 8], "guaranteed": [], "rank_weights": {"7": 0.5}}
+        {"name": "Landing", "rows": [1, 4], "guaranteed": [], "rank_weights": {"7": 0.5}, "catch_attempts": 4, "lineup_delta": -1},
+        {"name": "Hard", "rows": [5, 8], "guaranteed": [], "rank_weights": {"7": 0.5}}
       ],
       "elite_ranks": ["J", "Q", "K"],
       "traits_enabled": ["fierce", "armored", "regenerate", "treasure"],

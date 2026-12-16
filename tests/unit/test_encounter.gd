@@ -106,7 +106,8 @@ func test_stage_lookup_by_row() -> void:
 	assert_eq(Encounter.stage(cfg, 0, 3).name, "Step up", "row 4")
 	assert_eq(Encounter.stage(cfg, 0, cfg.num("map.rows")).name, "Step up", "the boss row")
 	assert_eq(Encounter.stage(cfg, 0, -1), {}, "no row, no stage")
-	assert_eq(Encounter.stage(cfg, 2, 4).name, "Hard")
+	assert_eq(Encounter.stage(cfg, 2, 3).name, "Landing", "Act 3 row 4")
+	assert_eq(Encounter.stage(cfg, 2, 4).name, "Hard", "Act 3 row 5")
 
 func test_guaranteed_sevens_taper() -> void:
 	for seed in 60:
@@ -187,3 +188,15 @@ func test_lineup_seven_chance() -> void:
 	var off := cfg.duplicate_config()
 	off.set_value("balance.acts.2.lineup_seven_chance", 0)
 	assert_eq(Encounter.generate(off, Rng.new(9), 2, Encounter.NORMAL, "x", 5).monsters, a.monsters)
+
+## KAN-091: Act 3's first four rows are a landing zone (4 catches, lineup 5); later rows are the full 6.
+func test_act3_landing_zone() -> void:
+	for row in 8:
+		var d := Encounter.generate(cfg, Rng.new(row + 3), 2, Encounter.NORMAL, "", row)
+		var c := Encounter.make_combat(cfg, Rng.new(1), PlayerState.new_run(cfg), d)
+		if row < 4:
+			assert_eq(c.lineup_size, 5, "row %d lineup" % (row + 1))
+			assert_eq(c.attempts_per_turn(), 4, "row %d catches" % (row + 1))
+		else:
+			assert_eq(c.lineup_size, 6, "row %d lineup" % (row + 1))
+			assert_eq(c.attempts_per_turn(), 3, "row %d catches" % (row + 1))

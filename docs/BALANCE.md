@@ -208,3 +208,30 @@ Boss damage per fight (simple): Act 1 10.7, Act 2 9.2, Act 3 17.5. 50 full playt
 
 Under +2 points over no companion = Common, +2 to +6 = Good Value, over +6 = Rare. Gemling's gold only pays off in shops, which the simple bot never visits, so its Common rating may undersell it for a player who shops.
 
+## Act 3 landing zone (KAN-091)
+
+**Owner request:** about 20% wins first, then "let's go with A+B right now to make me finish runs. I like it at almost 35%".
+
+Runs were dying in Act 3: 77% cleared Act 2, but only about 1 in 7 of those won. One change at a time (simple bot, 1000 runs × 2 seeds; today 10.6%):
+
+| Change | Win |
+|---|---|
+| A: 4 catch attempts in Act 3 rows 1–4 | 21.5% |
+| B: lineup 5 (not 6) in Act 3 rows 1–4 | 21.0% |
+| Act 3 deck 7 + max health 33 | 20.3% |
+| Act 3 deck 7 + rest heals 40% | 18.5% |
+| 4 attempts in all of Act 3 / lineup 5 in all of Act 3 | 31% / 28% |
+| Act 3 deck 7 / max health 35 | 16.4% / 15.4% |
+| More 7s in Act 3, rests 40%, boss strike 3, Joker strike 3 | 11–12.5% |
+| **A+B, rows 1–4 (shipped)** | **34.4%** |
+| A+B rows 1–2 / row 1 only | 19.5% / 15.1% |
+
+**Shipped (1000 runs × seeds 1–3):**
+
+| Bot | Cleared Act 1 | Cleared Act 2 | Win |
+|---|---|---|---|
+| Simple | 98.7% | 76.7% | **34.4%** (34.1 / 34.2 / 35.0) |
+| Strong | 99.9% | 96.2% | 89.8% |
+
+Act 3 damage per fight (simple): landing rows 1–4 about 7, rows 5–7 about 16–18, Joker 18.6. 50 full playthroughs through the real screens: simple 49 / 40 / 18 won, strong 50 / 49 / 47. No script errors; every save replays. To get back to about 20%, shrink the landing zone to rows 1–2 (`acts[2].stages[0].rows`).
+
