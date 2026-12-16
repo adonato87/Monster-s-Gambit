@@ -1004,6 +1004,18 @@
       "branch": "feature/KAN-084-early-sevens",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/91",
       "blocker": ""
+    },
+    {
+      "id": "KAN-085",
+      "title": "Fix both ways: 2-6 cards may shift a die ±rank; highlight cards that make a sure catch; rebalance",
+      "depends_on": [
+        "KAN-084"
+      ],
+      "spec": "§2.3 §5.4 §12.5",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }
