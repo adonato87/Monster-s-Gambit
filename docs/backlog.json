@@ -1124,6 +1124,18 @@
       "branch": "feature/KAN-094-soundtrack-sets",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/102",
       "blocker": ""
+    },
+    {
+      "id": "KAN-095",
+      "title": "Starter companion buttons explain what the companion does",
+      "depends_on": [
+        "KAN-094"
+      ],
+      "spec": "§14.2",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }

@@ -104,6 +104,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-092 | Card options no longer cover nudge and Loaded Die buttons | PR OPEN | KAN-091 | https://github.com/adonato87/Monster-s-Gambit/pull/100 |
 | KAN-093 | Original lounge-synth soundtrack: one theme, synced variants per screen | PR OPEN | KAN-092 | https://github.com/adonato87/Monster-s-Gambit/pull/101 |
 | KAN-094 | Three more soundtrack sets + per-screen music picks (data/music.json) | PR OPEN | KAN-093 | https://github.com/adonato87/Monster-s-Gambit/pull/102 |
+| KAN-095 | Starter companion buttons explain what the companion does | TO DO | KAN-094 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
