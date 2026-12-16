@@ -2,11 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (7)
-
-**KAN-068 – Core: evolution forms + Mastery stars after Ace + per-win XP detail on the reward**  
-Status: BACKLOG · Spec: §13.6 §13.7 §13.8  
-Depends on: KAN-067  
+## BACKLOG (6)
 
 **KAN-069 – UI: reward 'team grows' XP fill, form names, stars, Ace training**  
 Status: BACKLOG · Spec: §13.6 §13.7 §13.8  
@@ -32,23 +28,26 @@ Depends on: KAN-070
 Status: BACKLOG · Spec: §13 §14  
 Depends on: KAN-069, KAN-072, KAN-073  
 
-## TO DO (0)
+## TO DO (1)
+
+**KAN-068 – Core: evolution forms + Mastery stars after Ace + per-win XP detail on the reward**  
+Status: TO DO · Spec: §13.6 §13.7 §13.8  
+Depends on: KAN-067  
+
+## IN PROGRESS (0)
 
 _empty_
-
-## IN PROGRESS (1)
-
-**KAN-067 – Progression spec (P-03..P-07 → §13.6–13.8, §14) + data: evolution forms, Mastery, Trainer Level, Bestiary, Challenge levels**  
-Status: IN PROGRESS · Spec: §13.6 §13.7 §13.8 §14  
-Depends on: KAN-066  
 
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (0)
+## PR OPEN (1)
 
-_empty_
+**KAN-067 – Progression spec (P-03..P-07 → §13.6–13.8, §14) + data: evolution forms, Mastery, Trainer Level, Bestiary, Challenge levels**  
+Status: PR OPEN · Spec: §13.6 §13.7 §13.8 §14  
+Depends on: KAN-066  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/78  
 
 ## COMPLETE (66)
 

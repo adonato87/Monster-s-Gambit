@@ -794,9 +794,9 @@
         "KAN-066"
       ],
       "spec": "§13.6 §13.7 §13.8 §14",
-      "status": "IN PROGRESS",
+      "status": "PR OPEN",
       "branch": "feature/KAN-067-progression-spec",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/78",
       "blocker": ""
     },
     {
@@ -806,7 +806,7 @@
         "KAN-067"
       ],
       "spec": "§13.6 §13.7 §13.8",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
