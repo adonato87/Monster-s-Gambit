@@ -770,7 +770,7 @@
         "KAN-064"
       ],
       "spec": "§6.4",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-065-rest-upgrade-softlock",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/76",
       "blocker": ""
@@ -782,9 +782,107 @@
         "KAN-064"
       ],
       "spec": "§13.5",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-066-banner-survives-keep",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/77",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-067",
+      "title": "Progression spec (P-03..P-07 → §13.6–13.8, §14) + data: evolution forms, Mastery, Trainer Level, Bestiary, Challenge levels",
+      "depends_on": [
+        "KAN-066"
+      ],
+      "spec": "§13.6 §13.7 §13.8 §14",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-067-progression-spec",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-068",
+      "title": "Core: evolution forms + Mastery stars after Ace + per-win XP detail on the reward",
+      "depends_on": [
+        "KAN-067"
+      ],
+      "spec": "§13.6 §13.7 §13.8",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-069",
+      "title": "UI: reward 'team grows' XP fill, form names, stars, Ace training",
+      "depends_on": [
+        "KAN-068"
+      ],
+      "spec": "§13.6 §13.7 §13.8",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-070",
+      "title": "Core meta: Trainer XP/levels/perks, Bestiary + milestones, Challenge levels, run setup in saves",
+      "depends_on": [
+        "KAN-068"
+      ],
+      "spec": "§14",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-071",
+      "title": "Profile persistence + end-of-run progress report (Trainer XP, unlocks, Bestiary news)",
+      "depends_on": [
+        "KAN-070"
+      ],
+      "spec": "§14.1 §14.2 §14.3",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-072",
+      "title": "Title: Trainer level, New Run setup (starter companion, Challenge), Bestiary page, rules page",
+      "depends_on": [
+        "KAN-071"
+      ],
+      "spec": "§14.4 §14.5",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-073",
+      "title": "Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers",
+      "depends_on": [
+        "KAN-070"
+      ],
+      "spec": "§14.4 §12.5",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-074",
+      "title": "Playtest round 5: progression systems (bugs → own tasks)",
+      "depends_on": [
+        "KAN-069",
+        "KAN-072",
+        "KAN-073"
+      ],
+      "spec": "§13 §14",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
       "blocker": ""
     }
   ]
