@@ -806,9 +806,9 @@
         "KAN-067"
       ],
       "spec": "§13.6 §13.7 §13.8",
-      "status": "IN PROGRESS",
+      "status": "PR OPEN",
       "branch": "feature/KAN-068-forms-mastery-core",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/79",
       "blocker": ""
     },
     {
@@ -818,7 +818,7 @@
         "KAN-068"
       ],
       "spec": "§13.6 §13.7 §13.8",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
@@ -830,7 +830,7 @@
         "KAN-068"
       ],
       "spec": "§14",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
