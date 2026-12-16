@@ -1112,6 +1112,18 @@
       "branch": "feature/KAN-093-soundtrack",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/101",
       "blocker": ""
+    },
+    {
+      "id": "KAN-094",
+      "title": "Three more soundtrack sets + per-screen music picks (data/music.json)",
+      "depends_on": [
+        "KAN-093"
+      ],
+      "spec": "§11",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }
