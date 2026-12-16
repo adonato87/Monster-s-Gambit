@@ -289,4 +289,13 @@ static func build_pages(cfg: GameConfig) -> Array:
 		_b("+1 rank") + ". You can also " + _b("train") + " one at a Rest.\n" +
 		"An " + _b("Ace") + " keeps growing: every %d XP is a " % Companions.xp_per_star(cfg) + _b("Mastery star") +
 		" (up to %d), each a small boost." % Companions.max_stars(cfg)})
+	# §14 progression between runs, from data/meta.json.
+	var tx: Dictionary = cfg.get_value("meta.trainer.xp", {})
+	var ch_names := Meta.challenge_levels(cfg).map(func(c): return str(c.name))
+	pages.append({"title": "PROGRESSION", "suit": "spades", "text":
+		"Every run, won or lost, earns " + _b("Trainer XP") + ": %d per fight, +%d per Elite, +%d per boss, +%d per evolution, +%d for a victory.\n\n" % [
+			int(tx.get("encounter", 0)), int(tx.get("elite", 0)), int(tx.get("boss", 0)), int(tx.get("evolution", 0)), int(tx.get("victory", 0))] +
+		_b("Trainer levels") + " unlock perks for later runs: a " + _b("starter companion") + " (a family you have kept), gold, health and a Relic.\n\n" +
+		"The " + _b("Bestiary") + " (title screen) records every Monster you catch. " + _b("Milestones") + " give bonus Trainer XP.\n\n" +
+		"Win to unlock " + _b("Challenge levels") + " (%s): harder runs that pay more XP." % ", ".join(PackedStringArray(ch_names))})
 	return pages

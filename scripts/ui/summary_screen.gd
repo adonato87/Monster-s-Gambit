@@ -74,7 +74,7 @@ func _ready() -> void:
 	var again := Button.new()
 	again.text = "New Run"
 	again.custom_minimum_size = Vector2(160, 48)
-	again.pressed.connect(func(): game.new_run(randi() % 1000000))
+	again.pressed.connect(func(): game.choose_and_start(randi() % 1000000))
 	btns.add_child(again)
 	var menu := Button.new()
 	menu.text = "Main Menu"

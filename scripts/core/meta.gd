@@ -38,8 +38,8 @@ static func normalize(p) -> Dictionary:
 					out.bestiary.best[s] = {"rank": int(e.get("rank", 0)), "stars": int(e.get("stars", 0))}
 	if p.get("milestones") is Array:
 		out.milestones = p.milestones.map(func(x): return str(x))
-	if p.get("last_setup") is Dictionary:
-		out.last_setup = p.last_setup.duplicate(true)
+	if p.get("last_setup") is Dictionary:  # JSON numbers come back as floats
+		out.last_setup = {"challenge": int(p.last_setup.get("challenge", 0)), "starter": str(p.last_setup.get("starter", ""))}
 	return out
 
 # ---- Trainer Level (§14.2) ----------------------------------------------------------------------

@@ -48,7 +48,11 @@ static func open(game: Node) -> Control:
 		play.tooltip_text = "Start a new run with the same seed (same maps and draws if you play the same way)"
 		play.add_theme_font_size_override("font_size", 18)
 		play.custom_minimum_size = Vector2(170, 0)
-		play.pressed.connect(func(): game.confirm_new_run(run_seed))  # "Keep my run" returns here
+		# §14.5: the same setup it was played with, limited to what is unlocked now.
+		var was: Dictionary = e.get("setup", {}) if e.get("setup") is Dictionary else {}
+		play.pressed.connect(func(): game.confirm_new_run(run_seed,
+			Meta.make_setup(game.cfg, Profile.load_profile(), int(was.get("challenge", 0)), str(was.get("starter", "")))
+			if game.autosave else {}))  # "Keep my run" returns here
 		row.add_child(play)
 	if rows.get_child_count() == 0:
 		var none := Label.new()
