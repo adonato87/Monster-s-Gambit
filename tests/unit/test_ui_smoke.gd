@@ -960,13 +960,12 @@ func test_rest_train_choice_and_picker() -> void:
 	assert_eq(train.size(), 1, "Rest offers TRAIN with a team")
 	assert_false(train[0].disabled)
 	train[0].pressed.emit()
-	assert_eq(_live_buttons(game.current, "Max").size(), 1, "the Ace can't train")
-	assert_true(_live_buttons(game.current, "Max")[0].disabled)
+	assert_eq(_live_buttons(game.current, "→ ⭑1").size(), 1, "an Ace trains into a Mastery star (§13.7)")
 	_live_buttons(game.current, "→ 6♠")[0].pressed.emit()
 	assert_eq(game.run.player.companions[0], "6S")
 	assert_eq(game.run.screen, "map")
 	var team: Array = game.current.find_children("*", "Label", true, false).filter(func(l): return l.text.begins_with("Team:"))
-	assert_true(team[0].text.contains("6♠ Prowler ○○○") and team[0].text.contains("A♥ Heartbloom ☆☆☆ ○○○"), team[0].text)
+	assert_true(team[0].text.contains("6♠ Prowler ○○○") and team[0].text.contains("A♥ Heartbloom ⭒⭒⭒ ○○○"), team[0].text)
 	assert_true(team[0].tooltip_text.contains("caught as 5♠"), team[0].tooltip_text)
 	game.queue_free()
 
@@ -975,7 +974,16 @@ func test_rest_has_no_train_without_a_team_and_disables_it_for_aces() -> void:
 	assert_eq(_live_buttons(game.current, "TRAIN\n\n+1 rank for\na companion").size(), 0)
 	game.queue_free()
 	game = _game_with_team(["AS"], "rest")
-	assert_true(_live_buttons(game.current, "TRAIN\n\n+1 rank for\na companion")[0].disabled)
+	assert_false(_live_buttons(game.current, "TRAIN\n\n+1 rank for\na companion")[0].disabled, "an Ace can still gain stars")
+	game.queue_free()
+	game = _game_with_team(["AS"], "rest")
+	game.run.player.companion_stars[0] = 3
+	game.current._refresh()
+	var t: Array = _live_buttons(game.current, "TRAIN\n\n+1 rank for\na companion")
+	assert_true(t[0].disabled, "fully mastered")
+	t[0].pressed.emit()
+	game.current._pick_train()
+	assert_true(_live_buttons(game.current, "Max")[0].disabled)
 	game.queue_free()
 
 func test_level_up_banner_shows_then_fades() -> void:
@@ -1020,6 +1028,35 @@ func test_level_up_banner_survives_keeping_a_companion() -> void:
 	assert_eq(s.get_child(s.get_child_count() - 1), banner, "banner drawn on top of the rebuilt screen")
 	await game.get_tree().create_timer(3.5).timeout
 	assert_false(is_instance_valid(banner), "still fades and frees itself")
+	game.queue_free()
+	done()
+
+## §13.8: the reward screen shows each companion's XP filling, then the end state.
+func test_reward_shows_team_growth() -> void:
+	pending = true
+	var game = load("res://scenes/main.tscn").instantiate()
+	game.skip_title = true
+	game.autosave = false
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	Companions.keep(game.run.cfg, game.run.player, "6S")
+	Companions.keep(game.run.cfg, game.run.player, "AD")
+	game.run.player.companion_xp.assign([2, 1])
+	game.run.player.companion_stars.assign([0, 0])
+	DebugJump.go(game, game.run, "reward")
+	game.show_current()
+	var s = game.current
+	assert_eq(s.growth_rows.size(), 2)
+	assert_eq(s.growth_rows[0].pips.text, "●●○", "starts from the old XP")
+	await game.get_tree().create_timer(1.6).timeout
+	assert_eq(s.growth_rows[0].name.text, "7♠ Stalker")
+	assert_true(s.growth_rows[0].note.text.contains("+1 XP") and s.growth_rows[0].note.text.contains("EVOLVED into Stalker"), s.growth_rows[0].note.text)
+	assert_eq(s.growth_rows[1].pips.text, "⭒⭒⭒ ●●○", "Ace fills toward a star")
+	var keeps: Array = _live_buttons(s, "Keep")
+	if not keeps.is_empty():
+		keeps[0].pressed.emit()
+	else:
+		s._refresh()
+	assert_eq(s.growth_rows[0].name.text, "7♠ Stalker", "a refresh shows the end state at once")
 	game.queue_free()
 	done()
 

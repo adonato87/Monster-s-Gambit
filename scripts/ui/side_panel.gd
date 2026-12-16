@@ -33,7 +33,7 @@ static func build(game: Node, run: Run, parent: Control) -> PanelContainer:
 		var parts := []
 		var tips := []
 		for i in p.companions.size():
-			var d := Companions.get_def(run.cfg, p.companions[i])
+			var d := Companions.slot_def(run.cfg, p, i)
 			parts.append("%s %s %s" % [d.label, d.name, Companions.xp_pips(run.cfg, p, i)])
 			tips.append(Companions.tooltip(run.cfg, p, i))
 		var tl := _l(col, "Team: " + ", ".join(parts), 20, Color("8fd18f"))

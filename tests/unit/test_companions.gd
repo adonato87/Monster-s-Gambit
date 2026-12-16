@@ -311,7 +311,7 @@ func test_ace_gains_mastery_stars_then_stops() -> void:
 	assert_eq(Companions.grant_xp(cfg, p, "boss"), [])
 	assert_eq(p.companion_xp[0], 0)
 	assert_eq(Companions.train(cfg, p, 0), "fully mastered")
-	assert_eq(Companions.xp_pips(cfg, p, 0), "★★★ MAX")
+	assert_eq(Companions.xp_pips(cfg, p, 0), "⭑⭑⭑ MAX")
 
 func test_stars_add_the_suit_bonus() -> void:
 	assert_eq(Companions.get_def(cfg, "AS", 2).uses, 5, "Prowler +1 nudge per star")
@@ -320,7 +320,7 @@ func test_stars_add_the_suit_bonus() -> void:
 	assert_eq(Companions.get_def(cfg, "AD", 1).amount, 5, "Gemling +1 gold")
 	assert_eq(Companions.get_def(cfg, "KS", 3).uses, 3, "only an Ace has stars")
 	assert_eq(Companions.get_def(cfg, "AS", 9).stars, 3, "capped at max stars")
-	assert_eq(Companions.title(Companions.get_def(cfg, "AS", 2)), "A♠ Nightfang ★★")
+	assert_eq(Companions.title(Companions.get_def(cfg, "AS", 2)), "A♠ Nightfang ⭑⭑")
 	assert_eq(Companions.get_def(cfg, "AS", 2).text, "Nudge a rolled die ±1 for free, 5 times per encounter.")
 
 func test_stars_apply_in_combat_and_reset_on_release() -> void:
@@ -422,3 +422,21 @@ func test_save_replays_stars() -> void:
 	tampered.check = tampered.check.replace(":" + str(r.player.companion_stars[0]) + "|", ":9|")
 	if tampered.check != r.to_save().check:
 		assert_true(Run.from_save(fast, tampered) == null, "stars are part of the check")
+
+## §13.8: the XP-fill steps end where the run's growth record says.
+func test_growth_steps_replay_the_record() -> void:
+	for pair in [[["6S", 2, 0], ["AD", 2, 2]], [["KC", 1, 0], ["9H", 0, 0]]]:
+		var p := _team([pair[0][0], pair[1][0]])
+		for i in 2:
+			p.companion_xp[i] = pair[i][1]
+			p.companion_stars[i] = pair[i][2]
+		Companions.grant_xp(cfg, p, "elite")
+		for i in 2:
+			var g := {"from": pair[i][0], "xp_from": pair[i][1], "stars_from": pair[i][2], "gain": 2}
+			var last: Dictionary = Companions.growth_steps(cfg, g).back()
+			assert_eq([last.code, last.xp, last.stars], [p.companions[i], p.companion_xp[i], p.companion_stars[i]], str(pair[i]))
+	var s0 := Companions.growth_steps(cfg, {"from": "6S", "xp_from": 2, "stars_from": 0, "gain": 2})
+	assert_eq(s0.map(func(x): return x.event), ["", "evolve", ""])
+	assert_eq(Companions.growth_steps(cfg, {"from": "AD", "xp_from": 2, "stars_from": 2, "gain": 2}).map(func(x): return x.event), ["", "star"], "stops at max stars")
+	assert_eq(Companions.pips(cfg, "6S", 2, 0), "●●○")
+	assert_eq(Companions.pips(cfg, "AS", 1, 1), "⭑⭒⭒ ●○○")

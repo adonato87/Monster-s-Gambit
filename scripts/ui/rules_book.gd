@@ -278,11 +278,15 @@ static func build_pages(cfg: GameConfig) -> Array:
 	var comp := ""
 	for i in Card.SUIT_LETTERS.size():
 		var d := Companions.get_def(cfg, "2" + Card.SUIT_LETTERS[i])
-		comp += _c(BLUE if i < 2 else RED, "%s %s" % [Card.SUIT_SYMBOLS[i], d.name]) + ": " + d.text + "\n"
+		var forms: Dictionary = cfg.get_value("companions.suits.%s.forms" % Card.SUIT_LETTERS[i], {})
+		var chain := " → ".join(PackedStringArray(["low", "mid", "high"].map(func(b): return str(forms.get(b, d.family)))))
+		comp += _c(BLUE if i < 2 else RED, "%s %s" % [Card.SUIT_SYMBOLS[i], chain]) + ": " + d.text + "\n"
 	pages.append({"title": "COMPANIONS", "suit": "diamonds", "text":
 		"After a fight you may " + _b("keep one caught Monster") + " as a companion. Team of " +
 		_b(str(Companions.slots(cfg))) + "; when it is full, one leaves.\n\n" +
 		"Its " + _b("suit") + " gives the ability:\n" + comp + "\n" +
-		"Ranks 7-10 and J-A are " + _b("stronger") + ". Each fight won gives XP: every %d XP is " % Companions.xp_per_level(cfg) +
-		_b("+1 rank") + ". You can also " + _b("train") + " one at a Rest."})
+		"Ranks 7-10 and J-A " + _b("evolve") + " into stronger forms. Each fight won gives XP: every %d XP is " % Companions.xp_per_level(cfg) +
+		_b("+1 rank") + ". You can also " + _b("train") + " one at a Rest.\n" +
+		"An " + _b("Ace") + " keeps growing: every %d XP is a " % Companions.xp_per_star(cfg) + _b("Mastery star") +
+		" (up to %d), each a small boost." % Companions.max_stars(cfg)})
 	return pages

@@ -48,9 +48,9 @@ static func slot_def(cfg: GameConfig, player: PlayerState, slot: int) -> Diction
 	sync_bonds(player)
 	return get_def(cfg, player.companions[slot], player.companion_stars[slot])
 
-## "9♠ Stalker" / "A♠ Nightfang ★★".
+## "9♠ Stalker" / "A♠ Nightfang ⭑⭑".
 static func title(d: Dictionary) -> String:
-	return "%s %s%s" % [d.label, d.name, (" " + "★".repeat(d.stars)) if int(d.stars) > 0 else ""]
+	return "%s %s%s" % [d.label, d.name, (" " + "⭑".repeat(d.stars)) if int(d.stars) > 0 else ""]
 
 static func _times(n: int) -> String:
 	match n:
@@ -265,17 +265,48 @@ static func catching_nudge(combat: Combat, target: Monster) -> Dictionary:
 				return {"slot": slot, "die": i, "delta": delta}
 	return {}
 
-## Bonds progress for display: "●●○" toward the next rank; for an Ace "★☆☆ ●○○" toward the next
-## star; "★★★ MAX" when fully mastered (§13.5, §13.7).
+## Bonds progress for display: "●●○" toward the next rank; for an Ace "⭑⭒⭒ ●○○" toward the next
+## star; "⭑⭑⭑ MAX" when fully mastered (§13.5, §13.7).
 static func xp_pips(cfg: GameConfig, player: PlayerState, slot: int) -> String:
 	sync_bonds(player)
-	var xp := player.companion_xp[slot]
-	var pips := "●".repeat(xp) + "○".repeat(maxi(0, xp_to_next(cfg, player, slot) - xp))
-	if can_rank_up(player.companions[slot]):
-		return pips
-	var st := player.companion_stars[slot]
-	var stars := "★".repeat(st) + "☆".repeat(maxi(0, max_stars(cfg) - st))
-	return stars + (" MAX" if not can_grow(cfg, player, slot) else " " + pips)
+	return pips(cfg, player.companions[slot], player.companion_xp[slot], player.companion_stars[slot])
+
+## The same display for any state (the reward screen animates through in-between states).
+static func pips(cfg: GameConfig, code: String, xp: int, stars: int) -> String:
+	var ace := not can_rank_up(code)
+	var need := xp_per_star(cfg) if ace else xp_per_level(cfg)
+	var dots := "●".repeat(xp) + "○".repeat(maxi(0, need - xp))
+	if not ace:
+		return dots
+	var st := "⭑".repeat(stars) + "⭒".repeat(maxi(0, max_stars(cfg) - stars))
+	return st + (" MAX" if stars >= max_stars(cfg) else " " + dots)
+
+## §13.8: the steps of one companion's XP fill after a win, from its reward growth entry:
+## [{code, xp, stars, event}] where event is "", "level", "evolve" or "star".
+static func growth_steps(cfg: GameConfig, g: Dictionary) -> Array:
+	var code := str(g.from)
+	var xp := int(g.xp_from)
+	var stars := int(g.stars_from)
+	var steps := [{"code": code, "xp": xp, "stars": stars, "event": ""}]
+	for k in int(g.gain):
+		var ace := not can_rank_up(code)
+		if ace and stars >= max_stars(cfg):
+			break
+		xp += 1
+		var event := ""
+		if xp >= (xp_per_star(cfg) if ace else xp_per_level(cfg)):
+			xp = 0
+			if ace:
+				stars += 1
+				event = "star"
+			else:
+				var c := Card.from_code(code)
+				var b0 := band(cfg, c.rank)
+				c.rank_up()
+				code = c.code()
+				event = "evolve" if band(cfg, c.rank) != b0 else "level"
+		steps.append({"code": code, "xp": xp, "stars": stars, "event": event})
+	return steps
 
 ## Tooltip line for one companion: name, ability and Bonds progress.
 static func tooltip(cfg: GameConfig, player: PlayerState, slot: int) -> String:

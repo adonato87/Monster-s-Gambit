@@ -4,6 +4,8 @@
 extends SceneTree
 
 const TEST_DIR := "res://tests/unit"
+## Seconds an async test may run before it fails (it would otherwise hang the run).
+const ASYNC_TIMEOUT := 300.0
 
 var _started := false
 
@@ -48,6 +50,14 @@ func _run_all() -> void:
 			inst.before_each()
 			inst.call(name)
 			if inst.pending and not inst.is_done:
+				# An async test that stops on a script error never calls done(): fail it after a
+				# time limit instead of hanging the whole run.
+				# Real seconds: tests may speed the engine up (Engine.time_scale).
+				var limit := create_timer(ASYNC_TIMEOUT, true, false, true)
+				limit.timeout.connect(func():
+					if not inst.is_done:
+						inst.failures.append("timed out after %ds (script error before done()?)" % ASYNC_TIMEOUT)
+						inst.done())
 				await inst.finished
 			total_assertions += inst.assertions
 			if inst.failures.is_empty():
