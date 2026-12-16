@@ -1,0 +1,53 @@
+{
+  "_doc": "§15 Essence and Trophy hands (P-07). Essence per suit lasts one encounter. Companion actives (costs, effects) live in companions.json under each suit's 'active'.",
+  "per_point": 1,
+  "boss_hit": 1,
+  "gold_per_essence": 1,
+  "uses_per_turn": 1,
+  "trainer": {
+    "_doc": "§15.2 Focus: usable with or without companions. Essence is taken from the largest pools first, ties in pool_order.",
+    "name": "Focus",
+    "effect": "reroll",
+    "cost": 3,
+    "uses_per_turn": 1,
+    "pool_order": ["S", "C", "H", "D"],
+    "text": "Spend {cost} Essence: reroll one rolled die."
+  },
+  "trophy_hands": {
+    "_doc": "§15.3: read from the Monsters caught this turn (bosses excluded). 'order' is best first; only the best matching hand pays. 'pays_as' combines other hands' payouts.",
+    "size": 3,
+    "order": ["straight_flush", "three_of_a_kind", "straight", "flush", "pair", "suited_pair"],
+    "hands": {
+      "straight_flush": {
+        "name": "Straight Flush",
+        "pays_as": ["straight", "flush"]
+      },
+      "three_of_a_kind": {
+        "name": "Three of a Kind",
+        "gold_points_multiplier": 2,
+        "text": "Points caught this turn count twice for gold."
+      },
+      "straight": {
+        "name": "Straight",
+        "extra_attempts_next_turn": 1,
+        "text": "+{extra_attempts_next_turn} catch attempt next turn."
+      },
+      "flush": {
+        "name": "Flush",
+        "block": 3,
+        "heal": 3,
+        "text": "+{block} Block and heal {heal}."
+      },
+      "pair": {
+        "name": "Pair",
+        "essence_per_card": 1,
+        "text": "+{essence_per_card} Essence of each paired Monster's suit."
+      },
+      "suited_pair": {
+        "name": "Suited Pair",
+        "essence": 1,
+        "text": "+{essence} Essence of that suit."
+      }
+    }
+  }
+}

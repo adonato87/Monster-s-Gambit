@@ -81,14 +81,20 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-069 | UI: reward 'team grows' XP fill, form names, stars, Ace training | COMPLETE | KAN-068 | https://github.com/adonato87/Monster-s-Gambit/pull/81 |
 | KAN-070 | Core meta: Trainer XP/levels/perks, Bestiary + milestones, Challenge levels, run setup in saves | COMPLETE | KAN-068 | https://github.com/adonato87/Monster-s-Gambit/pull/83 |
 | KAN-071 | Profile persistence + end-of-run progress report (Trainer XP, unlocks, Bestiary news) | COMPLETE | KAN-070 | https://github.com/adonato87/Monster-s-Gambit/pull/84 |
-| KAN-072 | Title: Trainer level, New Run setup (starter companion, Challenge), Bestiary page, rules page | PR OPEN | KAN-071 | https://github.com/adonato87/Monster-s-Gambit/pull/85 |
-| KAN-073 | Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers | TO DO | KAN-070 | – |
+| KAN-072 | Title: Trainer level, New Run setup (starter companion, Challenge), Bestiary page, rules page | COMPLETE | KAN-071 | https://github.com/adonato87/Monster-s-Gambit/pull/85 |
+| KAN-073 | Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers | IN PROGRESS | KAN-070 | – |
 | KAN-074 | Playtest round 5: progression systems (bugs → own tasks) | BACKLOG | KAN-069, KAN-072, KAN-073 | – |
+| KAN-075 | P-07 spec + data: Essence, companion actives, Trophy hands (settle open questions) | PR OPEN | KAN-072 | https://github.com/adonato87/Monster-s-Gambit/pull/86 |
+| KAN-076 | Core: Essence pool, earn on catch, companion actives, end-of-fight gold conversion, logged actions | TO DO | KAN-075 | – |
+| KAN-077 | Core: Trophy hand detection + payouts (exhaustive tests) | TO DO | KAN-075 | – |
+| KAN-078 | Bots/simulator: Essence spending + hand-aware targeting; balance pass | BACKLOG | KAN-073, KAN-076, KAN-077 | – |
+| KAN-079 | UI: Essence counters, active buttons with preview, Trophy hand banner, rules book | BACKLOG | KAN-076, KAN-077 | – |
+| KAN-080 | Playtest round 6: Essence and Trophy hands (bugs → own tasks) | BACKLOG | KAN-078, KAN-079 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-- KAN-072 – Title: Trainer level, New Run setup (starter companion, Challenge), Bestiary page, rules page: https://github.com/adonato87/Monster-s-Gambit/pull/85 (branch `feature/KAN-072-title-setup-bestiary`)
+- KAN-075 – P-07 spec + data: Essence, companion actives, Trophy hands (settle open questions): https://github.com/adonato87/Monster-s-Gambit/pull/86 (branch `feature/KAN-075-essence-spec`)
 <!-- PRS:END -->
 
 ## Session log

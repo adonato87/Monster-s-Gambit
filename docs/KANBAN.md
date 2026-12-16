@@ -2,21 +2,39 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (1)
+## BACKLOG (4)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: BACKLOG · Spec: §13 §14  
 Depends on: KAN-069, KAN-072, KAN-073  
 
-## TO DO (1)
+**KAN-078 – Bots/simulator: Essence spending + hand-aware targeting; balance pass**  
+Status: BACKLOG · Spec: P-07 §12.5  
+Depends on: KAN-073, KAN-076, KAN-077  
+
+**KAN-079 – UI: Essence counters, active buttons with preview, Trophy hand banner, rules book**  
+Status: BACKLOG · Spec: P-07  
+Depends on: KAN-076, KAN-077  
+
+**KAN-080 – Playtest round 6: Essence and Trophy hands (bugs → own tasks)**  
+Status: BACKLOG · Spec: P-07  
+Depends on: KAN-078, KAN-079  
+
+## TO DO (2)
+
+**KAN-076 – Core: Essence pool, earn on catch, companion actives, end-of-fight gold conversion, logged actions**  
+Status: TO DO · Spec: P-07 §3 §13.4  
+Depends on: KAN-075  
+
+**KAN-077 – Core: Trophy hand detection + payouts (exhaustive tests)**  
+Status: TO DO · Spec: P-07  
+Depends on: KAN-075  
+
+## IN PROGRESS (1)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
-Status: TO DO · Spec: §14.4 §12.5  
+Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
-
-## IN PROGRESS (0)
-
-_empty_
 
 ## TESTING (0)
 
@@ -24,12 +42,12 @@ _empty_
 
 ## PR OPEN (1)
 
-**KAN-072 – Title: Trainer level, New Run setup (starter companion, Challenge), Bestiary page, rules page**  
-Status: PR OPEN · Spec: §14.4 §14.5  
-Depends on: KAN-071  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/85  
+**KAN-075 – P-07 spec + data: Essence, companion actives, Trophy hands (settle open questions)**  
+Status: PR OPEN · Spec: P-07 §6.2 §13.3  
+Depends on: KAN-072  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/86  
 
-## COMPLETE (71)
+## COMPLETE (72)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -372,6 +390,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/83
 Status: COMPLETE · Spec: §14.1 §14.2 §14.3  
 Depends on: KAN-070  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/84  
+
+**KAN-072 – Title: Trainer level, New Run setup (starter companion, Challenge), Bestiary page, rules page**  
+Status: COMPLETE · Spec: §14.4 §14.5  
+Depends on: KAN-071  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/85  
 
 ## BLOCKED (0)
 
