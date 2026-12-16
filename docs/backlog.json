@@ -1024,9 +1024,9 @@
         "KAN-085"
       ],
       "spec": "§8",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-086-no-repeat-rests",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/94",
       "blocker": ""
     }
   ]
