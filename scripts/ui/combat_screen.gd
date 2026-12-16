@@ -211,6 +211,10 @@ func _choose_option(opt: Dictionary) -> void:
 		_refresh()
 		return
 	if opt.get("needs_die", false):
+		if play.type == "reroll":  # KAN-081: no die click, the best die is picked and spins
+			play["die"] = combat.best_reroll_die()
+			_play(play)
+			return
 		if combat.dice.size() == 1:
 			play["die"] = 0
 		else:
@@ -290,6 +294,7 @@ func _clear_card_selection() -> void:
 
 func _handle(events: Array) -> void:
 	var roll_anim := false
+	var spin_dice: Array = []  # KAN-081: dice a reroll card changed; they spin on their own
 	for e in events:
 		match e.type:
 			"error":
@@ -302,6 +307,9 @@ func _handle(events: Array) -> void:
 				_log("Rolled %s" % _dice_str(e.dice))
 			"card_played":
 				_sfx("card")
+				if e.play.type == "reroll":
+					spin_dice = [int(e.play.get("die", 0))]
+					_sfx("roll")
 				_log("Played %s (%s)" % [_card_label(e.card), e.play.type])
 			"dice":
 				pass
@@ -376,6 +384,8 @@ func _handle(events: Array) -> void:
 				_on_defeat()
 	if roll_anim:
 		_animate_roll()
+	elif not spin_dice.is_empty():
+		_animate_roll(spin_dice)
 	_refresh()
 
 func _on_victory() -> void:
@@ -720,17 +730,20 @@ func _monster_tooltip(m: Monster) -> String:
 
 # ---- effects ---------------------------------------------------------------------------------------------------
 
-func _animate_roll() -> void:
+## Spins the dice in `only` (all dice when empty), then shows their real faces.
+## The spin faces use the UI's own randi, never the run's Rng (§12.2).
+func _animate_roll(only: Array = []) -> void:
+	var which: Array = only if not only.is_empty() else range(combat.dice.size())
 	rolling = true
 	_render_controls()
 	_render_hint()
 	for step in 9:
-		for i in combat.dice.size():
+		for i in which:
 			dice_views[i].texture = Art.die(randi_range(1, 6))
 			dice_views[i].rotation = randf_range(-0.25, 0.25)
 			dice_views[i].visible = true
 		await get_tree().create_timer(0.045 + step * 0.008).timeout
-	for i in combat.dice.size():
+	for i in which:
 		dice_views[i].rotation = 0.0
 		var tw := create_tween()
 		dice_views[i].scale = Vector2(1.15, 1.15)

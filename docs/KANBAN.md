@@ -42,12 +42,11 @@ _empty_
 
 ## PR OPEN (1)
 
-**KAN-075 – P-07 spec + data: Essence, companion actives, Trophy hands (settle open questions)**  
-Status: PR OPEN · Spec: P-07 §6.2 §13.3  
-Depends on: KAN-072  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/86  
+**KAN-081 – Sharpen reroll: auto-pick the die and spin it (no die click)**  
+Status: PR OPEN · Spec: §2.3 §3  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/87  
 
-## COMPLETE (72)
+## COMPLETE (73)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -395,6 +394,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/84
 Status: COMPLETE · Spec: §14.4 §14.5  
 Depends on: KAN-071  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/85  
+
+**KAN-075 – P-07 spec + data: Essence, companion actives, Trophy hands (settle open questions)**  
+Status: COMPLETE · Spec: P-07 §6.2 §13.3  
+Depends on: KAN-072  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/86  
 
 ## BLOCKED (0)
 
