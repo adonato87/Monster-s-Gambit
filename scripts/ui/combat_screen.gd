@@ -723,6 +723,13 @@ func _render_controls() -> void:
 			b.text = "%s %s1" % [who, "−" if delta < 0 else "+"]
 			b.disabled = not (ready and combat.dice.any(func(v): return clampi(int(v) + delta, 1, 6) != int(v)))
 			b.tooltip_text = "Free nudge: move a die %s1. %d left this fight." % ["−" if delta < 0 else "+", left]
+	# KAN-092: open card options sit over the companion nudge / Loaded Die buttons; hide those while
+	# they would be covered (they come back when the card is played or deselected).
+	if options_box.get_child_count() > 0:
+		var opts := Rect2(options_box.position, options_box.get_combined_minimum_size())
+		for ctl in [nudge_box, btn_relic]:
+			if ctl.visible and opts.intersects(Rect2(ctl.position, ctl.get_combined_minimum_size().max(ctl.size))):
+				ctl.visible = false
 
 # ---- card options -------------------------------------------------------------------------------------------
 

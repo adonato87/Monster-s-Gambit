@@ -1060,7 +1060,7 @@
         "KAN-088"
       ],
       "spec": "§14.5",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-089-rules-challenge-numbers",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/97",
       "blocker": ""
@@ -1072,9 +1072,69 @@
         "KAN-089"
       ],
       "spec": "§14.5",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-090-c5-sevens-target-outline",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/98",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-091",
+      "title": "Act 3 landing zone: 4 catches, 5-wide lineup in the first 4 fights",
+      "depends_on": [
+        "KAN-090"
+      ],
+      "spec": "§5.4",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-091-act3-landing-zone",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/99",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-092",
+      "title": "Card options no longer cover nudge and Loaded Die buttons",
+      "depends_on": [
+        "KAN-091"
+      ],
+      "spec": "§11",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-092-options-overlap",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/100",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-093",
+      "title": "Original lounge-synth soundtrack: one theme, synced variants per screen",
+      "depends_on": [
+        "KAN-092"
+      ],
+      "spec": "§11",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-093-soundtrack",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/101",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-094",
+      "title": "Three more soundtrack sets + per-screen music picks (data/music.json)",
+      "depends_on": [
+        "KAN-093"
+      ],
+      "spec": "§11",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-094-soundtrack-sets",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/102",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-095",
+      "title": "Starter companion buttons explain what the companion does",
+      "depends_on": [
+        "KAN-094"
+      ],
+      "spec": "§14.2",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-095-starter-tooltip",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/103",
       "blocker": ""
     }
   ]

@@ -38,9 +38,15 @@ static func open(game: Node, seed_value: int) -> Control:
 	# Starter companion (§14.2)
 	var starter_row := HBoxContainer.new()
 	starter_row.add_theme_constant_override("separation", 8)
+	# KAN-095: what the selected starter does (each button also explains itself on hover).
+	var st_text := _label(null, "", 20, UITheme.CREAM)
+	st_text.name = "StarterText"
+	st_text.autowrap_mode = TextServer.AUTOWRAP_WORD
+	st_text.custom_minimum_size = Vector2(900, 0)
 	if int(perks.starter_rank) > 0:
 		_label(v, "Starter companion", 26, UITheme.CREAM)
 		v.add_child(starter_row)
+		v.add_child(st_text)
 	# Challenge (§14.4)
 	var ch_box := VBoxContainer.new()
 	ch_box.add_theme_constant_override("separation", 4)
@@ -66,6 +72,7 @@ static func open(game: Node, seed_value: int) -> Control:
 			var c: Dictionary = Meta.challenge_levels(cfg)[i]
 			lines.append("%d %s: %s" % [i + 1, c.name, c.text])
 		ch_text.text = "Normal rules." if lines.is_empty() else "\n".join(PackedStringArray(lines))
+		st_text.text = starter_text(cfg, int(perks.starter_rank), str(choice.starter))
 	if int(perks.starter_rank) > 0:
 		for s in [""] + Meta.starter_families(profile):
 			var label := "None"
@@ -75,6 +82,7 @@ static func open(game: Node, seed_value: int) -> Control:
 			var b := Button.new()
 			b.text = label
 			b.name = "Starter_" + (s if s != "" else "none")
+			b.tooltip_text = starter_text(cfg, int(perks.starter_rank), s)
 			b.custom_minimum_size = Vector2(150, 48)
 			b.add_theme_font_size_override("font_size", 20)
 			var pick: String = s
@@ -129,6 +137,13 @@ static func _perk_summary(p: Dictionary) -> String:
 	if int(p.max_health) > 0: parts.append("+%d max health" % int(p.max_health))
 	if str(p.start_relic) != "": parts.append("a %s Relic" % str(p.start_relic))
 	return "Perks: " + (", ".join(PackedStringArray(parts)) if not parts.is_empty() else "none yet")
+
+## KAN-095: "Starts in your team. 9♠ Prowler: Nudge a rolled die ±1 for free, once per turn."
+static func starter_text(cfg: GameConfig, rank: int, family: String) -> String:
+	if family == "":
+		return "No starter: begin the run with an empty team."
+	var code := Card.new(rank, Card.SUIT_LETTERS.find(family)).code()
+	return "Starts in your team. " + Companions.describe(cfg, code)
 
 static func _label(parent: Control, text: String, size: int, color: Color) -> Label:
 	var l := Label.new()

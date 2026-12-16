@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Procedurally generates Monster's Gambit's original chiptune SFX and a music loop (KAN-025).
+"""Procedurally generates Monster's Gambit's original chiptune SFX (KAN-025). Music: generate_music.py.
 
 Usage: python3 tools/audio/generate_audio.py [--out Assets/Audio]
 Deterministic: the same script always produces the same files. Needs numpy only.
@@ -67,35 +67,6 @@ def sfx():
     out["curse"] = square(sweep(600, 200, 0.4), 0.4, 0.25) * env(int(SR * 0.4), d=0.3) * 0.25 * (1 + 0.5 * np.sin(t(0.4) * 2 * np.pi * 18))
     return out
 
-def music():
-    """A 16-bar loop: triangle bass, pulse arpeggio, soft noise hat. Original progression."""
-    bpm = 96
-    beat = 60 / bpm
-    prog = [(57, "m"), (53, ""), (48, ""), (55, ""), (57, "m"), (53, ""), (50, "m"), (52, "")]  # Am F C G Am F Dm E
-    bars = []
-    for root, q in prog * 2:
-        third = 3 if q == "m" else 4
-        chord = [root, root + third, root + 7, root + 12]
-        bar = np.zeros(int(SR * beat * 4))
-        # bass: root on 1 and 3, fifth on 2 and 4
-        for i, n in enumerate([root - 12, root - 5, root - 12, root - 5]):
-            s = note(hz(n), beat * 0.9, wave_fn=tri, decay=0.25, vol=0.45)
-            o = int(SR * beat * i)
-            bar[o:o + len(s)] += s
-        # arpeggio in eighths
-        for i in range(8):
-            n = chord[[0, 1, 2, 3, 2, 1, 2, 3][i]] + 12
-            s = note(hz(n), beat * 0.45, decay=0.08, vol=0.12, duty=0.25)
-            o = int(SR * beat * 0.5 * i)
-            bar[o:o + len(s)] += s
-        # hats on off-beats
-        for i in range(4):
-            s = noise(0.04) * env(int(SR * 0.04), d=0.01) * 0.08
-            o = int(SR * beat * (i + 0.5))
-            bar[o:o + len(s)] += s
-        bars.append(bar)
-    return np.concatenate(bars)
-
 def write(path, x):
     x = np.clip(x, -1, 1)
     pcm = (x * 0.8 * 32767).astype(np.int16)
@@ -112,8 +83,7 @@ def main():
     os.makedirs(os.path.join(a.out, "sfx"), exist_ok=True)
     for name, x in sfx().items():
         write(os.path.join(a.out, "sfx", name + ".wav"), x)
-    write(os.path.join(a.out, "music_loop.wav"), music())
-    print("wrote", len(sfx()), "sfx + music_loop.wav to", os.path.normpath(a.out))
+    print("wrote", len(sfx()), "sfx to", os.path.normpath(a.out))
 
 if __name__ == "__main__":
     main()

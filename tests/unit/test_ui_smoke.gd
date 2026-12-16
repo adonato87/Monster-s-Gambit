@@ -505,7 +505,8 @@ func test_tip_box_clear_of_relic_button_and_hand() -> void:
 ## KAN-083: Act 3 is 6 wide; [2, false, 1] adds Crowded Wilds' extra Monster (7).
 func test_lineup_clear_of_global_buttons() -> void:
 	pending = true
-	for setup in [[0, false], [1, false], [2, false], [2, true], [2, false, 1]]:
+	# [2, false, 2]: Act 3's first fight is a landing-zone fight (lineup 5, KAN-091), so +2 makes it 7 wide.
+	for setup in [[0, false], [1, false], [2, false], [2, true], [2, false, 2]]:
 		var game = load("res://scenes/main.tscn").instantiate()
 		game.skip_title = true
 		game.autosave = false
@@ -1284,3 +1285,97 @@ func test_target_has_gold_outline() -> void:
 		stack.append_array(n.get_children())
 	assert_eq(outlined, [c.lineup[1].id])
 	game.queue_free()
+
+## KAN-092: open card options never sit on top of the companion nudge / Loaded Die buttons.
+func test_card_options_do_not_cover_nudge_or_relic() -> void:
+	var game = load("res://scenes/main.tscn").instantiate()
+	game.skip_title = true
+	game.autosave = false
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	var r: Run = game.run
+	Relics.acquire(r.cfg, r.player, "loaded_die")
+	Companions.keep(r.cfg, r.player, "QS")
+	r.enter_node(r.available_nodes()[0])
+	game.show_current()
+	var s = game.current
+	var c: Combat = s.combat
+	c.piles.hand.clear()
+	for code in ["3S", "3H"]:
+		c.piles.hand.append(Card.from_code(code))
+	c.select_target(c.lineup[0].id)
+	c.roll(2)
+	c.dice = [1, 2]
+	s.rolling = false
+	s._refresh()
+	assert_true(s.nudge_box.visible and s.btn_relic.visible, "shown with no card selected")
+	s.selected_card_uid = c.piles.hand[0].uid
+	s._refresh()
+	var opts := Rect2(s.options_box.position, s.options_box.get_combined_minimum_size())
+	for ctl in [s.nudge_box, s.btn_relic]:
+		assert_false(ctl.visible and opts.intersects(ctl.get_rect()), "%s is not under the options" % ctl.name)
+	s.selected_card_uid = -1
+	s._refresh()
+	assert_true(s.nudge_box.visible and s.btn_relic.visible, "back once the card is deselected")
+	game.queue_free()
+
+## KAN-093/094: every set has four mixes of one length, and Game picks a music key per screen.
+func test_music_mixes_match_and_moods_follow_screens() -> void:
+	for set_name in GameAudio.SETS:
+		var lengths := []
+		for m in GameAudio.MIXES:
+			var s: AudioStream = load(GameAudio.MUSIC_DIR + set_name + "/" + m + ".ogg")
+			assert_true(s != null, "%s/%s.ogg loads" % [set_name, m])
+			lengths.append(s.get_length())
+		for l in lengths:
+			assert_near(l, lengths[0], 0.05, "%s mixes share one timeline" % set_name)
+	var game = load("res://scenes/main.tscn").instantiate()
+	game.skip_title = true
+	game.autosave = false
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	var r: Run = game.run
+	assert_eq(game.music_mood(), "map:act1")
+	r.enter_node(r.available_nodes()[0])
+	game.show_current()
+	assert_eq(game.music_mood(), "combat:act1")
+	assert_eq(game.audio.mood, "combat:act1")
+	assert_eq(game.audio.file_for("combat:act1"), game.audio.file_for("map:act1"), "Act 1 fights keep the intro song")
+	assert_eq(game.audio.file_for("combat:act2"), game.audio.file_for("combat"), "later acts use the fight music")
+	r.screen = "shop"
+	assert_eq(game.music_mood(), "shop:act1")
+	r.screen = "combat"
+	r.combat.lineup[0].is_boss = true
+	assert_eq(game.music_mood(), "boss:act1")
+	game.show_title()
+	assert_eq(game.audio.mood, "title")
+	game.queue_free()
+
+## KAN-094: data/music.json names a real file for every screen.
+func test_music_config_files_exist() -> void:
+	var screens := GameAudio.load_screens()
+	for key in GameAudio.DEFAULT_SCREENS:
+		assert_true(screens.has(key), "music.json covers %s" % key)
+	for key in screens:
+		assert_true(ResourceLoader.exists(GameAudio.MUSIC_DIR + screens[key] + ".ogg"), "%s -> %s exists" % [key, screens[key]])
+
+## KAN-093/094: the crossfade moves gain from the old file to the new one, across sets too.
+func test_music_crossfade() -> void:
+	var a := GameAudio.new()
+	(Engine.get_main_loop() as SceneTree).root.add_child(a)
+	a.screens = {"title": "velvet/main", "map": "velvet/main", "combat": "velvet/combat", "boss": "jackpot/boss"}
+	a.mood = "title"
+	a._groups.clear()
+	a.play_music()
+	assert_eq(a._groups.keys().size(), 2, "one player per set in use")
+	assert_near(a.gain("velvet/main"), 1.0, 0.001)
+	a.set_mood("combat")
+	a._process(GameAudio.FADE / 2)
+	assert_near(a.gain("velvet/main"), 0.5, 0.01)
+	assert_near(a.gain("velvet/combat"), 0.5, 0.01)
+	a._process(GameAudio.FADE)
+	assert_near(a.gain("velvet/combat"), 1.0, 0.001)
+	a.set_mood("boss")
+	a._process(GameAudio.FADE * 2)
+	assert_near(a.gain("velvet/combat"), 0.0, 0.001)
+	assert_near(a.gain("jackpot/boss"), 1.0, 0.001)
+	a.stop_all()
+	a.free()

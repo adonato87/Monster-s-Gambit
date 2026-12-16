@@ -40,19 +40,34 @@ Depends on: KAN-070
 
 _empty_
 
-## PR OPEN (2)
+## PR OPEN (5)
 
-**KAN-089 – Rules book shows the run's Challenge numbers**  
-Status: PR OPEN · Spec: §14.5  
-Depends on: KAN-088  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/97  
+**KAN-091 – Act 3 landing zone: 4 catches, 5-wide lineup in the first 4 fights**  
+Status: PR OPEN · Spec: §5.4  
+Depends on: KAN-090  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/99  
 
-**KAN-090 – Challenge 5 seven chance, gold target outline**  
-Status: PR OPEN · Spec: §14.5  
-Depends on: KAN-089  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/98  
+**KAN-092 – Card options no longer cover nudge and Loaded Die buttons**  
+Status: PR OPEN · Spec: §11  
+Depends on: KAN-091  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/100  
 
-## COMPLETE (81)
+**KAN-093 – Original lounge-synth soundtrack: one theme, synced variants per screen**  
+Status: PR OPEN · Spec: §11  
+Depends on: KAN-092  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/101  
+
+**KAN-094 – Three more soundtrack sets + per-screen music picks (data/music.json)**  
+Status: PR OPEN · Spec: §11  
+Depends on: KAN-093  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/102  
+
+**KAN-095 – Starter companion buttons explain what the companion does**  
+Status: PR OPEN · Spec: §14.2  
+Depends on: KAN-094  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/103  
+
+## COMPLETE (83)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -443,6 +458,16 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/95
 Status: COMPLETE · Spec: §11  
 Depends on: KAN-087  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/96  
+
+**KAN-089 – Rules book shows the run's Challenge numbers**  
+Status: COMPLETE · Spec: §14.5  
+Depends on: KAN-088  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/97  
+
+**KAN-090 – Challenge 5 seven chance, gold target outline**  
+Status: COMPLETE · Spec: §14.5  
+Depends on: KAN-089  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/98  
 
 ## BLOCKED (0)
 
