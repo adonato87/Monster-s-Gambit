@@ -497,7 +497,12 @@ func _companion_name(slot) -> String:
 func _render_lineup() -> void:
 	for c in lineup_box.get_children():
 		c.queue_free()
-	var factor := 2.0 if combat.lineup_size <= 3 else 1.5
+	var n := maxi(combat.lineup_size, combat.lineup.size())
+	var factor := 2.0 if n <= 3 else 1.5
+	# KAN-083: 6+ Monsters (Act 3, Crowded Wilds) shrink the cards and gaps to stay left of the ? / Settings buttons.
+	var sep := 22 if n <= 5 else 12
+	lineup_box.add_theme_constant_override("separation", sep)
+	factor = minf(factor, (LINEUP_RIGHT - PLAY_X - (n - 1) * sep) / (n * 96.0))
 	for m in combat.lineup:
 		var slot := VBoxContainer.new()
 		slot.alignment = BoxContainer.ALIGNMENT_CENTER

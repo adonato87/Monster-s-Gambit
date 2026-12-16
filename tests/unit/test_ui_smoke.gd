@@ -501,15 +501,19 @@ func test_tip_box_clear_of_relic_button_and_hand() -> void:
 	game.queue_free()
 	done()
 
-## KAN-043: every lineup (3, 4 and 5 wide, boss fights too) stays left of the ? / Settings buttons.
+## KAN-043: every lineup (3 to 7 wide, boss fights too) stays left of the ? / Settings buttons.
+## KAN-083: Act 3 is 6 wide; [2, false, 1] adds Crowded Wilds' extra Monster (7).
 func test_lineup_clear_of_global_buttons() -> void:
 	pending = true
-	for setup in [[0, false], [1, false], [2, false], [2, true]]:
+	for setup in [[0, false], [1, false], [2, false], [2, true], [2, false, 1]]:
 		var game = load("res://scenes/main.tscn").instantiate()
 		game.skip_title = true
 		game.autosave = false
 		(Engine.get_main_loop() as SceneTree).root.add_child(game)
 		var r: Run = game.run
+		if setup.size() > 2:
+			r.cfg = r.cfg.duplicate_config()
+			r.cfg.set_value("balance.acts.2.lineup_size", int(r.cfg.act(2).lineup_size) + int(setup[2]))
 		if setup[0] > 0:
 			r._begin_act(setup[0])
 		if setup[1]:
@@ -522,6 +526,8 @@ func test_lineup_clear_of_global_buttons() -> void:
 			await game.get_tree().process_frame
 		var s = game.current
 		var left: float = minf(game.help_button.get_global_rect().position.x, game.settings_button.get_global_rect().position.x)
+		if setup.size() > 2:
+			assert_eq(s.lineup_box.get_child_count(), 7, "a 7-wide lineup is shown")
 		for slot in s.lineup_box.get_children():
 			var rr: Rect2 = slot.get_global_rect()
 			assert_true(rr.end.x <= left, "act %d boss %s: slot ends at %d, buttons start at %d" % [setup[0] + 1, setup[1], rr.end.x, left])

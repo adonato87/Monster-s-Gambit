@@ -102,3 +102,32 @@ The owner wanted the run to start easy and climb in steps, with 7s (the easiest 
 - Act 1 deaths dropped from 51 to 19 (simple bot), so the player gets further before the wall.
 - **Open:** the simple bot (29.8%) is now above its 10–20% band. Act 2 (strong bot ≈ 3.3–4.4 dmg per fight, 3 attempts) is still easier than late Act 1, and within Acts 2–3 fights still ease off row by row. Follow-up KAN-083 adds an in-Act climb for Acts 2–3 and retunes the totals.
 
+## Run funnel (KAN-083)
+
+The owner's target: about **10% of simulated runs reach the end**, most clear Act 1, and fewer get through each later Act. The simulator now prints a `funnel:` line (the share of runs that cleared each Act).
+
+**Sweep (simple bot, 400 runs, seed 1, on top of the KAN-082 ladder):**
+
+| Variant | Cleared Act 1 → Act 2 → win |
+|---|---|
+| Before | 95.2% → 84.2% → 29.8% |
+| Act 2 later rows weighted to 9/10/J | 95.2% → 81.2% → 32.0% |
+| Act 2 all rows weighted to 9/10/J | 95.2% → 80.0% → 29.2% |
+| Act 2 lineup 5 | 95.2% → 49.5% → 20.5% |
+| … + Act 3 rows weighted to J–A | 95.2% → 49.5% → 18.2% |
+| … + Joker catch health 5 | 95.2% → 49.5% → 16.2% |
+| King catch health 4 (Act 1) | 93.0% → 49.8% → 18.8% |
+| **Act 2 lineup 5, Act 3 lineup 6 (shipped)** | **95.2% → 57.4% → 8.2%** |
+
+Rank weights barely move the funnel. Lineup size (Monsters hitting you each turn) is the lever, as it was in KAN-023.
+
+**Shipped defaults, 1000 runs × seeds 1–3:**
+
+| Bot | Cleared Act 1 | Cleared Act 2 | Win |
+|---|---|---|---|
+| Simple | 95.0% | 56.0% | **9.3%** (8.2 / 9.8 / 10.0) |
+| Strong | 98.9% | 92.5% | 74.8% |
+
+Simple-bot damage per normal fight now steps up by Act: Act 1 ≈ 3–6.6, Act 2 ≈ 9–11, Act 3 ≈ 13–21. Act 2 is no longer gentler than Act 1.
+- **Still open:** within Acts 2 and 3, fights still ease off a little by row (the player grows faster than the decks). The strong bot (~75%) is well above the "~50%" soft reference. Challenge levels (§14.4, KAN-073) are where strong players get their difficulty.
+

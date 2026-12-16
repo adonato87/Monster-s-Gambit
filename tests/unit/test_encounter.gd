@@ -64,7 +64,7 @@ func test_fixed_first_fight_and_combat() -> void:
 func test_lineup_size_override() -> void:
 	var d := {"id": "x", "act": 0, "type": "normal", "monsters": ["2S", "3S", "4S", "5S"], "lineupSize": 2}
 	assert_eq(Encounter.lineup_size(cfg, d), 2)
-	assert_eq(Encounter.lineup_size(cfg, {"act": 2}), 5)
+	assert_eq(Encounter.lineup_size(cfg, {"act": 2}), 6)
 
 ## A whole Act 1 fight played by a naive policy terminates.
 func test_generated_fight_terminates() -> void:

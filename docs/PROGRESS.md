@@ -92,7 +92,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-080 | Playtest round 6: Essence and Trophy hands (bugs → own tasks) | BACKLOG | KAN-078, KAN-079 | – |
 | KAN-081 | Sharpen reroll: auto-pick the die and spin it (no die click) | COMPLETE | – | https://github.com/adonato87/Monster-s-Gambit/pull/87 |
 | KAN-082 | Stage ladder: guaranteed 7s early in each fight deck, tapering to hard (spec, data, generator, per-row sim report) | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/88 |
-| KAN-083 | Stage ladder for Acts 2-3: later rows harder (rank weights), bring simple bot back to 10-20% | IN PROGRESS | KAN-082 | – |
+| KAN-083 | Stage ladder for Acts 2-3: later rows harder (rank weights), bring simple bot back to 10-20% | TESTING | KAN-082 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests

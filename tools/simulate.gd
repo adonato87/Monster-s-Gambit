@@ -51,6 +51,10 @@ func _initialize() -> void:
 	print("bot=%s runs=%d" % [args.bot, n])
 	print("win rate: %.1f%%" % (100.0 * wins / n))
 	print("runs ending in act 1/2/3: %d / %d / %d   victories: %d" % [acts[0], acts[1], acts[2], acts[3]])
+	# KAN-083: the funnel – share of runs that cleared each Act (a run that ends in Act 2 cleared Act 1).
+	var cleared := [n - acts[0], n - acts[0] - acts[1], acts[3]]
+	print("funnel: cleared act 1 %.1f%% -> act 2 %.1f%% -> act 3 (win) %.1f%%" % [
+		100.0 * cleared[0] / n, 100.0 * cleared[1] / n, 100.0 * cleared[2] / n])
 	print("avg damage per fight: %.2f" % (float(dmg) / maxi(fights, 1)))
 	print("avg turns per fight: %.2f" % (float(turns) / maxi(fights, 1)))
 	print("act 1 normal fights: avg damage %.2f, avg turns %.2f (target ~5-8 dmg, 4-5 turns)" % [

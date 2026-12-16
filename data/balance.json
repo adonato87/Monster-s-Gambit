@@ -51,7 +51,7 @@
     },
     {
       "name": "The Cursed Forest",
-      "lineup_size": 4,
+      "lineup_size": 5,
       "normal_deck_size": 6,
       "elite_deck_size": 7,
       "rank_pool": ["4", "5", "6", "7", "8", "9", "10", "J"],
@@ -66,7 +66,7 @@
     },
     {
       "name": "The Monster Realm",
-      "lineup_size": 5,
+      "lineup_size": 6,
       "normal_deck_size": 7,
       "elite_deck_size": 8,
       "rank_pool": ["6", "7", "8", "9", "10", "J", "Q", "K", "A"],

@@ -105,7 +105,7 @@ The automated test suite must verify these odds by exhaustive enumeration.
 ## §4 Monsters
 
 ### §4.1 Lineup
-- Lineup size by Act: **4 / 4 / 5** [T] (Act 1 raised from 3 by KAN-033; the fixed first fight keeps a lineup of 3).
+- Lineup size by Act: **4 / 5 / 6** [T] (Act 1 raised from 3 by KAN-033; Acts 2 and 3 raised by one each by KAN-083 so each Act is a clear step up; the fixed first fight keeps a lineup of 3). Lineups of 6 or more show smaller cards.
 - Each encounter has its own **encounter deck** of Monster cards (§5.1). Caught Monsters never return to the deck (except through Regenerate, §4.4).
 
 ### §4.2 Health and catching
@@ -295,6 +295,7 @@ Total Monster points, Monsters caught, highest Act reached, encounters completed
 - A headless simulator that plays N seeded runs with a simple bot and reports win rate, average damage per fight, and turns per fight.
 
 ### §12.5 Balance targets (for tuning, not hard rules)
+- **Run funnel (simple bot):** about 95% clear Act 1, about 55% clear Act 2, about **10% win** (KAN-083). Most runs should feel they got far, and fewer get through each later Act.
 - Act 1 normal fight: about 4–5 turns, about 5–8 damage taken.
 - Act 1 boss: about 10–15 damage taken.
 - Simple bot win rate: 10–20%. Strong bot: about 50%.
