@@ -36,18 +36,21 @@ Depends on: KAN-075
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-092 – Card options no longer cover nudge and Loaded Die buttons**  
-Status: TESTING · Spec: §11  
-Depends on: KAN-091  
+_empty_
 
-## PR OPEN (1)
+## PR OPEN (2)
 
 **KAN-091 – Act 3 landing zone: 4 catches, 5-wide lineup in the first 4 fights**  
 Status: PR OPEN · Spec: §5.4  
 Depends on: KAN-090  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/99  
+
+**KAN-092 – Card options no longer cover nudge and Loaded Die buttons**  
+Status: PR OPEN · Spec: §11  
+Depends on: KAN-091  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/100  
 
 ## COMPLETE (83)
 

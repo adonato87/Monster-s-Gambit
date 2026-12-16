@@ -101,12 +101,13 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-089 | Rules book shows the run's Challenge numbers | COMPLETE | KAN-088 | https://github.com/adonato87/Monster-s-Gambit/pull/97 |
 | KAN-090 | Challenge 5 seven chance, gold target outline | COMPLETE | KAN-089 | https://github.com/adonato87/Monster-s-Gambit/pull/98 |
 | KAN-091 | Act 3 landing zone: 4 catches, 5-wide lineup in the first 4 fights | PR OPEN | KAN-090 | https://github.com/adonato87/Monster-s-Gambit/pull/99 |
-| KAN-092 | Card options no longer cover nudge and Loaded Die buttons | TESTING | KAN-091 | – |
+| KAN-092 | Card options no longer cover nudge and Loaded Die buttons | PR OPEN | KAN-091 | https://github.com/adonato87/Monster-s-Gambit/pull/100 |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
 - KAN-091 – Act 3 landing zone: 4 catches, 5-wide lineup in the first 4 fights: https://github.com/adonato87/Monster-s-Gambit/pull/99 (branch `feature/KAN-091-act3-landing-zone`)
+- KAN-092 – Card options no longer cover nudge and Loaded Die buttons: https://github.com/adonato87/Monster-s-Gambit/pull/100 (branch `feature/KAN-092-options-overlap`)
 <!-- PRS:END -->
 
 ## Session log
