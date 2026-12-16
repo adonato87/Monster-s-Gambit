@@ -20,10 +20,13 @@ var shop := {}        # current shop stock
 var treasure := {}    # result of the current treasure
 ## Every action taken this run, in order (KAN-034). Seed + actions replay to the same state (§12.2).
 var actions: Array = []
+## §14.5: Challenge level, starter family and Trainer perks, fixed at the start. cfg already has the
+## Challenge changes applied.
+var setup := {}
 
 ## 2: companions (KAN-058) add actions and change the fingerprint. 3: Bonds XP (KAN-062).
-## 4: Mastery stars (KAN-068) change the fingerprint.
-const SAVE_VERSION := 4
+## 4: Mastery stars (KAN-068) change the fingerprint. 5: run setup (KAN-070, §14.5).
+const SAVE_VERSION := 5
 ## Largest whole number a JSON (double) value holds exactly (KAN-054).
 const MAX_EXACT_SEED := 9007199254740992.0
 
@@ -31,6 +34,9 @@ var stats := {
 	"points": 0, "monsters_caught": 0, "gold_earned": 0, "cards_acquired": 0,
 	"bosses_defeated": 0, "encounters_completed": 0, "highest_act": 1,
 	"damage_taken": 0, "turns": 0,
+	# §14.3 Bestiary inputs
+	"elites_defeated": 0, "evolutions": 0, "caught_codes": [], "kept_codes": [], "bosses_beaten": [],
+	"family_best": {},
 }
 
 ## A seed from typed text (title screen, --seed): whole numbers as they are, anything else (words,
@@ -41,14 +47,17 @@ static func seed_from_text(text: String) -> int:
 		return int(s)
 	return Rng.hash_string(s)
 
-static func start(cfg_in: GameConfig, seed_in: int) -> Run:
+static func start(cfg_in: GameConfig, seed_in: int, setup_in = {}) -> Run:
 	var r := Run.new()
-	r.cfg = cfg_in
+	r.setup = Meta.normalize_setup(cfg_in, setup_in)
+	r.cfg = Meta.challenge_config(cfg_in, int(r.setup.challenge))
 	# KAN-054: the Rng only uses the low 32 bits, so store the seed in that form. Larger numbers
 	# play the same run but don't survive the JSON save (floats are exact only up to 2^53).
 	r.seed_value = seed_in & Rng.MASK32
 	r.rng = Rng.new(seed_in)
-	r.player = PlayerState.new_run(cfg_in)  # §11.1
+	r.player = PlayerState.new_run(r.cfg)  # §11.1
+	Meta.apply_setup(r.cfg, r.rng, r.player, r.setup)  # §14.5
+	r._note_family_best()
 	r._begin_act(0)
 	return r
 
@@ -126,6 +135,12 @@ func finish_combat() -> void:
 	var type: String = encounter_def.get("type", Encounter.NORMAL)
 	if type == Encounter.BOSS:
 		stats.bosses_defeated += 1
+		stats.bosses_beaten.append(act_index)
+	elif type == Encounter.ELITE:
+		stats.elites_defeated += 1
+	for m in combat.caught:
+		if not m.is_boss and m.card != null:
+			stats.caught_codes.append(m.card.code())
 	reward = Rewards.grant(cfg, rng, player, type, act_index, pts)
 	stats.gold_earned += int(reward.gold)
 	# §13.5 Bonds: the team gains XP first, so a Monster kept from this fight starts at 0.
@@ -142,6 +157,8 @@ func finish_combat() -> void:
 			"gain": int(cfg.get_value("companions.bonds.xp_per_win." + type, 0)) if before[i].grows else 0,
 			"to": player.companions[i], "xp": player.companion_xp[i], "stars": player.companion_stars[i]})
 	reward["companion_growth"] = growth
+	stats.evolutions += reward.companion_levels.filter(func(e): return e.evolved).size()
+	_note_family_best()
 	# §13.2: keep one caught Monster (not after the final boss: the run ends there).
 	var final_boss := type == Encounter.BOSS and act_index + 1 >= cfg.act_count()
 	reward["companion_choices"] = [] if final_boss else Companions.offer(cfg, combat.caught)
@@ -183,7 +200,20 @@ func keep_companion(code: String, replace_slot := -1) -> String:
 	var err := Companions.keep(cfg, player, code, replace_slot)
 	if err == "":
 		reward.companion_kept = code
+		stats.kept_codes.append(code)
+		_note_family_best()
 	return err
+
+## §14.3: the best rank (and stars) each family reached on this run's team.
+func _note_family_best() -> void:
+	Companions.sync_bonds(player)
+	for i in player.companions.size():
+		var c := Card.from_code(player.companions[i])
+		var s: String = Card.SUIT_LETTERS[c.suit]
+		var cur: Dictionary = stats.family_best.get(s, {"rank": 0, "stars": 0})
+		var st: int = player.companion_stars[i]
+		if c.rank > int(cur.rank) or (c.rank == int(cur.rank) and st > int(cur.stars)):
+			stats.family_best[s] = {"rank": c.rank, "stars": st}
 
 # ---- non-combat nodes -------------------------------------------------------------------------
 
@@ -217,6 +247,7 @@ func rest(choice: String, uid := -1, mode := "", suit := -1) -> String:
 		err = Services.rest_upgrade(player, uid, mode, suit)
 	elif choice == "train":
 		err = Companions.train(cfg, player, uid)
+		_note_family_best()
 	else:
 		err = "unknown choice"
 	if err == "":
@@ -244,10 +275,18 @@ func summary() -> Dictionary:
 		"companions_caught_as": player.companion_origin.duplicate(),
 		"companions_stars": player.companion_stars.duplicate(),
 		"seed": seed_value,
+		# §14: what the profile records, and the setup the run was played with.
+		"setup": setup.duplicate(true),
+		"bosses_defeated": stats.bosses_defeated,
+		"elites_defeated": stats.elites_defeated,
+		"evolutions": stats.evolutions,
+		"caught_codes": stats.caught_codes.duplicate(),
+		"kept_codes": stats.kept_codes.duplicate(),
+		"bosses_beaten": stats.bosses_beaten.duplicate(),
+		"family_best": stats.family_best.duplicate(true),
 	}
 	if screen == "victory":
 		s["total_gold_earned"] = stats.gold_earned
-		s["bosses_defeated"] = stats.bosses_defeated
 	else:
 		s["highest_act"] = stats.highest_act
 	return s
@@ -257,7 +296,7 @@ func summary() -> Dictionary:
 ## A save is the seed plus the action log; loading replays it. `check` catches a save that no longer
 ## replays to the same state (e.g. the balance data changed since it was written).
 func to_save() -> Dictionary:
-	return {"version": SAVE_VERSION, "seed": seed_value, "actions": actions.duplicate(true), "check": fingerprint()}
+	return {"version": SAVE_VERSION, "seed": seed_value, "setup": setup.duplicate(true), "actions": actions.duplicate(true), "check": fingerprint()}
 
 ## Rebuilds a run from to_save() data (also after a JSON round trip). Returns null if it is unusable.
 static func from_save(cfg_in: GameConfig, data: Dictionary) -> Run:
@@ -266,7 +305,7 @@ static func from_save(cfg_in: GameConfig, data: Dictionary) -> Run:
 	# KAN-054: a seed above 2^53 was rounded by JSON, so it would replay a different run.
 	if not (data.seed is int or data.seed is float) or absf(float(data.seed)) > MAX_EXACT_SEED:
 		return null
-	var r := Run.start(cfg_in, int(data.seed))
+	var r := Run.start(cfg_in, int(data.seed), _whole_numbers(data.get("setup", {})))
 	for a in _whole_numbers(data.actions):
 		if not a is Array or a.is_empty() or not r.apply(a):
 			return null

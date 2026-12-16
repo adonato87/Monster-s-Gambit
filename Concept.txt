@@ -424,3 +424,40 @@ The following mechanics should be established during development and documented 
 10. **Encounter Rewards:** Establish the amount of currency and other rewards granted for normal, Elite, and boss encounters.
 
 These mechanics should be configurable and implemented in a way that allows future balancing without rewriting the core game systems.
+
+
+Overall I'd put it at about 65–70% of a finished, shippable game. The rules and systems are about 90% done; content, polish and release work account for the rest.
+
+A correction first: my answer about Slack described old status. Bonds (KAN-061–064) was merged long ago. Right now I'm building KAN-070, which adds the Trainer Level, the Bestiary and Challenge levels.
+
+What's done and working:
+- Full run: 3 Acts, map, normal and Elite fights, 3 bosses with their own rules, rewards, shop, rest, treasure, card upgrades, 8 Relics, and victory and defeat screens.
+- Companions: keeping, Bonds leveling, evolution names, Mastery stars, and XP filling up on every win.
+- Supporting features: save and continue (well stress-tested), seeded runs, run history, settings, rules book,
+  combat tips, sound, and the screen effect.
+- Testing: 264 automated tests, a simulator, and four bug-hunting rounds.
+
+Still to build for the progression work (KAN-070–074): Trainer Level saving and perks, the Bestiary page, Challenge level selection and tuning, and a final playtest round. I'd count that as about 5% more.
+
+What's left after that for a complete game:
+1. Human playtesting (the biggest gap). All my playtesting was bots and random clicks. That finds crashes and broken states, but it can't tell whether the game is fun, whether decisions feel interesting, or whether the pacing drags. A few real players are worth more than anything else here.
+2. Content depth. There are 8 Relics, 3 bosses, one starting deck, and cards that differ only by suit and rank. Replayability usually needs more:
+   - about 20–30 Relics;
+   - alternate bosses for each Act;
+   - events or "?" map nodes;
+   - a few special cards or alternate starting decks.
+3. Balance. The strong bot wins about 94% of the time, so the base game is likely too easy for a skilled player. Challenge levels help, but the base curve needs real players' input.
+4. Art and audio. I haven't checked whether the current Monster art, effects and sounds are final. There's no music identity I know of, and no animation polish pass on catches, evolutions or the boss intros.
+5. Onboarding. The rules book and tips exist, but there's no guided first run or tutorial fight.
+6. Release work:
+   - exported Windows/Mac/Linux builds with icons;
+   - a store page;
+   - a credits screen;
+   - checking the font license (the font comes with an OFL license file);
+   - crash reporting;
+   - resolution and fullscreen testing on real hardware;
+   - controller and keyboard-only support;
+   - possibly achievements or localization.
+7. Fit and finish: the pixel font has almost no symbol characters, so ●, ♠ and the stars come from a fallback font. The screens could use a polish pass for consistency.
+
+In short, once the progression systems land, the game is essentially "complete" mechanically. The remaining third is mostly content, balance from real people, and release work, and real playtesters would do more good than more features.

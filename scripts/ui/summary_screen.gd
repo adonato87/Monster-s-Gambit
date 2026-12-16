@@ -54,7 +54,7 @@ func _ready() -> void:
 	panel.add_child(grid)
 	var s := run.summary()
 	for k in ORDER:
-		if s.has(k):
+		if s.has(k) and not (k == "bosses_defeated" and not won):  # §11.3 lists no bosses on a defeat
 			_cell(grid, LABELS[k], UITheme.TAN)
 			_cell(grid, str(s[k]), Color("ffd35a") if k == "total_points" else UITheme.CREAM)
 	_team()
