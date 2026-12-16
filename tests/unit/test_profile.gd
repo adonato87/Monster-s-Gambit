@@ -206,3 +206,19 @@ func test_rules_book_progression_page() -> void:
 	assert_eq(page.title, "PROGRESSION")
 	for w in ["Trainer XP", "Bestiary", "Challenge", "Sharp Claws", "starter companion"]:
 		assert_true(page.text.contains(w), w)
+
+## KAN-095: each starter button says what the companion does, and the panel describes the pick.
+func test_starter_buttons_explain_the_companion() -> void:
+	Profile.save_profile(_unlocked_profile())
+	var game = _title()
+	game.choose_and_start(7)
+	var panel: Control = game.find_child("RunSetup", true, false)
+	var s: Button = panel.find_child("Starter_S", true, false)
+	var desc := Companions.describe(game.cfg, "4S")
+	assert_true(s.tooltip_text.contains(desc), s.tooltip_text)
+	assert_true((panel.find_child("Starter_none", true, false) as Button).tooltip_text.contains("empty team"))
+	s.pressed.emit()
+	var text: Label = panel.find_child("StarterText", true, false)
+	assert_true(text.text.contains(desc), text.text)
+	assert_true(text.is_visible_in_tree())
+	game.queue_free()

@@ -1333,16 +1333,18 @@ func test_music_mixes_match_and_moods_follow_screens() -> void:
 	game.autosave = false
 	(Engine.get_main_loop() as SceneTree).root.add_child(game)
 	var r: Run = game.run
-	assert_eq(game.music_mood(), "map")
+	assert_eq(game.music_mood(), "map:act1")
 	r.enter_node(r.available_nodes()[0])
 	game.show_current()
-	assert_eq(game.music_mood(), "combat")
-	assert_eq(game.audio.mood, "combat")
+	assert_eq(game.music_mood(), "combat:act1")
+	assert_eq(game.audio.mood, "combat:act1")
+	assert_eq(game.audio.file_for("combat:act1"), game.audio.file_for("map:act1"), "Act 1 fights keep the intro song")
+	assert_eq(game.audio.file_for("combat:act2"), game.audio.file_for("combat"), "later acts use the fight music")
 	r.screen = "shop"
-	assert_eq(game.music_mood(), "shop")
+	assert_eq(game.music_mood(), "shop:act1")
 	r.screen = "combat"
 	r.combat.lineup[0].is_boss = true
-	assert_eq(game.music_mood(), "boss")
+	assert_eq(game.music_mood(), "boss:act1")
 	game.show_title()
 	assert_eq(game.audio.mood, "title")
 	game.queue_free()

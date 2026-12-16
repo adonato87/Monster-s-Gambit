@@ -32,6 +32,7 @@ Edit `data/music.json`. Each screen key takes a value of the form `"set/mix"`. A
 }
 ```
 
+- A key may add `:actN` to override one act, e.g. `"combat:act1": "drift/calm"`. Without one, the plain key applies.
 - Moving between two screens that use the **same set** crossfades mid-song: the groove continues.
 - Moving to a **different set** fades that set in on its own timeline.
 
@@ -57,8 +58,9 @@ The current picks in `data/music.json` (chosen by the user, rest filled in):
 
 - **drift calm**: title and map (the main song)
 - **lounge main**: boss fights
-- **velvet combat**: normal fights (the top-rated fight track)
-- **jackpot combat**: elite fights (a step up in energy that flags them as dangerous)
+- **drift calm** also plays during Act 1 fights (normal and elite), by request: Act 1 keeps the intro song
+- **velvet combat**: normal fights from Act 2 on
+- **jackpot combat**: elite fights from Act 2 on
 - **velvet calm**: rewards and treasure. It follows a normal fight in the same set, so the groove carries over.
 - **drift main**: the shop. Same set as the map, so it crossfades in mid-song when you enter from the map.
 - **lounge calm**: rest sites and the defeat screen (soft and reflective)

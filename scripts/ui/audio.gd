@@ -10,7 +10,7 @@ const MUSIC_DIR := "res://Assets/Audio/music/"
 const MUSIC_CONFIG := "res://data/music.json"
 const SETS: Array[String] = ["lounge", "velvet", "drift", "jackpot"]
 const MIXES: Array[String] = ["main", "combat", "boss", "calm"]
-const DEFAULT_SCREENS := {"title": "drift/calm", "map": "drift/calm", "combat": "velvet/combat", "elite": "jackpot/combat", "boss": "lounge/main", "shop": "drift/main", "rest": "lounge/calm", "reward": "velvet/calm", "treasure": "velvet/calm", "victory": "jackpot/main", "defeat": "lounge/calm"}
+const DEFAULT_SCREENS := {"title": "drift/calm", "map": "drift/calm", "combat": "velvet/combat", "elite": "jackpot/combat", "boss": "lounge/main", "shop": "drift/main", "rest": "lounge/calm", "reward": "velvet/calm", "treasure": "velvet/calm", "victory": "jackpot/main", "defeat": "lounge/calm", "combat:act1": "drift/calm", "elite:act1": "drift/calm"}
 const SILENT_DB := -60.0
 const FADE := 1.2
 const VOICES := 8
@@ -116,9 +116,12 @@ static func load_screens() -> Dictionary:
 func file_for(m: String) -> String:
 	if screens.is_empty():
 		screens = load_screens()
-	return screens.get(m, screens.get("map", ""))
+	if screens.has(m):
+		return screens[m]
+	return screens.get(m.get_slice(":", 0), screens.get("map", ""))  # "combat:act2" -> "combat"
 
-## Crossfades the music to the file for a screen key (title, map, combat, elite, boss, shop, ...).
+## Crossfades the music to the file for a screen key (title, map, combat, elite, boss, shop, ...),
+## optionally with an act suffix ("combat:act1").
 func set_mood(name: String) -> void:
 	if name == mood:
 		return

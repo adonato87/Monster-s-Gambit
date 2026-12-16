@@ -272,14 +272,16 @@ func show_current() -> void:
 	_show(SCREENS[run.screen])
 
 ## KAN-093/094: the music key for the current screen; data/music.json maps it to a file.
+## KAN-095: keys carry the act ("combat:act1"); music.json may set per-act entries, else the plain key is used.
 func music_mood() -> String:
+	var key: String = run.screen
 	if run.screen == "combat" and run.combat != null:
+		key = "combat"
 		if run.combat.lineup.any(func(m): return m.is_boss):
-			return "boss"
-		if run.map != null and run.current_node >= 0 and run.map.node(run.current_node).type == "elite":
-			return "elite"
-		return "combat"
-	return run.screen
+			key = "boss"
+		elif run.map != null and run.current_node >= 0 and run.map.node(run.current_node).type == "elite":
+			key = "elite"
+	return "%s:act%d" % [key, run.act_index + 1]
 
 func _show(script_path: String) -> void:
 	if current:

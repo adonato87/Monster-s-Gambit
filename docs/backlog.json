@@ -1132,7 +1132,7 @@
         "KAN-094"
       ],
       "spec": "§14.2",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-095-starter-tooltip",
       "pr": "",
       "blocker": ""
