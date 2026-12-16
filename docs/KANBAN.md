@@ -14,19 +14,20 @@ Depends on: KAN-069, KAN-072, KAN-073
 Status: TO DO · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## IN PROGRESS (1)
+## IN PROGRESS (0)
 
-**KAN-072 – Title: Trainer level, New Run setup (starter companion, Challenge), Bestiary page, rules page**  
-Status: IN PROGRESS · Spec: §14.4 §14.5  
-Depends on: KAN-071  
+_empty_
 
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (0)
+## PR OPEN (1)
 
-_empty_
+**KAN-072 – Title: Trainer level, New Run setup (starter companion, Challenge), Bestiary page, rules page**  
+Status: PR OPEN · Spec: §14.4 §14.5  
+Depends on: KAN-071  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/85  
 
 ## COMPLETE (71)
 
