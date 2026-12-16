@@ -36,14 +36,15 @@ Depends on: KAN-075
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## TESTING (1)
-
-**KAN-081 – Sharpen reroll: auto-pick the die and spin it (no die click)**  
-Status: TESTING · Spec: §2.3 §3  
-
-## PR OPEN (0)
+## TESTING (0)
 
 _empty_
+
+## PR OPEN (1)
+
+**KAN-081 – Sharpen reroll: auto-pick the die and spin it (no die click)**  
+Status: PR OPEN · Spec: §2.3 §3  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/87  
 
 ## COMPLETE (73)
 

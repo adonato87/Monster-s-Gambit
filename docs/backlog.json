@@ -966,9 +966,9 @@
       "title": "Sharpen reroll: auto-pick the die and spin it (no die click)",
       "depends_on": [],
       "spec": "§2.3 §3",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-081-auto-reroll",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/87",
       "blocker": ""
     }
   ]

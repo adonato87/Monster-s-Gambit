@@ -90,12 +90,12 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-078 | Bots/simulator: Essence spending + hand-aware targeting; balance pass | BACKLOG | KAN-073, KAN-076, KAN-077 | – |
 | KAN-079 | UI: Essence counters, active buttons with preview, Trophy hand banner, rules book | BACKLOG | KAN-076, KAN-077 | – |
 | KAN-080 | Playtest round 6: Essence and Trophy hands (bugs → own tasks) | BACKLOG | KAN-078, KAN-079 | – |
-| KAN-081 | Sharpen reroll: auto-pick the die and spin it (no die click) | TESTING | – | – |
+| KAN-081 | Sharpen reroll: auto-pick the die and spin it (no die click) | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/87 |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-_none_
+- KAN-081 – Sharpen reroll: auto-pick the die and spin it (no die click): https://github.com/adonato87/Monster-s-Gambit/pull/87 (branch `feature/KAN-081-auto-reroll`)
 <!-- PRS:END -->
 
 ## Session log
