@@ -992,6 +992,18 @@
       "branch": "feature/KAN-083-act-ladder",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/89",
       "blocker": ""
+    },
+    {
+      "id": "KAN-084",
+      "title": "Early fights: more 7s and 6/8s (owner playtest), clearer odds text for 1 vs 2 dice",
+      "depends_on": [
+        "KAN-083"
+      ],
+      "spec": "§5.4 §3.2",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }
