@@ -1000,7 +1000,7 @@
         "KAN-083"
       ],
       "spec": "§5.4 §3.2",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-084-early-sevens",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/91",
       "blocker": ""
@@ -1012,8 +1012,8 @@
         "KAN-084"
       ],
       "spec": "§2.3 §5.4 §12.5",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-085-shift-and-highlight",
       "pr": "",
       "blocker": ""
     }
