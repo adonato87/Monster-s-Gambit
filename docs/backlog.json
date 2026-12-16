@@ -892,7 +892,7 @@
         "KAN-072"
       ],
       "spec": "P-07 §6.2 §13.3",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-075-essence-spec",
       "pr": "",
       "blocker": ""

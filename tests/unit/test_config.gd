@@ -99,3 +99,42 @@ func test_meta_data() -> void:
 		assert_false((c.ops as Array).is_empty(), str(c.name))
 		for o in c.ops:
 			assert_true(str(o.op) in ["add", "mul", "set"], str(o))
+
+## §15 / KAN-075: Essence numbers and the Focus trainer active.
+func test_essence_data() -> void:
+	var cfg := GameConfig.default_config()
+	for k in ["per_point", "boss_hit", "gold_per_essence", "uses_per_turn"]:
+		assert_true(int(cfg.get_value("essence." + k)) > 0, k)
+	var focus: Dictionary = cfg.get_value("essence.trainer")
+	assert_eq(str(focus.effect), "reroll")
+	assert_true(int(focus.cost) > 0)
+	assert_eq((focus.pool_order as Array).size(), 4)
+	for s in Card.SUIT_LETTERS:
+		assert_true((focus.pool_order as Array).has(s), "pool_order has " + s)
+
+## §15.2 / KAN-075: every family has an active with a positive cost per band.
+func test_companion_actives_data() -> void:
+	var cfg := GameConfig.default_config()
+	var effects := {}
+	for s in Card.SUIT_LETTERS:
+		var a: Dictionary = cfg.get_value("companions.suits.%s.active" % s)
+		assert_true(str(a.name) != "" and str(a.text) != "", s)
+		effects[str(a.effect)] = true
+		for b in ["low", "mid", "high"]:
+			assert_true(int(a.cost[b]) > 0, "%s %s cost" % [s, b])
+	assert_eq(effects.size(), 4, "each family has its own active")
+	var brace: Dictionary = cfg.get_value("companions.suits.C.active")
+	for b in ["low", "mid", "high"]:
+		assert_true(int(brace.amount[b]) > 0, "Brace " + b)
+
+## §15.3 / KAN-075: every Trophy hand in the order has a payout definition.
+func test_trophy_hands_data() -> void:
+	var cfg := GameConfig.default_config()
+	var th: Dictionary = cfg.get_value("essence.trophy_hands")
+	assert_eq(int(th.size), 3)
+	assert_eq(th.order, ["straight_flush", "three_of_a_kind", "straight", "flush", "pair", "suited_pair"])
+	for h in th.order:
+		assert_true(th.hands.has(h), h)
+		assert_true(str(th.hands[h].name) != "", h)
+	for h in th.hands.straight_flush.pays_as:
+		assert_true(th.hands.has(h), "pays_as " + h)

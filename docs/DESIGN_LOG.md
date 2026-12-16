@@ -10,7 +10,7 @@ Ideas and proposals for Monster's Gambit that are **not rules yet**. `GAME_DESIG
 | P-04 | Growth you can see: XP fill on every win, evolution forms, Mastery stars after Ace | Accepted 2026-12-15 → §13.6–§13.8 (KAN-067–069) | 2026-12-15 |
 | P-05 | Trainer Level: XP between runs unlocks starting perks | Accepted 2026-12-15 → §14.1, §14.2, §14.5 (KAN-067, 070–072) | 2026-12-15 |
 | P-06 | Challenge levels unlocked by winning | Accepted 2026-12-15 → §14.4 (KAN-067, 070, 072, 073) | 2026-12-15 |
-| P-07 | Essence and Trophy hands: catches pay for companion actives; each turn's catches score as a poker hand | Proposed (KAN-075–080 on the board) | 2026-12-16 |
+| P-07 | Essence and Trophy hands: catches pay for companion actives; each turn's catches score as a poker hand | Accepted 2026-12-16 → `GAME_DESIGN.md` §15 (KAN-075–080); open questions settled provisionally (A-27) | 2026-12-16 |
 
 ---
 
@@ -127,7 +127,7 @@ The strong bot wins about 94%, so a good player runs out of challenge. Winning u
 
 ## P-07 – Essence and Trophy hands
 
-**Status:** Proposed 2026-12-16. The owner said the mechanics feel too plain, "almost like when you catch a monster you need to collect gold, to be able to spend on abilities". This is not a rule yet. KAN-075 settles the open questions below and writes the result into the spec.
+**Status:** Accepted by the owner on 2026-12-16 ("ok start now") and written into `GAME_DESIGN.md` §15 in KAN-075. The owner said the mechanics feel too plain, "almost like when you catch a monster you need to collect gold, to be able to spend on abilities". The text below is the original proposal; §15 is binding. The open questions were settled by Claude as provisional defaults (see Decisions, A-27); the owner can change any of them.
 
 ### Problem
 A catch removes a threat and adds points, and those points become gold only after the fight. Every companion ability is passive (§13.3). So inside a fight, the only question is "which target has the best odds?" The suit of the Monster you catch hardly matters unless it has a trait.
@@ -183,3 +183,12 @@ At the end of the Action step, the Monsters caught **this turn** are read as a p
 - **KAN-078** Bots and simulator: a policy for spending Essence and choosing targets for hands; balance pass (§12.5).
 - **KAN-079** UI: Essence counters, active buttons with a preview, the hand banner, and the rules book.
 - **KAN-080** Playtest round 6: does catching feel like a choice now?
+
+### Decisions (2026-12-16, provisional defaults, written into §15)
+1. **No companion:** yes, there is a Trainer active, **Focus**: spend 3 Essence (largest pools first) to reroll one die, once per turn.
+2. **Act 1:** hands stay per turn. A 2-card **Suited pair** (+1 Essence of that suit) is added, so Act 1 can make Pair and Suited pair. 3-card hands need extra attempts.
+3. **Elite second trait:** gives no extra Essence. Only the card's suit counts.
+4. **Bosses:** each successful catch on a boss gives 1 Essence of its suit. The Joker gives 1 of each suit.
+5. **Gold balance:** starts at 1 gold per leftover Essence. KAN-078 measures it against §12.5 and cuts it if needed.
+6. **Prowler overlap:** Pounce stays "set a die to any face" but costs 3♠ (2♠ at J–A), more than the other actives. KAN-078 checks it.
+7. **Extras:** each active can be used once per turn. Mastery stars do not change actives. Appraise doubles points but not Essence, so there is no loop. Straight flush pays both Straight and Flush.

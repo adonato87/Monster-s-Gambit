@@ -69,6 +69,8 @@ A combat turn runs these steps in order (implement as an explicit state machine)
    4. Optionally play any number of cards from hand to modify the dice (Fix, ♠ Sharpen). The UI must preview the resulting total and whether it will succeed.
    5. Confirm → resolve (§3.1).
    - Unused attempts are lost at end of turn. The player may end the Action step early.
+   - Companion actives and Focus (§15.2) may be used at any time during the Action step, like suit powers.
+   - When the Action step ends, the turn's Trophy hand pays out (§15.3).
 4. **Enemy response** – every Monster still in the lineup deals its intent damage. Block absorbs damage first. Then trait effects at end of turn resolve (§4.4).
 5. **Cleanup** – discard the hand (played and unplayed). Block resets to 0. Refill the lineup from the encounter deck up to the lineup size.
 6. **Encounter check** – if the lineup and encounter deck are both empty, the encounter is won (§5.2). If health ≤ 0, the run ends in defeat (§11).
@@ -160,7 +162,8 @@ Encounters are data-driven: `{ id, act, type, monsters: [cards], lineupSize?, ru
 - Reward pool rank weights per Act [T].
 
 ### §6.2 Gold
-- The **only** currency. Comes from ♦ Loot, Treasure Monsters, point conversion, Elite and boss rewards, and Treasure nodes. Carries over within a run and resets on a new run.
+- The **only** run currency. Comes from ♦ Loot, Treasure Monsters, point conversion, leftover Essence (§15.1), Elite and boss rewards, and Treasure nodes. Carries over within a run and resets on a new run.
+- Essence (§15) is not a currency: it exists only inside one encounter.
 
 ### §6.3 Shop node [T prices]
 | Item | Base price |
@@ -308,6 +311,7 @@ Caught Monsters can join the player as **companions**. Each one gives a passive 
 - "Catch" means the Monster is caught (moved to the Trophy Collection), not a hit on armor or boss health.
 - The Prowler nudge follows the dice rules of a ♠ nudge (clamped 1–6, the die must change) but always moves ±1: Whetstone does not affect it.
 - Companions stack with relics; neither changes the other.
+- Each family also has an **active** paid with Essence (§15.2).
 
 ### §13.4 Saves and summaries
 - Keeping, releasing, the Prowler nudge and Rest training are logged actions (KAN-034), so Save and Continue replay them.
@@ -395,6 +399,49 @@ Runs leave something behind. Three systems share one **profile** on the player's
 - A run's **setup** (Challenge level, starter family and the perks in effect) is fixed at the start and stored in the save and the run summary. The same seed with the same setup always plays the same run (§12.2); a different setup may change it.
 - Past runs → Play seed starts that seed with the setup it was played with, limited to what is unlocked now.
 - Perks and Challenge changes are applied before the first map is made. The random common Relic (perk 7) is drawn from the run's own RNG.
+
+---
+
+## §15 Essence and Trophy hands (from P-07)
+
+Catches earn **Essence**, which pays for companion **actives** during the fight. The Monsters caught in one turn also score as a **Trophy hand**. Numbers marked [T] are in `data/essence.json` and in each family's `active` in `data/companions.json`.
+
+### §15.1 Essence
+- There are four Essence pools, one per suit (♠ ♣ ♥ ♦). All are 0 when an encounter starts and are shown next to the companions.
+- **Catching:** when a Monster is caught (the §13.3 meaning), gain Essence of its **card suit** equal to its Monster points (§2.2): 2–10 give 1, J/Q/K give 2, A gives 3 [T `per_point`]. Traits do not change this: an Elite's second trait, or the Joker's trait swap, gives nothing extra.
+- **Bosses:** each successful catch on a boss gives **1** Essence [T `boss_hit`] of the boss's suit. The Joker has no suit (A-12), so it gives 1 of **each** suit. Removing armor (§4.4) gives nothing.
+- **Regenerate (§4.4):** if a caught Monster leaves the Trophy Collection, the Essence it gave is kept (like Treasure gold, A-07).
+- **End of fight:** after a won encounter, each Essence left over becomes **1 gold** [T `gold_per_essence`]. The reward screen shows this.
+
+### §15.2 Companion actives
+Each companion has one **active**, paid with its own suit's Essence. It is used during the Action step (§3) at any time, like a suit power. Each companion can use its active **once per turn** [T `uses_per_turn`]. Two companions from the same family each have their own active. The cost and effect follow the companion's rank band (§13.3). Mastery stars (§13.7) do not change actives.
+
+| Family | Active | Cost (2–6 / 7–10 / J–A) [T] | Effect [T] |
+|---|---|---|---|
+| ♠ Prowler | **Pounce** | 3 / 3 / 2 ♠ | Set one rolled die to any face 1–6 (the die must change). |
+| ♣ Shellback | **Brace** | 2 / 2 / 2 ♣ | Gain 4 / 5 / 6 Block. |
+| ♥ Bloomslime | **Second Wind** | 3 / 3 / 2 ♥ | Gain 1 catch attempt this turn. Only after an attempt this turn has missed. |
+| ♦ Gemling | **Appraise** | 3 / 2 / 2 ♦ | The next Monster caught in this encounter gives double Monster points (score and §4.5 gold, not Essence). Only one Appraise can wait at a time. |
+
+- Pounce, like Fix, needs a rolled attempt that is not yet confirmed.
+- **Trainer active – Focus** (with or without companions): spend **3** Essence [T `trainer.cost`] to reroll one rolled die, once per turn. The Essence comes from the largest pools first; ties go in the order ♠ ♣ ♥ ♦. The reroll uses the run's RNG (§12.2), like Sharpen.
+- Using an active is a logged action (§13.4), so Save and Continue replay it.
+
+### §15.3 Trophy hands
+When the Action step ends, the Monsters caught **this turn** are read as a poker hand. The best hand pays once [T `trophy_hands`]. If the encounter is won during the turn (A-03), the hand is read before the rewards.
+- Bosses never count. Every rank is its own rank (J, Q and K are different). A straight is three ranks in a row. The Ace is high (Q-K-A) or low (A-2-3).
+- With more than three catches, the best hand that can be made from them is used. Between equal hands, higher ranks win, then suits in the order ♠ ♣ ♥ ♦.
+
+| Hand (best first) | Needs | Pays [T] |
+|---|---|---|
+| Straight flush | a straight all of one suit | both the Straight and the Flush payouts |
+| Three of a kind | 3 of one rank | the points caught this turn count twice for §4.5 gold (not for score) |
+| Straight | 3 ranks in a row | +1 catch attempt next turn (lost if the encounter ends) |
+| Flush | 3 of one suit | +3 Block and heal 3, before the Enemy response |
+| Pair | 2 of one rank | +1 Essence of each paired Monster's suit |
+| Suited pair | 2 of one suit | +1 Essence of that suit |
+
+- In Act 1 there are only 2 catch attempts (KAN-033), so only Pair and Suited pair are possible without extra attempts (Steady Hand, Second Wind).
 
 ---
 

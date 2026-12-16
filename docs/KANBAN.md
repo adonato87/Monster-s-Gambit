@@ -32,19 +32,17 @@ Depends on: KAN-078, KAN-079
 
 _empty_
 
-## IN PROGRESS (2)
+## IN PROGRESS (1)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
+## TESTING (1)
+
 **KAN-075 – P-07 spec + data: Essence, companion actives, Trophy hands (settle open questions)**  
-Status: IN PROGRESS · Spec: P-07 §6.2 §13.3  
+Status: TESTING · Spec: P-07 §6.2 §13.3  
 Depends on: KAN-072  
-
-## TESTING (0)
-
-_empty_
 
 ## PR OPEN (0)
 
