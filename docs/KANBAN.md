@@ -20,7 +20,7 @@ Depends on: KAN-076, KAN-077
 Status: BACKLOG · Spec: P-07  
 Depends on: KAN-078, KAN-079  
 
-## TO DO (3)
+## TO DO (2)
 
 **KAN-076 – Core: Essence pool, earn on catch, companion actives, end-of-fight gold conversion, logged actions**  
 Status: TO DO · Spec: P-07 §3 §13.4  
@@ -30,38 +30,25 @@ Depends on: KAN-075
 Status: TO DO · Spec: P-07  
 Depends on: KAN-075  
 
-**KAN-089 – Rules book shows the run's Challenge numbers**  
-Status: TO DO · Spec: §14.5  
-Depends on: KAN-088  
-
-## IN PROGRESS (1)
+## IN PROGRESS (2)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
+**KAN-089 – Rules book shows the run's Challenge numbers**  
+Status: IN PROGRESS · Spec: §14.5  
+Depends on: KAN-088  
+
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (3)
+## PR OPEN (0)
 
-**KAN-086 – Map: no Rest→Rest or Shop→Shop on any path (incl. the row before the pre-boss Rest row)**  
-Status: PR OPEN · Spec: §8  
-Depends on: KAN-085  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/94  
+_empty_
 
-**KAN-087 – Companion offer ratings (Common / Good Value / Rare) + bosses strike on every catch attempt**  
-Status: PR OPEN · Spec: §9 §13.2  
-Depends on: KAN-086  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/95  
-
-**KAN-088 – Playtest fixes: options overflow, shop message, boss strike label**  
-Status: PR OPEN · Spec: §11  
-Depends on: KAN-087  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/96  
-
-## COMPLETE (78)
+## COMPLETE (81)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -437,6 +424,21 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/91
 Status: COMPLETE · Spec: §2.3 §5.4 §12.5  
 Depends on: KAN-084  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/93  
+
+**KAN-086 – Map: no Rest→Rest or Shop→Shop on any path (incl. the row before the pre-boss Rest row)**  
+Status: COMPLETE · Spec: §8  
+Depends on: KAN-085  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/94  
+
+**KAN-087 – Companion offer ratings (Common / Good Value / Rare) + bosses strike on every catch attempt**  
+Status: COMPLETE · Spec: §9 §13.2  
+Depends on: KAN-086  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/95  
+
+**KAN-088 – Playtest fixes: options overflow, shop message, boss strike label**  
+Status: COMPLETE · Spec: §11  
+Depends on: KAN-087  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/96  
 
 ## BLOCKED (0)
 
