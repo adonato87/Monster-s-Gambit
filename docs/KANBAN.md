@@ -10,27 +10,21 @@ _empty_
 
 _empty_
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-065 – Fix: Rest 'Upgrade' leaves a blank screen (run moves to map, UI never switches)**  
+Status: IN PROGRESS · Spec: §6.4  
+Depends on: KAN-064  
 
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (2)
+## PR OPEN (0)
 
-**KAN-063 – Companion Bonds: bot training policy + simulator balance pass**  
-Status: PR OPEN · Spec: §13.5 §12.5  
-Depends on: KAN-062  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/74  
+_empty_
 
-**KAN-064 – Companion Bonds UI: XP pips, level-up/evolve banners, Rest Train choice, summary growth**  
-Status: PR OPEN · Spec: §13.5  
-Depends on: KAN-062  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/75  
-
-## COMPLETE (62)
+## COMPLETE (64)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -328,6 +322,16 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/72
 Status: COMPLETE · Spec: §13.5 §6.4 §12.2  
 Depends on: KAN-061  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/73  
+
+**KAN-063 – Companion Bonds: bot training policy + simulator balance pass**  
+Status: COMPLETE · Spec: §13.5 §12.5  
+Depends on: KAN-062  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/74  
+
+**KAN-064 – Companion Bonds UI: XP pips, level-up/evolve banners, Rest Train choice, summary growth**  
+Status: COMPLETE · Spec: §13.5  
+Depends on: KAN-062  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/75  
 
 ## BLOCKED (0)
 
