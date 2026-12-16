@@ -103,7 +103,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-091 | Act 3 landing zone: 4 catches, 5-wide lineup in the first 4 fights | PR OPEN | KAN-090 | https://github.com/adonato87/Monster-s-Gambit/pull/99 |
 | KAN-092 | Card options no longer cover nudge and Loaded Die buttons | PR OPEN | KAN-091 | https://github.com/adonato87/Monster-s-Gambit/pull/100 |
 | KAN-093 | Original lounge-synth soundtrack: one theme, synced variants per screen | PR OPEN | KAN-092 | https://github.com/adonato87/Monster-s-Gambit/pull/101 |
-| KAN-094 | Three more soundtrack sets + per-screen music picks (data/music.json) | TO DO | KAN-093 | – |
+| KAN-094 | Three more soundtrack sets + per-screen music picks (data/music.json) | IN PROGRESS | KAN-093 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
