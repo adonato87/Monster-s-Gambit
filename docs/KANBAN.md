@@ -30,24 +30,25 @@ Depends on: KAN-075
 Status: TO DO · Spec: P-07  
 Depends on: KAN-075  
 
-## IN PROGRESS (1)
+## IN PROGRESS (2)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
+**KAN-085 – Fix both ways: 2-6 cards may shift a die ±rank; highlight cards that make a sure catch; rebalance**  
+Status: IN PROGRESS · Spec: §2.3 §5.4 §12.5  
+Depends on: KAN-084  
+
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (1)
+## PR OPEN (0)
 
-**KAN-084 – Early fights: more 7s and 6/8s (owner playtest), clearer odds text for 1 vs 2 dice**  
-Status: PR OPEN · Spec: §5.4 §3.2  
-Depends on: KAN-083  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/91  
+_empty_
 
-## COMPLETE (76)
+## COMPLETE (77)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -413,6 +414,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/88
 Status: COMPLETE · Spec: §5.4 §12.5  
 Depends on: KAN-082  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/89  
+
+**KAN-084 – Early fights: more 7s and 6/8s (owner playtest), clearer odds text for 1 vs 2 dice**  
+Status: COMPLETE · Spec: §5.4 §3.2  
+Depends on: KAN-083  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/91  
 
 ## BLOCKED (0)
 
