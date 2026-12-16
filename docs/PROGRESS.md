@@ -99,7 +99,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-087 | Companion offer ratings (Common / Good Value / Rare) + bosses strike on every catch attempt | COMPLETE | KAN-086 | https://github.com/adonato87/Monster-s-Gambit/pull/95 |
 | KAN-088 | Playtest fixes: options overflow, shop message, boss strike label | COMPLETE | KAN-087 | https://github.com/adonato87/Monster-s-Gambit/pull/96 |
 | KAN-089 | Rules book shows the run's Challenge numbers | PR OPEN | KAN-088 | https://github.com/adonato87/Monster-s-Gambit/pull/97 |
-| KAN-090 | Challenge 5 seven chance, gold target outline | TO DO | KAN-089 | – |
+| KAN-090 | Challenge 5 seven chance, gold target outline | IN PROGRESS | KAN-089 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
