@@ -746,7 +746,7 @@
         "KAN-062"
       ],
       "spec": "§13.5 §12.5",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-063-bonds-bots",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/74",
       "blocker": ""
@@ -758,9 +758,33 @@
         "KAN-062"
       ],
       "spec": "§13.5",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-064-bonds-ui",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/75",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-065",
+      "title": "Fix: Rest 'Upgrade' leaves a blank screen (run moves to map, UI never switches)",
+      "depends_on": [
+        "KAN-064"
+      ],
+      "spec": "§6.4",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-065-rest-upgrade-softlock",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/76",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-066",
+      "title": "Fix: keeping a companion wipes the level-up/evolve banner instantly",
+      "depends_on": [
+        "KAN-064"
+      ],
+      "spec": "§13.5",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-066-banner-survives-keep",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/77",
       "blocker": ""
     }
   ]

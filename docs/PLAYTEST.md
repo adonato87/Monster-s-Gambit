@@ -143,3 +143,45 @@ After KAN-053 merged and the board was empty again, the owner asked for another 
 - **UI monkey:** no script errors, no stuck screens, and no state reached behind an overlay.
 - **Edge layouts:** all of them render without overlap or clipping. With every relic owned, the shop drops its relic row and boss rewards skip the relic.
 - **Curses after a defeat** stay on the deck object (`finish()` only runs on a win). Nothing reads them after the run ends; summary cards don't draw the curse overlay. So this is not a player-facing bug.
+
+# Round 4 – 2026-12-15 (Companions + Bonds)
+
+Focus: the companion team (§13) and Companion Bonds (§13.5): keep, release, train, XP, rank-ups, evolutions and Prowler nudges, through the core and the real UI.
+
+## How it was played
+
+1. **Chaos/replay probe with companion actions.** 780 runs and about 290 000 actions, across four configurations: default; `xp_per_level=1` (constant level-ups, many Aces); 3 slots with `rest_train_ranks=3`; and a smaller counted pass. Random actions included **keep with every slot index** (−1 to the team size, plus junk codes), **train with every slot index**, and **Prowler nudges with every slot, die and delta** (including 0, ±2 and out-of-range values). A JSON save/load shadow run was compared after every action, now including the companions, XP, origins and per-fight companion uses. Bonds invariants:
+   - the team never exceeds its slots;
+   - the XP and origin arrays match the team;
+   - a companion's suit never changes and it never drops below the rank it was caught at;
+   - XP stays within `[0, xp_per_level)` and an Ace has 0;
+   - only `finish_combat`, `keep` and `rest` change the team or its XP;
+   - a newly kept companion starts at 0 XP with its own code as its origin;
+   - training raises exactly one companion by exactly `rest_train_ranks` and keeps its XP;
+   - every `companion_levels` entry matches the team.
+   
+   Totals: 2 700 keeps, 560 trains, 4 900 level-ups, 1 100 evolutions, 380 companions reaching Ace, 1 600 companion uses.
+2. **Companion-biased UI monkey.** About 77 000 real clicks over ten runs at 1280×720, preferring Keep, Release, TRAIN and Prowler ±1, with high health so runs reached Act 2. Menus and settings were left out.
+3. **Edge-state visual sweep** (windowed screenshots):
+   - two 10-rank companions with long names in the side panel and the combat team line;
+   - two Prowlers with a pending nudge;
+   - the full-team release dialog;
+   - Keep pressed while the EVOLVED! banner shows;
+   - a victory summary with two evolved companions and all relics;
+   - the train picker with one Ace.
+4. **Progression measurement** (`probe_feel`, 300 runs per bot): how often a reward screen has a "growth moment" (keep, level-up, evolution, relic).
+
+## Bugs found
+
+| ID | Severity | Bug | How to reproduce | Evidence |
+|---|---|---|---|---|
+| KAN-065 | High | **Rest → UPGRADE leaves an empty screen.** The upgrade applies and the Rest ends (`run.screen` = map), but the node screen only rebuilt itself, so it was blank with no way on except Menu → Main Menu → Continue. Present since KAN-021. | Rest → UPGRADE → pick a card → "+1 rank". | Monkey: "no run action for 400 steps on map / node_screen". `images/playtest/rest_upgrade_blank_before.png` |
+| KAN-066 | Medium | **Keeping a companion wipes the LEVEL UP!/EVOLVED! banner** straight away (the refresh freed every child). Players who click Keep quickly never see their companion grow. | Win a fight that levels a companion, then click Keep within 3 s. | `images/playtest/banner_after_keep_before.png` → `banner_after_keep_fixed.png` |
+
+## Checked and fine
+
+- **Save/replay stays exact** with companions: no mismatch in any compared field, and no Bonds invariant broke in any configuration. (The 3-slot/`train_ranks=3` run flags "train not +1" only because the probe expects +1.)
+- **Illegal companion actions** (bad slots, unoffered codes, a second keep, a nudge before rolling, a delta of 0 or ±2, a die at 1 or 6) are all refused without changing state, and they replay identically.
+- **UI monkey:** no script errors and no stuck screens once KAN-065 was fixed. The UPGRADE path was clicked 9 times afterwards without a hang.
+- **Layouts:** long team lines wrap inside the side panel. The two-Prowler pending nudge shows "Click a die for the Prowler". The release dialog, the train picker (Ace shows a disabled "Max") and the summary's Team column all fit.
+- **Progression:** a growth moment happens at least every other fight (the median longest dry spell is 1 reward). The first level-up comes at fight 4. The simple bot evolves 1.6 companions per run; the strong bot only 0.55, because it keeps J–A Monsters that are already top tier and they cap at Ace by Act 2. That's a design observation, not a bug.
