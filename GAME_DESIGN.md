@@ -142,7 +142,7 @@ Encounters are data-driven: `{ id, act, type, monsters: [cards], lineupSize?, ru
 | Act | Normal deck size [T] | Elite deck size [T] | Monster rank pool [T] |
 |---|---|---|---|
 | 1 – The Wilderness | 7 (was 5, KAN-033) | 6 | 2–8 |
-| 2 – The Cursed Forest | 6 | 7 | 4–10, J |
+| 2 – The Cursed Forest | 6 | 7 | 4–10, J (10 and J at quarter weight, KAN-087) |
 | 3 – The Monster Realm | 8 (was 7, KAN-085) | 8 | 6–10, J, Q, K, A |
 
 - Within an Act, the stage ladder (§5.4) changes which ranks a deck gets, row by row.
@@ -228,12 +228,14 @@ An upgraded card keeps its identity (it is the same card object) and is marked a
 Bosses are data-driven Monsters with **catch health** (number of successful catches needed) and **rule hooks**.
 
 ### §9.1 Shared rules
+- **One on one (KAN-087):** a boss fights alone: no minions, and the King no longer summons [T `minions`, `rules`].
+- **Strikes back (KAN-087):** every catch attempt at the boss, miss or hit, costs **4** health [T `strike`]; Block absorbs it. The attempt that catches the boss for good is not punished. A strike can end the run.
 - A boss sits in the lineup with minions. The boss's damage is shown as an intent like any other Monster.
 - The encounter is won when the boss is caught. Remaining minions are discarded.
 
 ### §9.2 Act 1 – The King of Beasts (K♠)
 - Catch health 3. Caught only by an exact total of 10 or a Critical.
-- At the start of each turn, adds a 2-rank minion to the lineup if there is room.
+- (Summoning 2-rank minions is off since KAN-087; the rule stays available in data.)
 
 ### §9.3 Act 2 – The Witch Queen (Q♥)
 - Catch health 3.
@@ -318,6 +320,8 @@ Caught Monsters can join the player as **companions**. Each one gives a passive 
 - Up to **3** are offered [T `companions.offer_count`]. Bosses are never offered. Elite Monsters and boss minions are.
 - Which ones: the highest-ranked caught Monster of each suit, then highest rank first, ties in catch order. No randomness, so offers never change the run's dice (§12.2).
 - Only the card counts: traits (Armored, Fierce, the Elite's second trait…) do not carry over.
+
+- **Offer ratings (KAN-087):** each offered companion shows **Common**, **Good Value** or **Rare** by family and rank band [T `companions.json` `rating`], set from measured win-rate gains (see `docs/BALANCE.md`).
 
 ### §13.3 Abilities [T]
 

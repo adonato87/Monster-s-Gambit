@@ -207,7 +207,16 @@ func _companion_row(parent: Control, code: String, button: String, action: Calla
 	var v := VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(v)
-	_label(v, _companion_title(code, stars), 20, Color("8fd18f"))
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 8)
+	v.add_child(head)
+	_label(head, _companion_title(code, stars), 20, Color("8fd18f"))
+	# KAN-087: how good this companion is, measured by the simulator (companions.json "rating").
+	var rating := _companion_rating(code)
+	if not rating.is_empty():
+		var tag := _label(head, rating.label, 16, Color(rating.color))
+		tag.tooltip_text = rating.text
+		tag.mouse_filter = Control.MOUSE_FILTER_STOP
 	var t := _label(v, Companions.get_def(run.cfg, code, stars).text, 16)
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD
 	t.custom_minimum_size = Vector2(COMPANION_W - 160, 0)
@@ -215,6 +224,13 @@ func _companion_row(parent: Control, code: String, button: String, action: Calla
 		var b := _button(h, button, action, 84)
 		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	return p
+
+## KAN-087: {label, color, text} for a companion's family and rank band, or {} if not rated.
+func _companion_rating(code: String) -> Dictionary:
+	var card := Card.from_code(code)
+	var tier := str(run.cfg.get_value("companions.suits.%s.rating.%s" % [Card.SUIT_LETTERS[card.suit], Companions.band(run.cfg, card.rank)], ""))
+	var d = run.cfg.get_value("companions.ratings." + tier, null)
+	return d if tier != "" and d is Dictionary else {}
 
 func _keep(code: String) -> void:
 	if run.player.companions.size() < Companions.slots(run.cfg):

@@ -35,12 +35,20 @@ static func encounter_def(cfg: GameConfig, rng: Rng, act_index: int, id := "") -
 		id = for_act(cfg, act_index)
 	var def := get_def(cfg, id)
 	# §5.4: the minions use the boss row's stage (row map.rows).
-	var minions := Encounter.generate(cfg, rng, act_index, Encounter.NORMAL, "", cfg.num("map.rows"), int(def.minions))
+	# KAN-087: bosses fight alone by default (minions 0); minions stay possible through data.
+	var minions := {"monsters": []}
+	if int(def.get("minions", 0)) > 0:
+		minions = Encounter.generate(cfg, rng, act_index, Encounter.NORMAL, "", cfg.num("map.rows"), int(def.minions))
 	return {"id": "boss_" + id, "act": act_index, "type": Encounter.BOSS, "boss": id, "monsters": minions.monsters}
 
 ## Installs the boss's rule hooks into a combat (call before start()).
 static func install(cfg: GameConfig, combat: Combat, boss: Monster) -> void:
 	var def := get_def(cfg, boss.boss_id)
+	# KAN-087: the boss strikes back for `strike` health whenever you try to catch it, hit or miss
+	# (not when the attempt catches it and ends the fight). Attempts at minions are not punished.
+	if strike(cfg, boss.boss_id) > 0:
+		combat.attempt_hooks.append(func(c: Combat, m: Monster, _r: Dictionary) -> Array:
+			return c.strike_player(strike(cfg, boss.boss_id), "boss_strike") if m == boss and _boss_present(c, boss) else [])
 	for rule in def.get("rules", []):
 		match rule:
 			"summon_minion":
@@ -49,6 +57,10 @@ static func install(cfg: GameConfig, combat: Combat, boss: Monster) -> void:
 				combat.turn_start_hooks.append(func(c: Combat) -> Array: return _curse(c, boss))
 			"rule_break":
 				combat.turn_start_hooks.append(func(c: Combat) -> Array: return _rule_break(c, boss, def))
+
+## KAN-087: damage the boss deals after each catch attempt [T bosses.list[i].strike].
+static func strike(cfg: GameConfig, id: String) -> int:
+	return int(get_def(cfg, id).get("strike", 0))
 
 static func _boss_present(c: Combat, boss: Monster) -> bool:
 	return c.lineup.has(boss)

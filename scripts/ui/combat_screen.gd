@@ -378,7 +378,10 @@ func _handle(events: Array) -> void:
 					_float_text("-%d HP" % e.taken, Vector2(140, 190), UITheme.RED, 40)
 					_shake_screen(min(12.0, 3.0 + e.taken))
 					_flash(Color(0.75, 0.05, 0.1, 0.35))
-				_log("Monsters hit for %d (%d blocked)" % [e.amount, e.blocked])
+				if e.get("source") == "boss_strike":
+					_log("[color=#ff7b54]The boss strikes back for %d (%d blocked)[/color]" % [e.amount, e.blocked])
+				else:
+					_log("Monsters hit for %d (%d blocked)" % [e.amount, e.blocked])
 			"cursed":
 				_sfx("curse")
 				_float_text("Cursed!", Vector2(PLAY_X + 120, 520), Color("c7a4ff"), 32)
@@ -557,6 +560,8 @@ func _render_lineup() -> void:
 			info.add_child(icon)
 		var need := Label.new()
 		need.text = need_text(m)
+		if m.is_boss and Bosses.strike(cfg, m.boss_id) > 0:  # KAN-087
+			need.text += "\n⚔ %d per try" % Bosses.strike(cfg, m.boss_id)
 		if m.catches_needed > 1:
 			need.text += " ×%d" % m.catches_needed
 		need.add_theme_font_size_override("font_size", 22)

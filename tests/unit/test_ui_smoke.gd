@@ -1087,7 +1087,7 @@ func test_reroll_card_spins_without_a_die_click() -> void:
 	if c.target() == null:
 		c.select_target(c.lineup[0].id)
 	s._handle(c.roll(2))
-	await game.get_tree().create_timer(0.8).timeout
+	await _until_still(game, s)
 	assert_false(s.rolling, "the first roll finished")
 	var expected_die := c.best_reroll_die()
 	s.selected_card_uid = spade.uid
@@ -1100,7 +1100,7 @@ func test_reroll_card_spins_without_a_die_click() -> void:
 	assert_eq(str(last[1]), "card", str(last))
 	assert_eq(str(last.back().type), "reroll")
 	assert_eq(int(last.back().die), expected_die, "rerolled the best die")
-	await game.get_tree().create_timer(0.8).timeout
+	await _until_still(game, s)
 	assert_false(s.rolling, "the spin ends")
 	game.queue_free()
 	done()
@@ -1155,3 +1155,33 @@ func test_catching_card_glows_and_catches_in_one_click() -> void:
 	assert_eq(c.caught.size(), caught + 1)
 	game.queue_free()
 	done()
+
+## KAN-087: each companion on the keep offer shows its rating (Common / Good Value / Rare).
+func test_companion_offer_shows_rating() -> void:
+	var game = _game_at("reward")
+	var s = game.current
+	var ratings: Dictionary = game.run.cfg.get_value("companions.ratings")
+	var labels := ratings.values().filter(func(r): return r is Dictionary).map(func(r): return str(r.label))
+	for code in ["QS", "4D", "8C"]:
+		var r: Dictionary = s._companion_rating(code)
+		assert_false(r.is_empty(), code + " is rated")
+		assert_true(labels.has(str(r.label)), str(r))
+	game.run.reward["companion_choices"] = ["QS", "4D"]
+	game.run.reward.erase("companion_kept")
+	s._refresh()
+	var texts := []
+	var stack: Array = [s]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n is Label and not n.is_queued_for_deletion():
+			texts.append(n.text)
+		stack.append_array(n.get_children())
+	assert_true(texts.has(str(s._companion_rating("QS").label)), "the Rare tag is on screen")
+	game.queue_free()
+
+## Waits (up to 3 s) for the combat screen's dice to stop spinning; fixed timers flake on slow machines.
+func _until_still(game, s) -> void:
+	for i in 60:
+		if not s.rolling:
+			return
+		await game.get_tree().create_timer(0.05).timeout

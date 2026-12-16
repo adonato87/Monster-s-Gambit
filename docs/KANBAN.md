@@ -30,19 +30,17 @@ Depends on: KAN-075
 Status: TO DO · Spec: P-07  
 Depends on: KAN-075  
 
-## IN PROGRESS (2)
+## IN PROGRESS (1)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
+## TESTING (1)
+
 **KAN-087 – Companion offer ratings (Common / Good Value / Rare) + bosses strike on every catch attempt**  
-Status: IN PROGRESS · Spec: §9 §13.2  
+Status: TESTING · Spec: §9 §13.2  
 Depends on: KAN-086  
-
-## TESTING (0)
-
-_empty_
 
 ## PR OPEN (1)
 

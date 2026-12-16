@@ -74,6 +74,11 @@
           "mid": 3,
           "high": 2
         }
+      },
+      "rating": {
+        "low": "good_value",
+        "mid": "good_value",
+        "high": "rare"
       }
     },
     "C": {
@@ -115,6 +120,11 @@
           "mid": 5,
           "high": 6
         }
+      },
+      "rating": {
+        "low": "common",
+        "mid": "good_value",
+        "high": "rare"
       }
     },
     "H": {
@@ -157,6 +167,11 @@
           "mid": 3,
           "high": 2
         }
+      },
+      "rating": {
+        "low": "common",
+        "mid": "common",
+        "high": "common"
       }
     },
     "D": {
@@ -193,7 +208,30 @@
           "high": 2
         },
         "multiplier": 2
+      },
+      "rating": {
+        "low": "common",
+        "mid": "common",
+        "high": "common"
       }
+    }
+  },
+  "ratings": {
+    "_doc": "KAN-087: offer tags. Set per family and band from measured win-rate gain (simple bot, 2000 runs, one companion vs none at 1.4%): under +2 points Common, +2 to +6 Good Value, over +6 Rare. Gemling's gold only pays off in shops, which the bot ignores.",
+    "common": {
+      "label": "Common",
+      "color": "c9c2b0",
+      "text": "Common: a small help."
+    },
+    "good_value": {
+      "label": "Good Value",
+      "color": "8fd18f",
+      "text": "Good Value: a solid pick that clearly helps."
+    },
+    "rare": {
+      "label": "Rare",
+      "color": "ffd35a",
+      "text": "Rare: one of the strongest companions. Keep it!"
     }
   }
 }
