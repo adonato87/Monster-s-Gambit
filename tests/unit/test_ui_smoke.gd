@@ -1235,3 +1235,52 @@ func test_boss_need_text_order() -> void:
 		stack.append_array(n.get_children())
 	assert_true(texts.has("need 10 ×3\n⚔ 4 per try"), str(texts.filter(func(t): return t.contains("per try"))))
 	game.queue_free()
+
+## KAN-088: when a boss strike ends the fight, the panel no longer shows incoming damage or roll help.
+func test_no_incoming_damage_after_defeat() -> void:
+	var game = _game_at("boss")
+	var s = game.current
+	var c: Combat = s.combat
+	c.player.health = 3
+	s._handle(c.select_target(c.lineup[0].id))
+	c.roll(2)
+	c.dice = [1, 2]
+	s.rolling = false
+	s._handle(c.confirm())
+	assert_eq(c.phase, Combat.Phase.LOST)
+	s._refresh()
+	assert_eq(s.lbl_turn.text, "")
+	assert_eq(s.lbl_hint.text, "")
+	game.queue_free()
+
+## KAN-089: during a Challenge run the rules book shows that run's numbers; on the title, the plain game's.
+func test_rules_book_uses_challenge_numbers() -> void:
+	var game = load("res://scenes/main.tscn").instantiate()
+	game.skip_title = true
+	game.autosave = false
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	game.new_run(5, Meta.normalize_setup(game.cfg, {"challenge": 3}))
+	var book = game.open_rules()
+	var all := "\n".join(book.pages.map(func(p): return str(p.text)))
+	assert_true(all.contains("heal 20%"), "Short Rests shows 20%")
+	assert_true(all.contains("25 health"), "Lean Rations shows 25 health")
+	book.close()
+	game.show_title()
+	assert_eq(game.rules_cfg(), game.cfg, "the title shows the plain rules")
+	game.queue_free()
+
+## KAN-090: the targeted Monster has a gold outline; the others don't.
+func test_target_has_gold_outline() -> void:
+	var game = _game_at("combat")
+	var s = game.current
+	var c: Combat = s.combat
+	s._handle(c.select_target(c.lineup[1].id))
+	var outlined := []
+	var stack: Array = [s]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n is CardView and n.payload is Monster and not n.is_queued_for_deletion():
+			if n.outline: outlined.append(n.payload.id)
+		stack.append_array(n.get_children())
+	assert_eq(outlined, [c.lineup[1].id])
+	game.queue_free()

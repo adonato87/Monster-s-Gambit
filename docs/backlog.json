@@ -1024,7 +1024,7 @@
         "KAN-085"
       ],
       "spec": "§8",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-086-no-repeat-rests",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/94",
       "blocker": ""
@@ -1036,7 +1036,7 @@
         "KAN-086"
       ],
       "spec": "§9 §13.2",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-087-ratings-boss-strike",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/95",
       "blocker": ""
@@ -1048,9 +1048,33 @@
         "KAN-087"
       ],
       "spec": "§11",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-088-playtest-fixes",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/96",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-089",
+      "title": "Rules book shows the run's Challenge numbers",
+      "depends_on": [
+        "KAN-088"
+      ],
+      "spec": "§14.5",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-089-rules-challenge-numbers",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/97",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-090",
+      "title": "Challenge 5 seven chance, gold target outline",
+      "depends_on": [
+        "KAN-089"
+      ],
+      "spec": "§14.5",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-090-c5-sevens-target-outline",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/98",
       "blocker": ""
     }
   ]

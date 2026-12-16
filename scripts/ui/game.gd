@@ -232,7 +232,13 @@ func quit_game() -> void:
 	get_tree().quit()
 
 func open_rules(start := 0) -> RulesBook:
-	return RulesBook.open(self, cfg, start)
+	return RulesBook.open(self, rules_cfg(), start)
+
+## The numbers the rules book shows: the run's own (Challenge levels change health, rest healing,
+## prices...) while a run is on screen, the plain game's on the title (KAN-089).
+func rules_cfg() -> GameConfig:
+	var on_title: bool = current == null or current.get_script() == load(TITLE)
+	return run.cfg if run != null and not on_title else cfg
 
 func apply_post_fx() -> void:
 	crt.visible = bool(Settings.get_value("crt"))

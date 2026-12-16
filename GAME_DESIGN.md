@@ -65,7 +65,7 @@ A combat turn runs these steps in order (implement as an explicit state machine)
 1. **Intents** – each Monster in the lineup shows how much damage it will deal this turn (§4.3).
 2. **Draw** – draw up to hand size **3** [T]. If the draw pile is empty, shuffle the discard pile into it.
 3. **Action** – the player has **3 catch attempts** [T] (**2 in Act 1**, KAN-033). For each attempt:
-   1. Select a target Monster in the lineup.
+   1. Select a target Monster in the lineup (it gets a gold outline, KAN-090).
    2. Choose **1 die or 2 dice**.
    3. Roll.
    4. Optionally play any number of cards from hand to modify the dice (Fix, ♠ Sharpen). The UI must preview the resulting total and whether it will succeed.
@@ -414,7 +414,7 @@ Runs leave something behind. Three systems share one **profile** on the player's
 | 2 | Lean Rations | −5 max health. |
 | 3 | Short Rests | Resting heals 20% instead of 30%. |
 | 4 | Price Hike | Shop prices +25% (rounded down). |
-| 5 | Crowded Wilds | One more Monster in every lineup. |
+| 5 | Crowded Wilds | One more Monster in every lineup, but each starting lineup without a 7 gets one with a 50% chance [T `acts[i].lineup_seven_chance`] (KAN-090). |
 
 - Higher levels give more Trainer XP (§14.2).
 

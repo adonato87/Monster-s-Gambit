@@ -54,8 +54,9 @@
        "ops": [{"op": "mul", "path": "balance.shop.card_price_by_rank.*", "value": 1.25}, {"op": "mul", "path": "balance.shop.relic_price_by_rarity.*", "value": 1.25},
                {"op": "mul", "path": "balance.shop.heal_price", "value": 1.25}, {"op": "mul", "path": "balance.shop.remove_base_price", "value": 1.25},
                {"op": "mul", "path": "balance.shop.upgrade_price", "value": 1.25}]},
-      {"name": "Crowded Wilds", "text": "One more Monster in every lineup.",
-       "ops": [{"op": "add", "path": "balance.acts.*.lineup_size", "value": 1}]}
+      {"name": "Crowded Wilds", "text": "One more Monster in every lineup, but each lineup has a 50% chance of a 7.",
+       "ops": [{"op": "add", "path": "balance.acts.*.lineup_size", "value": 1},
+               {"op": "set", "path": "balance.acts.*.lineup_seven_chance", "value": 0.5}]}
     ]
   }
 }

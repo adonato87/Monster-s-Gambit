@@ -95,16 +95,17 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-083 | Stage ladder for Acts 2-3: later rows harder (rank weights), bring simple bot back to 10-20% | COMPLETE | KAN-082 | https://github.com/adonato87/Monster-s-Gambit/pull/89 |
 | KAN-084 | Early fights: more 7s and 6/8s (owner playtest), clearer odds text for 1 vs 2 dice | COMPLETE | KAN-083 | https://github.com/adonato87/Monster-s-Gambit/pull/91 |
 | KAN-085 | Fix both ways: 2-6 cards may shift a die ±rank; highlight cards that make a sure catch; rebalance | COMPLETE | KAN-084 | https://github.com/adonato87/Monster-s-Gambit/pull/93 |
-| KAN-086 | Map: no Rest→Rest or Shop→Shop on any path (incl. the row before the pre-boss Rest row) | PR OPEN | KAN-085 | https://github.com/adonato87/Monster-s-Gambit/pull/94 |
-| KAN-087 | Companion offer ratings (Common / Good Value / Rare) + bosses strike on every catch attempt | PR OPEN | KAN-086 | https://github.com/adonato87/Monster-s-Gambit/pull/95 |
-| KAN-088 | Playtest fixes: options overflow, shop message, boss strike label | PR OPEN | KAN-087 | https://github.com/adonato87/Monster-s-Gambit/pull/96 |
+| KAN-086 | Map: no Rest→Rest or Shop→Shop on any path (incl. the row before the pre-boss Rest row) | COMPLETE | KAN-085 | https://github.com/adonato87/Monster-s-Gambit/pull/94 |
+| KAN-087 | Companion offer ratings (Common / Good Value / Rare) + bosses strike on every catch attempt | COMPLETE | KAN-086 | https://github.com/adonato87/Monster-s-Gambit/pull/95 |
+| KAN-088 | Playtest fixes: options overflow, shop message, boss strike label | COMPLETE | KAN-087 | https://github.com/adonato87/Monster-s-Gambit/pull/96 |
+| KAN-089 | Rules book shows the run's Challenge numbers | PR OPEN | KAN-088 | https://github.com/adonato87/Monster-s-Gambit/pull/97 |
+| KAN-090 | Challenge 5 seven chance, gold target outline | PR OPEN | KAN-089 | https://github.com/adonato87/Monster-s-Gambit/pull/98 |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-- KAN-086 – Map: no Rest→Rest or Shop→Shop on any path (incl. the row before the pre-boss Rest row): https://github.com/adonato87/Monster-s-Gambit/pull/94 (branch `feature/KAN-086-no-repeat-rests`)
-- KAN-087 – Companion offer ratings (Common / Good Value / Rare) + bosses strike on every catch attempt: https://github.com/adonato87/Monster-s-Gambit/pull/95 (branch `feature/KAN-087-ratings-boss-strike`)
-- KAN-088 – Playtest fixes: options overflow, shop message, boss strike label: https://github.com/adonato87/Monster-s-Gambit/pull/96 (branch `feature/KAN-088-playtest-fixes`)
+- KAN-089 – Rules book shows the run's Challenge numbers: https://github.com/adonato87/Monster-s-Gambit/pull/97 (branch `feature/KAN-089-rules-challenge-numbers`)
+- KAN-090 – Challenge 5 seven chance, gold target outline: https://github.com/adonato87/Monster-s-Gambit/pull/98 (branch `feature/KAN-090-c5-sevens-target-outline`)
 <!-- PRS:END -->
 
 ## Session log

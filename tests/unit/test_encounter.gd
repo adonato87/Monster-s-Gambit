@@ -162,3 +162,28 @@ func test_stage_lineup_delta() -> void:
 	c2.set_value("balance.acts.0.stages.0.lineup_delta", -1)
 	var d := Encounter.generate(c2, Rng.new(3), 0, Encounter.NORMAL, "", 0)
 	assert_eq(Encounter.lineup_size(c2, d), int(cfg.act(0).lineup_size) - 1)
+
+## KAN-090: Challenge 5 gives each lineup a 50% chance of a 7; with the chance at 0 nothing changes.
+func test_lineup_seven_chance() -> void:
+	var c5 := Meta.challenge_config(cfg, 5)
+	assert_eq(float(c5.act(2).lineup_seven_chance), 0.5)
+	var with_7 := 0
+	var plain_7 := 0
+	for s in 400:
+		for pair in [[c5, true], [Meta.challenge_config(cfg, 4), false]]:
+			var cc: GameConfig = pair[0]
+			var d := Encounter.generate(cc, Rng.new(s), 2, Encounter.NORMAL, "x", 5)
+			var n := int(d.get("lineupSize", cc.act(2).lineup_size))
+			var has := false
+			for i in mini(n, d.monsters.size()):
+				has = has or Card.from_code(d.monsters[i]).rank == 7
+			if has:
+				if pair[1]: with_7 += 1
+				else: plain_7 += 1
+	assert_true(with_7 >= 200, "at least half the Challenge 5 lineups have a 7 (%d/400)" % with_7)
+	assert_true(with_7 > plain_7 + 60, "clearly more than without (%d vs %d)" % [with_7, plain_7])
+	# chance 0: generation is unchanged (same codes for the same seed)
+	var a := Encounter.generate(cfg, Rng.new(9), 2, Encounter.NORMAL, "x", 5)
+	var off := cfg.duplicate_config()
+	off.set_value("balance.acts.2.lineup_seven_chance", 0)
+	assert_eq(Encounter.generate(off, Rng.new(9), 2, Encounter.NORMAL, "x", 5).monsters, a.monsters)
