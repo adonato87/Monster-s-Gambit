@@ -842,8 +842,8 @@
         "KAN-070"
       ],
       "spec": "§14.1 §14.2 §14.3",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-071-profile-report",
       "pr": "",
       "blocker": ""
     },

@@ -12,19 +12,17 @@ Depends on: KAN-071
 Status: BACKLOG · Spec: §13 §14  
 Depends on: KAN-069, KAN-072, KAN-073  
 
-## TO DO (2)
-
-**KAN-071 – Profile persistence + end-of-run progress report (Trainer XP, unlocks, Bestiary news)**  
-Status: TO DO · Spec: §14.1 §14.2 §14.3  
-Depends on: KAN-070  
+## TO DO (1)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
 Status: TO DO · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-071 – Profile persistence + end-of-run progress report (Trainer XP, unlocks, Bestiary news)**  
+Status: IN PROGRESS · Spec: §14.1 §14.2 §14.3  
+Depends on: KAN-070  
 
 ## TESTING (0)
 
