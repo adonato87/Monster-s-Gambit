@@ -30,18 +30,16 @@ Depends on: KAN-075
 Status: TO DO · Spec: P-07  
 Depends on: KAN-075  
 
-## IN PROGRESS (2)
+## IN PROGRESS (1)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
+## TESTING (1)
+
 **KAN-081 – Sharpen reroll: auto-pick the die and spin it (no die click)**  
-Status: IN PROGRESS · Spec: §2.3 §3  
-
-## TESTING (0)
-
-_empty_
+Status: TESTING · Spec: §2.3 §3  
 
 ## PR OPEN (0)
 

@@ -90,7 +90,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-078 | Bots/simulator: Essence spending + hand-aware targeting; balance pass | BACKLOG | KAN-073, KAN-076, KAN-077 | – |
 | KAN-079 | UI: Essence counters, active buttons with preview, Trophy hand banner, rules book | BACKLOG | KAN-076, KAN-077 | – |
 | KAN-080 | Playtest round 6: Essence and Trophy hands (bugs → own tasks) | BACKLOG | KAN-078, KAN-079 | – |
-| KAN-081 | Sharpen reroll: auto-pick the die and spin it (no die click) | IN PROGRESS | – | – |
+| KAN-081 | Sharpen reroll: auto-pick the die and spin it (no die click) | TESTING | – | – |
 <!-- TASKS:END -->
 
 ## Open pull requests

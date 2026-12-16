@@ -230,3 +230,23 @@ func test_health_never_negative() -> void:
 	assert_eq(r, {"blocked": 1, "taken": 9})
 	assert_eq(p.health, 0)
 	assert_true(p.is_dead())
+
+## KAN-081: a Sharpen reroll picks the die whose reroll catches on the most faces (ties: lowest index).
+func _best_die(target_code: String, dice: Array) -> int:
+	var c := _combat([target_code, "2C", "4C"])
+	c.select_target(c.lineup[0].id)
+	c.roll(dice.size())
+	c.dice = dice.duplicate()
+	var best := c.best_reroll_die()
+	assert_eq(c.dice, dice, "query only")
+	return best
+
+func test_best_reroll_die() -> void:
+	# 3♦ (exact 3 or doubles). [6, 2]: rerolling the 6 hits on 1 and 2; rerolling the 2 only on 6.
+	assert_eq(_best_die("3D", [6, 2]), 0)
+	assert_eq(_best_die("3D", [2, 6]), 1, "same dice, other order")
+	# 7♦: [6, 3] → reroll the 6 hits 4 and 3; reroll the 3 hits 1 and 6. Tie → die 0.
+	assert_eq(_best_die("7D", [6, 3]), 0)
+	# 8♦: [5, 1] → reroll the 5 hits only 1 (doubles); reroll the 1 hits 3 and 5.
+	assert_eq(_best_die("8D", [5, 1]), 1)
+	assert_eq(_best_die("3D", [4]), 0, "one die")

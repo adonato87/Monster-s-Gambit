@@ -156,6 +156,30 @@ func odds(monster_id: int, dice_count: int) -> float:
 		return p
 	return CatchRules.success_probability(dice_count, ctx)
 
+## KAN-081: which die a ♠ Sharpen reroll should change, so the UI can reroll without a die click.
+## Picks the die whose reroll gives the most catching faces against the target (ties: lowest index).
+## A query only: no state change and no RNG.
+func best_reroll_die() -> int:
+	if dice.size() <= 1:
+		return 0
+	var m := target()
+	if m == null:
+		return 0
+	var ctx := catch_context(m)
+	var best := 0
+	var best_hits := -1
+	for i in dice.size():
+		var hits := 0
+		for face in range(1, 7):
+			var nd := dice.duplicate()
+			nd[i] = face
+			if CatchRules.evaluate(nd, ctx).success:
+				hits += 1
+		if hits > best_hits:
+			best = i
+			best_hits = hits
+	return best
+
 func total_intent() -> int:
 	var t := 0
 	for m in lineup:

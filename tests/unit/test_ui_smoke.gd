@@ -1064,3 +1064,36 @@ func test_no_banner_without_level_ups() -> void:
 	var game = _game_with_team([], "reward")
 	assert_true(game.current.level_banner == null)
 	game.queue_free()
+
+## KAN-081: a Sharpen reroll with two dice needs no die click: the best die spins and rerolls.
+func test_reroll_card_spins_without_a_die_click() -> void:
+	var game = load("res://scenes/main.tscn").instantiate()
+	game.skip_title = true
+	game.autosave = false
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	DebugJump.go(game, game.run, "combat")
+	game.show_current()
+	var s = game.current
+	var c: Combat = s.combat
+	var spade := Card.from_code("9S")
+	c.piles.hand.append(spade)
+	if c.target() == null:
+		c.select_target(c.lineup[0].id)
+	s._handle(c.roll(2))
+	await game.get_tree().create_timer(0.8).timeout
+	assert_false(s.rolling, "the first roll finished")
+	var expected_die := c.best_reroll_die()
+	s.selected_card_uid = spade.uid
+	var opt: Dictionary = s._card_options(spade).filter(func(o): return o.play.type == "reroll")[0]
+	s._choose_option(opt)
+	assert_true(s.pending_play.is_empty(), "no die click is asked for")
+	assert_false(c.piles.hand.has(spade), "the card was played")
+	assert_true(s.rolling, "the die spins")
+	var last: Array = game.run.actions.back()
+	assert_eq(str(last[1]), "card", str(last))
+	assert_eq(str(last.back().type), "reroll")
+	assert_eq(int(last.back().die), expected_die, "rerolled the best die")
+	await game.get_tree().create_timer(0.8).timeout
+	assert_false(s.rolling, "the spin ends")
+	game.queue_free()
+	done()

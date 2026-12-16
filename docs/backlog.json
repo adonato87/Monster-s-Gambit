@@ -966,7 +966,7 @@
       "title": "Sharpen reroll: auto-pick the die and spin it (no die click)",
       "depends_on": [],
       "spec": "§2.3 §3",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-081-auto-reroll",
       "pr": "",
       "blocker": ""
