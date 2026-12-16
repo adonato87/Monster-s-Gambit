@@ -165,6 +165,7 @@ static func _keep_companion(r: Run, kind: String) -> void:
 	var offer: Array = r.reward.get("companion_choices", [])
 	if offer.is_empty():
 		return
+	Companions.sync_bonds(r.player)
 	var free := r.player.companions.size() < Companions.slots(r.cfg)
 	if kind != "strong":
 		if free:
@@ -177,17 +178,19 @@ static func _keep_companion(r: Run, kind: String) -> void:
 	if free:
 		r.keep_companion(best)
 		return
+	# Stars count: a mastered Ace is worth what it does now (§13.7).
+	var held := func(i: int) -> float: return _companion_score(r.cfg, r.player.companions[i], r.player.companion_stars[i])
 	var worst := 0
 	for i in r.player.companions.size():
-		if _companion_score(r.cfg, r.player.companions[i]) < _companion_score(r.cfg, r.player.companions[worst]):
+		if held.call(i) < held.call(worst):
 			worst = i
-	if _companion_score(r.cfg, best) > _companion_score(r.cfg, r.player.companions[worst]) + 1.0:
+	if _companion_score(r.cfg, best) > held.call(worst) + 1.0:
 		r.keep_companion(best, worst)
 
 ## Rough value of a companion for the strong bot: per-use worth × uses (per turn counts ~4×;
 ## a catch trigger limited to one suit fires ~1.5 times a fight, any catch ~6).
-static func _companion_score(cfg: GameConfig, code: String) -> float:
-	var d := Companions.get_def(cfg, code)
+static func _companion_score(cfg: GameConfig, code: String, stars := 0) -> float:
+	var d := Companions.get_def(cfg, code, stars)
 	var per_turn := 4.0 if d.per == "turn" else 1.0
 	match d.effect:
 		Companions.NUDGE: return 2.5 * d.uses * per_turn
@@ -233,17 +236,24 @@ static func _choose_card(r: Run, kind: String) -> String:
 			best = code
 	return best
 
-## §13.5: the companion whose +1 rank gains the most score (evolving counts most), or -1.
+## §13.5 / §13.7: the companion whose training (+1 rank, or +1 star for an Ace) gains the most
+## score (evolving counts most), or -1.
 static func _best_train_target(r: Run) -> int:
+	Companions.sync_bonds(r.player)
 	var best := -1
 	var best_gain := 0.0
 	for i in r.player.companions.size():
-		var code: String = r.player.companions[i]
-		if not Companions.can_rank_up(code):
+		if not Companions.can_grow(r.cfg, r.player, i):
 			continue
-		var c := Card.from_code(code)
-		c.rank_up()
-		var gain := _companion_score(r.cfg, c.code()) - _companion_score(r.cfg, code)
+		var code: String = r.player.companions[i]
+		var stars: int = r.player.companion_stars[i]
+		var gain := 0.0
+		if Companions.can_rank_up(code):
+			var c := Card.from_code(code)
+			c.rank_up()
+			gain = _companion_score(r.cfg, c.code()) - _companion_score(r.cfg, code)
+		else:
+			gain = _companion_score(r.cfg, code, stars + 1) - _companion_score(r.cfg, code, stars)
 		if gain > best_gain or best < 0:
 			best_gain = gain
 			best = i

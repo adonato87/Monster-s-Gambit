@@ -24,6 +24,16 @@ func _set_roll(c: Combat, dice: Array) -> Monster:
 	c.dice = dice
 	return m
 
+## A started combat for an existing player (stars and all).
+func _combat_for(p: PlayerState) -> Combat:
+	var ms: Array[Monster] = []
+	for code in ["5S", "2S", "3S", "4S"]:
+		ms.append(Monster.from_code(code, cfg))
+	var c := Combat.new(cfg, Rng.new(1), p, ms, 3)
+	Companions.apply_to_combat(cfg, c)
+	c.start()
+	return c
+
 func _mon(code: String, boss := false) -> Monster:
 	var m := Monster.from_code(code, cfg)
 	m.is_boss = boss
@@ -38,10 +48,10 @@ func test_bands_and_definitions() -> void:
 	assert_eq([Companions.band(cfg, 2), Companions.band(cfg, 6), Companions.band(cfg, 7), Companions.band(cfg, 10),
 		Companions.band(cfg, Card.J), Companions.band(cfg, Card.A)], ["low", "low", "mid", "mid", "high", "high"])
 	var d := Companions.get_def(cfg, "9S")
-	assert_eq([d.name, d.effect, d.uses, d.per, d.amount], ["Prowler", "nudge", 2, "encounter", 1])
+	assert_eq([d.name, d.family, d.effect, d.uses, d.per, d.amount], ["Stalker", "Prowler", "nudge", 2, "encounter", 1])
 	assert_eq(d.text, "Nudge a rolled die ±1 for free, twice per encounter.")
 	assert_eq(Companions.get_def(cfg, "KS").text, "Nudge a rolled die ±1 for free, 3 times per encounter.")
-	assert_eq(Companions.describe(cfg, "QC"), "Q♣ Shellback: Gain 3 Block whenever you catch a ♣ Monster.")
+	assert_eq(Companions.describe(cfg, "QC"), "Q♣ Citadel: Gain 3 Block whenever you catch a ♣ Monster.")
 	assert_eq(Companions.get_def(cfg, "QC").suit, Card.Suit.CLUBS)
 	assert_eq(Companions.get_def(cfg, "QS").suit, -1)
 	assert_eq(Companions.get_def(cfg, "4H").text, "Heal 1 when a catch attempt misses, twice per encounter.")
@@ -281,14 +291,53 @@ func test_crossing_a_band_evolves() -> void:
 	assert_true(ups[0].evolved)
 	assert_eq(Companions.get_def(cfg, "7H").band, "mid")
 
-func test_ace_stops_leveling() -> void:
+## §13.7: an Ace keeps growing as Mastery stars, then stops at max stars.
+func test_ace_gains_mastery_stars_then_stops() -> void:
 	var p := _team(["KD"])
 	p.companion_xp[0] = 2
 	assert_eq(Companions.grant_xp(cfg, p, "boss")[0].to, "AD")
-	assert_eq(p.companion_xp[0], 0)
+	assert_eq(p.companion_xp[0], 0, "Mastery starts from 0")
 	assert_eq(Companions.grant_xp(cfg, p, "boss"), [])
-	assert_eq(p.companion_xp[0], 0, "no XP at Ace")
-	assert_ne(Companions.train(cfg, p, 0), "")
+	assert_eq(p.companion_xp[0], 2)
+	var lv := Companions.grant_xp(cfg, p, "normal")
+	assert_eq(lv.size(), 1)
+	assert_eq([lv[0].to, lv[0].star, lv[0].evolved], ["AD", 1, false])
+	assert_eq([p.companion_stars[0], p.companion_xp[0]], [1, 0])
+	assert_eq(Companions.train(cfg, p, 0), "", "an Ace trains into a star")
+	assert_eq(p.companion_stars[0], 2)
+	p.companion_xp[0] = 2
+	assert_eq(Companions.grant_xp(cfg, p, "boss")[0].star, 3)
+	assert_eq(p.companion_xp[0], 0, "fully mastered: XP stops")
+	assert_eq(Companions.grant_xp(cfg, p, "boss"), [])
+	assert_eq(p.companion_xp[0], 0)
+	assert_eq(Companions.train(cfg, p, 0), "fully mastered")
+	assert_eq(Companions.xp_pips(cfg, p, 0), "★★★ MAX")
+
+func test_stars_add_the_suit_bonus() -> void:
+	assert_eq(Companions.get_def(cfg, "AS", 2).uses, 5, "Prowler +1 nudge per star")
+	assert_eq(Companions.get_def(cfg, "AC", 1).amount, 4, "Shellback +1 Block")
+	assert_eq(Companions.get_def(cfg, "AH", 3).uses, 5, "Bloomslime +1 heal per turn")
+	assert_eq(Companions.get_def(cfg, "AD", 1).amount, 5, "Gemling +1 gold")
+	assert_eq(Companions.get_def(cfg, "KS", 3).uses, 3, "only an Ace has stars")
+	assert_eq(Companions.get_def(cfg, "AS", 9).stars, 3, "capped at max stars")
+	assert_eq(Companions.title(Companions.get_def(cfg, "AS", 2)), "A♠ Nightfang ★★")
+	assert_eq(Companions.get_def(cfg, "AS", 2).text, "Nudge a rolled die ±1 for free, 5 times per encounter.")
+
+func test_stars_apply_in_combat_and_reset_on_release() -> void:
+	var p := _team(["AS", "9D"])
+	p.companion_stars[0] = 2
+	var c := _combat_for(p)
+	assert_eq(c.companion_uses[0], 5)
+	assert_eq(Companions.keep(cfg, p, "3H", 0), "")
+	assert_eq([p.companions[0], p.companion_stars[0], p.companion_xp[0]], ["3H", 0, 0], "release loses stars")
+
+func test_forms_follow_the_band() -> void:
+	var names := ["2S", "6S", "7S", "10S", "JS", "AS"].map(func(c): return Companions.get_def(cfg, c).name)
+	assert_eq(names, ["Prowler", "Prowler", "Stalker", "Stalker", "Nightfang", "Nightfang"])
+	assert_eq(["5C", "8C", "QC"].map(func(c): return Companions.get_def(cfg, c).name), ["Shellback", "Bulwark", "Citadel"])
+	assert_eq(["5H", "8H", "QH"].map(func(c): return Companions.get_def(cfg, c).name), ["Bloomslime", "Petalslime", "Heartbloom"])
+	assert_eq(["5D", "8D", "QD"].map(func(c): return Companions.get_def(cfg, c).name), ["Gemling", "Jewelhound", "Crownjewel"])
+	assert_eq(Companions.get_def(cfg, "QD").family, "Gemling")
 
 func test_train_ranks_up_and_keeps_xp() -> void:
 	var p := _team(["3S"])
@@ -334,3 +383,42 @@ func _up(code: String) -> String:
 	var c := Card.from_code(code)
 	c.rank_up()
 	return c.code()
+
+## §13.8: the reward records what each companion gained, before and after.
+func test_reward_records_companion_growth() -> void:
+	var r := _to_reward(4)
+	assert_true(r.reward.has("companion_growth"))
+	assert_eq(r.reward.companion_growth, [], "no team yet")
+	r.keep_companion(r.reward.companion_choices[0])
+	var kept: String = r.player.companions[0]
+	r.player.companion_xp[0] = 2
+	r.take_reward("")
+	while r.screen != "reward" and not r.is_over():
+		Bots.play_run(r, "simple", 1)
+	if r.is_over():
+		return
+	var g: Dictionary = r.reward.companion_growth[0]
+	assert_eq([g.from, g.xp_from, g.stars_from], [kept, 2, 0])
+	assert_true(int(g.gain) >= 1)
+	assert_eq(g.to, r.player.companions[0])
+	assert_eq(g.xp, r.player.companion_xp[0])
+	assert_ne(g.to, g.from, "2 + 1 XP = a level")
+
+func test_save_replays_stars() -> void:
+	var fast := cfg.duplicate_config()
+	fast.set_value("companions.bonds.xp_per_level", 1)
+	fast.set_value("companions.mastery.xp_per_star", 1)
+	var r := Run.start(fast, 31)
+	var steps := 0
+	while not r.is_over() and steps < 600 and not r.player.companion_stars.any(func(x): return x > 0):
+		Bots.play_run(r, "strong", 1)
+		steps += 1
+	assert_true(r.player.companion_stars.any(func(x): return x > 0), "reached a star")
+	var back := Run.from_save(fast, JSON.parse_string(JSON.stringify(r.to_save())))
+	assert_true(back != null, "save replays")
+	assert_eq(back.player.companion_stars, r.player.companion_stars)
+	assert_eq(back.fingerprint(), r.fingerprint())
+	var tampered := r.to_save()
+	tampered.check = tampered.check.replace(":" + str(r.player.companion_stars[0]) + "|", ":9|")
+	if tampered.check != r.to_save().check:
+		assert_true(Run.from_save(fast, tampered) == null, "stars are part of the check")

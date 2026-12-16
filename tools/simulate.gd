@@ -39,7 +39,7 @@ func _initialize() -> void:
 		dmg += int(r.stats.damage_taken)
 		turns += int(r.stats.turns)
 		for code in r.player.companions:
-			var nm: String = Companions.get_def(cfg, code).name
+			var nm: String = Companions.get_def(cfg, code).family
 			kept[nm] = int(kept.get(nm, 0)) + 1
 		for j in mini(r.player.companions.size(), r.player.companion_origin.size()):
 			var now := Card.from_code(r.player.companions[j]).rank

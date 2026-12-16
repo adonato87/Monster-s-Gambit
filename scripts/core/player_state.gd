@@ -12,6 +12,8 @@ var companions: Array[String] = []
 ## Per companion slot: Bonds XP toward the next rank, and the code it was caught as (§13.5).
 var companion_xp: Array[int] = []
 var companion_origin: Array[String] = []
+## Per companion slot: Mastery stars of an Ace (§13.7).
+var companion_stars: Array[int] = []
 ## Cards removed at shops this run (each removal costs more, §6.3).
 var removals := 0
 ## Block only exists during combat; reset at Cleanup (§7).

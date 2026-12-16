@@ -295,7 +295,7 @@ func use_companion(slot: int, die: int, delta: int) -> Array:
 		return _err("not in action step")
 	if slot < 0 or slot >= player.companions.size() or slot >= companion_uses.size():
 		return _err("no such companion")
-	var d := Companions.get_def(cfg, player.companions[slot])
+	var d := Companions.slot_def(cfg, player, slot)
 	if d.effect != Companions.NUDGE:
 		return _err("this companion has no active ability")
 	if int(companion_uses[slot]) <= 0:
