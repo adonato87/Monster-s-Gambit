@@ -1040,6 +1040,18 @@
       "branch": "feature/KAN-087-ratings-boss-strike",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/95",
       "blocker": ""
+    },
+    {
+      "id": "KAN-088",
+      "title": "Playtest fixes: options overflow, shop message, boss strike label",
+      "depends_on": [
+        "KAN-087"
+      ],
+      "spec": "§11",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }
