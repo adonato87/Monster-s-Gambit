@@ -892,7 +892,7 @@
         "KAN-072"
       ],
       "spec": "P-07 §6.2 §13.3",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-075-essence-spec",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/86",
       "blocker": ""
@@ -966,8 +966,8 @@
       "title": "Sharpen reroll: auto-pick the die and spin it (no die click)",
       "depends_on": [],
       "spec": "§2.3 §3",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-081-auto-reroll",
       "pr": "",
       "blocker": ""
     }
