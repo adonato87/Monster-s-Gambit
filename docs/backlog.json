@@ -1084,9 +1084,9 @@
         "KAN-090"
       ],
       "spec": "§5.4",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-091-act3-landing-zone",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/99",
       "blocker": ""
     }
   ]
