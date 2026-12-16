@@ -28,15 +28,15 @@ Depends on: KAN-070
 Status: BACKLOG · Spec: §13 §14  
 Depends on: KAN-069, KAN-072, KAN-073  
 
-## TO DO (1)
-
-**KAN-068 – Core: evolution forms + Mastery stars after Ace + per-win XP detail on the reward**  
-Status: TO DO · Spec: §13.6 §13.7 §13.8  
-Depends on: KAN-067  
-
-## IN PROGRESS (0)
+## TO DO (0)
 
 _empty_
+
+## IN PROGRESS (1)
+
+**KAN-068 – Core: evolution forms + Mastery stars after Ace + per-win XP detail on the reward**  
+Status: IN PROGRESS · Spec: §13.6 §13.7 §13.8  
+Depends on: KAN-067  
 
 ## TESTING (0)
 
