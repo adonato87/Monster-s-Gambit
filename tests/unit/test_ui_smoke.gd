@@ -102,6 +102,30 @@ func test_rest_and_reward_screens() -> void:
 	assert_eq(game.run.screen, "map")
 	game.queue_free()
 
+## KAN-065: a Rest upgrade ends the Rest; the map must follow (it used to leave an empty screen).
+func test_rest_upgrade_through_the_ui_moves_on_to_the_map() -> void:
+	var game = _game_at("rest")
+	var card: Card = game.run.player.deck[0]
+	var old_rank := card.rank
+	_live_buttons(game.current, "UPGRADE\n\n+1 rank, or change suit,\non one card")[0].pressed.emit()
+	game.current._upgrade_choice(card, func(c, mode, suit): return game.run.rest("upgrade", c.uid, mode, suit))
+	var plus: Array = _live_buttons(game.current, "+1 rank  →  " + Card.new(old_rank + 1, card.suit).label())
+	assert_eq(plus.size(), 1, "the +1 rank button")
+	plus[0].pressed.emit()
+	assert_eq(card.rank, old_rank + 1)
+	assert_eq(game.run.screen, "map")
+	assert_eq(game.current.get_script().resource_path, "res://scripts/ui/map_screen.gd", "the map is on screen")
+	game.queue_free()
+
+## KAN-065: a failed shop action still refreshes in place (the shop stays open).
+func test_shop_refresh_stays_on_the_shop() -> void:
+	var game = _game_at("shop")
+	var shop = game.current
+	shop._act(game.run.shop_buy("heal", 0))
+	assert_eq(game.current, shop, "same shop screen")
+	assert_eq(game.run.screen, "shop")
+	game.queue_free()
+
 func test_title_screen_starts_runs() -> void:
 	SaveGame.clear()  # with a save, New Run asks first (KAN-045)
 	var game = load("res://scenes/main.tscn").instantiate()

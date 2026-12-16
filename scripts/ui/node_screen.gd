@@ -18,6 +18,9 @@ var body: VBoxContainer
 ## The level-up banner while it shows (KAN-064), for tests.
 var level_banner: Control
 var msg: Label
+## The run.screen this layout was built for. An action that ends the node (a Rest upgrade) moves the
+## run on, and the refresh then hands over to the right screen instead of an empty one (KAN-065).
+var shown_screen := ""
 
 func setup(game_in: Node, run_in: Run) -> void:
 	game = game_in
@@ -29,6 +32,7 @@ func _ready() -> void:
 		_level_banner(run.reward.companion_levels)
 
 func _build() -> void:
+	shown_screen = run.screen
 	for ch in get_children():
 		ch.queue_free()
 	SidePanel.build(game, run, self)
@@ -45,6 +49,9 @@ func _build() -> void:
 	msg = _label(body, "", 24, UITheme.ORANGE)
 
 func _refresh() -> void:
+	if run.screen != shown_screen:
+		game.show_current()
+		return
 	_build()
 
 func _say(err: String) -> void:
