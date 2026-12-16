@@ -131,3 +131,26 @@ Rank weights barely move the funnel. Lineup size (Monsters hitting you each turn
 Simple-bot damage per normal fight now steps up by Act: Act 1 ≈ 3–6.6, Act 2 ≈ 9–11, Act 3 ≈ 13–21. Act 2 is no longer gentler than Act 1.
 - **Still open:** within Acts 2 and 3, fights still ease off a little by row (the player grows faster than the decks). The strong bot (~75%) is well above the "~50%" soft reference. Challenge levels (§14.4, KAN-073) are where strong players get their difficulty.
 
+## Early fights for a 2-dice player (KAN-084)
+
+**Owner playtest:** the 2–5 warm-up from KAN-082 was too hard. Low cards are a 33% catch with one die but only 17–28% with two, and the owner plays for 7s with two dice. The owner only got through the second fight. The early fights should be full of 7s and 6/8s.
+
+6, 7 and 8 each hit for 2, so a deck of them alone made the warm-up *hurt more*. Sweep (simple bot, which always rolls two dice; 1000 runs; damage per fight in Act 1 rows 2–3):
+
+| Warm-up (rows 1–3) | Row 2–3 dmg | Cleared Act 1 → Act 2 → win |
+|---|---|---|
+| Two 7s, rest 2–5 (KAN-082) | 5.6 / 5.7 | 96.2% → 57.4% → 8.2% |
+| Two 7s + two 6/8, rest 6–8 | 8.2 / 7.7 | 91.7% → 50.3% → 7.5% |
+| … + lineup 3 | 3.8 / 3.7 | 98.3% → 53.9% → 7.6% |
+| **… + 3 catch attempts (shipped)** | **3.2 / 2.8** | **98.0% → 52.8% → 8.6%** |
+| … + lineup 3 and 3 attempts | 0.9 / 0.8 | 99.0% → 53.4% → 8.6% (too easy) |
+
+**Shipped (with the new first fight), 1000 runs × seeds 1–3:**
+
+| Bot | Cleared Act 1 | Cleared Act 2 | Win |
+|---|---|---|---|
+| Simple | 98.3% | 59.6% | 12.1% |
+| Strong | 99.3% | 91.9% | 74.5% |
+
+Act 1 now climbs: about 0.5 damage in the first fight, 3.5 in rows 2–3, then about 7 from row 4. In 50 full playthroughs through the real screens, the simple bot cleared Act 1 in 48 runs, Act 2 in 32, and won 6 (12%), with no script errors and every save replaying exactly.
+

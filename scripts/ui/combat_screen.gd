@@ -127,6 +127,25 @@ func catch_rule_text(m: Monster) -> String:
 		total = "total %d to %d" % [ctx.target_value - ctx.exact_tolerance, ctx.target_value + ctx.exact_tolerance]
 	return "Catch: %s, or a Critical (%s)" % [total, crit_text]
 
+## KAN-084: which rolls catch `m` with n dice, e.g. "Catches on: a 3, or a 6 (Critical)".
+func _how_to_catch(m: Monster, n: int) -> String:
+	var ctx := combat.catch_context(m)
+	var ways := []
+	if not ctx.critical_only:
+		var lo := ctx.target_value - ctx.exact_tolerance
+		var hi := ctx.target_value + ctx.exact_tolerance
+		if n == 1 and hi >= 1 and lo <= 6:
+			ways.append("a %d" % clampi(ctx.target_value, 1, 6) if lo == hi else "%d to %d" % [maxi(lo, 1), mini(hi, 6)])
+		elif n == 2 and hi >= 2 and lo <= 12:
+			ways.append("a total of %d" % ctx.target_value if lo == hi else "a total of %d to %d" % [lo, hi])
+	if n == 1 and not ctx.one_die_critical_faces.is_empty():
+		var faces: Array = ctx.one_die_critical_faces.duplicate()
+		faces.sort()
+		ways.append("a %s (Critical)" % " or ".join(faces.map(func(f): return str(f))))
+	if n == 2 and ctx.doubles_critical:
+		ways.append("doubles (Critical)")
+	return "Catches on: " + (", or ".join(ways) if not ways.is_empty() else "nothing without cards")
+
 # ---- keyboard ------------------------------------------------------------------------------------------
 ## 1 / 2 roll, Space or Enter catch, E end turn, Tab cycles targets, Q W E R… play hand cards
 ## (A-S-D-F pick option), Esc cancels a selection.
@@ -578,7 +597,10 @@ func _render_dice() -> void:
 		var o1 := roundi(combat.odds(m.id, 1) * 100)
 		var o2 := roundi(combat.odds(m.id, 2) * 100)
 		var fam: String = "" if m.is_boss else FAMILY[m.card.suit]
-		lbl_target.text = "Target %s %s\n1 die %d%%  ·  2 dice %d%%" % [m.label(), fam, o1, o2]
+		# KAN-084: say which roll is better (low Monsters favour 1 die, 7s favour 2 dice).
+		var best1 := " (best)" if o1 > o2 else ""
+		var best2 := " (best)" if o2 > o1 else ""
+		lbl_target.text = "Target %s %s\n1 die %d%%%s  ·  2 dice %d%%%s" % [m.label(), fam, o1, best1, o2, best2]
 		if combat.has_roll() and not rolling:
 			var p := combat.preview()
 			var total := CatchRules.total(combat.dice)
@@ -647,8 +669,8 @@ func _render_controls() -> void:
 	btn_roll2.disabled = btn_roll1.disabled
 	var t := combat.target()
 	if t != null:
-		btn_roll1.tooltip_text = "Roll 1 die at %s: %d%% to catch without cards" % [t.label(), roundi(combat.odds(t.id, 1) * 100)]
-		btn_roll2.tooltip_text = "Roll 2 dice at %s: %d%% to catch without cards" % [t.label(), roundi(combat.odds(t.id, 2) * 100)]
+		btn_roll1.tooltip_text = "Roll 1 die at %s: %d%% to catch without cards\n%s" % [t.label(), roundi(combat.odds(t.id, 1) * 100), _how_to_catch(t, 1)]
+		btn_roll2.tooltip_text = "Roll 2 dice at %s: %d%% to catch without cards\n%s" % [t.label(), roundi(combat.odds(t.id, 2) * 100), _how_to_catch(t, 2)]
 	btn_catch.disabled = not (active and combat.has_roll())
 	btn_end.disabled = not active or end_turn_locked
 	var uses := int(combat.relic_uses.get("loaded_die", 0))

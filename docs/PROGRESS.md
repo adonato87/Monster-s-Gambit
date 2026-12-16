@@ -93,7 +93,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-081 | Sharpen reroll: auto-pick the die and spin it (no die click) | COMPLETE | – | https://github.com/adonato87/Monster-s-Gambit/pull/87 |
 | KAN-082 | Stage ladder: guaranteed 7s early in each fight deck, tapering to hard (spec, data, generator, per-row sim report) | COMPLETE | – | https://github.com/adonato87/Monster-s-Gambit/pull/88 |
 | KAN-083 | Stage ladder for Acts 2-3: later rows harder (rank weights), bring simple bot back to 10-20% | COMPLETE | KAN-082 | https://github.com/adonato87/Monster-s-Gambit/pull/89 |
-| KAN-084 | Early fights: more 7s and 6/8s (owner playtest), clearer odds text for 1 vs 2 dice | IN PROGRESS | KAN-083 | – |
+| KAN-084 | Early fights: more 7s and 6/8s (owner playtest), clearer odds text for 1 vs 2 dice | TESTING | KAN-083 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests

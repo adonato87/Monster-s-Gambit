@@ -1103,3 +1103,18 @@ func test_reroll_card_spins_without_a_die_click() -> void:
 	assert_false(s.rolling, "the spin ends")
 	game.queue_free()
 	done()
+
+## KAN-084: the roll buttons say which faces catch, and the target line marks the better roll.
+func test_odds_text_explains_one_vs_two_dice() -> void:
+	var game = _game_at("combat")
+	var s = game.current
+	var c: Combat = s.combat
+	var low := Monster.from_code("3D", c.cfg, [])
+	assert_eq(s._how_to_catch(low, 1), "Catches on: a 3, or a 6 (Critical)")
+	assert_eq(s._how_to_catch(low, 2), "Catches on: a total of 3, or doubles (Critical)")
+	var seven := Monster.from_code("7C", c.cfg, [])
+	assert_eq(s._how_to_catch(seven, 1), "Catches on: a 6 (Critical)")
+	c.select_target(c.lineup[0].id)
+	s._refresh()
+	assert_true(s.lbl_target.text.contains("(best)") or roundi(c.odds(c.lineup[0].id, 1) * 100) == roundi(c.odds(c.lineup[0].id, 2) * 100), s.lbl_target.text)
+	game.queue_free()

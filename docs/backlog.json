@@ -1000,7 +1000,7 @@
         "KAN-083"
       ],
       "spec": "§5.4 §3.2",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-084-early-sevens",
       "pr": "",
       "blocker": ""
