@@ -20,7 +20,7 @@ Depends on: KAN-076, KAN-077
 Status: BACKLOG · Spec: P-07  
 Depends on: KAN-078, KAN-079  
 
-## TO DO (3)
+## TO DO (2)
 
 **KAN-076 – Core: Essence pool, earn on catch, companion actives, end-of-fight gold conversion, logged actions**  
 Status: TO DO · Spec: P-07 §3 §13.4  
@@ -30,28 +30,25 @@ Depends on: KAN-075
 Status: TO DO · Spec: P-07  
 Depends on: KAN-075  
 
-**KAN-086 – Map: no Rest→Rest or Shop→Shop on any path (incl. the row before the pre-boss Rest row)**  
-Status: TO DO · Spec: §8  
-Depends on: KAN-085  
-
-## IN PROGRESS (1)
+## IN PROGRESS (2)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
+**KAN-086 – Map: no Rest→Rest or Shop→Shop on any path (incl. the row before the pre-boss Rest row)**  
+Status: IN PROGRESS · Spec: §8  
+Depends on: KAN-085  
+
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (1)
+## PR OPEN (0)
 
-**KAN-085 – Fix both ways: 2-6 cards may shift a die ±rank; highlight cards that make a sure catch; rebalance**  
-Status: PR OPEN · Spec: §2.3 §5.4 §12.5  
-Depends on: KAN-084  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/93  
+_empty_
 
-## COMPLETE (77)
+## COMPLETE (78)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -422,6 +419,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/89
 Status: COMPLETE · Spec: §5.4 §3.2  
 Depends on: KAN-083  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/91  
+
+**KAN-085 – Fix both ways: 2-6 cards may shift a die ±rank; highlight cards that make a sure catch; rebalance**  
+Status: COMPLETE · Spec: §2.3 §5.4 §12.5  
+Depends on: KAN-084  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/93  
 
 ## BLOCKED (0)
 
