@@ -1088,6 +1088,18 @@
       "branch": "feature/KAN-091-act3-landing-zone",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/99",
       "blocker": ""
+    },
+    {
+      "id": "KAN-092",
+      "title": "Card options no longer cover nudge and Loaded Die buttons",
+      "depends_on": [
+        "KAN-091"
+      ],
+      "spec": "§11",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }
