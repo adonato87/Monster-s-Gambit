@@ -1108,9 +1108,9 @@
         "KAN-092"
       ],
       "spec": "§11",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-093-soundtrack",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/101",
       "blocker": ""
     }
   ]
