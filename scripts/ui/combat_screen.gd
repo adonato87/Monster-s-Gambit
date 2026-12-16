@@ -543,6 +543,7 @@ func _render_lineup() -> void:
 		if m.traits.has(Monster.ARMORED) and not m.armored_intact:
 			v.add_layer(Art.overlay("armor-broken"))
 		v.selected = m.id == combat.target_id
+		v.outline = v.selected  # KAN-090: a gold frame marks the target, not just the lift
 		v.tooltip_text = _monster_tooltip(m)
 		v.clicked.connect(_on_monster_clicked)
 		slot.add_child(v)

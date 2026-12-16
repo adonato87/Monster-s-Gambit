@@ -1072,7 +1072,7 @@
         "KAN-089"
       ],
       "spec": "§14.5",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-090-c5-sevens-target-outline",
       "pr": "",
       "blocker": ""

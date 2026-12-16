@@ -1268,3 +1268,19 @@ func test_rules_book_uses_challenge_numbers() -> void:
 	game.show_title()
 	assert_eq(game.rules_cfg(), game.cfg, "the title shows the plain rules")
 	game.queue_free()
+
+## KAN-090: the targeted Monster has a gold outline; the others don't.
+func test_target_has_gold_outline() -> void:
+	var game = _game_at("combat")
+	var s = game.current
+	var c: Combat = s.combat
+	s._handle(c.select_target(c.lineup[1].id))
+	var outlined := []
+	var stack: Array = [s]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n is CardView and n.payload is Monster and not n.is_queued_for_deletion():
+			if n.outline: outlined.append(n.payload.id)
+		stack.append_array(n.get_children())
+	assert_eq(outlined, [c.lineup[1].id])
+	game.queue_free()

@@ -20,6 +20,11 @@ var glow := false:
 		glow = v
 		queue_redraw()
 var _glow_t := 0.0
+## KAN-090: a solid gold outline that follows the card, for the targeted Monster.
+var outline := false:
+	set(v):
+		outline = v
+		queue_redraw()
 var payload  # Card or Monster
 var _lift := 0.0
 var _hover := false
@@ -61,6 +66,10 @@ func add_layer(tex: Texture2D) -> TextureRect:
 	return r
 
 func _draw() -> void:
+	if outline and _tex_rect:
+		var r := Rect2(_tex_rect.position + Vector2(-4, -4), custom_minimum_size + Vector2(8, 8))
+		draw_rect(r.grow(2), Color(0.12, 0.07, 0.02, 0.9), false, 3.0)  # dark rim so gold reads on light art
+		draw_rect(r, Color(1.0, 0.84, 0.3), false, 4.0)
 	if glow:
 		var a := 0.55 + 0.35 * sin(_glow_t * 5.0)
 		var top := _tex_rect.position.y if _tex_rect else 0.0
@@ -70,6 +79,8 @@ func _process(delta: float) -> void:
 	if glow:
 		_glow_t += delta
 		queue_redraw()
+	elif outline:
+		queue_redraw()  # follows the lift and sway
 	if not bool(Settings.get_value("card_motion")):
 		_tex_rect.rotation = 0.0
 		return
