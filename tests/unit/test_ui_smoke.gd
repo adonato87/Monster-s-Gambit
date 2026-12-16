@@ -999,6 +999,30 @@ func test_level_up_banner_shows_then_fades() -> void:
 	game.queue_free()
 	done()
 
+## KAN-066: keeping a companion right away must not wipe the banner; it stays on top, then fades.
+func test_level_up_banner_survives_keeping_a_companion() -> void:
+	pending = true
+	var game = load("res://scenes/main.tscn").instantiate()
+	game.skip_title = true
+	game.autosave = false
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	Companions.keep(game.run.cfg, game.run.player, "6S")
+	game.run.player.companion_xp[0] = 2
+	DebugJump.go(game, game.run, "reward")
+	game.show_current()
+	var s = game.current
+	var banner: Control = s.level_banner
+	assert_false(game.run.reward.companion_choices.is_empty(), "something to keep")
+	_live_buttons(s, "Keep")[0].pressed.emit()
+	await game.get_tree().process_frame
+	assert_true(game.run.player.companions.size() == 2, "kept")
+	assert_true(is_instance_valid(banner) and not banner.is_queued_for_deletion(), "banner survived the refresh")
+	assert_eq(s.get_child(s.get_child_count() - 1), banner, "banner drawn on top of the rebuilt screen")
+	await game.get_tree().create_timer(3.5).timeout
+	assert_false(is_instance_valid(banner), "still fades and frees itself")
+	game.queue_free()
+	done()
+
 func test_no_banner_without_level_ups() -> void:
 	var game = _game_with_team([], "reward")
 	assert_true(game.current.level_banner == null)
