@@ -36,13 +36,11 @@ Depends on: KAN-075
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-095 – Starter companion buttons explain what the companion does**  
-Status: TESTING · Spec: §14.2  
-Depends on: KAN-094  
+_empty_
 
-## PR OPEN (4)
+## PR OPEN (5)
 
 **KAN-091 – Act 3 landing zone: 4 catches, 5-wide lineup in the first 4 fights**  
 Status: PR OPEN · Spec: §5.4  
@@ -63,6 +61,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/101
 Status: PR OPEN · Spec: §11  
 Depends on: KAN-093  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/102  
+
+**KAN-095 – Starter companion buttons explain what the companion does**  
+Status: PR OPEN · Spec: §14.2  
+Depends on: KAN-094  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/103  
 
 ## COMPLETE (83)
 
