@@ -1072,9 +1072,9 @@
         "KAN-089"
       ],
       "spec": "§14.5",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-090-c5-sevens-target-outline",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/98",
       "blocker": ""
     }
   ]
