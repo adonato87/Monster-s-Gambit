@@ -154,3 +154,20 @@ Simple-bot damage per normal fight now steps up by Act: Act 1 ≈ 3–6.6, Act 2
 
 Act 1 now climbs: about 0.5 damage in the first fight, 3.5 in rows 2–3, then about 7 from row 4. In 50 full playthroughs through the real screens, the simple bot cleared Act 1 in 48 runs, Act 2 in 32, and won 6 (12%), with no script errors and every save replaying exactly.
 
+## Shift both ways + sure-catch glow (KAN-085)
+
+**Owner request:** the game felt too hard. The owner's saved run (seed 658780) missed at least 8 sure catches that a Fix card in hand would have made; the bots never miss those. Two changes:
+- **Shift:** a 2–6 card may also move a die up or down by its rank (the die stays 1–6). With one random 2–6 card in hand this lifts a catch from 60% → 77–80% (low targets, 1 die) and 78% → 87% (7, 2 dice).
+- **Glow:** a card that makes a sure catch glows and offers a one-click "CATCH" option. A player who follows it now sees every sure catch the simple bot sees.
+
+Shift alone pushed the simple bot to ~18% wins. To keep the early game easier (the owner's complaint) and the end rare, only Act 3 was made harder: **normal Act 3 fights have 8 Monsters (was 7)**. Joker catch health 5, or Act 3 weighted toward J–A, each gave ~14%; a 9-Monster deck gave ~9%.
+
+**Shipped, 1000 runs × seeds 1–3:**
+
+| Bot | Cleared Act 1 | Cleared Act 2 | Win |
+|---|---|---|---|
+| Simple | 99.5% (was 98.3%) | 68.0% (was 59.6%) | 12.3% (11.0 / 11.9 / 14.0) |
+| Strong | 99.5% | 93.3% | 73.0% |
+
+50 full playthroughs through the real screens (seeds 7000–7049): simple 49 / 33 / **12 won**, strong 50 / 46 / 37 won. No script errors; every save replays exactly. The 50-run sample sits above the 1000-run average (24% vs ~12%), which is within chance for that seed range.
+

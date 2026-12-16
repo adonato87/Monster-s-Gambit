@@ -6,11 +6,12 @@
 ##   {"type": "fix",    "die": i, "face": f}   # face only for Aces (wild); otherwise the card's rank
 ##   {"type": "reroll", "die": i}              # ♠ Sharpen
 ##   {"type": "nudge",  "die": i, "delta": d}  # ♠ Sharpen, rank value ≥ 7, |d| ≤ nudge amount
+##   {"type": "shift",  "die": i, "delta": ±rank}  # KAN-085: a 2-6 card moves a die by its rank (stays 1-6)
 ##   {"type": "guard"} / {"type": "mend"} / {"type": "loot"}   # ♣ / ♥ / ♦
 class_name CardPlay
 extends RefCounted
 
-const DICE_TYPES := ["fix", "reroll", "nudge"]
+const DICE_TYPES := ["fix", "reroll", "nudge", "shift"]
 const SUIT_POWER := ["sharpen", "guard", "mend", "loot"]  # indexed by Card.Suit
 
 static func power_name(card: Card) -> String:
@@ -24,6 +25,10 @@ static func can_fix(card: Card, cfg: GameConfig) -> bool:
 	if card.is_ace():
 		return bool(cfg.balance("card_play.ace_is_wild_fix"))
 	return card.rank <= cfg.num("card_play.fix_max_rank")
+
+## KAN-085: a card that can Fix (not the Ace) may instead shift a die up or down by its rank.
+static func can_shift(card: Card, cfg: GameConfig) -> bool:
+	return bool(cfg.balance("card_play.shift_enabled", false)) and not card.is_ace() and can_fix(card, cfg)
 
 static func can_nudge(card: Card, cfg: GameConfig) -> bool:
 	return card.suit == Card.Suit.SPADES and card.value(cfg) >= cfg.num("card_play.sharpen_nudge_min_value")
@@ -71,6 +76,15 @@ static func validate(card: Card, play: Dictionary, dice: Array, cfg: GameConfig,
 			var d := int(dice[int(play.die)])
 			if clampi(d + delta, 1, 6) == d:
 				return "die cannot move that way"
+		"shift":
+			if not can_shift(card, cfg):
+				return "only ranks 2-6 can shift"
+			var delta := int(play.get("delta", 0))
+			if absi(delta) != card.rank:
+				return "shift must be ±%d" % card.rank
+			var nd := int(dice[int(play.die)]) + delta
+			if nd < 1 or nd > 6:
+				return "the die must stay 1-6"
 		"guard", "mend", "loot":
 			if power_name(card) != t:
 				return "wrong suit for " + t
@@ -89,6 +103,8 @@ static func apply_dice(card: Card, play: Dictionary, dice: Array, rng: Rng) -> A
 			out[i] = rng.roll_die()
 		"nudge":
 			out[i] = clampi(int(out[i]) + int(play.delta), 1, 6)
+		"shift":
+			out[i] = int(out[i]) + int(play.delta)
 	return out
 
 ## Every legal play for a card given the current dice — used by bots and UI hints.
@@ -100,6 +116,8 @@ static func legal_plays(card: Card, dice: Array, cfg: GameConfig, nudge_amount :
 				cands.append({"type": "fix", "die": i, "face": f})
 		else:
 			cands.append({"type": "fix", "die": i})
+			cands.append({"type": "shift", "die": i, "delta": card.rank})
+			cands.append({"type": "shift", "die": i, "delta": -card.rank})
 		cands.append({"type": "reroll", "die": i})
 		var amount := nudge_amount if nudge_amount > 0 else cfg.num("card_play.sharpen_nudge_amount")
 		for d in range(-amount, amount + 1):

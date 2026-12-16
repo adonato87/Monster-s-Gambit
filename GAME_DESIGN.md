@@ -39,6 +39,8 @@ Each card in hand is played **once**, in **one** of two modes:
    - Allowed only for ranks 2–6 (valid die faces).
    - **Ace = wild:** set one die to any face 1–6.
    - Ranks 7+ cannot Fix.
+   - **Shift** (KAN-085) [T `card_play.shift_enabled`]: instead of Fix, a 2–6 card may move one die **up or down by its rank** (a 3 turns a 2 into a 5, or a 5 into a 2). The die must stay 1–6 (no clamping). Aces cannot shift.
+   - **Sure-catch help:** when a single card play would turn the current roll into a catch, that card glows and offers it as a one-click "CATCH" option.
 2. **Suit power** (any rank):
 
 | Suit | Power | Effect [T] |
@@ -141,7 +143,7 @@ Encounters are data-driven: `{ id, act, type, monsters: [cards], lineupSize?, ru
 |---|---|---|---|
 | 1 – The Wilderness | 7 (was 5, KAN-033) | 6 | 2–8 |
 | 2 – The Cursed Forest | 6 | 7 | 4–10, J |
-| 3 – The Monster Realm | 7 | 8 | 6–10, J, Q, K, A |
+| 3 – The Monster Realm | 8 (was 7, KAN-085) | 8 | 6–10, J, Q, K, A |
 
 - Within an Act, the stage ladder (§5.4) changes which ranks a deck gets, row by row.
 

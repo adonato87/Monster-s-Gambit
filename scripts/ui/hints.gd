@@ -29,6 +29,8 @@ static func pick(c: Combat, card_selected := false) -> Dictionary:
 	# §13: a free Prowler nudge that catches beats spending a card.
 	if not Companions.catching_nudge(c, c.target()).is_empty():
 		return _h("companion", "Your Prowler can nudge a die ±1 for free, and that catches it! Use the Prowler buttons.", "companion")
+	if not c.catching_plays().is_empty():
+		return _h("bend", "A glowing card makes this a sure catch! Click it, then pick CATCH.", "hand")
 	if can_bend(c):
 		return _h("bend", "Not a catch yet. Click a card in your hand to bend the dice, or CATCH! anyway.", "hand")
 	if Companions.ready_nudge_slot(c) >= 0:

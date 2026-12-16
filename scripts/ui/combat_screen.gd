@@ -610,6 +610,9 @@ func _render_dice() -> void:
 			elif p.success:
 				lbl_preview.text = "Total %d · %s" % [total, "CRITICAL!" if p.critical else "EXACT!"]
 				lbl_preview.add_theme_color_override("font_color", UITheme.GOOD)
+			elif not combat.catching_plays().is_empty():
+				lbl_preview.text = "Total %d · miss" % total  # short: a long line pushes the dice (KAN-085)
+				lbl_preview.add_theme_color_override("font_color", Color("ffd35a"))
 			else:
 				lbl_preview.text = "Total %d · miss" % total
 				lbl_preview.add_theme_color_override("font_color", Color("ff9a7a"))
@@ -619,6 +622,8 @@ func _render_dice() -> void:
 		lbl_hint.text = "Click a die" + (" for the Loaded Die" if pending_play.has("_relic") else (" for the " + _companion_name(pending_play._companion) if pending_play.has("_companion") else ""))
 	elif pending_play.get("_await", "") == "face":
 		lbl_hint.text = "Ace: choose a face"
+	elif combat.has_roll() and not rolling and not combat.catching_plays().is_empty():
+		lbl_hint.text = "A glowing card makes it a CATCH!"
 	elif combat.has_roll():
 		lbl_hint.text = "Play cards to bend the dice, then Catch!  [Space]"
 	elif combat.target() != null and combat.attempts_left > 0:
@@ -632,9 +637,11 @@ func _render_hand() -> void:
 	_dealt_this_frame = 0
 	for c in hand_box.get_children():
 		c.queue_free()
+	var catching := _catching_by_card()
 	for c in combat.piles.hand:
 		var v := CardView.new().setup(Art.card(c), 1.0, c)
 		v.selected = c.uid == selected_card_uid
+		v.glow = catching.has(c.uid) and not rolling
 		v.dimmed = c.cursed
 		if c.cursed:
 			v.add_layer(Art.overlay("cursed"))
@@ -694,15 +701,49 @@ func _render_controls() -> void:
 
 # ---- card options -------------------------------------------------------------------------------------------
 
+## KAN-085: hand cards that turn the current roll into a sure catch: uid → [plays].
+func _catching_by_card() -> Dictionary:
+	var out := {}
+	if rolling or combat.phase != Combat.Phase.ACTION:
+		return out
+	for cp in combat.catching_plays():
+		if not out.has(cp.card):
+			out[cp.card] = []
+		out[cp.card].append(cp.play)
+	return out
+
+## Short text for a dice play, e.g. "Fix 4", "+4", "−2"; with two dice, says which die ("on the 1").
+func _dice_play_text(card: Card, play: Dictionary) -> String:
+	var what := ""
+	match play.type:
+		"fix":
+			what = "Fix %d" % (int(play.face) if card.is_ace() else card.rank)
+		"shift", "nudge":
+			what = ("+%d" if int(play.delta) > 0 else "−%d") % absi(int(play.delta))
+	if combat.dice.size() > 1:
+		what += " on the %d" % int(combat.dice[int(play.die)])
+	return what
+
 func _card_options(card: Card) -> Array:
 	var opts := []
 	var d := combat.dice
+	# KAN-085: plays that make a sure catch come first and need no die click.
+	for play in _catching_by_card().get(card.uid, []):
+		opts.append({"label": "CATCH: " + _dice_play_text(card, play), "play": play, "enabled": true, "catch": true})
 	var sample := 0 if d.size() > 0 else -1
 	var nudge_amt := int(combat.mods.nudge_amount) if int(combat.mods.nudge_amount) > 0 else cfg.num("card_play.sharpen_nudge_amount")
 	if CardPlay.can_fix(card, cfg):
 		var lbl := "Fix (any face)" if card.is_ace() else "Fix → %d" % card.rank
 		opts.append({"label": lbl, "play": {"type": "fix"}, "needs_die": true, "needs_face": card.is_ace(),
 			"enabled": not d.is_empty(), "why": "Roll first"})
+	if CardPlay.can_shift(card, cfg):
+		for delta in [card.rank, -card.rank]:
+			var ok := false
+			for i in d.size():
+				if CardPlay.validate(card, {"type": "shift", "die": i, "delta": delta}, d, cfg) == "":
+					ok = true
+			opts.append({"label": ("Shift +%d" if delta > 0 else "Shift −%d") % absi(delta), "play": {"type": "shift", "delta": delta},
+				"needs_die": true, "enabled": ok, "why": "Roll first" if d.is_empty() else "The die must stay 1-6"})
 	if card.suit == Card.Suit.SPADES:
 		opts.append({"label": "Sharpen: reroll", "play": {"type": "reroll"}, "needs_die": true, "enabled": not d.is_empty(), "why": "Roll first"})
 		if CardPlay.can_nudge(card, cfg):
@@ -731,6 +772,8 @@ func _card_tooltip(c: Card) -> String:
 	var lines := [c.label()]
 	if CardPlay.can_fix(c, cfg):
 		lines.append("Fix: set a die to " + ("any face" if c.is_ace() else str(c.rank)))
+	if CardPlay.can_shift(c, cfg):
+		lines.append("Shift: move a die up or down by %d (it stays 1-6)" % c.rank)
 	match c.suit:
 		Card.Suit.SPADES:
 			lines.append("Sharpen: reroll a die" + (", or nudge ±1" if CardPlay.can_nudge(c, cfg) else ""))
@@ -930,6 +973,10 @@ func _build_ui() -> void:
 	lbl_target = _label(info_col, 26)
 	lbl_preview = _label(info_col, 34)
 	lbl_hint = _label(info_col, 22, UITheme.TAN)
+	# KAN-085: tray text never widens the column (that pushed the dice under the buttons).
+	for l in [lbl_target, lbl_preview, lbl_hint]:
+		l.clip_text = true
+		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	dice_box = HBoxContainer.new()
 	dice_box.add_theme_constant_override("separation", 12)
 	tray_row.add_child(dice_box)

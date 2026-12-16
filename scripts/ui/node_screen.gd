@@ -3,7 +3,7 @@ extends Control
 
 const SUITS := ["Spades", "Clubs", "Hearts", "Diamonds"]
 const POWER_TEXT := {
-	"Spades": "Fix (2-6) / Reroll / Sharpen (7+)",
+	"Spades": "Fix or Shift (2-6) / Reroll / Sharpen (7+)",
 	"Clubs": "Guard: block damage",
 	"Hearts": "Mend: heal",
 	"Diamonds": "Loot: gain gold",

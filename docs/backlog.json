@@ -1012,7 +1012,7 @@
         "KAN-084"
       ],
       "spec": "§2.3 §5.4 §12.5",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-085-shift-and-highlight",
       "pr": "",
       "blocker": ""

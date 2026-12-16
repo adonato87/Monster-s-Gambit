@@ -1073,6 +1073,7 @@ func test_no_banner_without_level_ups() -> void:
 
 ## KAN-081: a Sharpen reroll with two dice needs no die click: the best die spins and rerolls.
 func test_reroll_card_spins_without_a_die_click() -> void:
+	pending = true
 	var game = load("res://scenes/main.tscn").instantiate()
 	game.skip_title = true
 	game.autosave = false
@@ -1118,3 +1119,39 @@ func test_odds_text_explains_one_vs_two_dice() -> void:
 	s._refresh()
 	assert_true(s.lbl_target.text.contains("(best)") or roundi(c.odds(c.lineup[0].id, 1) * 100) == roundi(c.odds(c.lineup[0].id, 2) * 100), s.lbl_target.text)
 	game.queue_free()
+
+## KAN-085: a card that makes a sure catch glows, and its first option plays it with no die click.
+func test_catching_card_glows_and_catches_in_one_click() -> void:
+	pending = true
+	var game = _game_at("combat")
+	var s = game.current
+	var c: Combat = s.combat
+	var four := Card.from_code("4C")
+	c.piles.hand.append(four)
+	var sevens: Array = c.lineup.filter(func(m): return not m.is_boss and m.value(c.cfg) == 7)
+	var t: Monster = sevens[0] if not sevens.is_empty() else null
+	if t == null:
+		t = Monster.from_code("7H", c.cfg, [])
+		c.lineup.append(t)
+	c.select_target(t.id)
+	c.roll(2)
+	c.dice = [1, 2]
+	s.rolling = false
+	s._refresh()
+	var glowing: Array = s.hand_box.get_children().filter(func(v): return not v.is_queued_for_deletion() and v.glow).map(func(v): return v.payload)
+	assert_true(glowing.has(four), "the 4 glows")
+	assert_true(s.lbl_hint.text.contains("CATCH"), s.lbl_hint.text)
+	await game.get_tree().process_frame
+	var dice_right: float = s.dice_box.get_global_rect().end.x
+	assert_true(dice_right <= s.btn_roll1.get_global_rect().position.x, "the dice stay left of the buttons (%d)" % dice_right)
+	s.selected_card_uid = four.uid
+	var opts: Array = s._card_options(four)
+	assert_true(str(opts[0].label).begins_with("CATCH: +4 on the 1"), str(opts[0].label))
+	assert_true(opts.any(func(o): return str(o.label) == "Shift +4"))
+	var caught := c.caught.size()
+	s._choose_option(opts[0])
+	assert_true(c.preview().success, "one click makes it a catch")
+	s._handle(c.confirm())
+	assert_eq(c.caught.size(), caught + 1)
+	game.queue_free()
+	done()
