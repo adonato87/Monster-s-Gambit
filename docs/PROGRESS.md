@@ -102,7 +102,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-090 | Challenge 5 seven chance, gold target outline | COMPLETE | KAN-089 | https://github.com/adonato87/Monster-s-Gambit/pull/98 |
 | KAN-091 | Act 3 landing zone: 4 catches, 5-wide lineup in the first 4 fights | PR OPEN | KAN-090 | https://github.com/adonato87/Monster-s-Gambit/pull/99 |
 | KAN-092 | Card options no longer cover nudge and Loaded Die buttons | PR OPEN | KAN-091 | https://github.com/adonato87/Monster-s-Gambit/pull/100 |
-| KAN-093 | Original lounge-synth soundtrack: one theme, synced variants per screen | IN PROGRESS | KAN-092 | – |
+| KAN-093 | Original lounge-synth soundtrack: one theme, synced variants per screen | TESTING | KAN-092 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests

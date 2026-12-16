@@ -262,12 +262,25 @@ func set_palette(i: int) -> void:
 
 func show_title() -> void:
 	set_palette(0)
+	audio.set_mood("main")
 	_show(TITLE)
 
 ## Rebuilds the screen for run.screen.
 func show_current() -> void:
 	set_palette(1 + clampi(run.act_index, 0, PALETTES.size() - 2))
+	audio.set_mood(music_mood())
 	_show(SCREENS[run.screen])
+
+## KAN-093: which mix of the theme fits the current screen.
+func music_mood() -> String:
+	match run.screen:
+		"combat":
+			var boss := run.combat != null and run.combat.lineup.any(func(m): return m.is_boss)
+			return "boss" if boss else "combat"
+		"map":
+			return "main"
+		_:
+			return "calm"
 
 func _show(script_path: String) -> void:
 	if current:
