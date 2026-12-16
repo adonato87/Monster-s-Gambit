@@ -98,6 +98,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-086 | Map: no Rest→Rest or Shop→Shop on any path (incl. the row before the pre-boss Rest row) | PR OPEN | KAN-085 | https://github.com/adonato87/Monster-s-Gambit/pull/94 |
 | KAN-087 | Companion offer ratings (Common / Good Value / Rare) + bosses strike on every catch attempt | PR OPEN | KAN-086 | https://github.com/adonato87/Monster-s-Gambit/pull/95 |
 | KAN-088 | Playtest fixes: options overflow, shop message, boss strike label | PR OPEN | KAN-087 | https://github.com/adonato87/Monster-s-Gambit/pull/96 |
+| KAN-089 | Rules book shows the run's Challenge numbers | TO DO | KAN-088 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests

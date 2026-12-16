@@ -1052,6 +1052,18 @@
       "branch": "feature/KAN-088-playtest-fixes",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/96",
       "blocker": ""
+    },
+    {
+      "id": "KAN-089",
+      "title": "Rules book shows the run's Challenge numbers",
+      "depends_on": [
+        "KAN-088"
+      ],
+      "spec": "§14.5",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }
