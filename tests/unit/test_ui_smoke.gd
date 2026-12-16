@@ -1185,3 +1185,53 @@ func _until_still(game, s) -> void:
 		if not s.rolling:
 			return
 		await game.get_tree().create_timer(0.05).timeout
+
+## KAN-088: a low ♠ on two dice offers up to 7 plays; every button stays on screen.
+func test_card_options_stay_on_screen() -> void:
+	var game = _game_at("combat")
+	var s = game.current
+	var c: Combat = s.combat
+	c.piles.hand.clear()
+	for code in ["3S", "AS"]:
+		c.piles.hand.append(Card.from_code(code))
+	c.select_target(c.lineup[0].id)
+	c.roll(2)
+	c.dice = [2, 4]
+	s.rolling = false
+	s.selected_card_uid = c.piles.hand[0].uid
+	s._refresh()
+	assert_true(s.options_box.get_child_count() >= 4)
+	var r: Rect2 = s.options_box.get_rect()
+	assert_true(r.end.y <= 720 and r.end.x <= 1280, "options inside the screen: %s" % r)
+	s.selected_card_uid = c.piles.hand[1].uid
+	s.pending_play = {"_await": "face"}
+	s._refresh()
+	assert_eq(s.options_box.get_child_count(), 6, "old options are gone at once")
+	r = s.options_box.get_rect()
+	assert_true(r.end.y <= 720, "face picker inside the screen: %s" % r)
+	game.queue_free()
+
+## KAN-088: the shop's message sits beside the title, not below the last row.
+func test_shop_message_on_screen() -> void:
+	var game = _game_at("shop")
+	game.run.player.gold = 0
+	var s = game.current
+	s._refresh()
+	s._say(game.run.shop_buy("card", 0))
+	assert_eq(s.msg.text, "Not Enough Gold")
+	var r: Rect2 = s.msg.get_global_rect()
+	assert_true(r.end.y <= 720 and r.position.y >= 0, str(r))
+	game.queue_free()
+
+## KAN-088: "×N" belongs to the need ("need 10 ×3"), the strike goes on its own line after it.
+func test_boss_need_text_order() -> void:
+	var game = _game_at("boss")
+	var texts := []
+	var stack: Array = [game.current]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n is Label:
+			texts.append(n.text)
+		stack.append_array(n.get_children())
+	assert_true(texts.has("need 10 ×3\n⚔ 4 per try"), str(texts.filter(func(t): return t.contains("per try"))))
+	game.queue_free()

@@ -48,7 +48,12 @@ func _build() -> void:
 		"shop": _shop()
 		"rest": _rest()
 		"treasure": _treasure()
-	msg = _label(body, "", 24, UITheme.ORANGE)
+	# KAN-088: beside the title, not under the body: a full shop pushed it off the bottom of the screen.
+	msg = _label(self, "", 24, UITheme.ORANGE)
+	msg.position = Vector2(AREA_X + 420, 34)
+	msg.size = Vector2(1180 - (AREA_X + 420), 36)
+	msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	msg.clip_text = true
 	if level_banner != null and is_instance_valid(level_banner):
 		move_child(level_banner, -1)
 

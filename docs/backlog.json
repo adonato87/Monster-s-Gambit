@@ -1048,7 +1048,7 @@
         "KAN-087"
       ],
       "spec": "§11",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-088-playtest-fixes",
       "pr": "",
       "blocker": ""
