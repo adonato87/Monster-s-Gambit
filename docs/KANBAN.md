@@ -20,7 +20,7 @@ Depends on: KAN-076, KAN-077
 Status: BACKLOG · Spec: P-07  
 Depends on: KAN-078, KAN-079  
 
-## TO DO (3)
+## TO DO (2)
 
 **KAN-076 – Core: Essence pool, earn on catch, companion actives, end-of-fight gold conversion, logged actions**  
 Status: TO DO · Spec: P-07 §3 §13.4  
@@ -30,33 +30,25 @@ Depends on: KAN-075
 Status: TO DO · Spec: P-07  
 Depends on: KAN-075  
 
-**KAN-091 – Act 3 landing zone: 4 catches, 5-wide lineup in the first 4 fights**  
-Status: TO DO · Spec: §5.4  
-Depends on: KAN-090  
-
-## IN PROGRESS (1)
+## IN PROGRESS (2)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
+**KAN-091 – Act 3 landing zone: 4 catches, 5-wide lineup in the first 4 fights**  
+Status: IN PROGRESS · Spec: §5.4  
+Depends on: KAN-090  
+
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (2)
+## PR OPEN (0)
 
-**KAN-089 – Rules book shows the run's Challenge numbers**  
-Status: PR OPEN · Spec: §14.5  
-Depends on: KAN-088  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/97  
+_empty_
 
-**KAN-090 – Challenge 5 seven chance, gold target outline**  
-Status: PR OPEN · Spec: §14.5  
-Depends on: KAN-089  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/98  
-
-## COMPLETE (81)
+## COMPLETE (83)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -447,6 +439,16 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/95
 Status: COMPLETE · Spec: §11  
 Depends on: KAN-087  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/96  
+
+**KAN-089 – Rules book shows the run's Challenge numbers**  
+Status: COMPLETE · Spec: §14.5  
+Depends on: KAN-088  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/97  
+
+**KAN-090 – Challenge 5 seven chance, gold target outline**  
+Status: COMPLETE · Spec: §14.5  
+Depends on: KAN-089  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/98  
 
 ## BLOCKED (0)
 

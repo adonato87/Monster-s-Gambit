@@ -1060,7 +1060,7 @@
         "KAN-088"
       ],
       "spec": "§14.5",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-089-rules-challenge-numbers",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/97",
       "blocker": ""
@@ -1072,7 +1072,7 @@
         "KAN-089"
       ],
       "spec": "§14.5",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-090-c5-sevens-target-outline",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/98",
       "blocker": ""
@@ -1084,8 +1084,8 @@
         "KAN-090"
       ],
       "spec": "§5.4",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-091-act3-landing-zone",
       "pr": "",
       "blocker": ""
     }

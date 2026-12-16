@@ -98,15 +98,14 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-086 | Map: no Rest→Rest or Shop→Shop on any path (incl. the row before the pre-boss Rest row) | COMPLETE | KAN-085 | https://github.com/adonato87/Monster-s-Gambit/pull/94 |
 | KAN-087 | Companion offer ratings (Common / Good Value / Rare) + bosses strike on every catch attempt | COMPLETE | KAN-086 | https://github.com/adonato87/Monster-s-Gambit/pull/95 |
 | KAN-088 | Playtest fixes: options overflow, shop message, boss strike label | COMPLETE | KAN-087 | https://github.com/adonato87/Monster-s-Gambit/pull/96 |
-| KAN-089 | Rules book shows the run's Challenge numbers | PR OPEN | KAN-088 | https://github.com/adonato87/Monster-s-Gambit/pull/97 |
-| KAN-090 | Challenge 5 seven chance, gold target outline | PR OPEN | KAN-089 | https://github.com/adonato87/Monster-s-Gambit/pull/98 |
-| KAN-091 | Act 3 landing zone: 4 catches, 5-wide lineup in the first 4 fights | TO DO | KAN-090 | – |
+| KAN-089 | Rules book shows the run's Challenge numbers | COMPLETE | KAN-088 | https://github.com/adonato87/Monster-s-Gambit/pull/97 |
+| KAN-090 | Challenge 5 seven chance, gold target outline | COMPLETE | KAN-089 | https://github.com/adonato87/Monster-s-Gambit/pull/98 |
+| KAN-091 | Act 3 landing zone: 4 catches, 5-wide lineup in the first 4 fights | IN PROGRESS | KAN-090 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-- KAN-089 – Rules book shows the run's Challenge numbers: https://github.com/adonato87/Monster-s-Gambit/pull/97 (branch `feature/KAN-089-rules-challenge-numbers`)
-- KAN-090 – Challenge 5 seven chance, gold target outline: https://github.com/adonato87/Monster-s-Gambit/pull/98 (branch `feature/KAN-090-c5-sevens-target-outline`)
+_none_
 <!-- PRS:END -->
 
 ## Session log
