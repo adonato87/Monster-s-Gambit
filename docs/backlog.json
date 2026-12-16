@@ -1076,6 +1076,18 @@
       "branch": "feature/KAN-090-c5-sevens-target-outline",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/98",
       "blocker": ""
+    },
+    {
+      "id": "KAN-091",
+      "title": "Act 3 landing zone: 4 catches, 5-wide lineup in the first 4 fights",
+      "depends_on": [
+        "KAN-090"
+      ],
+      "spec": "§5.4",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }
