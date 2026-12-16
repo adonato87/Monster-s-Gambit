@@ -145,9 +145,11 @@ func test_act3_sevens_are_rarer() -> void:
 	assert_true(weighted < plain * 0.75, "half weight on 7s: %d vs %d" % [weighted, plain])
 
 func test_boss_minions_keep_the_stage() -> void:
+	var with_minions := cfg.duplicate_config()
+	with_minions.set_value("bosses.list.0.minions", 4)
 	for seed in 30:
-		var d := Bosses.encounter_def(cfg, Rng.new(seed), 0)
-		assert_eq(d.monsters.size(), int(Bosses.get_def(cfg, d.boss).minions))
+		var d := Bosses.encounter_def(with_minions, Rng.new(seed), 0)
+		assert_eq(d.monsters.size(), 4)
 		assert_true(_count_rank(d, 7) >= 1, "King's minions include a 7 %s" % [d.monsters])
 
 func test_first_fight_has_two_sevens() -> void:

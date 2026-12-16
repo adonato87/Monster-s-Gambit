@@ -55,8 +55,14 @@ func test_king_only_exact_ten_or_crit() -> void:
 	assert_false(_hit_boss(c, [4, 5])[0].success)
 	assert_true(_hit_boss(c, [5, 5])[0].success)
 
+## KAN-087: bosses fight alone by default; the summon rule still works when data turns it on.
 func test_king_summons_when_room() -> void:
+	var saved := cfg
+	cfg = cfg.duplicate_config()
+	cfg.set_value("bosses.list.0.rules", ["summon_minion"])
+	cfg.set_value("bosses.list.0.minions", 4)
 	var c := _boss_combat(0)
+	cfg = saved
 	var k := _boss(c)
 	# catch two minions to make room, then end turn: cleanup refills first, so empty the deck too
 	c.encounter_deck.clear()
@@ -111,7 +117,9 @@ func test_joker_rule_breaks_cover_all_and_reset() -> void:
 func test_double_six_confirmation() -> void:
 	var c := _boss_combat(2)
 	c.mods.one_die_crit_needs_confirm = true
-	var m: Monster = c.lineup.filter(func(x): return not x.is_boss)[0]
+	# KAN-087: bosses fight alone, so add a plain Monster to roll at.
+	var m := Monster.from_code("9C", cfg, [])
+	c.lineup.append(m)
 	var successes := 0
 	for i in 200:
 		c.attempts_left = 3
@@ -166,3 +174,42 @@ func test_double_six_exact_six_is_still_sure() -> void:
 	c.roll(1)
 	c.dice = [6]
 	assert_true(c.preview().success, "exact 6 succeeds whatever the second roll")
+
+## KAN-087: a boss fights alone (1 on 1) and strikes back on every try at it, hit or miss.
+func test_bosses_fight_alone() -> void:
+	for act in 3:
+		var c := _boss_combat(act, 4)
+		assert_eq(c.lineup.size(), 1, "act %d: only the boss" % (act + 1))
+		assert_true(c.lineup[0].is_boss)
+		assert_true(c.encounter_deck.is_empty())
+
+func test_boss_strikes_on_every_try() -> void:
+	var c := _boss_combat(0, 5)
+	var hp := c.player.health
+	var strike := Bosses.strike(cfg, _boss(c).boss_id)
+	assert_eq(strike, 4)
+	var ev := _hit_boss(c, [1, 2])  # a miss
+	assert_false(ev[0].success)
+	assert_eq(c.player.health, hp - strike, "a miss costs 4")
+	assert_true(ev.any(func(e): return e.type == "damage" and e.get("source") == "boss_strike"))
+	ev = _hit_boss(c, [5, 5])  # a hit that does not end the fight
+	assert_true(ev[0].success)
+	assert_eq(c.player.health, hp - 2 * strike, "a hit costs 4 too")
+	c.player.block = 3
+	_hit_boss(c, [1, 2])
+	assert_eq(c.player.health, hp - 3 * strike + 3, "Block soaks the strike")
+
+func test_boss_strike_skipped_when_the_catch_wins() -> void:
+	var c := _boss_combat(0, 6)
+	_boss(c).catches_needed = 1
+	var hp := c.player.health
+	var ev := _hit_boss(c, [5, 5])
+	assert_true(ev.any(func(e): return e.type == "victory"))
+	assert_eq(c.player.health, hp, "the winning catch is not punished")
+
+func test_boss_strike_can_end_the_run() -> void:
+	var c := _boss_combat(2, 7)
+	c.player.health = 3
+	var ev := _hit_boss(c, [1, 2])
+	assert_eq(c.phase, Combat.Phase.LOST)
+	assert_true(ev.any(func(e): return e.type == "defeat"))

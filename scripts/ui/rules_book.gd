@@ -275,7 +275,7 @@ static func build_pages(cfg: GameConfig) -> Array:
 		var d := Bosses.get_def(cfg, Bosses.for_act(cfg, i))
 		boss_text += _b("%s" % d.name) + " (Act %d, catch %dx): %s\n\n" % [i + 1, int(d.catch_health), d.get("text", "")]
 	pages.append({"title": "BOSSES", "suit": "hearts", "text":
-		boss_text + "Catch the Boss to win the fight - its minions don't matter."})
+		boss_text + "A Boss fights you alone, one on one. Every try at it costs you health, hit or miss."})
 	# §13 companions, from data/companions.json (the 2-6 band; higher ranks are stronger).
 	var comp := ""
 	for i in Card.SUIT_LETTERS.size():

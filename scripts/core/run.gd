@@ -27,7 +27,8 @@ var setup := {}
 ## 2: companions (KAN-058) add actions and change the fingerprint. 3: Bonds XP (KAN-062).
 ## 4: Mastery stars (KAN-068) change the fingerprint. 5: run setup (KAN-070, §14.5).
 ## 6: stage ladder (KAN-082) changes generated encounter decks.
-const SAVE_VERSION := 6
+## 7: no back-to-back Rests/Shops (KAN-086) changes generated maps.
+const SAVE_VERSION := 7
 ## Largest whole number a JSON (double) value holds exactly (KAN-054).
 const MAX_EXACT_SEED := 9007199254740992.0
 

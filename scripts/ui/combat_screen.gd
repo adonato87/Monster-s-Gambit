@@ -378,7 +378,10 @@ func _handle(events: Array) -> void:
 					_float_text("-%d HP" % e.taken, Vector2(140, 190), UITheme.RED, 40)
 					_shake_screen(min(12.0, 3.0 + e.taken))
 					_flash(Color(0.75, 0.05, 0.1, 0.35))
-				_log("Monsters hit for %d (%d blocked)" % [e.amount, e.blocked])
+				if e.get("source") == "boss_strike":
+					_log("[color=#ff7b54]The boss strikes back for %d (%d blocked)[/color]" % [e.amount, e.blocked])
+				else:
+					_log("Monsters hit for %d (%d blocked)" % [e.amount, e.blocked])
 			"cursed":
 				_sfx("curse")
 				_float_text("Cursed!", Vector2(PLAY_X + 120, 520), Color("c7a4ff"), 32)
@@ -559,6 +562,8 @@ func _render_lineup() -> void:
 		need.text = need_text(m)
 		if m.catches_needed > 1:
 			need.text += " ×%d" % m.catches_needed
+		if m.is_boss and Bosses.strike(cfg, m.boss_id) > 0:  # KAN-087: after "×N", which belongs to the need
+			need.text += "\n⚔ %d per try" % Bosses.strike(cfg, m.boss_id)
 		need.add_theme_font_size_override("font_size", 22)
 		need.add_theme_color_override("font_color", UITheme.TAN)
 		var room := maxf(56.0, card_w - 34.0 * m.traits.size())
@@ -653,6 +658,7 @@ func _render_hand() -> void:
 			_deal_in(v, _dealt_this_frame)
 			_dealt_this_frame += 1
 	for c in options_box.get_children():
+		options_box.remove_child(c)  # out now, so _fit_options measures only the new buttons
 		c.queue_free()
 	if selected_card_uid < 0:
 		return
@@ -662,13 +668,28 @@ func _render_hand() -> void:
 	if pending_play.get("_await", "") == "face":
 		for f in range(1, 7):
 			var b := _button(str(f), func(): _choose_face(f))
+			b.custom_minimum_size = Vector2(64, 36)
 			options_box.add_child(b)
+		_fit_options()
 		return
-	for opt in _card_options(card):
+	var opts := _card_options(card)
+	for opt in opts:
 		var b := _button(opt.label, func(): _choose_option(opt))
 		b.disabled = not opt.enabled
 		b.tooltip_text = opt.get("why", "")
+		if opts.size() > 4:  # a low ♠ on two dice can offer 7 plays: keep them on screen
+			b.add_theme_font_size_override("font_size", 16)
+			b.custom_minimum_size = Vector2(0, 36)
 		options_box.add_child(b)
+	_fit_options()
+
+## Keeps the card options inside the screen: they grow upward from the bottom edge and shift left
+## if they get wide (KAN-088; Shift and CATCH plays made the list long enough to run off the bottom).
+func _fit_options() -> void:
+	options_box.add_theme_constant_override("v_separation", 6 if options_box.get_child_count() > 4 else 8)
+	options_box.reset_size()
+	var sz := options_box.get_combined_minimum_size()
+	options_box.position = Vector2(minf(PLAY_X + 560, W - 6 - sz.x), minf(566, H - 6 - sz.y))
 
 func _render_controls() -> void:
 	var active := combat.phase == Combat.Phase.ACTION and not rolling

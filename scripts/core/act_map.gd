@@ -1,6 +1,7 @@
 ## Branching Act map (§8): `rows` rows of 2–4 nodes, each linked to 1–2 nodes in the next row, no
 ## dead ends, then a single boss node. Row 1 is a Normal fight, the row before the boss is a Rest,
 ## and each Act has at least one Rest and one Shop. Generated from the run Rng.
+## KAN-086: no path visits two `map.no_repeat_types` (Rest, Shop) in a row.
 class_name ActMap
 extends RefCounted
 
@@ -92,22 +93,37 @@ func _assign_types(cfg: GameConfig, rng: Rng) -> void:
 		if float(weights[k]) <= 0.0:
 			weights.erase(k)
 	var last := rows.size() - 2
-	for r in range(0, last + 1):
+	# The fixed rows are typed first, so the middle rows can avoid repeating them.
+	for id in rows[0]:
+		nodes[id].type = cfg.balance("map.first_row_type")
+	for id in rows[last]:
+		nodes[id].type = cfg.balance("map.pre_boss_row_type")
+	for r in range(1, last):
 		for id in rows[r]:
-			if r == 0:
-				nodes[id].type = cfg.balance("map.first_row_type")
-			elif r == last:
-				nodes[id].type = cfg.balance("map.pre_boss_row_type")
-			else:
-				nodes[id].type = rng.weighted_key(weights)
-	# Guarantee required types (Rest is already guaranteed by the pre-boss row).
+			var allowed := weights.duplicate()
+			for t in _blocked_types(cfg, id):
+				allowed.erase(t)
+			nodes[id].type = rng.weighted_key(allowed if not allowed.is_empty() else weights)
+	# Guarantee required types (Rest is already guaranteed by the pre-boss row), on a node
+	# where it does not repeat a neighbour.
 	for req in cfg.balance("map.required_types_per_act"):
 		if count_type(req) > 0:
 			continue
 		var middle := []
 		for r in range(1, last):
 			middle.append_array(rows[r])
-		nodes[rng.pick(middle)].type = req
+		var ok := middle.filter(func(id): return not _blocked_types(cfg, id).has(req))
+		nodes[rng.pick(ok if not ok.is_empty() else middle)].type = req
+
+## KAN-086: types this node may not take because a parent or child already has it.
+func _blocked_types(cfg: GameConfig, id: int) -> Array:
+	var no_repeat: Array = cfg.balance("map.no_repeat_types", [])
+	var out := []
+	for n in nodes:
+		var linked: bool = n.next.has(id) or nodes[id].next.has(n.id)
+		if linked and no_repeat.has(n.type) and not out.has(n.type):
+			out.append(n.type)
+	return out
 
 func count_type(t: String) -> int:
 	return nodes.filter(func(n): return n.type == t).size()

@@ -40,14 +40,24 @@ Depends on: KAN-070
 
 _empty_
 
-## PR OPEN (1)
+## PR OPEN (3)
 
-**KAN-085 – Fix both ways: 2-6 cards may shift a die ±rank; highlight cards that make a sure catch; rebalance**  
-Status: PR OPEN · Spec: §2.3 §5.4 §12.5  
-Depends on: KAN-084  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/93  
+**KAN-086 – Map: no Rest→Rest or Shop→Shop on any path (incl. the row before the pre-boss Rest row)**  
+Status: PR OPEN · Spec: §8  
+Depends on: KAN-085  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/94  
 
-## COMPLETE (77)
+**KAN-087 – Companion offer ratings (Common / Good Value / Rare) + bosses strike on every catch attempt**  
+Status: PR OPEN · Spec: §9 §13.2  
+Depends on: KAN-086  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/95  
+
+**KAN-088 – Playtest fixes: options overflow, shop message, boss strike label**  
+Status: PR OPEN · Spec: §11  
+Depends on: KAN-087  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/96  
+
+## COMPLETE (78)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -418,6 +428,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/89
 Status: COMPLETE · Spec: §5.4 §3.2  
 Depends on: KAN-083  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/91  
+
+**KAN-085 – Fix both ways: 2-6 cards may shift a die ±rank; highlight cards that make a sure catch; rebalance**  
+Status: COMPLETE · Spec: §2.3 §5.4 §12.5  
+Depends on: KAN-084  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/93  
 
 ## BLOCKED (0)
 

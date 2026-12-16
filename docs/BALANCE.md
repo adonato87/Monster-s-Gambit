@@ -171,3 +171,40 @@ Shift alone pushed the simple bot to ~18% wins. To keep the early game easier (t
 
 50 full playthroughs through the real screens (seeds 7000–7049): simple 49 / 33 / **12 won**, strong 50 / 46 / 37 won. No script errors; every save replays exactly. The 50-run sample sits above the 1000-run average (24% vs ~12%), which is within chance for that seed range.
 
+## Solo bosses that strike back, fewer Act 2 tens, companion ratings (KAN-087)
+
+**Owner requests:** bosses should hurt ("take 4 HP per miss or catch") and be a 1-on-1 fight (the owner beat a boss by ignoring its minions); Act 2 had too many 10s (10 and J are both 10: 1 in 4 Act 2 Monsters, a 22% catch with two dice); companion offers should say which are better.
+
+**Boss strike, first version:** 4 damage on *every* attempt while the boss stood, minions included. The simple bot always aims at the boss and was fine, but the strong bot clears minions first (as people do) and fell to 23% clearing Act 1 (26 damage per Act 1 boss). Changed to "the boss strikes back when you try to catch it": only attempts at the boss cost 4, and the winning catch costs nothing.
+
+**Sweep (simple / strong, 1000 / 200 runs, seed 1):**
+
+| Variant | Simple: Act 1 → Act 2 → win | Strong win |
+|---|---|---|
+| Strike 4 with minions (all attempts) | 94.5% → 59.8% → 7.5% | 4% (Act 1 clear 23%) |
+| Strike 4 at the boss only, with minions | 94.5% → 59.8% → 7.5% | 52% |
+| Solo bosses, strike 4 | 98.8% → 64.2% → 12.2% | 71% |
+| … + Act 2 10/J half weight, Act 3 deck 7 | 98.8% → 71.5% → 19.0% | 78.5% |
+| … + Act 2 10/J half weight, Act 3 deck 8 | 98.8% → 71.5% → 10.5% | 72.5% |
+| **… + Act 2 10/J quarter weight (owner: "make it 69")** | see below | |
+
+**Shipped, 1000 runs × seeds 1–3:**
+
+| Bot | Cleared Act 1 | Cleared Act 2 | Win |
+|---|---|---|---|
+| Simple | 98.7% | 76.7% | **11.0%** (10.3 / 10.9 / 11.9) |
+| Strong | 99.9% | 96.2% | 72.1% |
+
+Boss damage per fight (simple): Act 1 10.7, Act 2 9.2, Act 3 17.5. 50 full playthroughs through the real screens: simple 49 / 40 / 6 won, strong 50 / 49 / 36. No script errors; every save replays.
+
+**Companion ratings.** One companion from the start (1 slot, simple bot, 2000 runs each) against no companion (1.4% wins):
+
+| Family | 2–6 | 7–10 | J–A |
+|---|---|---|---|
+| ♠ Prowler | 5.7% Good Value | 6.8% Good Value | 9.2% **Rare** |
+| ♣ Shellback | 2.9% Common | 4.5% Good Value | 7.7% **Rare** |
+| ♥ Bloomslime | 2.2% Common | 2.9% Common | 3.1% Common |
+| ♦ Gemling | 1.4% Common | 1.4% Common | 1.4% Common |
+
+Under +2 points over no companion = Common, +2 to +6 = Good Value, over +6 = Rare. Gemling's gold only pays off in shops, which the simple bot never visits, so its Common rating may undersell it for a player who shops.
+

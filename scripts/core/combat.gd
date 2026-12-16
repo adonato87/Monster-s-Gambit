@@ -62,6 +62,9 @@ var catch_context_hooks: Array[Callable] = []
 var catch_hooks: Array[Callable] = []
 ## Callables run when a catch attempt misses: func(combat, monster, result) -> Array[events] (§13).
 var miss_hooks: Array[Callable] = []
+## Callables run after every catch attempt that did not end the fight: func(combat, monster, result)
+## -> Array[events]. Used by boss strikes (KAN-087).
+var attempt_hooks: Array[Callable] = []
 ## Uses left per companion slot (§13): Prowler nudges, Bloomslime heals. Filled by Companions.apply_to_combat.
 var companion_uses: Array = []
 ## Called with every player action as an Array (["roll", 2] …) so a Run can log it for saves (KAN-034).
@@ -383,6 +386,9 @@ func _confirm() -> Array:
 	else:
 		for h in miss_hooks:
 			ev.append_array(h.call(self, m, result))
+	if phase == Phase.ACTION:
+		for h in attempt_hooks:
+			ev.append_array(h.call(self, m, result))
 	if phase == Phase.ACTION and find_monster(target_id) == null:
 		target_id = -1
 	return ev
@@ -409,6 +415,16 @@ func _hit(m: Monster, result: Dictionary) -> Array:
 		ev.append_array(_win("boss_caught"))
 	elif lineup.is_empty() and encounter_deck.is_empty():
 		ev.append_array(_win("cleared"))
+	return ev
+
+## Damage outside the Enemy response (boss strikes, KAN-087). Block absorbs it; may end the run.
+func strike_player(amount: int, source: String) -> Array:
+	var r := player.take_damage(amount)
+	damage_taken += r.taken
+	var ev := [{"type": "damage", "amount": amount, "blocked": r.blocked, "taken": r.taken, "source": source}]
+	if player.is_dead():
+		phase = Phase.LOST
+		ev.append({"type": "defeat"})
 	return ev
 
 func _win(reason: String) -> Array:
