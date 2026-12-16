@@ -20,7 +20,7 @@ Depends on: KAN-076, KAN-077
 Status: BACKLOG · Spec: P-07  
 Depends on: KAN-078, KAN-079  
 
-## TO DO (3)
+## TO DO (2)
 
 **KAN-076 – Core: Essence pool, earn on catch, companion actives, end-of-fight gold conversion, logged actions**  
 Status: TO DO · Spec: P-07 §3 §13.4  
@@ -30,32 +30,25 @@ Depends on: KAN-075
 Status: TO DO · Spec: P-07  
 Depends on: KAN-075  
 
-**KAN-084 – Early fights: more 7s and 6/8s (owner playtest), clearer odds text for 1 vs 2 dice**  
-Status: TO DO · Spec: §5.4 §3.2  
-Depends on: KAN-083  
-
-## IN PROGRESS (1)
+## IN PROGRESS (2)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
+**KAN-084 – Early fights: more 7s and 6/8s (owner playtest), clearer odds text for 1 vs 2 dice**  
+Status: IN PROGRESS · Spec: §5.4 §3.2  
+Depends on: KAN-083  
+
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (2)
+## PR OPEN (0)
 
-**KAN-082 – Stage ladder: guaranteed 7s early in each fight deck, tapering to hard (spec, data, generator, per-row sim report)**  
-Status: PR OPEN · Spec: §5.1 §12.5  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/88  
+_empty_
 
-**KAN-083 – Stage ladder for Acts 2-3: later rows harder (rank weights), bring simple bot back to 10-20%**  
-Status: PR OPEN · Spec: §5.4 §12.5  
-Depends on: KAN-082  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/89  
-
-## COMPLETE (74)
+## COMPLETE (76)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -412,6 +405,15 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/86
 **KAN-081 – Sharpen reroll: auto-pick the die and spin it (no die click)**  
 Status: COMPLETE · Spec: §2.3 §3  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/87  
+
+**KAN-082 – Stage ladder: guaranteed 7s early in each fight deck, tapering to hard (spec, data, generator, per-row sim report)**  
+Status: COMPLETE · Spec: §5.1 §12.5  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/88  
+
+**KAN-083 – Stage ladder for Acts 2-3: later rows harder (rank weights), bring simple bot back to 10-20%**  
+Status: COMPLETE · Spec: §5.4 §12.5  
+Depends on: KAN-082  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/89  
 
 ## BLOCKED (0)
 
