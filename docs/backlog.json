@@ -892,9 +892,9 @@
         "KAN-072"
       ],
       "spec": "P-07 §6.2 §13.3",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-075-essence-spec",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/86",
       "blocker": ""
     },
     {
@@ -904,7 +904,7 @@
         "KAN-075"
       ],
       "spec": "P-07 §3 §13.4",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
@@ -916,7 +916,7 @@
         "KAN-075"
       ],
       "spec": "P-07",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""

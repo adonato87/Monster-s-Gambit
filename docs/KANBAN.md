@@ -2,19 +2,11 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (6)
+## BACKLOG (4)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: BACKLOG · Spec: §13 §14  
 Depends on: KAN-069, KAN-072, KAN-073  
-
-**KAN-076 – Core: Essence pool, earn on catch, companion actives, end-of-fight gold conversion, logged actions**  
-Status: BACKLOG · Spec: P-07 §3 §13.4  
-Depends on: KAN-075  
-
-**KAN-077 – Core: Trophy hand detection + payouts (exhaustive tests)**  
-Status: BACKLOG · Spec: P-07  
-Depends on: KAN-075  
 
 **KAN-078 – Bots/simulator: Essence spending + hand-aware targeting; balance pass**  
 Status: BACKLOG · Spec: P-07 §12.5  
@@ -28,9 +20,15 @@ Depends on: KAN-076, KAN-077
 Status: BACKLOG · Spec: P-07  
 Depends on: KAN-078, KAN-079  
 
-## TO DO (0)
+## TO DO (2)
 
-_empty_
+**KAN-076 – Core: Essence pool, earn on catch, companion actives, end-of-fight gold conversion, logged actions**  
+Status: TO DO · Spec: P-07 §3 §13.4  
+Depends on: KAN-075  
+
+**KAN-077 – Core: Trophy hand detection + payouts (exhaustive tests)**  
+Status: TO DO · Spec: P-07  
+Depends on: KAN-075  
 
 ## IN PROGRESS (1)
 
@@ -38,15 +36,16 @@ _empty_
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## TESTING (1)
-
-**KAN-075 – P-07 spec + data: Essence, companion actives, Trophy hands (settle open questions)**  
-Status: TESTING · Spec: P-07 §6.2 §13.3  
-Depends on: KAN-072  
-
-## PR OPEN (0)
+## TESTING (0)
 
 _empty_
+
+## PR OPEN (1)
+
+**KAN-075 – P-07 spec + data: Essence, companion actives, Trophy hands (settle open questions)**  
+Status: PR OPEN · Spec: P-07 §6.2 §13.3  
+Depends on: KAN-072  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/86  
 
 ## COMPLETE (72)
 
