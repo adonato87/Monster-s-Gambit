@@ -64,7 +64,7 @@ func test_fixed_first_fight_and_combat() -> void:
 func test_lineup_size_override() -> void:
 	var d := {"id": "x", "act": 0, "type": "normal", "monsters": ["2S", "3S", "4S", "5S"], "lineupSize": 2}
 	assert_eq(Encounter.lineup_size(cfg, d), 2)
-	assert_eq(Encounter.lineup_size(cfg, {"act": 2}), 5)
+	assert_eq(Encounter.lineup_size(cfg, {"act": 2}), 6)
 
 ## A whole Act 1 fight played by a naive policy terminates.
 func test_generated_fight_terminates() -> void:
@@ -94,3 +94,53 @@ func test_act_catch_attempts_override() -> void:
 	cfg.set_value("balance.acts.0.catch_attempts", -1)
 	c = Encounter.make_combat(cfg, Rng.new(1), p, def)
 	assert_eq(c.attempts_per_turn(), cfg.num("player.catch_attempts"), "-1 means no override")
+
+## §5.4 / KAN-082: the stage ladder.
+func _count_rank(def: Dictionary, rank: int) -> int:
+	return def.monsters.filter(func(c): return Card.from_code(c).rank == rank).size()
+
+func test_stage_lookup_by_row() -> void:
+	assert_eq(Encounter.stage(cfg, 0, 0).name, "Warm-up", "row 1")
+	assert_eq(Encounter.stage(cfg, 0, 2).name, "Warm-up", "row 3")
+	assert_eq(Encounter.stage(cfg, 0, 3).name, "Step up", "row 4")
+	assert_eq(Encounter.stage(cfg, 0, cfg.num("map.rows")).name, "Step up", "the boss row")
+	assert_eq(Encounter.stage(cfg, 0, -1), {}, "no row, no stage")
+	assert_eq(Encounter.stage(cfg, 2, 4).name, "Hard")
+
+func test_guaranteed_sevens_taper() -> void:
+	for seed in 60:
+		var warm := Encounter.generate(cfg, Rng.new(seed), 0, Encounter.NORMAL, "", 1)
+		assert_eq(_count_rank(warm, 7), 2, "Act 1 warm-up: two 7s %s" % [warm.monsters])
+		for c in warm.monsters:
+			var r := Card.from_code(c).rank
+			assert_true(r == 7 or r <= 5, "the rest of a warm-up deck is 2-5: " + c)
+		assert_eq(warm.monsters.size(), int(cfg.act(0).normal_deck_size))
+		var late := Encounter.generate(cfg, Rng.new(seed), 0, Encounter.NORMAL, "", 5)
+		assert_true(_count_rank(late, 7) >= 1, "Act 1 later rows: one 7")
+		var a2 := Encounter.generate(cfg, Rng.new(seed), 1, Encounter.ELITE, "", 0)
+		assert_true(_count_rank(a2, 7) >= 1, "Act 2 rows 1-3: one 7, elites too")
+		assert_eq(a2.monsters.size(), int(cfg.act(1).elite_deck_size))
+		assert_true(a2.monsters.has(a2.elite.card), "the Elite is still in its deck")
+		var seen := {}
+		for c in warm.monsters:
+			assert_false(seen.has(c), "no duplicate cards " + c)
+			seen[c] = true
+
+func test_act3_sevens_are_rarer() -> void:
+	var weighted := 0
+	var plain := 0
+	var flat := cfg.duplicate_config()
+	flat.set_value("balance.acts.2.stages", [])
+	for seed in 300:
+		weighted += _count_rank(Encounter.generate(cfg, Rng.new(seed), 2, Encounter.NORMAL, "", 3), 7)
+		plain += _count_rank(Encounter.generate(flat, Rng.new(seed), 2, Encounter.NORMAL, "", 3), 7)
+	assert_true(weighted < plain * 0.75, "half weight on 7s: %d vs %d" % [weighted, plain])
+
+func test_boss_minions_keep_the_stage() -> void:
+	for seed in 30:
+		var d := Bosses.encounter_def(cfg, Rng.new(seed), 0)
+		assert_eq(d.monsters.size(), int(Bosses.get_def(cfg, d.boss).minions))
+		assert_true(_count_rank(d, 7) >= 1, "King's minions include a 7 %s" % [d.monsters])
+
+func test_first_fight_has_two_sevens() -> void:
+	assert_eq(_count_rank(Encounter.fixed(cfg, "first_fight"), 7), 2)

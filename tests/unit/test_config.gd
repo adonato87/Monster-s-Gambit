@@ -10,7 +10,7 @@ func test_loads_balance() -> void:
 func test_acts() -> void:
 	var cfg := GameConfig.default_config()
 	assert_eq(cfg.act_count(), 3)
-	assert_eq([int(cfg.act(0).lineup_size), int(cfg.act(1).lineup_size), int(cfg.act(2).lineup_size)], [4, 4, 5])
+	assert_eq([int(cfg.act(0).lineup_size), int(cfg.act(1).lineup_size), int(cfg.act(2).lineup_size)], [4, 5, 6])
 	assert_eq(int(cfg.act(0).catch_attempts), 2, "KAN-033: Act 1 overrides catch attempts")
 	assert_eq(int(cfg.act(0).normal_deck_size), 7, "KAN-033: Act 1 deck size")
 	assert_false(cfg.act(1).has("catch_attempts"), "Acts 2-3 use the player value")

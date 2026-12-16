@@ -40,13 +40,18 @@ Depends on: KAN-070
 
 _empty_
 
-## PR OPEN (1)
+## PR OPEN (2)
 
-**KAN-081 – Sharpen reroll: auto-pick the die and spin it (no die click)**  
-Status: PR OPEN · Spec: §2.3 §3  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/87  
+**KAN-082 – Stage ladder: guaranteed 7s early in each fight deck, tapering to hard (spec, data, generator, per-row sim report)**  
+Status: PR OPEN · Spec: §5.1 §12.5  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/88  
 
-## COMPLETE (73)
+**KAN-083 – Stage ladder for Acts 2-3: later rows harder (rank weights), bring simple bot back to 10-20%**  
+Status: PR OPEN · Spec: §5.4 §12.5  
+Depends on: KAN-082  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/89  
+
+## COMPLETE (74)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -399,6 +404,10 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/85
 Status: COMPLETE · Spec: P-07 §6.2 §13.3  
 Depends on: KAN-072  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/86  
+
+**KAN-081 – Sharpen reroll: auto-pick the die and spin it (no die click)**  
+Status: COMPLETE · Spec: §2.3 §3  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/87  
 
 ## BLOCKED (0)
 

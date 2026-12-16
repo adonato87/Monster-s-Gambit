@@ -34,8 +34,8 @@ static func encounter_def(cfg: GameConfig, rng: Rng, act_index: int, id := "") -
 	if id == "":
 		id = for_act(cfg, act_index)
 	var def := get_def(cfg, id)
-	var minions := Encounter.generate(cfg, rng, act_index, Encounter.NORMAL)
-	minions.monsters = minions.monsters.slice(0, int(def.minions))
+	# §5.4: the minions use the boss row's stage (row map.rows).
+	var minions := Encounter.generate(cfg, rng, act_index, Encounter.NORMAL, "", cfg.num("map.rows"), int(def.minions))
 	return {"id": "boss_" + id, "act": act_index, "type": Encounter.BOSS, "boss": id, "monsters": minions.monsters}
 
 ## Installs the boss's rule hooks into a combat (call before start()).
