@@ -78,7 +78,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-066 | Fix: keeping a companion wipes the level-up/evolve banner instantly | COMPLETE | KAN-064 | https://github.com/adonato87/Monster-s-Gambit/pull/77 |
 | KAN-067 | Progression spec (P-03..P-07 → §13.6–13.8, §14) + data: evolution forms, Mastery, Trainer Level, Bestiary, Challenge levels | PR OPEN | KAN-066 | https://github.com/adonato87/Monster-s-Gambit/pull/78 |
 | KAN-068 | Core: evolution forms + Mastery stars after Ace + per-win XP detail on the reward | PR OPEN | KAN-067 | https://github.com/adonato87/Monster-s-Gambit/pull/79 |
-| KAN-069 | UI: reward 'team grows' XP fill, form names, stars, Ace training | TO DO | KAN-068 | – |
+| KAN-069 | UI: reward 'team grows' XP fill, form names, stars, Ace training | IN PROGRESS | KAN-068 | – |
 | KAN-070 | Core meta: Trainer XP/levels/perks, Bestiary + milestones, Challenge levels, run setup in saves | TO DO | KAN-068 | – |
 | KAN-071 | Profile persistence + end-of-run progress report (Trainer XP, unlocks, Bestiary news) | BACKLOG | KAN-070 | – |
 | KAN-072 | Title: Trainer level, New Run setup (starter companion, Challenge), Bestiary page, rules page | BACKLOG | KAN-071 | – |

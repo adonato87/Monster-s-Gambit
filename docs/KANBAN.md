@@ -20,19 +20,17 @@ Depends on: KAN-070
 Status: BACKLOG · Spec: §13 §14  
 Depends on: KAN-069, KAN-072, KAN-073  
 
-## TO DO (2)
-
-**KAN-069 – UI: reward 'team grows' XP fill, form names, stars, Ace training**  
-Status: TO DO · Spec: §13.6 §13.7 §13.8  
-Depends on: KAN-068  
+## TO DO (1)
 
 **KAN-070 – Core meta: Trainer XP/levels/perks, Bestiary + milestones, Challenge levels, run setup in saves**  
 Status: TO DO · Spec: §14  
 Depends on: KAN-068  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-069 – UI: reward 'team grows' XP fill, form names, stars, Ace training**  
+Status: IN PROGRESS · Spec: §13.6 §13.7 §13.8  
+Depends on: KAN-068  
 
 ## TESTING (0)
 

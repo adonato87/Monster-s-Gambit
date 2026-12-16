@@ -818,8 +818,8 @@
         "KAN-068"
       ],
       "spec": "§13.6 §13.7 §13.8",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-069-growth-ui",
       "pr": "",
       "blocker": ""
     },
