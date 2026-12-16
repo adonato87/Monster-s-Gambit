@@ -250,3 +250,22 @@ func test_best_reroll_die() -> void:
 	# 8♦: [5, 1] → reroll the 5 hits only 1 (doubles); reroll the 1 hits 3 and 5.
 	assert_eq(_best_die("8D", [5, 1]), 1)
 	assert_eq(_best_die("3D", [4]), 0, "one die")
+
+## KAN-085: catching_plays lists the single card plays that make a sure catch.
+func test_catching_plays_find_fix_and_shift() -> void:
+	var c := _combat(["7D", "2C", "4C"], 3, 1, ["4H", "9H", "2S"])
+	c.select_target(c.lineup[0].id)
+	c.roll(2)
+	c.dice = [1, 2]  # 7♦: +4 on the 1 → [5, 2] = 7; nothing else gets there
+	var found := c.catching_plays()
+	var four: Card = c.piles.hand.filter(func(cd): return cd.rank == 4)[0]
+	assert_true(found.any(func(cp): return cp.card == four.uid and cp.play == {"type": "shift", "die": 0, "delta": 4}), str(found))
+	assert_false(found.any(func(cp): return cp.play.type == "reroll"), "never a reroll")
+	for cp in found:
+		var cd: Card = c.piles.find_in_hand(cp.card)
+		assert_true(CatchRules.evaluate(CardPlay.apply_dice(cd, cp.play, c.dice, Rng.new(0)), c.catch_context(c.target())).success)
+	c.dice = [3, 4]
+	assert_eq(c.catching_plays(), [], "already a catch: nothing to suggest")
+	c.dice = [1, 2]
+	c.catching_plays()
+	assert_eq(c.dice, [1, 2], "query only")

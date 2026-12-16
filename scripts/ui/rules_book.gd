@@ -244,7 +244,9 @@ static func build_pages(cfg: GameConfig) -> Array:
 		"Tip: " + dice_tip(cfg) + " The odds are shown before you roll."})
 	pages.append({"title": "YOUR CARDS", "suit": "diamonds", "text":
 		"Each card is played once, as " + _b("one") + " of:\n\n" +
-		_b("FIX") + " (2-%d): set a die to the card's number. An " % fix_max + _b("Ace") + " sets any face.\n\n" +
+		_b("FIX") + " (2-%d): set a die to the card's number. An " % fix_max + _b("Ace") + " sets any face.\n" +
+		(_b("SHIFT") + " (2-%d): or move a die up or down by the card's number (it stays 1-6).\n" % fix_max if CardPlay.can_shift(Card.from_code("2C"), cfg) else "") +
+		"A card that would catch the target glows.\n\n" +
 		"or its " + _b("suit power") + ":\n" +
 		_c(BLUE, "♠ Sharpen") + ": reroll a die. %d+: may nudge a die by 1 instead.\n" % nudge_min +
 		_c(BLUE, "♣ Guard") + ": block = value / %d\n" % guard_div +

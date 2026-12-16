@@ -14,6 +14,12 @@ var dimmed := false:
 	set(v):
 		dimmed = v
 		modulate = Color(0.55, 0.5, 0.5) if v else Color.WHITE
+## KAN-085: a pulsing gold frame, for a hand card that would make a sure catch.
+var glow := false:
+	set(v):
+		glow = v
+		queue_redraw()
+var _glow_t := 0.0
 var payload  # Card or Monster
 var _lift := 0.0
 var _hover := false
@@ -54,7 +60,16 @@ func add_layer(tex: Texture2D) -> TextureRect:
 	_tex_rect.add_child(r)
 	return r
 
+func _draw() -> void:
+	if glow:
+		var a := 0.55 + 0.35 * sin(_glow_t * 5.0)
+		var top := _tex_rect.position.y if _tex_rect else 0.0
+		draw_rect(Rect2(Vector2(-5, top - 5), custom_minimum_size + Vector2(10, 10)), Color(1.0, 0.84, 0.3, a), false, 5.0)
+
 func _process(delta: float) -> void:
+	if glow:
+		_glow_t += delta
+		queue_redraw()
 	if not bool(Settings.get_value("card_motion")):
 		_tex_rect.rotation = 0.0
 		return

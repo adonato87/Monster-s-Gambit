@@ -156,6 +156,25 @@ func odds(monster_id: int, dice_count: int) -> float:
 		return p
 	return CatchRules.success_probability(dice_count, ctx)
 
+## KAN-085: every single card play that turns the current roll into a sure catch of the target
+## (Fix, shift or nudge; never a reroll). [{card: uid, play}], in hand order. A query only.
+func catching_plays() -> Array:
+	var out := []
+	var m := target()
+	if m == null or dice.is_empty() or preview().get("success", false):
+		return out
+	var ctx := catch_context(m)
+	for card in piles.hand:
+		for play in CardPlay.legal_plays(card, dice, cfg, int(mods.nudge_amount)):
+			if play.type == "reroll" or not CardPlay.needs_dice(play):
+				continue
+			var nd := CardPlay.apply_dice(card, play, dice, Rng.new(0))
+			var r := CatchRules.evaluate(nd, ctx)
+			# Joker "6 twice" (A-11): a one-die Critical is not sure unless it is also exact.
+			if r.success and not (_needs_confirm(r) and not r.exact):
+				out.append({"card": card.uid, "play": play})
+	return out
+
 ## KAN-081: which die a ♠ Sharpen reroll should change, so the UI can reroll without a die click.
 ## Picks the die whose reroll gives the most catching faces against the target (ties: lowest index).
 ## A query only: no state change and no RNG.
@@ -277,7 +296,7 @@ func play_card(card_uid: int, play: Dictionary) -> Array:
 		return _err(reason)
 	var ev := [{"type": "card_played", "card": card_uid, "play": play.duplicate()}]
 	match play.type:
-		"fix", "reroll", "nudge":
+		"fix", "reroll", "nudge", "shift":
 			dice = CardPlay.apply_dice(card, play, dice, rng)
 			ev.append({"type": "dice", "dice": dice.duplicate()})
 		"guard":

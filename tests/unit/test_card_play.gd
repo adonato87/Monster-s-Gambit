@@ -80,3 +80,29 @@ func test_legal_plays() -> void:
 	assert_eq(types.count("nudge"), 0)
 	assert_eq(types.count("sharpen"), 0, "sharpen is expressed as reroll/nudge")
 	assert_eq(CardPlay.legal_plays(Card.from_code("3H"), [], cfg), [{"type": "mend"}])
+
+## KAN-085: a 2-6 card may shift a die up or down by its rank; the die must stay 1-6.
+func test_shift_both_ways() -> void:
+	var c := Card.from_code("3C")
+	assert_eq(CardPlay.apply_dice(c, {"type": "shift", "die": 0, "delta": 3}, [2, 4], rng), [5, 4])
+	assert_eq(CardPlay.apply_dice(c, {"type": "shift", "die": 1, "delta": -3}, [2, 4], rng), [2, 1])
+	assert_true(_ok("3C", {"type": "shift", "die": 0, "delta": 3}, [3, 4]), "3 + 3 = 6")
+	assert_false(_ok("3C", {"type": "shift", "die": 1, "delta": 3}, [3, 4]), "4 + 3 = 7 is off the die")
+	assert_false(_ok("3C", {"type": "shift", "die": 0, "delta": -3}, [3, 4]), "3 - 3 = 0 is off the die")
+	assert_false(_ok("3C", {"type": "shift", "die": 0, "delta": 2}, [3, 4]), "only by the card's own rank")
+	assert_false(_ok("7C", {"type": "shift", "die": 0, "delta": 7}, [3, 4]), "7+ cannot shift")
+	assert_false(_ok("AC", {"type": "shift", "die": 0, "delta": 1}, [3, 4]), "Aces Fix any face instead")
+	assert_false(_ok("3C", {"type": "shift", "die": 0, "delta": 3}, []), "needs a roll")
+
+func test_shift_can_be_switched_off() -> void:
+	var off := cfg.duplicate_config()
+	off.set_value("balance.card_play.shift_enabled", false)
+	assert_false(CardPlay.validate(Card.from_code("3C"), {"type": "shift", "die": 0, "delta": 3}, [2, 4], off) == "")
+	assert_false(CardPlay.legal_plays(Card.from_code("3C"), [2, 4], off).any(func(p): return p.type == "shift"))
+
+func test_shift_in_legal_plays() -> void:
+	var plays := CardPlay.legal_plays(Card.from_code("2D"), [1, 6], cfg)
+	assert_true(plays.has({"type": "shift", "die": 0, "delta": 2}), "1 → 3")
+	assert_true(plays.has({"type": "shift", "die": 1, "delta": -2}), "6 → 4")
+	assert_false(plays.has({"type": "shift", "die": 0, "delta": -2}), "1 → -1")
+	assert_false(plays.has({"type": "shift", "die": 1, "delta": 2}), "6 → 8")

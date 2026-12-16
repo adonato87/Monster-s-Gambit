@@ -30,23 +30,22 @@ Depends on: KAN-075
 Status: TO DO · Spec: P-07  
 Depends on: KAN-075  
 
-## IN PROGRESS (2)
+## IN PROGRESS (1)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-**KAN-085 – Fix both ways: 2-6 cards may shift a die ±rank; highlight cards that make a sure catch; rebalance**  
-Status: IN PROGRESS · Spec: §2.3 §5.4 §12.5  
-Depends on: KAN-084  
-
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (0)
+## PR OPEN (1)
 
-_empty_
+**KAN-085 – Fix both ways: 2-6 cards may shift a die ±rank; highlight cards that make a sure catch; rebalance**  
+Status: PR OPEN · Spec: §2.3 §5.4 §12.5  
+Depends on: KAN-084  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/93  
 
 ## COMPLETE (77)
 
