@@ -82,7 +82,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-070 | Core meta: Trainer XP/levels/perks, Bestiary + milestones, Challenge levels, run setup in saves | COMPLETE | KAN-068 | https://github.com/adonato87/Monster-s-Gambit/pull/83 |
 | KAN-071 | Profile persistence + end-of-run progress report (Trainer XP, unlocks, Bestiary news) | COMPLETE | KAN-070 | https://github.com/adonato87/Monster-s-Gambit/pull/84 |
 | KAN-072 | Title: Trainer level, New Run setup (starter companion, Challenge), Bestiary page, rules page | PR OPEN | KAN-071 | https://github.com/adonato87/Monster-s-Gambit/pull/85 |
-| KAN-073 | Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers | TO DO | KAN-070 | – |
+| KAN-073 | Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers | IN PROGRESS | KAN-070 | – |
 | KAN-074 | Playtest round 5: progression systems (bugs → own tasks) | BACKLOG | KAN-069, KAN-072, KAN-073 | – |
 <!-- TASKS:END -->
 
