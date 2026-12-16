@@ -1048,8 +1048,8 @@
         "KAN-087"
       ],
       "spec": "§11",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-088-playtest-fixes",
       "pr": "",
       "blocker": ""
     }
