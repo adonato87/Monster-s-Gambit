@@ -20,7 +20,7 @@ Depends on: KAN-076, KAN-077
 Status: BACKLOG · Spec: P-07  
 Depends on: KAN-078, KAN-079  
 
-## TO DO (2)
+## TO DO (3)
 
 **KAN-076 – Core: Essence pool, earn on catch, companion actives, end-of-fight gold conversion, logged actions**  
 Status: TO DO · Spec: P-07 §3 §13.4  
@@ -29,6 +29,10 @@ Depends on: KAN-075
 **KAN-077 – Core: Trophy hand detection + payouts (exhaustive tests)**  
 Status: TO DO · Spec: P-07  
 Depends on: KAN-075  
+
+**KAN-093 – Original lounge-synth soundtrack: one theme, synced variants per screen**  
+Status: TO DO · Spec: §11  
+Depends on: KAN-092  
 
 ## IN PROGRESS (1)
 

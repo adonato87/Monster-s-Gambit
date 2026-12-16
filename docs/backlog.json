@@ -1100,6 +1100,18 @@
       "branch": "feature/KAN-092-options-overlap",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/100",
       "blocker": ""
+    },
+    {
+      "id": "KAN-093",
+      "title": "Original lounge-synth soundtrack: one theme, synced variants per screen",
+      "depends_on": [
+        "KAN-092"
+      ],
+      "spec": "§11",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }
