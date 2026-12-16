@@ -960,6 +960,16 @@
       "branch": "",
       "pr": "",
       "blocker": ""
+    },
+    {
+      "id": "KAN-081",
+      "title": "Sharpen reroll: auto-pick the die and spin it (no die click)",
+      "depends_on": [],
+      "spec": "§2.3 §3",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }
