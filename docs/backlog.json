@@ -1120,7 +1120,7 @@
         "KAN-093"
       ],
       "spec": "§11",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-094-soundtrack-sets",
       "pr": "",
       "blocker": ""

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Monster's Gambit soundtrack (KAN-093): one original theme in four synced mixes.
+"""Monster's Gambit soundtrack (KAN-093, KAN-094): original themes, each in four synced mixes.
 
 A hypnotic lounge / psychedelic-jazz loop on warm analog-style synths: round bouncy bass, FM electric
 piano stabs, detuned saw pads, a woozy vibrato lead, soft lo-fi drums, and a tape-wobble master.
@@ -12,7 +12,10 @@ The four mixes share one timeline and have the same length, so the game plays th
   boss   - boss fights: combat plus a driving arpeggio and a gritty low layer
   calm   - shop, rest, rewards, summary: no drums, darker and softer
 
-Usage: python3 tools/audio/generate_music.py [--out Assets/Audio/music] [--wav]
+Themes (KAN-094): lounge (the KAN-093 piece), velvet, drift, jackpot. Each renders to
+Assets/Audio/music/<theme>/<mix>.ogg; data/music.json picks which file each screen plays.
+
+Usage: python3 tools/audio/generate_music.py [--theme NAME ...] [--out Assets/Audio/music] [--wav]
 Deterministic: same script, same files. Needs numpy + scipy, and ffmpeg for .ogg.
 """
 import argparse, os, subprocess, wave
@@ -20,14 +23,34 @@ import numpy as np
 from scipy import signal
 
 SR = 44100
-BPM = 104
-BEAT = 60.0 / BPM
-BAR = 4 * BEAT
 BARS = 32
-L = BARS * BAR                      # loop length in seconds (~74 s)
-N = int(round(L * SR))
-SWING = 0.54                        # off-beat eighths land a little late
+# Set per theme by configure(): tempo, swing, loop length, the score and sound settings.
+BPM = BEAT = BAR = L = SWING = 0.0
+N = 0
+T = {}
+CHORDS, MELODY, COMP = [], [], []
 rng = np.random.default_rng(93)
+
+
+def configure(theme):
+    """Points the module-level score and timing at one theme."""
+    global BPM, BEAT, BAR, L, N, SWING, T, CHORDS, MELODY, COMP, rng
+    T = dict(DEFAULTS, **theme)
+    BPM = T["bpm"]
+    BEAT = 60.0 / BPM
+    BAR = 4 * BEAT
+    L = BARS * BAR
+    N = int(round(L * SR))
+    SWING = T["swing"]
+    A, B = T["A"], T["B"]
+    CHORDS = A + A + B + A
+    ma, ma2, mb = T["mel_A"], T.get("mel_A2") or T["mel_A"], T["mel_B"]
+    MELODY = ([(b, bt, ln, m) for b, bt, ln, m in ma]
+              + [(b + 8, bt, ln, m) for b, bt, ln, m in ma2]
+              + [(b + 16, bt, ln, m) for b, bt, ln, m in mb]
+              + [(b + 24, bt, ln, m) for b, bt, ln, m in ma])
+    COMP = T["comp"]
+    rng = np.random.default_rng(T["seed"])
 
 
 def hz(m):
@@ -85,7 +108,7 @@ def phase(freq_arr):
 
 # ---- the score (original) ---------------------------------------------------------------------
 # Chords per bar: (bass root MIDI, voicing MIDI notes). Two entries in a bar = half a bar each.
-A = [
+LOUNGE_A = [
     [(38, [53, 57, 60, 64])],              # Dm9
     [(38, [53, 57, 60, 64])],              # Dm9
     [(34, [50, 53, 57, 64])],              # Bbmaj7#11
@@ -95,7 +118,7 @@ A = [
     [(33, [50, 55, 57, 64])],              # A7sus4
     [(33, [49, 55, 58, 64])],              # A7b9
 ]
-B = [
+LOUNGE_B = [
     [(31, [58, 62, 65, 69])],              # Gm9
     [(36, [52, 58, 62, 64])],              # C9
     [(29, [57, 60, 64, 67])],              # Fmaj9
@@ -105,10 +128,9 @@ B = [
     [(36, [50, 53, 57, 64])],              # Dm(add9)/C
     [(34, [56, 62, 64]), (33, [55, 61, 65])],  # Bb7#11 -> A7
 ]
-CHORDS = A + A + B + A
 
 # Lead melody: (bar within section, beat, length in beats, MIDI). Rests are simply gaps.
-MEL_A = [
+LOUNGE_MEL_A = [
     (0, 0, 1.5, 69), (0, 1.5, .5, 65), (0, 2, .5, 67), (0, 2.5, .5, 69), (0, 3, 1, 72),
     (1, 0, 2.5, 74), (1, 2.5, .5, 72), (1, 3, 1, 69),
     (2, 0, 1.5, 76), (2, 1.5, .5, 74), (2, 2, 1, 69), (2, 3, 1, 65),
@@ -118,14 +140,14 @@ MEL_A = [
     (6, 0, 1.5, 76), (6, 1.5, .5, 74), (6, 2, 2, 69),
     (7, 0, 1, 73), (7, 1, 1, 70), (7, 2, 1, 67), (7, 3, 1, 64),
 ]
-MEL_A2 = MEL_A[:12] + [
+LOUNGE_MEL_A2 = LOUNGE_MEL_A[:12] + [
     (3, 0, .5, 67), (3, .5, .5, 69), (3, 1, 1, 72), (3, 2, 2, 74),
     (4, 0, 1, 70), (4, 1, 1, 74), (4, 2, 2, 77),
     (5, 0, 1.5, 79), (5, 1.5, .5, 77), (5, 2, 2, 74),
     (6, 0, 1, 76), (6, 1, .5, 77), (6, 1.5, .5, 76), (6, 2, 2, 74),
     (7, 0, 2, 73), (7, 2, 1, 76), (7, 3, 1, 69),
 ]
-MEL_B = [
+LOUNGE_MEL_B = [
     (1, 2, .5, 76), (1, 2.5, .5, 77), (1, 3, 1, 79),
     (2, 0, 3, 81), (2, 3, 1, 79),
     (3, 0, 2, 76), (3, 2, 1, 74), (3, 3, 1, 69),
@@ -133,13 +155,106 @@ MEL_B = [
     (5, 0, 1.5, 77), (5, 1.5, .5, 76), (5, 2, 2, 73),
     (6, 0, 3, 74),
 ]
-MELODY = ([(b, bt, ln, m) for b, bt, ln, m in MEL_A]
-          + [(b + 8, bt, ln, m) for b, bt, ln, m in MEL_A2]
-          + [(b + 16, bt, ln, m) for b, bt, ln, m in MEL_B]
-          + [(b + 24, bt, ln, m) for b, bt, ln, m in MEL_A])
-
 # Electric-piano comping rhythms (beats), cycled bar by bar.
-COMP = [[0.5, 2.5], [0.5, 1.5, 3.5], [0, 2.5, 3.5], [0.5, 2, 3.5]]
+LOUNGE_COMP = [[0.5, 2.5], [0.5, 1.5, 3.5], [0, 2.5, 3.5], [0.5, 2, 3.5]]
+
+
+DEFAULTS = {"swing": 0.54, "seed": 93, "comp": LOUNGE_COMP, "comp_len": 0.45, "bass": "bounce", "groove": "lounge",
+            "ep_bright": 1.8, "trem": 4.6, "vib_rate": 3.6, "vib_depth": 0.008, "glide": 0.045, "lead_saw": 0.45,
+            "lead_duty": 0.32, "lead_cut": 2100, "echo_beats": 0.75, "pad_cut": 1100, "pad_gain": 1.0,
+            "keys_gain": 1.0, "arp_oct": 0, "lead_gain": 1.0}
+
+THEMES = {
+    # KAN-093: hypnotic swung lounge in D minor.
+    "lounge": {"bpm": 104, "A": LOUNGE_A, "B": LOUNGE_B, "mel_A": LOUNGE_MEL_A, "mel_A2": LOUNGE_MEL_A2,
+               "mel_B": LOUNGE_MEL_B},
+
+    # Velvet Hustle: funky A minor, a short call-and-answer hook that returns every 4 bars.
+    "velvet": {
+        "bpm": 112, "swing": 0.56, "seed": 7, "bass": "funk", "groove": "funk", "ep_bright": 2.4, "trem": 5.2,
+        "vib_rate": 4.2, "lead_saw": 0.6, "lead_duty": 0.25, "lead_cut": 2400, "echo_beats": 0.5,
+        "comp": [[0.5, 1.75, 3], [0.75, 2.5], [0.5, 1.5, 2.75], [0.25, 2.5, 3.5]], "comp_len": 0.3,
+        "A": [
+            [(33, [60, 64, 67, 71])], [(33, [60, 64, 67, 71])], [(29, [57, 60, 64, 67])], [(28, [56, 62, 67])],
+            [(38, [53, 57, 60, 64])], [(31, [53, 59, 64])], [(36, [52, 55, 59, 64])], [(28, [56, 62, 65, 72])],
+        ],
+        "B": [
+            [(29, [57, 60, 64, 67])], [(28, [55, 59, 62, 67])], [(38, [53, 57, 60, 65])], [(36, [52, 55, 59, 64])],
+            [(35, [57, 62, 65])], [(28, [56, 59, 62])], [(33, [60, 64, 67, 71])], [(28, [56, 62, 65])],
+        ],
+        "mel_A": [
+            (0, 0, .5, 76), (0, .5, .5, 76), (0, 1, .5, 79), (0, 1.5, 1, 81), (0, 2.5, .5, 79), (0, 3, 1, 76),
+            (1, 0, .5, 74), (1, .5, .5, 76), (1, 1, 1, 72), (1, 2, 2, 69),
+            (2, 0, 1, 84), (2, 1, .5, 81), (2, 1.5, .5, 79), (2, 2, 1, 77), (2, 3, 1, 76),
+            (3, 0, 1, 80), (3, 1, 1, 83), (3, 2, 2, 76),
+            (4, 0, .5, 77), (4, .5, .5, 77), (4, 1, .5, 81), (4, 1.5, 1, 84), (4, 2.5, .5, 81), (4, 3, 1, 77),
+            (5, 0, .5, 76), (5, .5, .5, 79), (5, 1, 1, 74), (5, 2, 2, 71),
+            (6, 0, 1.5, 79), (6, 1.5, .5, 76), (6, 2, 2, 72),
+            (7, 0, 1, 80), (7, 1, 1, 77), (7, 2, 1, 76), (7, 3, 1, 74),
+        ],
+        "mel_B": [
+            (0, 0, 2, 81), (0, 2, 2, 79), (1, 0, 3, 79), (1, 3, 1, 76), (2, 0, 2, 77), (2, 2, 2, 76),
+            (3, 0, 4, 76), (4, 0, 1.5, 74), (4, 1.5, .5, 72), (4, 2, 2, 71), (5, 0, 2, 80), (5, 2, 2, 83),
+            (6, 0, 3, 81), (7, 0, 1, 80), (7, 1, 1, 76), (7, 2, 2, 74),
+        ],
+    },
+
+    # Neon Drift: slow dreamy E minor, long floating notes, half-time feel.
+    "drift": {
+        "bpm": 88, "swing": 0.52, "seed": 21, "bass": "float", "groove": "drift", "ep_bright": 1.2, "trem": 3.4,
+        "vib_rate": 2.6, "vib_depth": 0.011, "glide": 0.09, "lead_saw": 0.25, "lead_duty": 0.45, "lead_cut": 1600,
+        "echo_beats": 1.5, "pad_cut": 1400, "pad_gain": 1.25, "keys_gain": 0.8, "arp_oct": -12,
+        "comp": [[0, 2.5], [1.5], [0.5, 3], [2]], "comp_len": 0.9,
+        "A": [
+            [(28, [55, 59, 62, 66])], [(28, [55, 59, 62, 66])], [(36, [52, 55, 59, 62])], [(36, [52, 55, 59, 62])],
+            [(33, [55, 59, 60, 64])], [(38, [54, 57, 59, 64])], [(35, [54, 57, 62, 66])], [(35, [52, 57, 61, 66])],
+        ],
+        "B": [
+            [(31, [54, 59, 62, 66])], [(30, [52, 57, 61, 64])], [(28, [55, 59, 62, 66])], [(33, [55, 61, 66])],
+            [(36, [55, 59, 64])], [(35, [54, 57, 62, 66])], [(33, [55, 60, 64, 67])], [(35, [51, 57, 60, 63])],
+        ],
+        "mel_A": [
+            (0, 0, 3, 71), (0, 3, 1, 74), (1, 0, 2, 78), (1, 2, 2, 76), (2, 0, 3, 74), (2, 3, 1, 71),
+            (3, 0, 4, 67), (4, 0, 2, 76), (4, 2, 1, 72), (4, 3, 1, 71), (5, 0, 4, 69),
+            (6, 0, 2, 74), (6, 2, 2, 71), (7, 0, 2, 69), (7, 2, 2, 75),
+        ],
+        "mel_B": [
+            (0, 0, 4, 78), (1, 0, 2, 76), (1, 2, 2, 73), (2, 0, 3, 74), (2, 3, 1, 71), (3, 0, 4, 73),
+            (4, 0, 2, 76), (4, 2, 2, 79), (5, 0, 3, 78), (6, 0, 2, 76), (6, 2, 2, 72), (7, 0, 4, 75),
+        ],
+    },
+
+    # Jackpot Fever: fast straight-eighth G minor riff with four-on-the-floor in fights.
+    "jackpot": {
+        "bpm": 120, "swing": 0.5, "seed": 77, "bass": "drive", "groove": "drive", "ep_bright": 2.8, "trem": 6.0,
+        "vib_rate": 4.8, "vib_depth": 0.006, "glide": 0.03, "lead_saw": 0.7, "lead_duty": 0.2, "lead_cut": 2600,
+        "echo_beats": 0.75, "pad_cut": 1000, "pad_gain": 0.85,
+        "comp": [[0.5, 1.5, 2.5, 3.5], [0.5, 1.5, 2.5, 3.5], [0.5, 2.5, 3], [0.5, 1.5, 2.5, 3.5]], "comp_len": 0.25,
+        "A": [
+            [(31, [58, 62, 65, 69])], [(31, [58, 62, 65, 69])], [(39, [55, 58, 62])], [(38, [54, 60, 65])],
+            [(36, [55, 58, 62, 63])], [(29, [57, 63, 67])], [(34, [53, 57, 62])], [(38, [54, 60, 63])],
+        ],
+        "B": [
+            [(39, [55, 58, 62])], [(38, [53, 57, 60, 65])], [(36, [55, 58, 63, 67])], [(34, [53, 57, 62])],
+            [(33, [55, 60, 63, 67])], [(38, [54, 57, 60, 66])], [(31, [58, 62, 65, 69])], [(38, [54, 60, 65])],
+        ],
+        "mel_A": [
+            (0, 0, .5, 74), (0, .5, .5, 77), (0, 1, .5, 79), (0, 1.5, .5, 77), (0, 2, 1, 74), (0, 3, .5, 70), (0, 3.5, .5, 72),
+            (1, 0, 1.5, 74), (1, 2, .5, 79), (1, 2.5, .5, 81), (1, 3, 1, 82),
+            (2, 0, .5, 79), (2, .5, .5, 77), (2, 1, 1, 74), (2, 2, 1, 75), (2, 3, 1, 79),
+            (3, 0, 2, 78), (3, 2, 1, 72), (3, 3, 1, 69),
+            (4, 0, .5, 75), (4, .5, .5, 79), (4, 1, .5, 82), (4, 1.5, .5, 79), (4, 2, 1, 75), (4, 3, .5, 74), (4, 3.5, .5, 72),
+            (5, 0, 1.5, 69), (5, 2, .5, 72), (5, 2.5, .5, 75), (5, 3, 1, 77),
+            (6, 0, 1, 74), (6, 1, 1, 77), (6, 2, 2, 81),
+            (7, 0, 1, 78), (7, 1, 1, 75), (7, 2, 1, 72), (7, 3, 1, 66),
+        ],
+        "mel_B": [
+            (0, 0, 2, 79), (0, 2, 2, 82), (1, 0, 2, 81), (1, 2, 2, 77), (2, 0, 2, 79), (2, 2, 1, 75), (2, 3, 1, 74),
+            (3, 0, 4, 77), (4, 0, 1, 79), (4, 1, 1, 75), (4, 2, 2, 72), (5, 0, 2, 78), (5, 2, 2, 81),
+            (6, 0, 3, 82), (6, 3, 1, 79), (7, 0, 1, 78), (7, 1, 1, 75), (7, 2, 1, 72), (7, 3, 1, 69),
+        ],
+    },
+}
 
 
 def chord_at(bar, beat):
@@ -191,11 +306,11 @@ def epiano(m, dur, vel=1.0):
     n = int((dur + 1.2) * SR)
     x = np.arange(n) / SR
     f = hz(m)
-    idx = 1.8 * np.exp(-x / 0.35) + 0.25
+    idx = T["ep_bright"] * np.exp(-x / 0.35) + 0.25
     mod = np.sin(2 * np.pi * f * x) * idx
     body = np.sin(2 * np.pi * f * x + mod)
     bell = 0.12 * np.sin(2 * np.pi * f * 14.0 * x) * np.exp(-x / 0.03)
-    trem = 1.0 + 0.18 * np.sin(2 * np.pi * 4.6 * x)
+    trem = 1.0 + 0.18 * np.sin(2 * np.pi * T["trem"] * x)
     return (body + bell) * adsr(n, 0.003, 0.9, 0.25, 0.35, dur) * trem * vel
 
 
@@ -224,18 +339,19 @@ def lead_line(notes, dark=False):
             k = np.arange(i1 - i0)
             target = hz(m)
             start = last if last is not None and abs(np.log2(last / target)) < 1.0 else target
-            glide = 1 - np.exp(-k / (0.045 * SR))
+            glide = 1 - np.exp(-k / (T["glide"] * SR))
             seg = start + (target - start) * glide
-            vib_depth = 0.008 * np.clip((k / SR - 0.18) / 0.35, 0, 1)
-            seg = seg * (1 + vib_depth * np.sin(2 * np.pi * 3.6 * k / SR))
+            vib_depth = T["vib_depth"] * np.clip((k / SR - 0.18) / 0.35, 0, 1)
+            seg = seg * (1 + vib_depth * np.sin(2 * np.pi * T["vib_rate"] * k / SR))
             f[i0:i1] = seg
             env = np.minimum(1, k / (0.02 * SR)) * np.minimum(1, (i1 - i0 - k) / (0.06 * SR))
             amp[i0:i1] = np.maximum(amp[i0:i1], env)
             last = target
     f = np.where(f > 0, f, np.maximum.accumulate(np.where(f > 0, f, 0)) + 1)  # hold pitch in gaps
     ph = phase(f)
-    x = 0.55 * pulse(ph, 0.32) + 0.45 * saw(ph + 0.25)
-    x = lowpass(x, 1300 if dark else 2100, 2)
+    mix = T["lead_saw"]
+    x = (1 - mix) * pulse(ph, T["lead_duty"]) + mix * saw(ph + 0.25)
+    x = lowpass(x, T["lead_cut"] * (0.62 if dark else 1.0), 2)
     amp = lowpass(amp, 30, 1)
     return x * amp
 
@@ -269,7 +385,7 @@ def arp_note(m, dur):
 
 def pingpong(x):
     """Dotted-eighth echo bouncing left/right, dark and fading."""
-    d = int(0.75 * BEAT * SR)
+    d = int(T["echo_beats"] * BEAT * SR)
     out = np.zeros((2, len(x)))
     tap = lowpass(x, 1800)
     for k in range(1, 6):
@@ -277,6 +393,34 @@ def pingpong(x):
         ch = (k + 1) % 2
         out[ch, d * k:] += tap[: len(x) - d * k] * g
     return out
+
+
+def bass_pattern(style, root, nxt):
+    """(beat, length in beats, MIDI) for one bar; `nxt` is the next bar's root."""
+    app = nxt + (1 if nxt < root else -1)
+    return {
+        "bounce": [(0, 1.2, root), (1.5, .4, root + 12), (2.5, .4, root + 7), (3, .4, root), (3.5, .4, app)],
+        "bounce_fill": [(0.75, .2, root), (2.75, .2, root + 12), (1, .3, root + 7)],
+        "funk": [(0, .4, root), (0.75, .2, root), (1.5, .2, root + 12), (2, .4, root), (2.75, .2, root + 10),
+                 (3, .4, root + 7), (3.5, .3, app)],
+        "funk_fill": [(1, .2, root + 12), (2.5, .2, root), (3.25, .15, root + 12)],
+        "float": [(0, 2.2, root), (2.5, .5, root + 12), (3, .9, root + 7)],
+        "float_fill": [(1.5, .4, root + 7), (3.5, .4, app)],
+        "drive": [(k * 0.5, .4, root + (12 if k % 4 == 3 else 0)) for k in range(7)] + [(3.5, .4, app)],
+        "drive_fill": [(0.25, .15, root), (2.25, .15, root)],
+    }[style]
+
+
+GROOVES = {
+    "lounge": {"soft_kick": (0, 2.5), "soft_snare": (3,), "hat": 1.0, "hat_step": 1,
+               "full_kick": ((0, 2, 2.5), (0, 1.5, 2, 3.5)), "full_snare": (1, 3)},
+    "funk":   {"soft_kick": (0, 1.75, 2.5), "soft_snare": (1, 3), "hat": 1.1, "hat_step": 1,
+               "full_kick": ((0, 0.75, 2.5), (0, 1.75, 2.5, 3.25)), "full_snare": (1, 3), "clap": True},
+    "drift":  {"soft_kick": (0,), "soft_snare": (2,), "hat": 0.7, "hat_step": 2,
+               "full_kick": ((0, 2.5), (0, 1.5)), "full_snare": (2,)},
+    "drive":  {"soft_kick": (0, 2), "soft_snare": (1, 3), "hat": 1.0, "hat_step": 1,
+               "full_kick": ((0, 1, 2, 3), (0, 1, 2, 3, 3.5)), "full_snare": (1, 3), "clap": True},
+}
 
 
 # ---- stems -------------------------------------------------------------------------------------
@@ -289,11 +433,11 @@ def stems():
             b0 = half * span
             nxt = chord_at(bar + 1, 0)[0]
             # bass: bouncy root / octave / fifth with a chromatic approach to the next root
-            pat = [(0, 1.2, root), (1.5, .4, root + 12), (2.5, .4, root + 7), (3, .4, root), (3.5, .4, nxt + (1 if nxt < root else -1))]
+            pat = bass_pattern(T["bass"], root, nxt)
             for bt, ln, m in pat:
                 if b0 <= bt < b0 + span:
                     s["bass"].add(tpos(bar, bt), bass_note(m, ln * BEAT) * 0.36)
-            busy = pat + [(0.75, .2, root), (2.75, .2, root + 12), (1, .3, root + 7)]
+            busy = pat + bass_pattern(T["bass"] + "_fill", root, nxt)
             for bt, ln, m in busy:
                 if b0 <= bt < b0 + span:
                     s["bass_busy"].add(tpos(bar, bt), bass_note(m, ln * BEAT, 1.4) * 0.33)
@@ -302,32 +446,37 @@ def stems():
                     s["bass_grit"].add(tpos(bar, bt), bass_note(root - 12, 1.8 * BEAT, 0.6, grit=1.0) * 0.22)
             # pads hold the chord
             for m in voicing:
-                s["pad"].add_st(tpos(bar, b0), pad_note(m, span * BEAT, 1100) * 0.2)
-                s["pad_dark"].add_st(tpos(bar, b0), pad_note(m - 12 if m > 64 else m, span * BEAT, 650) * 0.2)
+                s["pad"].add_st(tpos(bar, b0), pad_note(m, span * BEAT, T["pad_cut"]) * 0.2 * T["pad_gain"])
+                s["pad_dark"].add_st(tpos(bar, b0), pad_note(m - 12 if m > 64 else m, span * BEAT, T["pad_cut"] * 0.6) * 0.2 * T["pad_gain"])
             # electric piano comping
             for bt in COMP[bar % len(COMP)]:
                 if b0 <= bt < b0 + span:
                     vel = 0.9 if bt % 1 else 0.7
                     for j, m in enumerate(voicing):
-                        s["keys"].add(tpos(bar, bt) + j * 0.006, epiano(m, 0.45 * BEAT, vel) * 0.09, pan=-0.6 + 0.4 * j)
+                        s["keys"].add(tpos(bar, bt) + j * 0.006, epiano(m, T["comp_len"] * BEAT, vel) * 0.09 * T["keys_gain"], pan=-0.6 + 0.4 * j)
             # boss arpeggio: 16ths up and down the voicing
             seq = voicing + voicing[-2:0:-1]
             for k in range(int(span * 4)):
-                m = seq[k % len(seq)] + 12
+                m = seq[k % len(seq)] + 12 + T["arp_oct"]
                 s["arp"].add(tpos(bar, b0 + k * 0.25), arp_note(m, 0.22 * BEAT) * 0.06, pan=0.4 * np.sin(k))
         # drums
-        for bt in (0, 2.5):
+        g = GROOVES[T["groove"]]
+        for bt in g["soft_kick"]:
             s["drums_soft"].add(tpos(bar, bt), kick() * 0.38)
-        s["drums_soft"].add(tpos(bar, 3), snare() * 0.12, pan=0.1)
+        for bt in g["soft_snare"]:
+            s["drums_soft"].add(tpos(bar, bt), snare() * 0.12, pan=0.1)
         for k in range(8):
-            s["drums_soft"].add(tpos(bar, k * 0.5), hat() * (0.05 if k % 2 else 0.03), pan=0.55)
-        for bt in (0, 1.5, 2, 3.5) if bar % 2 else (0, 2, 2.5):
+            s["drums_soft"].add(tpos(bar, k * 0.5), hat() * (0.05 if k % 2 else 0.03) * g["hat"], pan=0.55)
+        for bt in g["full_kick"][bar % 2]:
             s["drums_full"].add(tpos(bar, bt), kick() * 0.45)
-        for bt in (1, 3):
+        for bt in g["full_snare"]:
             s["drums_full"].add(tpos(bar, bt), snare() * 0.22, pan=0.1)
         for k in range(16):
-            s["drums_full"].add(bar * BAR + k * BEAT / 4, hat(k == 14) * (0.06 if k % 4 == 2 else 0.035), pan=-0.5)
-    for name, x in (("lead", lead_line(MELODY) * 0.15), ("lead_dark", lead_line(MELODY, dark=True) * 0.11)):
+            if k % g["hat_step"] == 0:
+                s["drums_full"].add(bar * BAR + k * BEAT / 4, hat(k == 14) * (0.06 if k % 4 == 2 else 0.035) * g["hat"], pan=-0.5)
+        if g.get("clap") and bar % 4 == 3:
+            s["drums_full"].add(tpos(bar, 3.5), snare() * 0.12, pan=-0.2)
+    for name, x in (("lead", lead_line(MELODY) * 0.15 * T["lead_gain"]), ("lead_dark", lead_line(MELODY, dark=True) * 0.11)):
         t = Track()
         t.buf[0] = t.buf[1] = x
         t.buf += pingpong(x)
@@ -415,17 +564,25 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "..", "..", "Assets", "Audio", "music"))
     ap.add_argument("--wav", action="store_true", help="also keep the .wav files")
+    ap.add_argument("--theme", nargs="*", default=list(THEMES), help="themes to render (default: all)")
     a = ap.parse_args()
-    os.makedirs(a.out, exist_ok=True)
+    for theme in a.theme:
+        configure(THEMES[theme])
+        out_dir = os.path.join(a.out, theme)
+        os.makedirs(out_dir, exist_ok=True)
+        render_theme(out_dir, a.wav)
+
+
+def render_theme(out_dir, keep_wav):
     for name, x in render().items():
-        wav = os.path.join(a.out, name + ".wav")
+        wav = os.path.join(out_dir, name + ".wav")
         write_wav(wav, x)
-        ogg = os.path.join(a.out, name + ".ogg")
+        ogg = os.path.join(out_dir, name + ".ogg")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-c:a", "libvorbis", "-q:a", "5", ogg], check=True)
-        if not a.wav:
+        if not keep_wav:
             os.remove(wav)
         rms = 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)
-        print(f"{name:7} {L:.1f}s  rms {rms:.1f} dBFS  peak {20 * np.log10(np.abs(x).max()):.1f} dBFS -> {ogg}")
+        print(f"{os.path.basename(out_dir)}/{name:7} {BPM} bpm {L:.1f}s  rms {rms:.1f} dBFS  peak {20 * np.log10(np.abs(x).max()):.1f} dBFS -> {ogg}")
 
 
 if __name__ == "__main__":

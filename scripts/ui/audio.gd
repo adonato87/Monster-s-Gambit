@@ -1,25 +1,29 @@
 ## Sound effects + music (KAN-025, KAN-093). Owned by Game; screens call game.audio.play("name").
-## Music: four mixes of one theme (tools/audio/generate_music.py) play in lockstep inside an
-## AudioStreamSynchronized; set_mood() crossfades to the mix for the current screen.
+## Music (KAN-093/094): data/music.json maps each screen to a file "set/mix" under MUSIC_DIR;
+## set_mood(screen) crossfades to it. Mixes of one set play in lockstep (AudioStreamSynchronized).
 ## Uses "Music" and "SFX" buses (created at runtime) so the settings sliders map to bus volumes.
 class_name GameAudio
 extends Node
 
 const SFX_DIR := "res://Assets/Audio/sfx/"
 const MUSIC_DIR := "res://Assets/Audio/music/"
-const MOODS: Array[String] = ["main", "combat", "boss", "calm"]
+const MUSIC_CONFIG := "res://data/music.json"
+const SETS: Array[String] = ["lounge", "velvet", "drift", "jackpot"]
+const MIXES: Array[String] = ["main", "combat", "boss", "calm"]
+const DEFAULT_SCREENS := {"title": "velvet/main", "map": "velvet/main", "combat": "velvet/combat", "elite": "velvet/combat", "boss": "jackpot/boss", "shop": "drift/calm", "rest": "drift/calm", "reward": "velvet/calm", "treasure": "velvet/calm", "victory": "velvet/main", "defeat": "drift/calm"}
 const SILENT_DB := -60.0
 const FADE := 1.2
 const VOICES := 8
 
 var _players: Array[AudioStreamPlayer] = []
 var _next := 0
-var _music: AudioStreamPlayer
 var _cache := {}
-var _sync: AudioStreamSynchronized
-## The mix that is (or is fading to be) audible.
-var mood := "main"
-var _gains := {}  # mood -> linear gain 0..1
+var _groups := {}  # set name -> {player, sync, files}
+## Screen key whose music is (or is fading to be) audible.
+var mood := "title"
+## Screen key -> "set/mix" (from data/music.json).
+var screens := {}
+var _gains := {}  # "set/mix" -> linear gain 0..1
 ## Names of every sound played (tests read this).
 var history: Array[String] = []
 
@@ -34,9 +38,6 @@ func _ready() -> void:
 		p.bus = "SFX"
 		add_child(p)
 		_players.append(p)
-	_music = AudioStreamPlayer.new()
-	_music.bus = "Music"
-	add_child(_music)
 	apply_settings()
 
 func apply_settings() -> void:
@@ -62,63 +63,100 @@ func play(name: String, pitch_jitter := 0.04) -> void:
 	p.play()
 
 func play_music() -> void:
-	if _music.playing:
+	if not _groups.is_empty():
 		return
-	_build_sync()
-	if _sync == null:
-		return
-	_music.stream = _sync
-	_music.play()
+	_build()
+	for set_name in _groups:
+		_groups[set_name].player.play()
 
-func _build_sync() -> void:
-	if _sync != null:
+## One AudioStreamPlayer per music set in use; its mixes sit in one AudioStreamSynchronized so they
+## stay sample-locked. Different sets have different lengths and loop on their own.
+func _build() -> void:
+	if not _groups.is_empty():
 		return
-	var sync := AudioStreamSynchronized.new()
-	sync.stream_count = MOODS.size()
-	for i in MOODS.size():
-		var s := _stream(MUSIC_DIR + MOODS[i] + ".ogg")
-		if s == null:
-			return
-		if s is AudioStreamOggVorbis:
-			s.loop = true
-		sync.set_sync_stream(i, s)
-		_gains[MOODS[i]] = 1.0 if MOODS[i] == mood else 0.0
-		sync.set_sync_stream_volume(i, _db(_gains[MOODS[i]]))
-	_sync = sync
+	if screens.is_empty():
+		screens = load_screens()
+	var files: Array[String] = []
+	for f in screens.values():
+		if not f in files and _stream(MUSIC_DIR + f + ".ogg") != null:
+			files.append(f)
+	for f in files:
+		var set_name := f.get_slice("/", 0)
+		if not _groups.has(set_name):
+			var p := AudioStreamPlayer.new()
+			p.bus = "Music"
+			add_child(p)
+			_groups[set_name] = {"player": p, "sync": AudioStreamSynchronized.new(), "files": []}
+		_groups[set_name].files.append(f)
+	for set_name in _groups:
+		var grp: Dictionary = _groups[set_name]
+		var sync: AudioStreamSynchronized = grp.sync
+		sync.stream_count = grp.files.size()
+		for i in grp.files.size():
+			var s := _stream(MUSIC_DIR + grp.files[i] + ".ogg")
+			if s is AudioStreamOggVorbis:
+				s.loop = true
+			sync.set_sync_stream(i, s)
+			_gains[grp.files[i]] = 1.0 if grp.files[i] == file_for(mood) else 0.0
+			sync.set_sync_stream_volume(i, _db(_gains[grp.files[i]]))
+		grp.player.stream = sync
 
-## Crossfades the music to one of MOODS (unknown names are ignored).
+## The screen -> file table from data/music.json (missing or bad entries fall back to DEFAULT_SCREENS).
+static func load_screens() -> Dictionary:
+	var out := DEFAULT_SCREENS.duplicate()
+	var f := FileAccess.open(MUSIC_CONFIG, FileAccess.READ)
+	if f:
+		var data = JSON.parse_string(f.get_as_text())
+		if data is Dictionary and data.get("screens") is Dictionary:
+			for k in data.screens:
+				out[k] = str(data.screens[k])
+	return out
+
+## The music file ("set/mix") a mood (screen key) plays.
+func file_for(m: String) -> String:
+	if screens.is_empty():
+		screens = load_screens()
+	return screens.get(m, screens.get("map", ""))
+
+## Crossfades the music to the file for a screen key (title, map, combat, elite, boss, shop, ...).
 func set_mood(name: String) -> void:
-	if not name in MOODS or name == mood:
+	if name == mood:
 		return
 	mood = name
-	if _sync == null:
-		for m in MOODS:
-			_gains[m] = 1.0 if m == mood else 0.0
-		return
 	set_process(true)
 
 func _process(delta: float) -> void:
-	if _sync == null:
-		set_process(false)
-		return
+	var target_file := file_for(mood)
 	var busy := false
-	for i in MOODS.size():
-		var m: String = MOODS[i]
-		var target := 1.0 if m == mood else 0.0
-		var g: float = move_toward(_gains.get(m, 0.0), target, delta / FADE)
-		_gains[m] = g
-		busy = busy or g != target
-		_sync.set_sync_stream_volume(i, _db(g))
+	for set_name in _groups:
+		var grp: Dictionary = _groups[set_name]
+		for i in grp.files.size():
+			var f: String = grp.files[i]
+			var target := 1.0 if f == target_file else 0.0
+			var g: float = move_toward(_gains.get(f, 0.0), target, delta / FADE)
+			_gains[f] = g
+			busy = busy or g != target
+			grp.sync.set_sync_stream_volume(i, _db(g))
 	if not busy:
 		set_process(false)
 
-## Current linear gain of a mix (tests read this).
-func gain(name: String) -> float:
-	return _gains.get(name, 0.0)
+## Current linear gain of a music file "set/mix" (tests read this).
+func gain(file: String) -> float:
+	return _gains.get(file, 0.0)
 
 func _db(g: float) -> float:
 	# equal-power-ish curve so the crossfade has no dip
 	return SILENT_DB if g <= 0.001 else maxf(SILENT_DB, linear_to_db(sin(g * PI / 2)))
+
+func _stop_music() -> void:
+	for set_name in _groups:
+		_groups[set_name].player.stop()
+		_groups[set_name].player.stream = null
+	_groups.clear()
+
+## True while any music set is playing.
+func music_playing() -> bool:
+	return _groups.values().any(func(g): return g.player.playing)
 
 func _stream(path: String) -> AudioStream:
 	if not _cache.has(path):
@@ -127,15 +165,13 @@ func _stream(path: String) -> AudioStream:
 
 ## Stops every voice and drops stream references (call before quitting).
 func stop_all() -> void:
-	_music.stop()
-	_music.stream = null
+	_stop_music()
 	for p in _players:
 		p.stop()
 		p.stream = null
 
 func _exit_tree() -> void:
-	_music.stop()
-	_music.stream = null
+	_stop_music()
 	for p in _players:
 		p.stop()
 		p.stream = null

@@ -262,7 +262,7 @@ func set_palette(i: int) -> void:
 
 func show_title() -> void:
 	set_palette(0)
-	audio.set_mood("main")
+	audio.set_mood("title")
 	_show(TITLE)
 
 ## Rebuilds the screen for run.screen.
@@ -271,16 +271,15 @@ func show_current() -> void:
 	audio.set_mood(music_mood())
 	_show(SCREENS[run.screen])
 
-## KAN-093: which mix of the theme fits the current screen.
+## KAN-093/094: the music key for the current screen; data/music.json maps it to a file.
 func music_mood() -> String:
-	match run.screen:
-		"combat":
-			var boss := run.combat != null and run.combat.lineup.any(func(m): return m.is_boss)
-			return "boss" if boss else "combat"
-		"map":
-			return "main"
-		_:
-			return "calm"
+	if run.screen == "combat" and run.combat != null:
+		if run.combat.lineup.any(func(m): return m.is_boss):
+			return "boss"
+		if run.map != null and run.current_node >= 0 and run.map.node(run.current_node).type == "elite":
+			return "elite"
+		return "combat"
+	return run.screen
 
 func _show(script_path: String) -> void:
 	if current:

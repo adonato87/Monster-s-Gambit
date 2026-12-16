@@ -1318,47 +1318,62 @@ func test_card_options_do_not_cover_nudge_or_relic() -> void:
 	assert_true(s.nudge_box.visible and s.btn_relic.visible, "back once the card is deselected")
 	game.queue_free()
 
-## KAN-093: the four music mixes load, share one length, and Game picks a mix per screen.
+## KAN-093/094: every set has four mixes of one length, and Game picks a music key per screen.
 func test_music_mixes_match_and_moods_follow_screens() -> void:
-	var lengths := []
-	for m in GameAudio.MOODS:
-		var s: AudioStream = load(GameAudio.MUSIC_DIR + m + ".ogg")
-		assert_true(s != null, "%s.ogg loads" % m)
-		lengths.append(s.get_length())
-	for l in lengths:
-		assert_near(l, lengths[0], 0.05, "mixes share one timeline")
+	for set_name in GameAudio.SETS:
+		var lengths := []
+		for m in GameAudio.MIXES:
+			var s: AudioStream = load(GameAudio.MUSIC_DIR + set_name + "/" + m + ".ogg")
+			assert_true(s != null, "%s/%s.ogg loads" % [set_name, m])
+			lengths.append(s.get_length())
+		for l in lengths:
+			assert_near(l, lengths[0], 0.05, "%s mixes share one timeline" % set_name)
 	var game = load("res://scenes/main.tscn").instantiate()
 	game.skip_title = true
 	game.autosave = false
 	(Engine.get_main_loop() as SceneTree).root.add_child(game)
 	var r: Run = game.run
-	assert_eq(game.music_mood(), "main", "map")
+	assert_eq(game.music_mood(), "map")
 	r.enter_node(r.available_nodes()[0])
 	game.show_current()
 	assert_eq(game.music_mood(), "combat")
 	assert_eq(game.audio.mood, "combat")
 	r.screen = "shop"
-	assert_eq(game.music_mood(), "calm")
+	assert_eq(game.music_mood(), "shop")
 	r.screen = "combat"
 	r.combat.lineup[0].is_boss = true
 	assert_eq(game.music_mood(), "boss")
 	game.show_title()
-	assert_eq(game.audio.mood, "main")
+	assert_eq(game.audio.mood, "title")
 	game.queue_free()
 
-## KAN-093: the crossfade moves gain from the old mix to the new one.
+## KAN-094: data/music.json names a real file for every screen.
+func test_music_config_files_exist() -> void:
+	var screens := GameAudio.load_screens()
+	for key in GameAudio.DEFAULT_SCREENS:
+		assert_true(screens.has(key), "music.json covers %s" % key)
+	for key in screens:
+		assert_true(ResourceLoader.exists(GameAudio.MUSIC_DIR + screens[key] + ".ogg"), "%s -> %s exists" % [key, screens[key]])
+
+## KAN-093/094: the crossfade moves gain from the old file to the new one, across sets too.
 func test_music_crossfade() -> void:
 	var a := GameAudio.new()
 	(Engine.get_main_loop() as SceneTree).root.add_child(a)
-	a._build_sync()
-	assert_true(a._sync != null)
-	assert_near(a.gain("main"), 1.0, 0.001)
-	a.set_mood("boss")
+	a.screens = {"title": "velvet/main", "map": "velvet/main", "combat": "velvet/combat", "boss": "jackpot/boss"}
+	a.mood = "title"
+	a._groups.clear()
+	a.play_music()
+	assert_eq(a._groups.keys().size(), 2, "one player per set in use")
+	assert_near(a.gain("velvet/main"), 1.0, 0.001)
+	a.set_mood("combat")
 	a._process(GameAudio.FADE / 2)
-	assert_near(a.gain("main"), 0.5, 0.01)
-	assert_near(a.gain("boss"), 0.5, 0.01)
+	assert_near(a.gain("velvet/main"), 0.5, 0.01)
+	assert_near(a.gain("velvet/combat"), 0.5, 0.01)
 	a._process(GameAudio.FADE)
-	assert_near(a.gain("main"), 0.0, 0.001)
-	assert_near(a.gain("boss"), 1.0, 0.001)
-	assert_eq(a._sync.get_sync_stream_volume(0), GameAudio.SILENT_DB)
+	assert_near(a.gain("velvet/combat"), 1.0, 0.001)
+	a.set_mood("boss")
+	a._process(GameAudio.FADE * 2)
+	assert_near(a.gain("velvet/combat"), 0.0, 0.001)
+	assert_near(a.gain("jackpot/boss"), 1.0, 0.001)
+	a.stop_all()
 	a.free()

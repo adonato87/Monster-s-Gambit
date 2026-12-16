@@ -98,7 +98,7 @@ All audio is original and generated procedurally by `tools/audio/generate_audio.
 | `sfx/hit.wav`, `sfx/block.wav`, `sfx/heal.wav`, `sfx/coin.wav` | damage, Guard, Mend, gold |
 | `sfx/curse.wav` | Witch Queen curse |
 | `sfx/victory.wav`, `sfx/defeat.wav` | encounter won / run lost |
-| `Assets/Audio/music/{main,combat,boss,calm}.ogg` | KAN-093 soundtrack: one original 32-bar lounge-synth theme (104 BPM, D minor) in four mixes of identical length. They play in sync and the game crossfades between them: **main** on the title and map, **combat** in fights (fuller drums, busier bass), **boss** in boss fights (adds a 16th-note arpeggio and a gritty low layer), **calm** in shop / rest / reward / summary (no drums, darker pad and lead). Made by `tools/audio/generate_music.py` (numpy + scipy + ffmpeg; deterministic). |
+| `Assets/Audio/music/<set>/{main,combat,boss,calm}.ogg` | KAN-093/094 soundtrack: four original sets (lounge, velvet, drift, jackpot), each one theme in four equal-length mixes. `data/music.json` chooses the file per screen. Ratings and details: `docs/MUSIC.md`. Made by `tools/audio/generate_music.py`. |
 
 Volumes (Master / Music / SFX) and fullscreen live in `user://settings.cfg`, edited from the **Settings** button in the top-right corner.
 
