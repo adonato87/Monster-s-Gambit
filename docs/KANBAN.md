@@ -36,13 +36,11 @@ Depends on: KAN-075
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-088 – Playtest fixes: options overflow, shop message, boss strike label**  
-Status: TESTING · Spec: §11  
-Depends on: KAN-087  
+_empty_
 
-## PR OPEN (2)
+## PR OPEN (3)
 
 **KAN-086 – Map: no Rest→Rest or Shop→Shop on any path (incl. the row before the pre-boss Rest row)**  
 Status: PR OPEN · Spec: §8  
@@ -53,6 +51,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/94
 Status: PR OPEN · Spec: §9 §13.2  
 Depends on: KAN-086  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/95  
+
+**KAN-088 – Playtest fixes: options overflow, shop message, boss strike label**  
+Status: PR OPEN · Spec: §11  
+Depends on: KAN-087  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/96  
 
 ## COMPLETE (78)
 
