@@ -4,16 +4,16 @@
     "xp": {"encounter": 2, "elite": 3, "boss": 10, "evolution": 3, "victory": 15},
     "challenge_xp_bonus": 0.25,
     "levels": [
-      {"xp": 0, "text": "Trainer"},
-      {"xp": 15, "starter_rank": 2, "text": "Starter companion: begin a run with a 2-rank companion of a family you have kept."},
-      {"xp": 40, "start_gold": 15, "text": "Pocket money: start with 15 gold."},
-      {"xp": 75, "starter_rank": 4, "text": "Starter companion begins at rank 4."},
-      {"xp": 120, "max_health": 3, "text": "Hardy: +3 max health."},
-      {"xp": 180, "starter_rank": 6, "text": "Starter companion begins at rank 6."},
-      {"xp": 250, "start_relic": "common", "text": "Lucky find: start with a random common Relic."},
-      {"xp": 330, "start_gold": 15, "text": "Deep pockets: start with 30 gold."},
-      {"xp": 420, "max_health": 3, "text": "Seasoned: +6 max health in total."},
-      {"xp": 520, "title": "Monster Master", "text": "Title: Monster Master."}
+      {"xp": 0, "name": "Trainer", "text": "Trainer"},
+      {"xp": 15, "name": "Starter companion", "starter_rank": 2, "text": "Starter companion: begin a run with a 2-rank companion of a family you have kept."},
+      {"xp": 40, "name": "Pocket money", "start_gold": 15, "text": "Pocket money: start with 15 gold."},
+      {"xp": 75, "name": "Stronger starter", "starter_rank": 4, "text": "Starter companion begins at rank 4."},
+      {"xp": 120, "name": "Hardy", "max_health": 3, "text": "Hardy: +3 max health."},
+      {"xp": 180, "name": "Seasoned starter", "starter_rank": 6, "text": "Starter companion begins at rank 6."},
+      {"xp": 250, "name": "Lucky find", "start_relic": "common", "text": "Lucky find: start with a random common Relic."},
+      {"xp": 330, "name": "Deep pockets", "start_gold": 15, "text": "Deep pockets: start with 30 gold."},
+      {"xp": 420, "name": "Seasoned", "max_health": 3, "text": "Seasoned: +6 max health in total."},
+      {"xp": 520, "name": "Monster Master", "title": "Monster Master", "text": "Title: Monster Master."}
     ]
   },
   "bestiary": {

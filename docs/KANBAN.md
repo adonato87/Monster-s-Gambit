@@ -2,46 +2,43 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (4)
-
-**KAN-071 – Profile persistence + end-of-run progress report (Trainer XP, unlocks, Bestiary news)**  
-Status: BACKLOG · Spec: §14.1 §14.2 §14.3  
-Depends on: KAN-070  
-
-**KAN-072 – Title: Trainer level, New Run setup (starter companion, Challenge), Bestiary page, rules page**  
-Status: BACKLOG · Spec: §14.4 §14.5  
-Depends on: KAN-071  
-
-**KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
-Status: BACKLOG · Spec: §14.4 §12.5  
-Depends on: KAN-070  
+## BACKLOG (1)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: BACKLOG · Spec: §13 §14  
 Depends on: KAN-069, KAN-072, KAN-073  
 
-## TO DO (0)
+## TO DO (2)
+
+**KAN-072 – Title: Trainer level, New Run setup (starter companion, Challenge), Bestiary page, rules page**  
+Status: TO DO · Spec: §14.4 §14.5  
+Depends on: KAN-071  
+
+**KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
+Status: TO DO · Spec: §14.4 §12.5  
+Depends on: KAN-070  
+
+## IN PROGRESS (0)
 
 _empty_
-
-## IN PROGRESS (1)
-
-**KAN-070 – Core meta: Trainer XP/levels/perks, Bestiary + milestones, Challenge levels, run setup in saves**  
-Status: IN PROGRESS · Spec: §14  
-Depends on: KAN-068  
 
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (1)
+## PR OPEN (2)
 
-**KAN-069 – UI: reward 'team grows' XP fill, form names, stars, Ace training**  
-Status: PR OPEN · Spec: §13.6 §13.7 §13.8  
+**KAN-070 – Core meta: Trainer XP/levels/perks, Bestiary + milestones, Challenge levels, run setup in saves**  
+Status: PR OPEN · Spec: §14  
 Depends on: KAN-068  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/81  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/83  
 
-## COMPLETE (68)
+**KAN-071 – Profile persistence + end-of-run progress report (Trainer XP, unlocks, Bestiary news)**  
+Status: PR OPEN · Spec: §14.1 §14.2 §14.3  
+Depends on: KAN-070  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/84  
+
+## COMPLETE (69)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -369,6 +366,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/78
 Status: COMPLETE · Spec: §13.6 §13.7 §13.8  
 Depends on: KAN-067  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/79  
+
+**KAN-069 – UI: reward 'team grows' XP fill, form names, stars, Ace training**  
+Status: COMPLETE · Spec: §13.6 §13.7 §13.8  
+Depends on: KAN-068  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/81  
 
 ## BLOCKED (0)
 

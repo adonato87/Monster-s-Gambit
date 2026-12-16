@@ -22,6 +22,8 @@ func _run_all() -> void:
 	SaveGame.clear()
 	RunHistory.path = "user://test_history.json"
 	RunHistory.clear()
+	Profile.path = "user://test_profile.json"  # never touch the player's real progress (§14.1)
+	Profile.reset()
 	Settings.path = "user://test_runner_settings.cfg"  # never touch the player's real settings
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Settings.path))
 	Settings.load_settings()
@@ -46,6 +48,7 @@ func _run_all() -> void:
 			var name: String = m["name"]
 			if not name.begins_with("test_"):
 				continue
+			Profile.reset()  # each test starts with no progress, so Trainer perks never leak between tests
 			var inst: TestCase = script.new()
 			inst.before_each()
 			inst.call(name)

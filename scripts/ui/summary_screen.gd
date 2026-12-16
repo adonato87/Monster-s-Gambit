@@ -54,10 +54,11 @@ func _ready() -> void:
 	panel.add_child(grid)
 	var s := run.summary()
 	for k in ORDER:
-		if s.has(k):
+		if s.has(k) and not (k == "bosses_defeated" and not won):  # §11.3 lists no bosses on a defeat
 			_cell(grid, LABELS[k], UITheme.TAN)
 			_cell(grid, str(s[k]), Color("ffd35a") if k == "total_points" else UITheme.CREAM)
 	_team()
+	_trainer()
 	var deck := HBoxContainer.new()
 	deck.position = Vector2(80, 520)
 	deck.add_theme_constant_override("separation", -40)
@@ -87,6 +88,81 @@ func _cell(parent: Control, text: String, color: Color) -> void:
 	l.add_theme_font_size_override("font_size", 30)
 	l.add_theme_color_override("font_color", color)
 	parent.add_child(l)
+
+## §14: what the run did for the profile, left of the stats: the Trainer XP bar filling, the XP
+## breakdown, level-ups with their perk, milestones, Bestiary news and a Challenge unlock.
+var trainer_box: VBoxContainer
+var xp_bar: ProgressBar
+
+func _trainer() -> void:
+	var rep: Dictionary = game.progress_report() if game and game.has_method("progress_report") else {}
+	if rep.is_empty():
+		return
+	var cfg := game.cfg as GameConfig
+	trainer_box = VBoxContainer.new()
+	trainer_box.position = Vector2(24, 200)
+	trainer_box.custom_minimum_size = Vector2(340, 0)
+	trainer_box.add_theme_constant_override("separation", 4)
+	add_child(trainer_box)
+	var lv_before := int(rep.level_before)
+	var lv_after := int(rep.level_after)
+	var head := _small(trainer_box, "TRAINER  Lv %d" % lv_before, 30, UITheme.TAN)
+	xp_bar = ProgressBar.new()
+	xp_bar.custom_minimum_size = Vector2(330, 22)
+	xp_bar.show_percentage = false
+	trainer_box.add_child(xp_bar)
+	var xp_text := _small(trainer_box, "", 20, Color("ffd35a"))
+	var gained := int(rep.xp_after) - int(rep.xp_before)
+	var parts: Array = rep.run_xp.parts.map(func(p): return "%s +%d" % [p[0], int(p[1])])
+	var why := _small(trainer_box, ("+%d Trainer XP" % gained) + ((": " + ", ".join(PackedStringArray(parts))) if not parts.is_empty() else ""), 18, UITheme.CREAM)
+	why.autowrap_mode = TextServer.AUTOWRAP_WORD
+	var lines := []  # [text, color]
+	# Kept short so a big first win still fits above the deck: one level-up shows its perk in full,
+	# several show their perk names.
+	if lv_after - lv_before == 1:
+		lines.append(["LEVEL UP! Lv %d: %s" % [lv_after, rep.new_perks[0]], Color("ffd35a")])
+	elif lv_after > lv_before:
+		var names := range(lv_before, lv_after).map(func(i): return str(Meta.levels(cfg)[i].get("name", "Lv %d" % (i + 1))))
+		lines.append(["LEVEL UP! Lv %d → %d. New: %s" % [lv_before, lv_after, ", ".join(PackedStringArray(names))], Color("ffd35a")])
+	var ms: Array = rep.milestones
+	for i in mini(ms.size(), 2):
+		lines.append(["⭑ %s  +%d" % [ms[i].text, int(ms[i].xp)], Color("8fd18f")])
+	if ms.size() > 2:
+		lines.append(["⭑ …and %d more milestones" % (ms.size() - 2), Color("8fd18f")])
+	if not rep.new_caught.is_empty():
+		lines.append(["Bestiary: %d new (%d/52)" % [rep.new_caught.size(), _caught_total(rep)], UITheme.CREAM])
+	if int(rep.challenge_unlocked) > 0:
+		var ch: Dictionary = Meta.challenge_levels(cfg)[int(rep.challenge_unlocked) - 1]
+		lines.append(["Challenge %d unlocked: %s" % [int(rep.challenge_unlocked), ch.name], UITheme.RED])
+	for l in lines:
+		var lab := _small(trainer_box, l[0], 18, l[1])
+		lab.autowrap_mode = TextServer.AUTOWRAP_WORD
+	# The bar fills from the old total to the new one, wrapping at each level.
+	var show := func(xp: int) -> void:
+		var lv := Meta.level_for(cfg, xp)
+		var lo := int(Meta.levels(cfg)[lv - 1].xp)
+		var hi := Meta.next_level_xp(cfg, lv)
+		head.text = "TRAINER  Lv %d" % lv
+		xp_bar.max_value = maxf(1.0, float(hi - lo)) if hi > 0 else 1.0
+		xp_bar.value = float(xp - lo) if hi > 0 else 1.0
+		xp_text.text = ("%d / %d XP" % [xp, hi]) if hi > 0 else "%d XP · %s" % [xp, Meta.perks(cfg, lv).title]
+	show.call(int(rep.xp_before))
+	var tw := create_tween()
+	tw.tween_interval(0.4)
+	tw.tween_method(func(x: float): show.call(int(x)), float(rep.xp_before), float(rep.xp_after), clampf(gained / 40.0, 0.4, 2.0))
+
+func _caught_total(rep: Dictionary) -> int:
+	var p: Dictionary = Profile.load_profile() if game.autosave else {}
+	return int(p.bestiary.caught.size()) if not p.is_empty() else rep.new_caught.size()
+
+func _small(parent: Control, text: String, size: int, color: Color) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", color)
+	l.custom_minimum_size = Vector2(340, 0)
+	parent.add_child(l)
+	return l
 
 ## §13.4: the companions at the end of the run, right of the stats.
 func _team() -> void:

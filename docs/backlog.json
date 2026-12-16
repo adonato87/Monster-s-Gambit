@@ -818,7 +818,7 @@
         "KAN-068"
       ],
       "spec": "§13.6 §13.7 §13.8",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-069-growth-ui",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/81",
       "blocker": ""
@@ -830,9 +830,9 @@
         "KAN-068"
       ],
       "spec": "§14",
-      "status": "IN PROGRESS",
+      "status": "PR OPEN",
       "branch": "feature/KAN-070-meta-core",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/83",
       "blocker": ""
     },
     {
@@ -842,9 +842,9 @@
         "KAN-070"
       ],
       "spec": "§14.1 §14.2 §14.3",
-      "status": "BACKLOG",
-      "branch": "",
-      "pr": "",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-071-profile-report",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/84",
       "blocker": ""
     },
     {
@@ -854,7 +854,7 @@
         "KAN-071"
       ],
       "spec": "§14.4 §14.5",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
@@ -866,7 +866,7 @@
         "KAN-070"
       ],
       "spec": "§14.4 §12.5",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
