@@ -59,7 +59,8 @@ func test_fixed_first_fight_and_combat() -> void:
 	var c := Encounter.make_combat(cfg, Rng.new(1), p, d)
 	c.start()
 	assert_eq(c.lineup.size(), 3)
-	assert_eq(c.lineup[0].card.code(), "3D")
+	assert_eq(c.lineup[0].card.code(), "7C")
+	assert_eq(c.attempts_per_turn(), 3, "KAN-084: the first fight has 3 attempts")
 
 func test_lineup_size_override() -> void:
 	var d := {"id": "x", "act": 0, "type": "normal", "monsters": ["2S", "3S", "4S", "5S"], "lineupSize": 2}
@@ -110,13 +111,20 @@ func test_stage_lookup_by_row() -> void:
 func test_guaranteed_sevens_taper() -> void:
 	for seed in 60:
 		var warm := Encounter.generate(cfg, Rng.new(seed), 0, Encounter.NORMAL, "", 1)
-		assert_eq(_count_rank(warm, 7), 2, "Act 1 warm-up: two 7s %s" % [warm.monsters])
+		# KAN-084 (owner playtest): warm-up decks are all 6-8, at least two 7s, with 3 catch attempts.
+		assert_true(_count_rank(warm, 7) >= 2, "Act 1 warm-up: two 7s %s" % [warm.monsters])
+		assert_true(_count_rank(warm, 6) + _count_rank(warm, 8) >= 2, "and two 6/8s")
 		for c in warm.monsters:
 			var r := Card.from_code(c).rank
-			assert_true(r == 7 or r <= 5, "the rest of a warm-up deck is 2-5: " + c)
+			assert_true(r >= 6 and r <= 8, "a warm-up deck is all 6-8: " + c)
+		assert_eq(int(warm.catchAttempts), 3)
+		var wc := Encounter.make_combat(cfg, Rng.new(seed), PlayerState.new_run(cfg), warm)
+		assert_eq(wc.attempts_per_turn(), 3, "the fight gets 3 attempts")
 		assert_eq(warm.monsters.size(), int(cfg.act(0).normal_deck_size))
 		var late := Encounter.generate(cfg, Rng.new(seed), 0, Encounter.NORMAL, "", 5)
 		assert_true(_count_rank(late, 7) >= 1, "Act 1 later rows: one 7")
+		assert_false(late.has("catchAttempts"), "later rows use the Act's attempts")
+		assert_eq(Encounter.make_combat(cfg, Rng.new(seed), PlayerState.new_run(cfg), late).attempts_per_turn(), 2)
 		var a2 := Encounter.generate(cfg, Rng.new(seed), 1, Encounter.ELITE, "", 0)
 		assert_true(_count_rank(a2, 7) >= 1, "Act 2 rows 1-3: one 7, elites too")
 		assert_eq(a2.monsters.size(), int(cfg.act(1).elite_deck_size))
@@ -143,4 +151,12 @@ func test_boss_minions_keep_the_stage() -> void:
 		assert_true(_count_rank(d, 7) >= 1, "King's minions include a 7 %s" % [d.monsters])
 
 func test_first_fight_has_two_sevens() -> void:
-	assert_eq(_count_rank(Encounter.fixed(cfg, "first_fight"), 7), 2)
+	var d := Encounter.fixed(cfg, "first_fight")
+	assert_eq(_count_rank(d, 7), 2)
+	assert_eq(_count_rank(d, 6) + _count_rank(d, 8), 2)
+
+func test_stage_lineup_delta() -> void:
+	var c2 := cfg.duplicate_config()
+	c2.set_value("balance.acts.0.stages.0.lineup_delta", -1)
+	var d := Encounter.generate(c2, Rng.new(3), 0, Encounter.NORMAL, "", 0)
+	assert_eq(Encounter.lineup_size(c2, d), int(cfg.act(0).lineup_size) - 1)

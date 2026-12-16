@@ -29,6 +29,12 @@ static func generate(cfg: GameConfig, rng: Rng, act_index: int, type: String, id
 		size -= 1
 	# §5.4 stage ladder: guaranteed ranks first (e.g. two 7s early in Act 1), then the weighted pool.
 	var st := stage(cfg, act_index, row)
+	# KAN-084: a stage may also shrink the lineup (on top of the Act's, so Challenge still adds)
+	# and set the catch attempts, so early fights full of 7s stay gentle.
+	if st.has("lineup_delta"):
+		def["lineupSize"] = maxi(1, int(act.lineup_size) + int(st.lineup_delta))
+	if st.has("catch_attempts"):
+		def["catchAttempts"] = int(st.catch_attempts)
 	for g in st.get("guaranteed", []):
 		for n in int(g.count):
 			if codes.size() < size:
@@ -104,7 +110,7 @@ static func make_combat(cfg: GameConfig, rng: Rng, player: PlayerState, def: Dic
 	var c := Combat.new(cfg, rng, player, ms, lineup_size(cfg, def))
 	c.enabled_traits = cfg.act(int(def.act)).traits_enabled
 	# Optional per-Act override of §3 catch attempts (KAN-023 tuning hook; absent = player value).
-	c.base_attempts = int(cfg.act(int(def.act)).get("catch_attempts", -1))
+	c.base_attempts = int(def.get("catchAttempts", cfg.act(int(def.act)).get("catch_attempts", -1)))
 	for m in ms:
 		if m.is_boss:
 			Bosses.install(cfg, c, m)

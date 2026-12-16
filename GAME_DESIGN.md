@@ -150,13 +150,14 @@ The run climbs in four steps. With two dice, a **7** is the easiest catch (33%, 
 
 | Step | Where | Every fight deck gets | The rest of the deck |
 |---|---|---|---|
-| 1. Warm-up | Act 1, rows 1–3 | two 7s | from 2–5 only |
+| 1. Warm-up | Act 1, rows 1–3 | two 7s and two 6/8s, and **3 catch attempts** | from 6–8 only |
 | 2. Step up | Act 1, rows 4–7 and the King's minions | one 7 and one 6 or 8 | the Act 1 pool (2–8) |
 | 3. Step up | Act 2, rows 1–3 / rows 4–7 and minions | one 7 / nothing extra | the Act 2 pool |
 | 4. Hard | Act 3 | nothing extra | the Act 3 pool, 7s at half weight |
 
 - Guaranteed Monsters are shuffled into the deck with the others. Elites (§5.3) add their Elite card on top of this. Cards stay unique within a deck.
-- The hand-made first fight (row 1) also has two 7s: 3♦ 7♣ 5♠ 2♦ 7♥.
+- The hand-made first fight (row 1) follows the warm-up: 7♣ 6♥ 3♦ 8♠ 7♥ with 3 catch attempts (KAN-084, owner playtest: early fights full of low cards were too hard for a 2-dice player).
+- A stage may also set `catch_attempts` for its fights and `lineup_delta` (added to the Act's lineup, so Challenge levels still apply).
 
 ### §5.2 Victory and rewards
 | Type | Rewards [T] |
