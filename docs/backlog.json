@@ -966,7 +966,7 @@
       "title": "Sharpen reroll: auto-pick the die and spin it (no die click)",
       "depends_on": [],
       "spec": "§2.3 §3",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-081-auto-reroll",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/87",
       "blocker": ""
@@ -976,8 +976,8 @@
       "title": "Stage ladder: guaranteed 7s early in each fight deck, tapering to hard (spec, data, generator, per-row sim report)",
       "depends_on": [],
       "spec": "§5.1 §12.5",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-082-stage-ladder",
       "pr": "",
       "blocker": ""
     }

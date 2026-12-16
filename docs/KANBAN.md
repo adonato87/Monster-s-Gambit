@@ -20,7 +20,7 @@ Depends on: KAN-076, KAN-077
 Status: BACKLOG · Spec: P-07  
 Depends on: KAN-078, KAN-079  
 
-## TO DO (3)
+## TO DO (2)
 
 **KAN-076 – Core: Essence pool, earn on catch, companion actives, end-of-fight gold conversion, logged actions**  
 Status: TO DO · Spec: P-07 §3 §13.4  
@@ -30,26 +30,24 @@ Depends on: KAN-075
 Status: TO DO · Spec: P-07  
 Depends on: KAN-075  
 
-**KAN-082 – Stage ladder: guaranteed 7s early in each fight deck, tapering to hard (spec, data, generator, per-row sim report)**  
-Status: TO DO · Spec: §5.1 §12.5  
-
-## IN PROGRESS (1)
+## IN PROGRESS (2)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
+**KAN-082 – Stage ladder: guaranteed 7s early in each fight deck, tapering to hard (spec, data, generator, per-row sim report)**  
+Status: IN PROGRESS · Spec: §5.1 §12.5  
+
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (1)
+## PR OPEN (0)
 
-**KAN-081 – Sharpen reroll: auto-pick the die and spin it (no die click)**  
-Status: PR OPEN · Spec: §2.3 §3  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/87  
+_empty_
 
-## COMPLETE (73)
+## COMPLETE (74)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -402,6 +400,10 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/85
 Status: COMPLETE · Spec: P-07 §6.2 §13.3  
 Depends on: KAN-072  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/86  
+
+**KAN-081 – Sharpen reroll: auto-pick the die and spin it (no die click)**  
+Status: COMPLETE · Spec: §2.3 §3  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/87  
 
 ## BLOCKED (0)
 
