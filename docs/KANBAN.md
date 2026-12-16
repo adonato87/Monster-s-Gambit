@@ -2,17 +2,35 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (0)
+## BACKLOG (4)
 
-_empty_
+**KAN-071 – Profile persistence + end-of-run progress report (Trainer XP, unlocks, Bestiary news)**  
+Status: BACKLOG · Spec: §14.1 §14.2 §14.3  
+Depends on: KAN-070  
 
-## TO DO (0)
+**KAN-072 – Title: Trainer level, New Run setup (starter companion, Challenge), Bestiary page, rules page**  
+Status: BACKLOG · Spec: §14.4 §14.5  
+Depends on: KAN-071  
 
-_empty_
+**KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
+Status: BACKLOG · Spec: §14.4 §12.5  
+Depends on: KAN-070  
 
-## IN PROGRESS (0)
+**KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
+Status: BACKLOG · Spec: §13 §14  
+Depends on: KAN-069, KAN-072, KAN-073  
 
-_empty_
+## TO DO (1)
+
+**KAN-070 – Core meta: Trainer XP/levels/perks, Bestiary + milestones, Challenge levels, run setup in saves**  
+Status: TO DO · Spec: §14  
+Depends on: KAN-068  
+
+## IN PROGRESS (1)
+
+**KAN-069 – UI: reward 'team grows' XP fill, form names, stars, Ace training**  
+Status: IN PROGRESS · Spec: §13.6 §13.7 §13.8  
+Depends on: KAN-068  
 
 ## TESTING (0)
 
@@ -20,17 +38,17 @@ _empty_
 
 ## PR OPEN (2)
 
-**KAN-065 – Fix: Rest 'Upgrade' leaves a blank screen (run moves to map, UI never switches)**  
-Status: PR OPEN · Spec: §6.4  
-Depends on: KAN-064  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/76  
+**KAN-067 – Progression spec (P-03..P-07 → §13.6–13.8, §14) + data: evolution forms, Mastery, Trainer Level, Bestiary, Challenge levels**  
+Status: PR OPEN · Spec: §13.6 §13.7 §13.8 §14  
+Depends on: KAN-066  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/78  
 
-**KAN-066 – Fix: keeping a companion wipes the level-up/evolve banner instantly**  
-Status: PR OPEN · Spec: §13.5  
-Depends on: KAN-064  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/77  
+**KAN-068 – Core: evolution forms + Mastery stars after Ace + per-win XP detail on the reward**  
+Status: PR OPEN · Spec: §13.6 §13.7 §13.8  
+Depends on: KAN-067  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/79  
 
-## COMPLETE (64)
+## COMPLETE (66)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -338,6 +356,16 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/74
 Status: COMPLETE · Spec: §13.5  
 Depends on: KAN-062  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/75  
+
+**KAN-065 – Fix: Rest 'Upgrade' leaves a blank screen (run moves to map, UI never switches)**  
+Status: COMPLETE · Spec: §6.4  
+Depends on: KAN-064  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/76  
+
+**KAN-066 – Fix: keeping a companion wipes the level-up/evolve banner instantly**  
+Status: COMPLETE · Spec: §13.5  
+Depends on: KAN-064  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/77  
 
 ## BLOCKED (0)
 

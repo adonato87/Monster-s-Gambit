@@ -69,4 +69,6 @@ func test_strong_bot_trains_the_companion_that_gains_most() -> void:
 	r.player.companions.append("10S")  # 10 → J evolves a Prowler: the bigger gain
 	assert_eq(Bots._best_train_target(r), 1)
 	r.player.companions[1] = "AS"
-	assert_eq(Bots._best_train_target(r), 0, "an Ace can't train")
+	assert_eq(Bots._best_train_target(r), 1, "an Ace trains into a star (+1 nudge beats +1 gold rank)")
+	r.player.companion_stars.assign([0, 3])
+	assert_eq(Bots._best_train_target(r), 0, "a fully mastered Ace can't train")

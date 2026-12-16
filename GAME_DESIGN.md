@@ -172,7 +172,7 @@ Encounters are data-driven: `{ id, act, type, monsters: [cards], lineupSize?, ru
 | Upgrade a card | 40 |
 
 ### §6.4 Rest node
-Choose one: **heal 30% of max health** [T], **upgrade a card**, or **train a companion** (§13.5).
+Choose one: **heal 30% of max health** [T], **upgrade a card**, or **train a companion** (§13.5; an Ace gains a star instead, §13.7).
 
 ### §6.5 Treasure node
 Gives one random reward: a Relic, 30–60 gold, or a rare card [T weights].
@@ -249,7 +249,7 @@ Bosses are data-driven Monsters with **catch health** (number of successful catc
 ## §11 Run lifecycle
 
 ### §11.1 New run
-Health = max (30). Gold = 0. Starting deck (§2.4). No Relics. Empty Trophy Collection. Act 1. New map from a new seed.
+Health = max (30). Gold = 0. Starting deck (§2.4). No Relics. Empty Trophy Collection. Act 1. New map from a new seed. Trainer perks and the Challenge level (§14) may change these at the start.
 
 ### §11.2 Victory summary
 Total Monster points, Monsters caught, total gold earned, cards acquired, Relics collected, bosses defeated, encounters completed, seed.
@@ -269,7 +269,7 @@ Total Monster points, Monsters caught, highest Act reached, encounters completed
 - All randomness (dice, shuffles, map, rewards) goes through one seeded RNG. The same seed and the same actions must give the same run.
 
 ### §12.3 Config
-- Every number marked [T] lives in data files (e.g. `data/balance.json`, `data/encounters.json`, `data/relics.json`, `data/bosses.json`, `data/companions.json`).
+- Every number marked [T] lives in data files (e.g. `data/balance.json`, `data/encounters.json`, `data/relics.json`, `data/bosses.json`, `data/companions.json`, `data/meta.json`).
 - Changing balance must not require changing code.
 
 ### §12.4 Testing
@@ -320,6 +320,81 @@ A companion levels up by going **up one rank**, the same step as a card upgrade 
 - **Train at a Rest (§6.4):** a third choice next to Heal and Upgrade: +1 rank to one companion that isn't an Ace yet. XP is kept.
 - **Releasing** a companion loses all its progress.
 - Leveling uses no randomness.
+
+### §13.6 Evolution forms (from P-04)
+Each band of a family has its own **form name** [T `companions.suits.*.forms`]. Evolving (§13.5) changes the name as well as the strength:
+
+| Family | 2–6 | 7–10 | J–A |
+|---|---|---|---|
+| ♠ Prowler | Prowler | Stalker | Nightfang |
+| ♣ Shellback | Shellback | Bulwark | Citadel |
+| ♥ Bloomslime | Bloomslime | Petalslime | Heartbloom |
+| ♦ Gemling | Gemling | Jewelhound | Crownjewel |
+
+Screens show the form name ("9♠ Stalker"). The family name still identifies the suit's ability, e.g. in the rules book.
+
+### §13.7 Mastery: growth after Ace (from P-04)
+- An **Ace** companion keeps gaining XP after a win (§13.5). Every **3 XP** [T `companions.mastery.xp_per_star`] gives it a **star**, up to **3** [T `max_stars`]. A companion with 3 stars stops gaining XP ("MAX").
+- Each star adds the suit's star bonus [T `star`] to the Ace's numbers: ♠ +1 nudge per encounter, ♣ +1 Block, ♥ +1 heal per turn, ♦ +1 gold.
+- **Training an Ace at a Rest** (§6.4) gives +1 star instead of a rank. XP is kept.
+- Stars belong to the companion: releasing it loses them.
+
+### §13.8 Seeing growth on every win (from P-04)
+After every won encounter, the reward screen shows **each companion's XP filling up**: the XP gained, the pips before and after, and any level-up, evolution (with the new form name) or new star. The LEVEL UP / EVOLVED banner (§13.5) still plays for level-ups. This is display only; the rules are §13.5–§13.7.
+
+---
+
+## §14 Progression between runs (from P-03, P-05, P-06)
+
+Runs leave something behind. Three systems share one **profile** on the player's computer: **Trainer Level**, the **Bestiary** and **Challenge levels**.
+
+### §14.1 Profile
+- One profile per installation, stored next to the run history. It holds Trainer XP, the Bestiary (catches, keeps, best companion per family, milestones) and the highest Challenge level unlocked.
+- Every finished run counts, win or lose. Debug starts and tests never write the profile.
+- Settings has **Reset progress** (with a confirmation). It clears the profile but not the run history.
+
+### §14.2 Trainer Level [T `data/meta.json` → `trainer`]
+- At the end of a run the player earns **Trainer XP**: 2 per encounter won, +3 per Elite, +10 per boss, +3 per companion evolution, +15 for a victory, plus any Bestiary milestones reached in that run (§14.3). At Challenge level N the run's XP (milestones excluded) is ×(1 + 0.25·N), rounded down.
+- Trainer XP never goes down. Levels are reached at fixed totals (0, 15, 40, 75, 120, 180, 250, 330, 420, 520). Each level unlocks a **perk** that applies at the start of later runs:
+
+| Level | Perk |
+|---|---|
+| 2 | **Starter companion:** begin a run with a rank-2 companion of a family you have kept before (§14.3). |
+| 3 | Start with 15 gold. |
+| 4 | The starter companion begins at rank 4. |
+| 5 | +3 max health. |
+| 6 | The starter companion begins at rank 6. |
+| 7 | Start with a random common Relic. |
+| 8 | Start with 30 gold in total. |
+| 9 | +6 max health in total. |
+| 10 | Title: Monster Master. |
+
+- The starter companion is optional: the New Run panel (§14.5) offers "none" and each family the player has kept at least once.
+
+### §14.3 Bestiary [T `bestiary.milestones`]
+- Records every Monster card ever **caught** (52 cards; Jokers and bosses are recorded separately as boss wins), every card **kept** as a companion, and the **best companion** each family reached (rank and stars).
+- A title-screen page shows a 4×13 grid: caught cards with their art and catch count, uncaught ones as dark silhouettes. It also shows each family's best companion, the bosses beaten and the milestones.
+- **Milestones** give one-time Trainer XP: evolving each family (7+), raising each family to Ace, mastering a companion (3 stars), catching every rank of a suit, beating each boss, and catching all 52.
+
+### §14.4 Challenge levels [T `challenge.levels`]
+- Winning a run at Challenge N unlocks N+1, up to **5**. At New Run the player picks any unlocked level (0 = normal).
+- Each level adds a change on top of the ones below it:
+
+| Level | Name | Change |
+|---|---|---|
+| 1 | Sharp Claws | Monsters of rank 6 and up deal +1 damage. |
+| 2 | Lean Rations | −5 max health. |
+| 3 | Short Rests | Resting heals 20% instead of 30%. |
+| 4 | Price Hike | Shop prices +25% (rounded down). |
+| 5 | Crowded Wilds | One more Monster in every lineup. |
+
+- Higher levels give more Trainer XP (§14.2).
+
+### §14.5 Run setup, seeds and saves
+- **New Run** and **Seeded Run** open a setup panel when anything is unlocked: starter companion family (or none) and Challenge level. The last choice is remembered.
+- A run's **setup** (Challenge level, starter family and the perks in effect) is fixed at the start and stored in the save and the run summary. The same seed with the same setup always plays the same run (§12.2); a different setup may change it.
+- Past runs → Play seed starts that seed with the setup it was played with, limited to what is unlocked now.
+- Perks and Challenge changes are applied before the first map is made. The random common Relic (perk 7) is drawn from the run's own RNG.
 
 ---
 

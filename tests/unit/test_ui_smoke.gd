@@ -913,8 +913,8 @@ func test_prowler_buttons_nudge_and_fit() -> void:
 	var c: Combat = game.run.combat
 	assert_true(s.nudge_box.visible, "a Prowler shows the nudge buttons")
 	assert_true(s.btn_nudge_up.disabled, "no roll yet")
-	assert_true(s.lbl_team.text.contains("9♠ Prowler (2 left)"), s.lbl_team.text)
-	assert_true(s.lbl_team.tooltip_text.contains("Shellback"))
+	assert_true(s.lbl_team.text.contains("9♠ Stalker (2 left)"), s.lbl_team.text)
+	assert_true(s.lbl_team.tooltip_text.contains("Citadel"))
 	s._handle(c.select_target(c.lineup[0].id))
 	c.roll(2)
 	c.dice = [3, 6]
@@ -943,7 +943,7 @@ func test_summary_shows_the_team() -> void:
 	game.run.screen = "victory"
 	game.show_current()
 	var texts: Array = game.current.find_children("*", "Label", true, false).map(func(l): return l.text)
-	assert_true(texts.has("K♠\nProwler") and texts.has("7♥\nBloomslime"), str(texts))
+	assert_true(texts.has("K♠\nNightfang") and texts.has("7♥\nPetalslime"), str(texts))
 	game.queue_free()
 
 func test_rules_book_companions_page_follows_data() -> void:
@@ -966,7 +966,7 @@ func test_rest_train_choice_and_picker() -> void:
 	assert_eq(game.run.player.companions[0], "6S")
 	assert_eq(game.run.screen, "map")
 	var team: Array = game.current.find_children("*", "Label", true, false).filter(func(l): return l.text.begins_with("Team:"))
-	assert_true(team[0].text.contains("6♠ Prowler ○○○") and team[0].text.contains("MAX"), team[0].text)
+	assert_true(team[0].text.contains("6♠ Prowler ○○○") and team[0].text.contains("A♥ Heartbloom ☆☆☆ ○○○"), team[0].text)
 	assert_true(team[0].tooltip_text.contains("caught as 5♠"), team[0].tooltip_text)
 	game.queue_free()
 

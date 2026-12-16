@@ -1,0 +1,61 @@
+{
+  "_doc": "§14 progression between runs. Trainer XP is earned at the end of every run (win or lose); levels unlock perks that apply at the start of later runs. The Bestiary records catches; its milestones give one-time Trainer XP. Challenge levels stack config changes (ops: 'add' a number, 'mul' a number, 'set' a value; a '*' path part means every key or element).",
+  "trainer": {
+    "xp": {"encounter": 2, "elite": 3, "boss": 10, "evolution": 3, "victory": 15},
+    "challenge_xp_bonus": 0.25,
+    "levels": [
+      {"xp": 0, "text": "Trainer"},
+      {"xp": 15, "starter_rank": 2, "text": "Starter companion: begin a run with a 2-rank companion of a family you have kept."},
+      {"xp": 40, "start_gold": 15, "text": "Pocket money: start with 15 gold."},
+      {"xp": 75, "starter_rank": 4, "text": "Starter companion begins at rank 4."},
+      {"xp": 120, "max_health": 3, "text": "Hardy: +3 max health."},
+      {"xp": 180, "starter_rank": 6, "text": "Starter companion begins at rank 6."},
+      {"xp": 250, "start_relic": "common", "text": "Lucky find: start with a random common Relic."},
+      {"xp": 330, "start_gold": 15, "text": "Deep pockets: start with 30 gold."},
+      {"xp": 420, "max_health": 3, "text": "Seasoned: +6 max health in total."},
+      {"xp": 520, "title": "Monster Master", "text": "Title: Monster Master."}
+    ]
+  },
+  "bestiary": {
+    "milestones": [
+      {"id": "evolve_S", "kind": "family_rank", "suit": "S", "rank": 7, "xp": 10, "text": "Evolve a Prowler into a Stalker"},
+      {"id": "evolve_C", "kind": "family_rank", "suit": "C", "rank": 7, "xp": 10, "text": "Evolve a Shellback into a Bulwark"},
+      {"id": "evolve_H", "kind": "family_rank", "suit": "H", "rank": 7, "xp": 10, "text": "Evolve a Bloomslime into a Petalslime"},
+      {"id": "evolve_D", "kind": "family_rank", "suit": "D", "rank": 7, "xp": 10, "text": "Evolve a Gemling into a Jewelhound"},
+      {"id": "ace_S", "kind": "family_rank", "suit": "S", "rank": 14, "xp": 20, "text": "Raise a Nightfang to Ace"},
+      {"id": "ace_C", "kind": "family_rank", "suit": "C", "rank": 14, "xp": 20, "text": "Raise a Citadel to Ace"},
+      {"id": "ace_H", "kind": "family_rank", "suit": "H", "rank": 14, "xp": 20, "text": "Raise a Heartbloom to Ace"},
+      {"id": "ace_D", "kind": "family_rank", "suit": "D", "rank": 14, "xp": 20, "text": "Raise a Crownjewel to Ace"},
+      {"id": "master", "kind": "stars", "stars": 3, "xp": 30, "text": "Master a companion (3 stars)"},
+      {"id": "suit_S", "kind": "suit_complete", "suit": "S", "xp": 30, "text": "Catch every ♠ rank"},
+      {"id": "suit_C", "kind": "suit_complete", "suit": "C", "xp": 30, "text": "Catch every ♣ rank"},
+      {"id": "suit_H", "kind": "suit_complete", "suit": "H", "xp": 30, "text": "Catch every ♥ rank"},
+      {"id": "suit_D", "kind": "suit_complete", "suit": "D", "xp": 30, "text": "Catch every ♦ rank"},
+      {"id": "boss_0", "kind": "boss", "act": 0, "xp": 15, "text": "Defeat the King of Beasts"},
+      {"id": "boss_1", "kind": "boss", "act": 1, "xp": 15, "text": "Defeat the Witch Queen"},
+      {"id": "boss_2", "kind": "boss", "act": 2, "xp": 25, "text": "Defeat the Joker"},
+      {"id": "full_deck", "kind": "caught_total", "count": 52, "xp": 100, "text": "Catch all 52 Monsters"}
+    ]
+  },
+  "challenge": {
+    "_doc": "Winning a run at Challenge N unlocks N+1. Each level adds its changes on top of the levels below it.",
+    "levels": [
+      {"name": "Sharp Claws", "text": "Monsters of rank 6 and up deal +1 damage.",
+       "ops": [{"op": "add", "path": "balance.cards.monster_damage.6", "value": 1}, {"op": "add", "path": "balance.cards.monster_damage.7", "value": 1},
+               {"op": "add", "path": "balance.cards.monster_damage.8", "value": 1}, {"op": "add", "path": "balance.cards.monster_damage.9", "value": 1},
+               {"op": "add", "path": "balance.cards.monster_damage.10", "value": 1}, {"op": "add", "path": "balance.cards.monster_damage.J", "value": 1},
+               {"op": "add", "path": "balance.cards.monster_damage.Q", "value": 1}, {"op": "add", "path": "balance.cards.monster_damage.K", "value": 1},
+               {"op": "add", "path": "balance.cards.monster_damage.A", "value": 1}]},
+      {"name": "Lean Rations", "text": "-5 max health.",
+       "ops": [{"op": "add", "path": "balance.player.max_health", "value": -5}]},
+      {"name": "Short Rests", "text": "Resting heals 20% instead of 30%.",
+       "ops": [{"op": "set", "path": "balance.rest.heal_fraction", "value": 0.2}]},
+      {"name": "Price Hike", "text": "Shop prices +25%.",
+       "ops": [{"op": "mul", "path": "balance.shop.card_price_by_rank.*", "value": 1.25}, {"op": "mul", "path": "balance.shop.relic_price_by_rarity.*", "value": 1.25},
+               {"op": "mul", "path": "balance.shop.heal_price", "value": 1.25}, {"op": "mul", "path": "balance.shop.remove_base_price", "value": 1.25},
+               {"op": "mul", "path": "balance.shop.upgrade_price", "value": 1.25}]},
+      {"name": "Crowded Wilds", "text": "One more Monster in every lineup.",
+       "ops": [{"op": "add", "path": "balance.acts.*.lineup_size", "value": 1}]}
+    ]
+  }
+}

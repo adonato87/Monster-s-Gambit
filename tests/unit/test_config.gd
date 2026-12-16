@@ -64,3 +64,38 @@ func test_bonds_data() -> void:
 		assert_true(int(b.xp_per_win[t]) > 0, t)
 	assert_eq(int(b.xp_per_level), 3)
 	assert_eq(int(b.rest_train_ranks), 1)
+
+## §13.6 / §13.7: every family has a form per band and a star bonus.
+func test_forms_and_mastery_data() -> void:
+	var cfg := GameConfig.default_config()
+	assert_eq(int(cfg.get_value("companions.mastery.xp_per_star")), 3)
+	assert_eq(int(cfg.get_value("companions.mastery.max_stars")), 3)
+	var names := {}
+	for s in ["S", "C", "H", "D"]:
+		var suit: Dictionary = cfg.get_value("companions.suits." + s)
+		for b in ["low", "mid", "high"]:
+			assert_true(str(suit.forms[b]) != "", s + b)
+			names[str(suit.forms[b])] = true
+		assert_eq(str(suit.forms.low), str(suit.name), "the first form is the family name")
+		assert_false((suit.star as Dictionary).is_empty(), s + " star bonus")
+	assert_eq(names.size(), 12, "12 distinct form names")
+
+## §14: Trainer levels rise, milestones are unique, Challenge levels are well-formed.
+func test_meta_data() -> void:
+	var cfg := GameConfig.default_config()
+	var levels: Array = cfg.get_value("meta.trainer.levels")
+	assert_eq(levels.size(), 10)
+	assert_eq(int(levels[0].xp), 0)
+	for i in range(1, levels.size()):
+		assert_true(int(levels[i].xp) > int(levels[i - 1].xp), "level %d xp rises" % i)
+	var ids := {}
+	for m in cfg.get_value("meta.bestiary.milestones"):
+		assert_false(ids.has(m.id), "unique " + str(m.id))
+		ids[m.id] = true
+		assert_true(int(m.xp) > 0)
+	var ch: Array = cfg.get_value("meta.challenge.levels")
+	assert_eq(ch.size(), 5)
+	for c in ch:
+		assert_false((c.ops as Array).is_empty(), str(c.name))
+		for o in c.ops:
+			assert_true(str(o.op) in ["add", "mul", "set"], str(o))
