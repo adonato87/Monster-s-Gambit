@@ -1016,6 +1016,18 @@
       "branch": "feature/KAN-085-shift-and-highlight",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/93",
       "blocker": ""
+    },
+    {
+      "id": "KAN-086",
+      "title": "Map: no Rest→Rest or Shop→Shop on any path (incl. the row before the pre-boss Rest row)",
+      "depends_on": [
+        "KAN-085"
+      ],
+      "spec": "§8",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }
