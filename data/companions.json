@@ -1,42 +1,152 @@
 {
-  "_doc": "Companions (§13). A kept Monster's suit picks its ability; its rank picks the band (strength). Text templates fill {amount}, {uses} ('once', 'twice', 'N times') and {per} ('turn' or 'encounter'). No 'uses' = unlimited. 'trigger_suit' limits a catch trigger to Monsters of that suit.",
+  "_doc": "Companions (§13). A kept Monster's suit picks its ability; its rank picks the band (strength). Text templates fill {amount}, {uses} ('once', 'twice', 'N times') and {per} ('turn' or 'encounter'). No 'uses' = unlimited. 'trigger_suit' limits a catch trigger to Monsters of that suit. 'forms' name the companion per band (§13.6): the suit's 'name' is its family.",
   "slots": 2,
   "offer_count": 3,
   "bonds": {
     "_doc": "§13.5: XP per won encounter by type, XP needed for +1 rank, ranks gained by training at a Rest.",
-    "xp_per_win": {"normal": 1, "elite": 2, "boss": 2},
+    "xp_per_win": {
+      "normal": 1,
+      "elite": 2,
+      "boss": 2
+    },
     "xp_per_level": 3,
     "rest_train_ranks": 1
   },
+  "mastery": {
+    "_doc": "§13.7: an Ace keeps gaining XP; every xp_per_star XP is a star (max max_stars). Each star adds the suit's 'star' bonus to the Ace's numbers. Training an Ace at a Rest gives +1 star.",
+    "xp_per_star": 3,
+    "max_stars": 3
+  },
   "bands": [
-    {"id": "low", "min_rank": 2, "max_rank": 6},
-    {"id": "mid", "min_rank": 7, "max_rank": 10},
-    {"id": "high", "min_rank": 11, "max_rank": 14}
+    {
+      "id": "low",
+      "min_rank": 2,
+      "max_rank": 6
+    },
+    {
+      "id": "mid",
+      "min_rank": 7,
+      "max_rank": 10
+    },
+    {
+      "id": "high",
+      "min_rank": 11,
+      "max_rank": 14
+    }
   ],
   "suits": {
-    "S": {"name": "Prowler", "effect": "nudge",
-          "text": "Nudge a rolled die ±{amount} for free, {uses} per {per}.",
-          "bands": {
-                    "low": {"amount": 1, "uses": 1, "per": "encounter"},
-                    "mid": {"amount": 1, "uses": 2, "per": "encounter"},
-                    "high": {"amount": 1, "uses": 3, "per": "encounter"}}},
-    "C": {"name": "Shellback", "effect": "block_on_catch", "trigger_suit": "C",
-          "text": "Gain {amount} Block whenever you catch a ♣ Monster.",
-          "bands": {
-                    "low": {"amount": 1},
-                    "mid": {"amount": 2},
-                    "high": {"amount": 3}}},
-    "H": {"name": "Bloomslime", "effect": "heal_on_miss",
-          "text": "Heal {amount} when a catch attempt misses, {uses} per {per}.",
-          "bands": {
-                    "low": {"amount": 1, "uses": 2, "per": "encounter"},
-                    "mid": {"amount": 1, "uses": 1, "per": "turn"},
-                    "high": {"amount": 1, "uses": 2, "per": "turn"}}},
-    "D": {"name": "Gemling", "effect": "gold_on_exact",
-          "text": "Gain {amount} gold for every exact-match catch.",
-          "bands": {
-                    "low": {"amount": 2},
-                    "mid": {"amount": 3},
-                    "high": {"amount": 4}}}
+    "S": {
+      "name": "Prowler",
+      "effect": "nudge",
+      "text": "Nudge a rolled die ±{amount} for free, {uses} per {per}.",
+      "bands": {
+        "low": {
+          "amount": 1,
+          "uses": 1,
+          "per": "encounter"
+        },
+        "mid": {
+          "amount": 1,
+          "uses": 2,
+          "per": "encounter"
+        },
+        "high": {
+          "amount": 1,
+          "uses": 3,
+          "per": "encounter"
+        }
+      },
+      "forms": {
+        "low": "Prowler",
+        "mid": "Stalker",
+        "high": "Nightfang"
+      },
+      "star": {
+        "uses": 1
+      },
+      "star_text": "+1 nudge per encounter"
+    },
+    "C": {
+      "name": "Shellback",
+      "effect": "block_on_catch",
+      "trigger_suit": "C",
+      "text": "Gain {amount} Block whenever you catch a ♣ Monster.",
+      "bands": {
+        "low": {
+          "amount": 1
+        },
+        "mid": {
+          "amount": 2
+        },
+        "high": {
+          "amount": 3
+        }
+      },
+      "forms": {
+        "low": "Shellback",
+        "mid": "Bulwark",
+        "high": "Citadel"
+      },
+      "star": {
+        "amount": 1
+      },
+      "star_text": "+1 Block"
+    },
+    "H": {
+      "name": "Bloomslime",
+      "effect": "heal_on_miss",
+      "text": "Heal {amount} when a catch attempt misses, {uses} per {per}.",
+      "bands": {
+        "low": {
+          "amount": 1,
+          "uses": 2,
+          "per": "encounter"
+        },
+        "mid": {
+          "amount": 1,
+          "uses": 1,
+          "per": "turn"
+        },
+        "high": {
+          "amount": 1,
+          "uses": 2,
+          "per": "turn"
+        }
+      },
+      "forms": {
+        "low": "Bloomslime",
+        "mid": "Petalslime",
+        "high": "Heartbloom"
+      },
+      "star": {
+        "uses": 1
+      },
+      "star_text": "+1 heal per turn"
+    },
+    "D": {
+      "name": "Gemling",
+      "effect": "gold_on_exact",
+      "text": "Gain {amount} gold for every exact-match catch.",
+      "bands": {
+        "low": {
+          "amount": 2
+        },
+        "mid": {
+          "amount": 3
+        },
+        "high": {
+          "amount": 4
+        }
+      },
+      "forms": {
+        "low": "Gemling",
+        "mid": "Jewelhound",
+        "high": "Crownjewel"
+      },
+      "star": {
+        "amount": 1
+      },
+      "star_text": "+1 gold"
+    }
   }
 }

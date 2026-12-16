@@ -6,7 +6,10 @@ Ideas and proposals for Monster's Gambit that are **not rules yet**. `GAME_DESIG
 |---|---|---|---|
 | P-01 | Caught Monsters join your team (companions) | Accepted 2026-12-15 → `GAME_DESIGN.md` §13 (KAN-057–060) | 2026-12-14 |
 | P-02 | Companion Bonds: companions level up by rank | Accepted 2026-12-15 → `GAME_DESIGN.md` §13.5 (KAN-061–064) | 2026-12-15 |
-| P-03 | Bestiary: progress that carries between runs | Proposed – not implemented | 2026-12-15 |
+| P-03 | Bestiary: progress that carries between runs | Accepted 2026-12-15 → `GAME_DESIGN.md` §14.3 (KAN-067–072) | 2026-12-15 |
+| P-04 | Growth you can see: XP fill on every win, evolution forms, Mastery stars after Ace | Accepted 2026-12-15 → §13.6–§13.8 (KAN-067–069) | 2026-12-15 |
+| P-05 | Trainer Level: XP between runs unlocks starting perks | Accepted 2026-12-15 → §14.1, §14.2, §14.5 (KAN-067, 070–072) | 2026-12-15 |
+| P-06 | Challenge levels unlocked by winning | Accepted 2026-12-15 → §14.4 (KAN-067, 070, 072, 073) | 2026-12-15 |
 
 ---
 
@@ -76,7 +79,7 @@ Companions get stronger over a run, so the band numbers may need a small cut (KA
 
 ## P-03 – Bestiary (between runs)
 
-**Status:** Proposed; not implemented. Suggested alongside P-02 as an optional second step.
+**Status:** Accepted by the owner on 2026-12-15 ("perform all these changes") and written into `GAME_DESIGN.md` §14.3, together with P-05 and P-06. The text below is the original proposal; §14 is binding.
 
 ### Pitch
 A record across runs of every Monster you have caught, kept and raised. Milestones unlock small starting options, for example:
@@ -88,3 +91,33 @@ A record across runs of every Monster you have caught, kept and raised. Mileston
 2. Where it lives: a title-screen page next to Past runs.
 3. Seeded runs: does a seed with unlocks play the same as one without? Unlocks probably need to be part of the save.
 4. Whether it can be reset, and whether debug or seeded runs count.
+
+### Decisions (2026-12-15, written into §14)
+1. **Milestones:** evolve each family, raise each family to Ace, master a companion, complete each suit, beat each boss, catch all 52 (`data/meta.json`). They give one-time Trainer XP (P-05) instead of power of their own.
+2. **Where:** a Bestiary page on the title screen.
+3. **Seeds:** a run's setup (Challenge, starter, perks) is stored in the save and the summary. Same seed + same setup = same run.
+4. **Reset:** Settings → Reset progress. Debug starts and tests never count.
+5. **Starter options:** the starter companion (P-05) can be any family the player has kept at least once.
+
+---
+
+## P-04 – Growth you can see
+
+**Status:** Accepted 2026-12-15 → §13.6–§13.8.
+
+The owner asked for wins to feel like progress. Playtest round 4 measured that a growth moment comes at least every other fight, but a win without a level-up showed nothing except small pips. Strong play keeps J–A Monsters, which evolve only about 0.5 times per run and stop at Ace by Act 2.
+- **XP fill on every win:** the reward screen shows each companion's XP gained, its pips filling, and any level-up.
+- **Evolution forms:** each band gets its own name (Prowler → Stalker → Nightfang …), so evolving reads as becoming something new.
+- **Mastery:** an Ace keeps earning XP as up to 3 stars, each adding a small bonus. This removes the ceiling.
+
+## P-05 – Trainer Level
+
+**Status:** Accepted 2026-12-15 → §14.1, §14.2, §14.5.
+
+Every run, won or lost, earns Trainer XP. Levels unlock starting perks: a starter companion that grows stronger at later levels, some gold, max health and a common Relic. Perks are modest. Challenge levels (P-06) give experienced players the difficulty back.
+
+## P-06 – Challenge levels
+
+**Status:** Accepted 2026-12-15 → §14.4.
+
+The strong bot wins about 94%, so a good player runs out of challenge. Winning unlocks the next of 5 levels. Each one stacks a data-driven change (more damage, less health, shorter rests, higher prices, bigger lineups) and pays more Trainer XP. KAN-073 tunes them with the simulator.
