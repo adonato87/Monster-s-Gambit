@@ -1398,3 +1398,27 @@ func test_reward_team_rows_have_ability_tooltips() -> void:
 		var d := Companions.slot_def(game.run.cfg, game.run.player, slot)
 		assert_true(row.tooltip_text.contains(d.text), row.tooltip_text)
 	game.queue_free()
+
+## KAN-097: when a free companion nudge turns the roll into a catch, that button (and then the die) glows gold.
+func test_catching_nudge_glows() -> void:
+	var game = _game_with_team(["8S"], "combat")
+	var s = game.current
+	var c: Combat = game.run.combat
+	var m: Monster = c.lineup[0]
+	m.card = Card.from_code("5H")
+	s._handle(c.select_target(m.id))
+	c.roll(2)
+	c.dice = [3, 1]
+	s._refresh()
+	assert_false(Companions.catching_nudge(c, m).is_empty(), "3+1 → 3+2 catches a 5")
+	assert_true(s.btn_nudge_up.get_node_or_null("Glow") != null, "+1 glows")
+	assert_true(s.btn_nudge_down.get_node_or_null("Glow") == null, "−1 does not")
+	assert_true(s.lbl_hint.text.contains("+1 makes it a CATCH"), s.lbl_hint.text)
+	s.btn_nudge_up.pressed.emit()
+	assert_true(s.dice_views[1].modulate.r > 1.5, "the die to nudge glows")
+	s._on_die_clicked(1)
+	assert_eq(c.dice, [3, 2])
+	c.dice = [6, 6]
+	s._refresh()
+	assert_true(s.btn_nudge_up.get_node_or_null("Glow") == null, "no glow when the nudge would not catch")
+	game.queue_free()
