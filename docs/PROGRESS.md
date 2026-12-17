@@ -107,7 +107,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-095 | Starter companion buttons explain what the companion does | COMPLETE | KAN-094 | https://github.com/adonato87/Monster-s-Gambit/pull/103 |
 | KAN-096 | Reward screen team rows show the companion's ability on hover | PR OPEN | KAN-095 | https://github.com/adonato87/Monster-s-Gambit/pull/104 |
 | KAN-097 | Companion nudge button glows gold when the nudge catches | PR OPEN | KAN-096 | https://github.com/adonato87/Monster-s-Gambit/pull/105 |
-| KAN-098 | Companion hover explains what levelling up unlocks | TO DO | KAN-097 | – |
+| KAN-098 | Companion hover explains what levelling up unlocks | IN PROGRESS | KAN-097 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
