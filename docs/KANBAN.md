@@ -32,7 +32,7 @@ Depends on: KAN-104
 Status: BACKLOG · Spec: §10  
 Depends on: KAN-105  
 
-## TO DO (3)
+## TO DO (2)
 
 **KAN-076 – Core: Essence pool, earn on catch, companion actives, end-of-fight gold conversion, logged actions**  
 Status: TO DO · Spec: P-07 §3 §13.4  
@@ -42,28 +42,25 @@ Depends on: KAN-075
 Status: TO DO · Spec: P-07  
 Depends on: KAN-075  
 
-**KAN-103 – Relic odds: rarity decides how often a relic drops, by Act (rares from Act 2)**  
-Status: TO DO · Spec: §10  
-Depends on: KAN-102  
-
-## IN PROGRESS (1)
+## IN PROGRESS (2)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
+**KAN-103 – Relic odds: rarity decides how often a relic drops, by Act (rares from Act 2)**  
+Status: IN PROGRESS · Spec: §10  
+Depends on: KAN-102  
+
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (1)
+## PR OPEN (0)
 
-**KAN-102 – Lucky Coin: a one-die 5 flips a coin (animated); heads = Critical**  
-Status: PR OPEN · Spec: §10  
-Depends on: KAN-099  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/111  
+_empty_
 
-## COMPLETE (94)
+## COMPLETE (95)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -519,6 +516,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/109
 Status: COMPLETE · Spec: §9  
 Depends on: KAN-101  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/110  
+
+**KAN-102 – Lucky Coin: a one-die 5 flips a coin (animated); heads = Critical**  
+Status: COMPLETE · Spec: §10  
+Depends on: KAN-099  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/111  
 
 ## BLOCKED (0)
 

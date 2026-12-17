@@ -1216,7 +1216,7 @@
         "KAN-099"
       ],
       "spec": "§10",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-102-lucky-coin-flip",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/111",
       "blocker": ""
@@ -1228,8 +1228,8 @@
         "KAN-102"
       ],
       "spec": "§10",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-103-relic-rarity-odds",
       "pr": "",
       "blocker": ""
     },
