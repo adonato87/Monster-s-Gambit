@@ -973,7 +973,7 @@ func test_rest_train_choice_and_picker() -> void:
 	assert_eq(game.run.screen, "map")
 	var team: Array = game.current.find_children("*", "Label", true, false).filter(func(l): return l.text.begins_with("Team:"))
 	assert_true(team[0].text.contains("6♠ Prowler ○○○") and team[0].text.contains("A♥ Heartbloom ⭒⭒⭒ ○○○"), team[0].text)
-	assert_true(team[0].tooltip_text.contains("caught as 5♠"), team[0].tooltip_text)
+	assert_true(team[0].tooltip_text.contains("Caught as 5♠"), team[0].tooltip_text)
 	game.queue_free()
 
 func test_rest_has_no_train_without_a_team_and_disables_it_for_aces() -> void:
@@ -1379,3 +1379,68 @@ func test_music_crossfade() -> void:
 	assert_near(a.gain("jackpot/boss"), 1.0, 0.001)
 	a.stop_all()
 	a.free()
+
+## KAN-096: hovering a "Your team" row on the reward screen explains the companion.
+func test_reward_team_rows_have_ability_tooltips() -> void:
+	var game = load("res://scenes/main.tscn").instantiate()
+	game.skip_title = true
+	game.autosave = false
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	Companions.keep(game.run.cfg, game.run.player, "2H")
+	Companions.keep(game.run.cfg, game.run.player, "8S")
+	DebugJump.go(game, game.run, "reward")
+	game.show_current()
+	var s = game.current
+	for slot in 2:
+		var row: Control = s.find_child("Team_%d" % slot, true, false)
+		assert_true(row != null, "row %d" % slot)
+		assert_eq(row.mouse_filter, Control.MOUSE_FILTER_STOP, "hoverable")
+		var d := Companions.slot_def(game.run.cfg, game.run.player, slot)
+		assert_true(row.tooltip_text.contains(d.text), row.tooltip_text)
+	game.queue_free()
+
+## KAN-097: when a free companion nudge turns the roll into a catch, that button (and then the die) glows gold.
+func test_catching_nudge_glows() -> void:
+	var game = _game_with_team(["8S"], "combat")
+	var s = game.current
+	var c: Combat = game.run.combat
+	var m: Monster = c.lineup[0]
+	m.card = Card.from_code("5H")
+	s._handle(c.select_target(m.id))
+	c.roll(2)
+	c.dice = [3, 1]
+	s._refresh()
+	assert_false(Companions.catching_nudge(c, m).is_empty(), "3+1 → 3+2 catches a 5")
+	assert_true(s.btn_nudge_up.get_node_or_null("Glow") != null, "+1 glows")
+	assert_true(s.btn_nudge_down.get_node_or_null("Glow") == null, "−1 does not")
+	assert_true(s.lbl_hint.text.contains("+1 makes it a CATCH"), s.lbl_hint.text)
+	s.btn_nudge_up.pressed.emit()
+	assert_true(s.dice_views[1].modulate.r > 1.5, "the die to nudge glows")
+	s._on_die_clicked(1)
+	assert_eq(c.dice, [3, 2])
+	c.dice = [6, 6]
+	s._refresh()
+	assert_true(s.btn_nudge_up.get_node_or_null("Glow") == null, "no glow when the nudge would not catch")
+	game.queue_free()
+
+## KAN-098: the companion hover says what levelling up is for (the next evolution and its new ability).
+func test_companion_tooltip_explains_evolution() -> void:
+	var cfg := GameConfig.default_config()
+	var p := PlayerState.new()
+	p.companions.assign(["10S", "4H", "JC", "AS"])
+	p.companion_origin.assign(["10S", "4H", "9C", "AS"])
+	p.companion_xp.assign([1, 0, 2, 1])
+	p.companion_stars.assign([0, 0, 0, 0])
+	var t0 := Companions.tooltip(cfg, p, 0)
+	assert_true(t0.contains("Next level → EVOLVES at J♠ into Nightfang"), t0)
+	assert_true(t0.contains(Companions.get_def(cfg, "JS").text), "shows the new ability: " + t0)
+	var t1 := Companions.tooltip(cfg, p, 1)
+	assert_true(t1.contains("3 more levels (9 XP) → EVOLVES at 7♥"), t1)
+	var t2 := Companions.tooltip(cfg, p, 2)
+	assert_true(t2.contains("3 more levels → A♣") and t2.contains("Mastery star"), t2)
+	assert_true(t2.contains("Caught as 9♣"), t2)
+	var t3 := Companions.tooltip(cfg, p, 3)
+	assert_true(t3.contains("Mastery: XP 1/3 → star 1"), t3)
+	assert_true(t0.contains("XP per win"), "explains where XP comes from")
+	assert_eq(Companions.next_evolution(cfg, "QS"), {}, "top band: no evolution left")
+	assert_eq(int(Companions.next_evolution(cfg, "6S").levels), 1)

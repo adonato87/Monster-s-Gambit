@@ -27,8 +27,10 @@ static func pick(c: Combat, card_selected := false) -> Dictionary:
 			return _h("catch", "That roll lands a hit! %d more after this to catch it. Press CATCH! (Space)." % (m.catches_needed - 1), "catch")
 		return _h("catch", "That roll catches it! Press CATCH! (Space).", "catch")
 	# §13: a free Prowler nudge that catches beats spending a card.
-	if not Companions.catching_nudge(c, c.target()).is_empty():
-		return _h("companion", "Your Prowler can nudge a die ±1 for free, and that catches it! Use the Prowler buttons.", "companion")
+	var nudge := Companions.catching_nudge(c, c.target())
+	if not nudge.is_empty():
+		var who: String = Companions.slot_def(c.cfg, c.player, int(nudge.slot)).name
+		return _h("companion", "Your %s can nudge a die %s1 for free, and that catches it! Press the glowing %s button." % [who, "+" if int(nudge.delta) > 0 else "−", who], "companion")
 	if not c.catching_plays().is_empty():
 		return _h("bend", "A glowing card makes this a sure catch! Click it, then pick CATCH.", "hand")
 	if can_bend(c):

@@ -291,6 +291,41 @@ func _use_relic(id: String) -> void:
 		_refresh()
 
 ## §13 Prowler: a free ±1 nudge. With two dice, the next die click picks which one.
+## KAN-097: a pulsing gold ring on a button (the glowing-card look); off removes it.
+func _set_glow(b: Button, on: bool) -> void:
+	var ring: Panel = b.get_node_or_null("Glow")
+	if not on:
+		if ring:
+			ring.queue_free()
+			b.remove_child(ring)
+		return
+	if ring:
+		return
+	ring = Panel.new()
+	ring.name = "Glow"
+	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sb := StyleBoxFlat.new()
+	sb.draw_center = false
+	sb.border_color = Color(1.0, 0.84, 0.3)
+	sb.set_border_width_all(5)
+	sb.set_corner_radius_all(10)
+	sb.set_expand_margin_all(5)
+	ring.add_theme_stylebox_override("panel", sb)
+	ring.set_anchors_preset(Control.PRESET_FULL_RECT)
+	b.add_child(ring)
+	var tw := ring.create_tween().set_loops()
+	tw.tween_property(ring, "modulate:a", 0.35, 0.6)
+	tw.tween_property(ring, "modulate:a", 1.0, 0.6)
+
+## True when moving die i by the pending companion nudge makes the roll a catch.
+func _nudge_catches_die(i: int) -> bool:
+	var t := combat.target()
+	if t == null:
+		return false
+	var nd: Array = combat.dice.duplicate()
+	nd[i] = clampi(int(nd[i]) + int(pending_play.delta), 1, 6)  # the buttons nudge by exactly ±1
+	return nd[i] != combat.dice[i] and CatchRules.evaluate(nd, combat.catch_context(t)).success
+
 func _use_companion_nudge(delta: int) -> void:
 	if rolling or not combat.has_roll():
 		return
@@ -509,7 +544,7 @@ func _render_team() -> void:
 		tips.append(Companions.tooltip(cfg, player, i))
 	lbl_team.visible = not parts.is_empty()
 	lbl_team.text = "Team: " + ", ".join(parts)
-	lbl_team.tooltip_text = "\n".join(tips)
+	lbl_team.tooltip_text = "\n\n".join(tips)
 
 func _companion_name(slot) -> String:
 	var i := int(slot)
@@ -591,6 +626,8 @@ func _render_dice() -> void:
 					color = Art.DICE_CRIT_COLOR
 				dv.texture = Art.die(combat.dice[i], color)
 			dv.modulate = Color(1.3, 1.3, 0.8) if awaiting_die else Color.WHITE
+			if awaiting_die and pending_play.has("_companion") and _nudge_catches_die(i):
+				dv.modulate = Color(1.7, 1.45, 0.5)  # KAN-097: this die is the one the nudge catches with
 		else:
 			dv.visible = false
 	lbl_rule.visible = not combat.active_rule.is_empty()
@@ -631,6 +668,9 @@ func _render_dice() -> void:
 		lbl_hint.text = "Click a die" + (" for the Loaded Die" if pending_play.has("_relic") else (" for the " + _companion_name(pending_play._companion) if pending_play.has("_companion") else ""))
 	elif pending_play.get("_await", "") == "face":
 		lbl_hint.text = "Ace: choose a face"
+	elif combat.has_roll() and not rolling and combat.phase == Combat.Phase.ACTION and not Companions.catching_nudge(combat, combat.target()).is_empty():
+		var nudge := Companions.catching_nudge(combat, combat.target())
+		lbl_hint.text = "%s %s1 makes it a CATCH, for free!" % [_companion_name(int(nudge.slot)), "+" if int(nudge.delta) > 0 else "−"]
 	elif combat.has_roll() and not rolling and not combat.catching_plays().is_empty():
 		lbl_hint.text = "A glowing card makes it a CATCH!"
 	elif combat.has_roll():
@@ -717,9 +757,12 @@ func _render_controls() -> void:
 		var ready := active and combat.has_roll() and slot >= 0
 		# §13.6: the button carries the form name of the companion that will nudge.
 		var who: String = _companion_name(slot) if slot >= 0 else str(Companions.get_def(cfg, "2S").family)
+		# KAN-097: like a glowing card, the button whose free nudge turns this roll into a catch glows gold.
+		var catching := Companions.catching_nudge(combat, combat.target()) if ready else {}
 		for pair in [[btn_nudge_down, -1], [btn_nudge_up, 1]]:
 			var b: Button = pair[0]
 			var delta: int = pair[1]
+			_set_glow(b, not catching.is_empty() and int(signf(catching.delta)) == delta)
 			b.text = "%s %s1" % [who, "−" if delta < 0 else "+"]
 			b.disabled = not (ready and combat.dice.any(func(v): return clampi(int(v) + delta, 1, 6) != int(v)))
 			b.tooltip_text = "Free nudge: move a die %s1. %d left this fight." % ["−" if delta < 0 else "+", left]

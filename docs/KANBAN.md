@@ -20,7 +20,7 @@ Depends on: KAN-076, KAN-077
 Status: BACKLOG · Spec: P-07  
 Depends on: KAN-078, KAN-079  
 
-## TO DO (3)
+## TO DO (2)
 
 **KAN-076 – Core: Essence pool, earn on catch, companion actives, end-of-fight gold conversion, logged actions**  
 Status: TO DO · Spec: P-07 §3 §13.4  
@@ -29,10 +29,6 @@ Depends on: KAN-075
 **KAN-077 – Core: Trophy hand detection + payouts (exhaustive tests)**  
 Status: TO DO · Spec: P-07  
 Depends on: KAN-075  
-
-**KAN-096 – Reward screen team rows show the companion's ability on hover**  
-Status: TO DO · Spec: §13.8  
-Depends on: KAN-095  
 
 ## IN PROGRESS (1)
 
@@ -44,34 +40,24 @@ Depends on: KAN-070
 
 _empty_
 
-## PR OPEN (5)
+## PR OPEN (3)
 
-**KAN-091 – Act 3 landing zone: 4 catches, 5-wide lineup in the first 4 fights**  
-Status: PR OPEN · Spec: §5.4  
-Depends on: KAN-090  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/99  
+**KAN-096 – Reward screen team rows show the companion's ability on hover**  
+Status: PR OPEN · Spec: §13.8  
+Depends on: KAN-095  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/104  
 
-**KAN-092 – Card options no longer cover nudge and Loaded Die buttons**  
-Status: PR OPEN · Spec: §11  
-Depends on: KAN-091  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/100  
+**KAN-097 – Companion nudge button glows gold when the nudge catches**  
+Status: PR OPEN · Spec: §13  
+Depends on: KAN-096  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/105  
 
-**KAN-093 – Original lounge-synth soundtrack: one theme, synced variants per screen**  
-Status: PR OPEN · Spec: §11  
-Depends on: KAN-092  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/101  
+**KAN-098 – Companion hover explains what levelling up unlocks**  
+Status: PR OPEN · Spec: §13.5  
+Depends on: KAN-097  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/106  
 
-**KAN-094 – Three more soundtrack sets + per-screen music picks (data/music.json)**  
-Status: PR OPEN · Spec: §11  
-Depends on: KAN-093  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/102  
-
-**KAN-095 – Starter companion buttons explain what the companion does**  
-Status: PR OPEN · Spec: §14.2  
-Depends on: KAN-094  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/103  
-
-## COMPLETE (83)
+## COMPLETE (88)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -472,6 +458,31 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/97
 Status: COMPLETE · Spec: §14.5  
 Depends on: KAN-089  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/98  
+
+**KAN-091 – Act 3 landing zone: 4 catches, 5-wide lineup in the first 4 fights**  
+Status: COMPLETE · Spec: §5.4  
+Depends on: KAN-090  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/99  
+
+**KAN-092 – Card options no longer cover nudge and Loaded Die buttons**  
+Status: COMPLETE · Spec: §11  
+Depends on: KAN-091  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/100  
+
+**KAN-093 – Original lounge-synth soundtrack: one theme, synced variants per screen**  
+Status: COMPLETE · Spec: §11  
+Depends on: KAN-092  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/101  
+
+**KAN-094 – Three more soundtrack sets + per-screen music picks (data/music.json)**  
+Status: COMPLETE · Spec: §11  
+Depends on: KAN-093  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/102  
+
+**KAN-095 – Starter companion buttons explain what the companion does**  
+Status: COMPLETE · Spec: §14.2  
+Depends on: KAN-094  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/103  
 
 ## BLOCKED (0)
 

@@ -1084,7 +1084,7 @@
         "KAN-090"
       ],
       "spec": "§5.4",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-091-act3-landing-zone",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/99",
       "blocker": ""
@@ -1096,7 +1096,7 @@
         "KAN-091"
       ],
       "spec": "§11",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-092-options-overlap",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/100",
       "blocker": ""
@@ -1108,7 +1108,7 @@
         "KAN-092"
       ],
       "spec": "§11",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-093-soundtrack",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/101",
       "blocker": ""
@@ -1120,7 +1120,7 @@
         "KAN-093"
       ],
       "spec": "§11",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-094-soundtrack-sets",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/102",
       "blocker": ""
@@ -1132,7 +1132,7 @@
         "KAN-094"
       ],
       "spec": "§14.2",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-095-starter-tooltip",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/103",
       "blocker": ""
@@ -1144,9 +1144,33 @@
         "KAN-095"
       ],
       "spec": "§13.8",
-      "status": "TO DO",
-      "branch": "",
-      "pr": "",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-096-team-hover",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/104",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-097",
+      "title": "Companion nudge button glows gold when the nudge catches",
+      "depends_on": [
+        "KAN-096"
+      ],
+      "spec": "§13",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-097-nudge-glow",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/105",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-098",
+      "title": "Companion hover explains what levelling up unlocks",
+      "depends_on": [
+        "KAN-097"
+      ],
+      "spec": "§13.5",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-098-levelup-tooltip",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/106",
       "blocker": ""
     }
   ]
