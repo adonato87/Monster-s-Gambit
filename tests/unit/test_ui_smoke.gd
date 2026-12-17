@@ -1379,3 +1379,22 @@ func test_music_crossfade() -> void:
 	assert_near(a.gain("jackpot/boss"), 1.0, 0.001)
 	a.stop_all()
 	a.free()
+
+## KAN-096: hovering a "Your team" row on the reward screen explains the companion.
+func test_reward_team_rows_have_ability_tooltips() -> void:
+	var game = load("res://scenes/main.tscn").instantiate()
+	game.skip_title = true
+	game.autosave = false
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	Companions.keep(game.run.cfg, game.run.player, "2H")
+	Companions.keep(game.run.cfg, game.run.player, "8S")
+	DebugJump.go(game, game.run, "reward")
+	game.show_current()
+	var s = game.current
+	for slot in 2:
+		var row: Control = s.find_child("Team_%d" % slot, true, false)
+		assert_true(row != null, "row %d" % slot)
+		assert_eq(row.mouse_filter, Control.MOUSE_FILTER_STOP, "hoverable")
+		var d := Companions.slot_def(game.run.cfg, game.run.player, slot)
+		assert_true(row.tooltip_text.contains(d.text), row.tooltip_text)
+	game.queue_free()

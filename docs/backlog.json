@@ -1144,7 +1144,7 @@
         "KAN-095"
       ],
       "spec": "§13.8",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-096-team-hover",
       "pr": "",
       "blocker": ""

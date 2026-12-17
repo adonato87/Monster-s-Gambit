@@ -145,6 +145,10 @@ func _team_growth(parent: Control, growth: Array) -> void:
 		var steps := Companions.growth_steps(run.cfg, g)
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 10)
+		# KAN-096: hover a team member for its ability and Bonds progress (as in the side panel).
+		row.name = "Team_%d" % int(g.slot)
+		row.mouse_filter = Control.MOUSE_FILTER_STOP
+		row.tooltip_text = Companions.tooltip(run.cfg, run.player, int(g.slot))
 		col.add_child(row)
 		var art := TextureRect.new()
 		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
