@@ -36,15 +36,16 @@ Depends on: KAN-075
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## TESTING (1)
-
-**KAN-102 – Lucky Coin: a one-die 5 flips a coin (animated); heads = Critical**  
-Status: TESTING · Spec: §10  
-Depends on: KAN-099  
-
-## PR OPEN (0)
+## TESTING (0)
 
 _empty_
+
+## PR OPEN (1)
+
+**KAN-102 – Lucky Coin: a one-die 5 flips a coin (animated); heads = Critical**  
+Status: PR OPEN · Spec: §10  
+Depends on: KAN-099  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/111  
 
 ## COMPLETE (94)
 
