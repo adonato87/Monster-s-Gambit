@@ -30,24 +30,25 @@ Depends on: KAN-075
 Status: TO DO · Spec: P-07  
 Depends on: KAN-075  
 
-## IN PROGRESS (1)
+## IN PROGRESS (2)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
+**KAN-101 – Run end: skip the final card pick, show run highlights and what to do next**  
+Status: IN PROGRESS · Spec: §11.2  
+Depends on: KAN-100  
+
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (1)
+## PR OPEN (0)
 
-**KAN-100 – Rest Train shows what the rank-up changes**  
-Status: PR OPEN · Spec: §13.5  
-Depends on: KAN-098  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/108  
+_empty_
 
-## COMPLETE (91)
+## COMPLETE (92)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -488,6 +489,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/105
 Status: COMPLETE · Spec: §13.5  
 Depends on: KAN-097  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/106  
+
+**KAN-100 – Rest Train shows what the rank-up changes**  
+Status: COMPLETE · Spec: §13.5  
+Depends on: KAN-098  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/108  
 
 ## BLOCKED (0)
 

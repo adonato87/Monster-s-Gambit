@@ -1180,9 +1180,21 @@
         "KAN-098"
       ],
       "spec": "§13.5",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-100-train-preview",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/108",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-101",
+      "title": "Run end: skip the final card pick, show run highlights and what to do next",
+      "depends_on": [
+        "KAN-100"
+      ],
+      "spec": "§11.2",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-101-run-end-stats",
+      "pr": "",
       "blocker": ""
     }
   ]
