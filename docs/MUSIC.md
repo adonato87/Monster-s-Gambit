@@ -54,16 +54,4 @@ These ratings are my design judgment, not player data. Listen to the previews an
 | 3 | **jackpot**: Jackpot Fever | 120 BPM, straight-eighth riff, G minor, four-on-the-floor in fights. The most energy and the best boss track, but the shortest loop (64 s) and the most tiring on menus. | 7 | 8 | **9** | 5 |
 | 4 | **drift**: Neon Drift | 88 BPM, dreamy, E minor, long floating notes, half-time. Too sleepy to drive fights, but the best rest/shop music. Loop 87 s. | 6 | 5 | 5 | **9** |
 
-The current picks in `data/music.json` (chosen by the user, rest filled in):
-
-- **drift calm**: title and map (the main song)
-- **lounge main**: boss fights
-- **drift calm** also plays during Act 1 fights (normal and elite), by request: Act 1 keeps the intro song
-- **velvet combat**: normal fights from Act 2 on
-- **jackpot combat**: elite fights from Act 2 on
-- **velvet calm**: rewards and treasure. It follows a normal fight in the same set, so the groove carries over.
-- **drift main**: the shop. Same set as the map, so it crossfades in mid-song when you enter from the map.
-- **lounge calm**: rest sites and the defeat screen (soft and reflective)
-- **jackpot main**: victory (the high-energy payoff)
-
-Unused for now: velvet main, velvet boss, lounge combat, jackpot boss, jackpot calm, drift combat, drift boss.
+The current pick in `data/music.json` (chosen by the user): **drift calm plays on every screen, in every act**, including bosses. The other 15 files stay in the game, ready to assign; e.g. `"boss": "lounge/main"` would bring back a boss theme.

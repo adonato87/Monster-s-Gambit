@@ -3,16 +3,14 @@
   "screens": {
     "title": "drift/calm",
     "map": "drift/calm",
-    "combat": "velvet/combat",
-    "elite": "jackpot/combat",
-    "boss": "lounge/main",
-    "shop": "drift/main",
-    "rest": "lounge/calm",
-    "reward": "velvet/calm",
-    "treasure": "velvet/calm",
-    "victory": "jackpot/main",
-    "defeat": "lounge/calm",
-    "combat:act1": "drift/calm",
-    "elite:act1": "drift/calm"
+    "combat": "drift/calm",
+    "elite": "drift/calm",
+    "boss": "drift/calm",
+    "shop": "drift/calm",
+    "rest": "drift/calm",
+    "reward": "drift/calm",
+    "treasure": "drift/calm",
+    "victory": "drift/calm",
+    "defeat": "drift/calm"
   }
 }
