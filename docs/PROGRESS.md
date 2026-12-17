@@ -116,6 +116,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-104 | Boss reward: pick 1 of 3 relics | PR OPEN | KAN-103 | https://github.com/adonato87/Monster-s-Gambit/pull/114 |
 | KAN-105 | More relics: new trade-off relics so each run sees a different set | PR OPEN | KAN-104 | https://github.com/adonato87/Monster-s-Gambit/pull/115 |
 | KAN-106 | Relic balance pass: game-breaking combos in 20% of runs or fewer | PR OPEN | KAN-105 | https://github.com/adonato87/Monster-s-Gambit/pull/116 |
+| KAN-107 | Relic balance: 90%+ clear pairs held by ~20% of runs entering Act 3 | TO DO | KAN-106 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests

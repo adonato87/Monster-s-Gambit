@@ -1268,6 +1268,18 @@
       "branch": "feature/KAN-106-relic-balance-pass",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/116",
       "blocker": ""
+    },
+    {
+      "id": "KAN-107",
+      "title": "Relic balance: 90%+ clear pairs held by ~20% of runs entering Act 3",
+      "depends_on": [
+        "KAN-106"
+      ],
+      "spec": "§10",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }
