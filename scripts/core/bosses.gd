@@ -102,3 +102,61 @@ static func _rule_break(c: Combat, boss: Monster, def: Dictionary) -> Array:
 			c.mods[k] = v
 	c.active_rule = rb
 	return [{"type": "rule_break", "id": rb.id, "text": rb.text}]
+
+## KAN-099: the boss seals one of the player's features for this fight: a random kind among those the
+## player has, then the best item of that kind (see bosses.json "seal"). A sealed card is taken out of
+## the draw pile here; relics and companions are skipped by their apply_to_combat, so call this first.
+static func choose_seal(cfg: GameConfig, rng: Rng, combat: Combat) -> Dictionary:
+	if not bool(cfg.get_value("bosses.seal.enabled", false)):
+		return {}
+	var p := combat.player
+	var options := {}
+	for id in cfg.get_value("bosses.seal.relic_priority", []):
+		if p.relics.has(id):
+			options["relic"] = id
+			break
+	if not p.companions.is_empty():
+		var best := 0
+		for i in p.companions.size():
+			var a := Card.from_code(p.companions[i])
+			var b := Card.from_code(p.companions[best])
+			if a.rank > b.rank or (a.rank == b.rank and int(p.companion_stars[i]) > int(p.companion_stars[best])):
+				best = i
+		options["companion"] = best
+	if not p.deck.is_empty():
+		var counts := {}
+		for c in p.deck:
+			counts[c.suit] = int(counts.get(c.suit, 0)) + 1
+		var top := -1
+		for su in range(4):
+			if counts.has(su) and (top < 0 or counts[su] > counts[top]):
+				top = su
+		options["suit"] = top
+	if p.deck.size() > 1:
+		var bc: Card = p.deck[0]
+		for c in p.deck:
+			if c.rank > bc.rank:
+				bc = c
+		options["card"] = bc.uid
+	var kinds := (cfg.get_value("bosses.seal.kinds", []) as Array).filter(func(k): return options.has(k))
+	if kinds.is_empty():
+		return {}
+	var kind: String = rng.pick(kinds)
+	var id = options[kind]
+	var label := ""
+	match kind:
+		"relic":
+			label = str(Relics.get_def(cfg, id).get("name", id))
+		"companion":
+			var d := Companions.slot_def(cfg, p, int(id))
+			label = "%s %s" % [d.label, d.name]
+		"suit":
+			label = Card.SUIT_SYMBOLS[int(id)] + " cards"
+		"card":
+			for c in combat.piles.draw_pile:
+				if c.uid == int(id):
+					label = c.label()
+					combat.piles.draw_pile.erase(c)
+					break
+	combat.seal = {"kind": kind, "id": id, "label": label}
+	return combat.seal

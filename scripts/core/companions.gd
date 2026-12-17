@@ -203,6 +203,9 @@ static func apply_to_combat(cfg: GameConfig, combat: Combat) -> void:
 	combat.companion_uses.clear()
 	for i in combat.player.companions.size():
 		var d := slot_def(cfg, combat.player, i)
+		if combat.companion_sealed(i):
+			combat.companion_uses.append(0)  # KAN-099: sealed by the boss, sits this fight out
+			continue
 		combat.companion_uses.append(d.uses)
 		var slot := i
 		match d.effect:

@@ -12,6 +12,8 @@ var cfg: GameConfig
 var rng: Rng
 var player: PlayerState
 var piles: DeckPiles
+## KAN-099: what the boss sealed for this fight: {kind: relic|companion|suit|card, id, label}, or {}.
+var seal := {}
 
 var lineup: Array[Monster] = []
 var encounter_deck: Array[Monster] = []
@@ -87,10 +89,21 @@ func _init(cfg_in: GameConfig, rng_in: Rng, player_in: PlayerState, monsters: Ar
 
 # ---- queries ------------------------------------------------------------------------------------
 
+## KAN-099: true when the boss's seal forbids playing this card (its suit is sealed).
+func card_sealed(card: Card) -> bool:
+	return str(seal.get("kind", "")) == "suit" and card.suit == int(seal.id)
+
+## KAN-099: true when the boss sealed this relic / companion slot for the fight.
+func relic_sealed(id: String) -> bool:
+	return str(seal.get("kind", "")) == "relic" and str(seal.id) == id
+
+func companion_sealed(slot: int) -> bool:
+	return str(seal.get("kind", "")) == "companion" and int(seal.id) == slot
+
 ## KAN-101: counts one use for every owned relic whose mods set `mod_key`.
 func _credit_relics(mod_key: String) -> void:
 	for id in player.relics:
-		if (Relics.get_def(cfg, id).get("mods", {}) as Dictionary).has(mod_key):
+		if not relic_sealed(id) and (Relics.get_def(cfg, id).get("mods", {}) as Dictionary).has(mod_key):
 			relic_triggers[id] = int(relic_triggers.get(id, 0)) + 1
 
 func is_over() -> bool:
@@ -179,6 +192,8 @@ func catching_plays() -> Array:
 		return out
 	var ctx := catch_context(m)
 	for card in piles.hand:
+		if card_sealed(card):
+			continue
 		for play in CardPlay.legal_plays(card, dice, cfg, int(mods.nudge_amount)):
 			if play.type == "reroll" or not CardPlay.needs_dice(play):
 				continue
@@ -308,6 +323,8 @@ func play_card(card_uid: int, play: Dictionary) -> Array:
 	var card := piles.find_in_hand(card_uid)
 	if card == null:
 		return _err("card not in hand")
+	if card_sealed(card):
+		return _err("sealed by the boss")
 	var reason := CardPlay.validate(card, play, dice, cfg, int(mods.nudge_amount))
 	if reason != "":
 		return _err(reason)

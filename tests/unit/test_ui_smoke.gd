@@ -1514,3 +1514,68 @@ func test_final_boss_goes_to_victory_with_highlights() -> void:
 	assert_eq(game.current.find_child("Highlights", true, false).get_child_count(), labels.size())
 	assert_true(game.current.find_child("NextSteps", true, false).text.begins_with("NEXT: Challenge 1"))
 	game.queue_free()
+
+## KAN-099: a boss seals the player's best relic / companion / suit / card for its fight.
+func _sealed_boss(kind: String) -> Run:
+	var cfg := GameConfig.default_config()
+	cfg.data.bosses.seal.kinds = [kind]
+	var r := Run.start(cfg, 3)
+	Relics.acquire(cfg, r.player, "thick_shell")
+	Relics.acquire(cfg, r.player, "loaded_die")
+	Companions.keep(cfg, r.player, "4H")
+	Companions.keep(cfg, r.player, "9S")
+	r.encounter_def = Bosses.encounter_def(cfg, r.rng, 0)
+	r._start_combat()
+	r.start_combat()
+	return r
+
+func test_boss_seal_takes_the_best() -> void:
+	var r := _sealed_boss("relic")
+	assert_eq(r.combat.seal.id, "loaded_die", "first owned relic in relic_priority")
+	assert_eq(int(r.combat.relic_uses.get("loaded_die", 0)), 0, "sealed: no uses")
+	assert_eq(int(r.combat.mods.start_block), 2, "the other relic still works")
+	r = _sealed_boss("companion")
+	assert_eq(r.player.companions[int(r.combat.seal.id)], "9S", "highest companion")
+	assert_eq(int(r.combat.companion_uses[int(r.combat.seal.id)]), 0)
+	r = _sealed_boss("card")
+	var top := 0
+	for c in r.player.deck:
+		top = maxi(top, c.rank)
+	var all: Array = r.combat.piles.draw_pile + r.combat.piles.hand
+	assert_false(all.any(func(c): return c.uid == int(r.combat.seal.id)), "the card is out of the fight")
+	assert_eq(r.player.deck.filter(func(c): return c.uid == int(r.combat.seal.id))[0].rank, top, "highest card")
+	assert_eq(r.player.deck.size(), all.size() + r.combat.piles.discard_pile.size() + 1, "but stays in the deck")
+	r = _sealed_boss("suit")
+	var sealed: Array = r.combat.piles.hand.filter(func(c): return r.combat.card_sealed(c))
+	if not sealed.is_empty():
+		assert_eq(r.combat.play_card(sealed[0].uid, {"type": "guard"})[0].type, "error")
+
+func test_no_seal_outside_boss_fights() -> void:
+	var cfg := GameConfig.default_config()
+	var r := Run.start(cfg, 3)
+	for i in 400:
+		if r.screen == "combat" and r.combat != null:
+			var boss: bool = r.encounter_def.get("type", "") == Encounter.BOSS
+			assert_eq(r.combat.seal.is_empty(), not boss, "sealed only in boss fights")
+			if boss:
+				return
+		Bots.play_run(r, "strong", 1)
+		if r.is_over():
+			break
+
+func test_seal_shows_red_x() -> void:
+	var game = load("res://scenes/main.tscn").instantiate()
+	game.skip_title = true
+	game.autosave = false
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	var r: Run = game.run
+	r.cfg.data.bosses.seal.kinds = ["relic"]
+	Relics.acquire(r.cfg, r.player, "loaded_die")
+	DebugJump.go(game, r, "boss")
+	game.show_current()
+	var panel: Control = game.current.find_child("SealPanel", true, false)
+	assert_true(panel != null, "seal panel shown")
+	assert_true(panel.find_child("RedX", true, false) != null, "with a red X")
+	assert_true(game.current.btn_relic.get_node_or_null("RedX") != null, "Loaded Die button crossed out")
+	r.cfg.data.bosses.seal.kinds = ["relic", "companion", "suit", "card"]
+	game.queue_free()

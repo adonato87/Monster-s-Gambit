@@ -52,7 +52,7 @@ static func play_combat(c: Combat, cfg: GameConfig, kind: String) -> void:
 			_improve_roll(c, cfg, t, kind)
 			c.confirm()
 		if not c.is_over():
-			for card in c.piles.hand.duplicate():
+			for card in _usable_hand(c):
 				var p := CardPlay.power_name(card)
 				if p != "sharpen" and CardPlay.validate(card, {"type": p}, [], cfg) == "":
 					if p == "mend" and c.player.health >= c.player.max_health:
@@ -98,7 +98,7 @@ static func _improve_roll(c: Combat, cfg: GameConfig, t: Monster, kind: String) 
 		return
 	var nudge := int(c.mods.nudge_amount)
 	# Search single plays, then pairs, for a success (deterministic plays only).
-	for card in c.piles.hand.duplicate():
+	for card in _usable_hand(c):
 		for play in CardPlay.legal_plays(card, c.dice, cfg, nudge):
 			if play.type == "reroll" or not CardPlay.needs_dice(play):
 				continue
@@ -108,7 +108,7 @@ static func _improve_roll(c: Combat, cfg: GameConfig, t: Monster, kind: String) 
 				return
 	if kind != "strong":
 		return
-	var hand := c.piles.hand.duplicate()
+	var hand := _usable_hand(c)
 	for a in hand:
 		for pa in CardPlay.legal_plays(a, c.dice, cfg, nudge):
 			if pa.type == "reroll" or not CardPlay.needs_dice(pa):
@@ -126,7 +126,7 @@ static func _improve_roll(c: Combat, cfg: GameConfig, t: Monster, kind: String) 
 						return
 	# A card play followed by a Prowler nudge.
 	if Companions.ready_nudge_slot(c) >= 0:
-		for a in c.piles.hand.duplicate():
+		for a in _usable_hand(c):
 			for pa in CardPlay.legal_plays(a, c.dice, cfg, nudge):
 				if pa.type == "reroll" or not CardPlay.needs_dice(pa):
 					continue
@@ -146,7 +146,7 @@ static func _improve_roll(c: Combat, cfg: GameConfig, t: Monster, kind: String) 
 			if CatchRules.evaluate(nd, c.catch_context(t)).success:
 				c.use_relic("loaded_die", i)
 				return
-	for card in c.piles.hand.duplicate():  # last resort: reroll with a spade
+	for card in _usable_hand(c):  # last resort: reroll with a spade
 		if card.suit == Card.Suit.SPADES and not card.cursed:
 			c.play_card(card.uid, {"type": "reroll", "die": 0})
 			return
@@ -273,3 +273,7 @@ static func _shop(r: Run) -> void:
 	for i in r.shop.cards.size():
 		if Card.from_code(r.shop.cards[i].code).is_ace():
 			r.shop_buy("card", i)
+
+## Hand cards the bot may play (KAN-099: not those of a suit the boss sealed).
+static func _usable_hand(c: Combat) -> Array:
+	return c.piles.hand.filter(func(card): return not c.card_sealed(card))

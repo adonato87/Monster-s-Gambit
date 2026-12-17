@@ -1204,7 +1204,7 @@
         "KAN-101"
       ],
       "spec": "§9",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-099-boss-seal",
       "pr": "",
       "blocker": ""

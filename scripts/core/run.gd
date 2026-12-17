@@ -113,6 +113,8 @@ func enter_node(id: int) -> String:
 func _start_combat() -> void:
 	combat = Encounter.make_combat(cfg, rng, player, encounter_def)
 	combat.recorder = func(a: Array): actions.append(["c"] + a)
+	if encounter_def.get("type", "") == Encounter.BOSS:
+		Bosses.choose_seal(cfg, rng, combat)  # KAN-099
 	Relics.apply_to_combat(cfg, combat)
 	Companions.apply_to_combat(cfg, combat)
 	screen = "combat"
