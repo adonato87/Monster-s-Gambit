@@ -105,6 +105,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-093 | Original lounge-synth soundtrack: one theme, synced variants per screen | PR OPEN | KAN-092 | https://github.com/adonato87/Monster-s-Gambit/pull/101 |
 | KAN-094 | Three more soundtrack sets + per-screen music picks (data/music.json) | PR OPEN | KAN-093 | https://github.com/adonato87/Monster-s-Gambit/pull/102 |
 | KAN-095 | Starter companion buttons explain what the companion does | PR OPEN | KAN-094 | https://github.com/adonato87/Monster-s-Gambit/pull/103 |
+| KAN-096 | Reward screen team rows show the companion's ability on hover | TO DO | KAN-095 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
