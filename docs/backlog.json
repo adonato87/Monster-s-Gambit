@@ -1228,7 +1228,7 @@
         "KAN-102"
       ],
       "spec": "§10",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-103-relic-rarity-odds",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/113",
       "blocker": ""
@@ -1240,7 +1240,7 @@
         "KAN-103"
       ],
       "spec": "§10",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-104-boss-relic-pick",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/114",
       "blocker": ""
@@ -1252,7 +1252,7 @@
         "KAN-104"
       ],
       "spec": "§10",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-105-more-relics",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/115",
       "blocker": ""
@@ -1264,7 +1264,7 @@
         "KAN-105"
       ],
       "spec": "§10",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-106-relic-balance-pass",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/116",
       "blocker": ""
@@ -1276,8 +1276,8 @@
         "KAN-106"
       ],
       "spec": "§10",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-107-relic-pair-frequency",
       "pr": "",
       "blocker": ""
     }
