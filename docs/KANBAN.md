@@ -36,13 +36,11 @@ Depends on: KAN-075
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-106 – Relic balance pass: game-breaking combos in 20% of runs or fewer**  
-Status: TESTING · Spec: §10  
-Depends on: KAN-105  
+_empty_
 
-## PR OPEN (3)
+## PR OPEN (4)
 
 **KAN-103 – Relic odds: rarity decides how often a relic drops, by Act (rares from Act 2)**  
 Status: PR OPEN · Spec: §10  
@@ -58,6 +56,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/114
 Status: PR OPEN · Spec: §10  
 Depends on: KAN-104  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/115  
+
+**KAN-106 – Relic balance pass: game-breaking combos in 20% of runs or fewer**  
+Status: PR OPEN · Spec: §10  
+Depends on: KAN-105  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/116  
 
 ## COMPLETE (95)
 
