@@ -1156,8 +1156,8 @@
         "KAN-096"
       ],
       "spec": "§13",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-097-nudge-glow",
       "pr": "",
       "blocker": ""
     }
