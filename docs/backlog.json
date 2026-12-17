@@ -1204,9 +1204,9 @@
         "KAN-101"
       ],
       "spec": "§9",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-099-boss-seal",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/110",
       "blocker": ""
     }
   ]

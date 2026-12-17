@@ -36,18 +36,21 @@ Depends on: KAN-075
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-099 – Boss seal: each boss fight seals your best relic, companion, suit or card (red X)**  
-Status: TESTING · Spec: §9  
-Depends on: KAN-101  
+_empty_
 
-## PR OPEN (1)
+## PR OPEN (2)
 
 **KAN-101 – Run end: skip the final card pick, show run highlights and what to do next**  
 Status: PR OPEN · Spec: §11.2  
 Depends on: KAN-100  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/109  
+
+**KAN-099 – Boss seal: each boss fight seals your best relic, companion, suit or card (red X)**  
+Status: PR OPEN · Spec: §9  
+Depends on: KAN-101  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/110  
 
 ## COMPLETE (92)
 
