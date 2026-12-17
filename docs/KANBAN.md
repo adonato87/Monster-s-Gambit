@@ -36,13 +36,11 @@ Depends on: KAN-075
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-098 – Companion hover explains what levelling up unlocks**  
-Status: TESTING · Spec: §13.5  
-Depends on: KAN-097  
+_empty_
 
-## PR OPEN (2)
+## PR OPEN (3)
 
 **KAN-096 – Reward screen team rows show the companion's ability on hover**  
 Status: PR OPEN · Spec: §13.8  
@@ -53,6 +51,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/104
 Status: PR OPEN · Spec: §13  
 Depends on: KAN-096  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/105  
+
+**KAN-098 – Companion hover explains what levelling up unlocks**  
+Status: PR OPEN · Spec: §13.5  
+Depends on: KAN-097  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/106  
 
 ## COMPLETE (88)
 
