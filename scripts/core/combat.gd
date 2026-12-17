@@ -422,7 +422,8 @@ func _confirm() -> Array:
 	if result.success:
 		exact_catches += 1 if result.exact else 0
 		critical_catches += 1 if result.critical else 0
-		if result.critical and dice.size() == 1 and (mods.one_die_extra_critical_faces as Array).has(int(dice[0])):
+		# JSON gives the faces as floats (5.0): compare as whole numbers.
+		if result.critical and dice.size() == 1 and (mods.one_die_extra_critical_faces as Array).any(func(f): return int(f) == int(dice[0])):
 			_credit_relics("one_die_extra_critical_faces")
 	dice = []
 	if result.success:
