@@ -1264,8 +1264,8 @@
         "KAN-105"
       ],
       "spec": "§10",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-106-relic-balance-pass",
       "pr": "",
       "blocker": ""
     }
