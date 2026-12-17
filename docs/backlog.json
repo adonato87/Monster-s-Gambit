@@ -1276,9 +1276,9 @@
         "KAN-106"
       ],
       "spec": "§10",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-107-relic-pair-frequency",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/117",
       "blocker": ""
     }
   ]
