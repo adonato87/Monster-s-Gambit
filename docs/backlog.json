@@ -1196,6 +1196,18 @@
       "branch": "feature/KAN-101-run-end-stats",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/109",
       "blocker": ""
+    },
+    {
+      "id": "KAN-099",
+      "title": "Boss seal: each boss fight seals your best relic, companion, suit or card (red X)",
+      "depends_on": [
+        "KAN-101"
+      ],
+      "spec": "§9",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-099-boss-seal",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }
