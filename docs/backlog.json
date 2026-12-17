@@ -1220,6 +1220,54 @@
       "branch": "feature/KAN-102-lucky-coin-flip",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/111",
       "blocker": ""
+    },
+    {
+      "id": "KAN-103",
+      "title": "Relic odds: rarity decides how often a relic drops, by Act (rares from Act 2)",
+      "depends_on": [
+        "KAN-102"
+      ],
+      "spec": "§10",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-104",
+      "title": "Boss reward: pick 1 of 3 relics",
+      "depends_on": [
+        "KAN-103"
+      ],
+      "spec": "§10",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-105",
+      "title": "More relics: new trade-off relics so each run sees a different set",
+      "depends_on": [
+        "KAN-104"
+      ],
+      "spec": "§10",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-106",
+      "title": "Relic balance pass: game-breaking combos in 20% of runs or fewer",
+      "depends_on": [
+        "KAN-105"
+      ],
+      "spec": "§10",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }

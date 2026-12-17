@@ -2,7 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (4)
+## BACKLOG (7)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: BACKLOG · Spec: §13 §14  
@@ -20,7 +20,19 @@ Depends on: KAN-076, KAN-077
 Status: BACKLOG · Spec: P-07  
 Depends on: KAN-078, KAN-079  
 
-## TO DO (2)
+**KAN-104 – Boss reward: pick 1 of 3 relics**  
+Status: BACKLOG · Spec: §10  
+Depends on: KAN-103  
+
+**KAN-105 – More relics: new trade-off relics so each run sees a different set**  
+Status: BACKLOG · Spec: §10  
+Depends on: KAN-104  
+
+**KAN-106 – Relic balance pass: game-breaking combos in 20% of runs or fewer**  
+Status: BACKLOG · Spec: §10  
+Depends on: KAN-105  
+
+## TO DO (3)
 
 **KAN-076 – Core: Essence pool, earn on catch, companion actives, end-of-fight gold conversion, logged actions**  
 Status: TO DO · Spec: P-07 §3 §13.4  
@@ -29,6 +41,10 @@ Depends on: KAN-075
 **KAN-077 – Core: Trophy hand detection + payouts (exhaustive tests)**  
 Status: TO DO · Spec: P-07  
 Depends on: KAN-075  
+
+**KAN-103 – Relic odds: rarity decides how often a relic drops, by Act (rares from Act 2)**  
+Status: TO DO · Spec: §10  
+Depends on: KAN-102  
 
 ## IN PROGRESS (1)
 
