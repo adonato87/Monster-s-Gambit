@@ -1136,6 +1136,18 @@
       "branch": "feature/KAN-095-starter-tooltip",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/103",
       "blocker": ""
+    },
+    {
+      "id": "KAN-096",
+      "title": "Reward screen team rows show the companion's ability on hover",
+      "depends_on": [
+        "KAN-095"
+      ],
+      "spec": "§13.8",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }
