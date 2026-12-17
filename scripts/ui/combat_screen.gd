@@ -102,6 +102,8 @@ func need_text(m: Monster) -> String:
 		crit.append("/".join(ctx.one_die_critical_faces.map(func(f): return str(f))))
 	if ctx.doubles_critical:
 		crit.append("doubles")
+	if not ctx.coin_flip_faces.is_empty():
+		crit.append(_coin_faces_text(ctx) + " + heads")  # KAN-102: Lucky Coin
 	if ctx.critical_only:
 		return "Critical: " + " or ".join(crit)
 	var t := "need %d" % ctx.target_value
@@ -121,6 +123,8 @@ func catch_rule_text(m: Monster) -> String:
 			(" (then a second 6)" if bool(combat.mods.one_die_crit_needs_confirm) else ""))
 	if ctx.doubles_critical:
 		crit.append("doubles")
+	if not ctx.coin_flip_faces.is_empty():
+		crit.append("%s on one die + Lucky Coin heads" % _coin_faces_text(ctx))  # KAN-102
 	var crit_text := " / ".join(crit) if not crit.is_empty() else "none"
 	if ctx.critical_only:
 		return "Catch: Critical only (%s)" % crit_text
@@ -128,6 +132,12 @@ func catch_rule_text(m: Monster) -> String:
 	if ctx.exact_tolerance > 0:
 		total = "total %d to %d" % [ctx.target_value - ctx.exact_tolerance, ctx.target_value + ctx.exact_tolerance]
 	return "Catch: %s, or a Critical (%s)" % [total, crit_text]
+
+## KAN-102: the Lucky Coin faces, e.g. "5".
+static func _coin_faces_text(ctx: CatchRules.CatchContext) -> String:
+	var faces: Array = ctx.coin_flip_faces.duplicate()
+	faces.sort()
+	return " or ".join(faces.map(func(f): return str(f)))
 
 ## KAN-084: which rolls catch `m` with n dice, e.g. "Catches on: a 3, or a 6 (Critical)".
 func _how_to_catch(m: Monster, n: int) -> String:
@@ -144,6 +154,8 @@ func _how_to_catch(m: Monster, n: int) -> String:
 		var faces: Array = ctx.one_die_critical_faces.duplicate()
 		faces.sort()
 		ways.append("a %s (Critical)" % " or ".join(faces.map(func(f): return str(f))))
+	if n == 1 and not ctx.coin_flip_faces.is_empty():
+		ways.append("a %s if the Lucky Coin lands heads" % _coin_faces_text(ctx))  # KAN-102
 	if n == 2 and ctx.doubles_critical:
 		ways.append("doubles (Critical)")
 	return "Catches on: " + (", or ".join(ways) if not ways.is_empty() else "nothing without cards")
@@ -352,6 +364,13 @@ func _clear_card_selection() -> void:
 # ---- event handling ---------------------------------------------------------------------------------------
 
 func _handle(events: Array) -> void:
+	# KAN-102: a Lucky Coin flip plays out first; the catch result waits until the coin lands.
+	var ci := events.find_custom(func(e): return e.type == "coin_flip")
+	if ci >= 0:
+		if ci > 0:
+			_handle(events.slice(0, ci))
+		_flip_coin_then(events[ci], events.slice(ci + 1))
+		return
 	var roll_anim := false
 	var spin_dice: Array = []  # KAN-081: dice a reroll card changed; they spin on their own
 	for e in events:
@@ -393,14 +412,18 @@ func _handle(events: Array) -> void:
 			"catch_attempt":
 				var m := _monster_by_id(e.monster)
 				var name := m.label() if m else "?"
+				var coin_sfx_done := _coin_landed
+				_coin_landed = false  # the coin already played its pass / fail sound
 				if e.success:
 					var how := "CRITICAL!" if e.critical else "EXACT!"
-					_sfx("critical" if e.critical else "catch")
+					if not coin_sfx_done:
+						_sfx("critical" if e.critical else "catch")
 					_float_text(how, Vector2(PLAY_X + 330, 400), Color("ffd35a"), 40)
 					_log("[color=#7ed957]%s %s on %s[/color]" % [_dice_str(e.dice), how.to_lower(), name])
 				else:
 					_float_text("Miss", Vector2(PLAY_X + 330, 400), UITheme.TAN, 36)
-					_sfx("curse")
+					if not coin_sfx_done:
+						_sfx("curse")
 					_log("%s missed %s" % [_dice_str(e.dice), name])
 			"armor_broken":
 				_float_text("Armor broken!", Vector2(PLAY_X + 330, 300), Color("9fb3c6"), 32)
@@ -429,6 +452,8 @@ func _handle(events: Array) -> void:
 			"rule_break":
 				_float_text("RULE BREAK", Vector2(PLAY_X + 300, 330), Color("ffd35a"), 40)
 				_log("[color=#ffd35a]Rule break: %s[/color]" % e.text)
+			"coin_flip":
+				pass  # handled above (_flip_coin_then)
 			"confirm_roll":
 				_log("Confirmation roll: %d %s" % [e.die, "(6!)" if e.die == 6 else "(not a 6)"])
 			"monster_enters":
@@ -749,6 +774,9 @@ func _render_dice() -> void:
 			if p.get("needs_confirm", false) and not p.success:
 				lbl_preview.text = "Total %d · CRITICAL? needs a second 6 (%d%%)" % [total, roundi(float(p.chance) * 100)]
 				lbl_preview.add_theme_color_override("font_color", Color("ffd35a"))
+			elif p.get("needs_coin", false):
+				lbl_preview.text = "Total %d · COIN FLIP (%d%%)" % [total, roundi(float(p.chance) * 100)]  # KAN-102
+				lbl_preview.add_theme_color_override("font_color", Color("ffd35a"))
 			elif p.success:
 				lbl_preview.text = "Total %d · %s" % [total, "CRITICAL!" if p.critical else "EXACT!"]
 				lbl_preview.add_theme_color_override("font_color", UITheme.GOOD)
@@ -1010,6 +1038,65 @@ func _animate_roll(only: Array = []) -> void:
 		tw.tween_property(dice_views[i], "scale", Vector2.ONE, 0.12)
 	rolling = false
 	_refresh()
+
+## KAN-102: Lucky Coin. The coin is flicked up off the die, spins through the air (coin_flip.wav,
+## COIN_AIR seconds of whoosh), lands on its result with a pass or fail sound, then the rest of the
+## catch (`rest`) plays. Input waits (`rolling`) while it is in the air.
+const COIN_AIR := 0.95
+const COIN_HOLD := 0.45
+const COIN_SIZE := 80.0
+var _coin_landed := false
+
+func _flip_coin_then(e: Dictionary, rest: Array) -> void:
+	var heads := bool(e.heads)
+	rolling = true
+	_render_controls()
+	_log("Lucky Coin flip on a %d: %s" % [int(e.die), "[color=#ffd35a]heads, Critical![/color]" if heads else "tails"])
+	var coin := TextureRect.new()
+	coin.name = "LuckyCoin"
+	coin.texture = Art.coin("heads")
+	coin.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	coin.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	coin.size = Vector2(COIN_SIZE, COIN_SIZE)
+	coin.pivot_offset = coin.size / 2
+	coin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var die := dice_views[0]
+	var start := die.global_position + die.size / 2 - coin.size / 2 if die.is_inside_tree() else Vector2(PLAY_X + 330, 420)
+	fx_layer.add_child(coin)
+	coin.global_position = start
+	_sfx("coin_flip")
+	# Half-turns: an even count lands heads up, an odd count tails up.
+	var turns := 12 if heads else 11
+	var tw := create_tween().set_parallel(true)
+	tw.tween_method(func(a: float): _coin_face(coin, a), 0.0, PI * turns, COIN_AIR)
+	tw.tween_property(coin, "global_position:y", start.y - 230.0, COIN_AIR * 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(coin, "global_position:y", start.y - 40.0, COIN_AIR * 0.5).set_delay(COIN_AIR * 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await tw.finished
+	if not is_inside_tree():
+		return
+	_coin_face(coin, PI * turns)
+	_sfx("coin_heads" if heads else "coin_tails")
+	_pulse(coin)
+	_float_text("HEADS!" if heads else "TAILS", coin.position + Vector2(-10, -60), Color("ffd35a") if heads else UITheme.TAN, 36)
+	await get_tree().create_timer(COIN_HOLD).timeout
+	if not is_inside_tree():
+		return
+	var fade := create_tween()
+	fade.tween_property(coin, "modulate:a", 0.0, 0.3)
+	fade.tween_callback(coin.queue_free)
+	rolling = false
+	_coin_landed = true
+	_handle(rest)
+
+## Shows the coin turned `angle` radians about its horizontal axis: squashed, edge-on near the turn.
+func _coin_face(coin: TextureRect, angle: float) -> void:
+	var c := cos(angle)
+	if absf(c) < 0.25:
+		coin.texture = Art.coin("edge")  # already a thin bar: no squash
+		coin.scale.y = 1.0
+	else:
+		coin.texture = Art.coin("heads" if c > 0 else "tails")
+		coin.scale.y = absf(c)
 
 func _float_text(text: String, pos: Vector2, color: Color, size := 30) -> void:
 	var l := Label.new()

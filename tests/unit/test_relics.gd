@@ -53,13 +53,83 @@ func test_lucky_coin() -> void:
 	c.select_target(c.lineup[0].id)
 	c.roll(1)
 	c.dice = [5]
-	assert_true(c.preview().critical)
-	c.dice = [5, 5]
+	var p := c.preview()
+	assert_false(p.success, "KAN-102: a 5 is a coin flip, not a sure Critical")
+	assert_true(p.needs_coin)
+	assert_near(float(p.chance), 0.5, 0.001)
+	assert_near(c.odds(c.lineup[0].id, 1), 1.5 / 6.0, 0.001, "a 6, or a 5 and heads")
 	var plain := _combat([], ["9D", "2D", "3D"])
 	plain.select_target(plain.lineup[0].id)
 	plain.roll(1)
 	plain.dice = [5]
 	assert_false(plain.preview().success)
+	assert_false(plain.preview().has("needs_coin"))
+	assert_near(plain.odds(plain.lineup[0].id, 1), 1.0 / 6.0, 0.001)
+
+## KAN-102: Catch on a one-die 5 flips the coin; heads is a Critical, tails a miss. Both happen,
+## and the relic counts a use only on heads.
+func test_lucky_coin_flip_on_catch() -> void:
+	var heads := 0
+	var tails := 0
+	for seed in 40:
+		var c := _combat(["lucky_coin"], ["9D", "9C", "9H"])
+		c.rng = Rng.new(seed)
+		var m := c.lineup[0]
+		c.select_target(m.id)
+		c.roll(1)
+		c.dice = [5]
+		var ev := c.confirm()
+		assert_eq(ev[0].type, "coin_flip")
+		assert_eq(ev[0].die, 5)
+		var attempt: Dictionary = ev.filter(func(e): return e.type == "catch_attempt")[0]
+		assert_eq(attempt.success, ev[0].heads)
+		assert_eq(attempt.critical, ev[0].heads)
+		if ev[0].heads:
+			heads += 1
+			assert_eq(int(c.relic_triggers.get("lucky_coin", 0)), 1)
+		else:
+			tails += 1
+			assert_eq(int(c.relic_triggers.get("lucky_coin", 0)), 0)
+	assert_true(heads > 5 and tails > 5, "%d heads, %d tails" % [heads, tails])
+
+func test_lucky_coin_no_flip_when_not_needed() -> void:
+	var c := _combat(["lucky_coin"], ["5D", "9C", "9H"])
+	c.select_target(c.lineup[0].id)
+	c.roll(1)
+	c.dice = [5]
+	assert_false(c.preview().has("needs_coin"), "an exact 5 catches anyway")
+	var ev := c.confirm()
+	assert_false(ev.any(func(e): return e.type == "coin_flip"))
+	c.select_target(c.lineup[0].id)
+	c.roll(1)
+	c.dice = [6]
+	assert_false(c.confirm().any(func(e): return e.type == "coin_flip"), "a 6 is a Critical already")
+	c.select_target(c.lineup[0].id)
+	c.roll(2)
+	c.dice = [5, 1]
+	assert_false(c.confirm().any(func(e): return e.type == "coin_flip"), "two dice never flip")
+
+func test_lucky_coin_heads_chance_is_config() -> void:
+	var c2 := cfg.duplicate_config()
+	c2.set_value("balance.catch.coin_flip_heads_chance", 1.0)
+	var p := PlayerState.new_run(c2)
+	Relics.acquire(c2, p, "lucky_coin")
+	var ms: Array[Monster] = [Monster.from_code("9D", c2), Monster.from_code("9C", c2)]
+	var c := Combat.new(c2, Rng.new(3), p, ms, 3)
+	Relics.apply_to_combat(c2, c)
+	c.start()
+	c.select_target(c.lineup[0].id)
+	c.roll(1)
+	c.dice = [5]
+	assert_true(c.confirm().filter(func(e): return e.type == "catch_attempt")[0].success)
+
+func test_lucky_coin_with_joker_double_six() -> void:
+	var c := _combat(["lucky_coin"], ["9D", "9C", "9H"])
+	c.mods.one_die_crit_needs_confirm = true
+	c.select_target(c.lineup[0].id)
+	c.roll(1)
+	c.dice = [5]
+	assert_near(float(c.preview().chance), 0.5 / 6.0, 0.001, "heads, then a second 6")
 
 func test_whetstone() -> void:
 	var p := PlayerState.new_run(cfg)

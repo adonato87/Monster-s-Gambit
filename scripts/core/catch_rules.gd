@@ -11,8 +11,10 @@ class CatchContext:
 	var target_value := 0
 	## Aces / Joker: exact totals never count (§3.1 Ace rule, §9.4).
 	var critical_only := false
-	## One-die faces that count as a Critical (default [6]; Lucky Coin adds 5).
+	## One-die faces that count as a Critical (default [6]).
 	var one_die_critical_faces: Array = [6]
+	## KAN-102: one-die faces that become a Critical only if a coin flip lands heads (Lucky Coin: 5).
+	var coin_flip_faces: Array = []
 	## Two-dice doubles count as a Critical (Joker rule break can disable).
 	var doubles_critical := true
 	## Exact match tolerance (Joker "Gift" rule break = 1).
@@ -45,12 +47,18 @@ static func is_exact(dice: Array, ctx: CatchContext) -> bool:
 		return false
 	return absi(total(dice) - ctx.target_value) <= ctx.exact_tolerance
 
-## Returns {success, exact, critical, total}.
+## KAN-102: a one-die roll that is a Critical only if the coin flip lands heads (Lucky Coin).
+static func is_coin_flip(dice: Array, ctx: CatchContext) -> bool:
+	return dice.size() == 1 and not is_critical(dice, ctx) and ctx.coin_flip_faces.has(int(dice[0]))
+
+## Returns {success, exact, critical, coin_flip, total}. `coin_flip` means a heads would add a
+## Critical; it never counts as a success here (the flip happens on Catch, Combat._confirm).
 static func evaluate(dice: Array, ctx: CatchContext) -> Dictionary:
 	assert(dice.size() == 1 or dice.size() == 2, "catch uses 1 or 2 dice")
 	var crit := is_critical(dice, ctx)
 	var exact := is_exact(dice, ctx)
-	return {"success": crit or exact, "exact": exact, "critical": crit, "total": total(dice)}
+	return {"success": crit or exact, "exact": exact, "critical": crit,
+		"coin_flip": is_coin_flip(dice, ctx), "total": total(dice)}
 
 ## Probability of success for a fresh roll with no card play, by exhaustive enumeration (§3.2).
 static func success_probability(dice_count: int, ctx: CatchContext) -> float:

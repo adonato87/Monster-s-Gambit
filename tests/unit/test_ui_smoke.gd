@@ -202,6 +202,37 @@ func test_juice_effects_spawn_and_clean_up() -> void:
 	assert_true(s.btn_roll1.tooltip_text.contains("%"), "odds tooltip")
 	game.queue_free()
 
+## KAN-102: Catch on a one-die 5 with the Lucky Coin tosses the coin, waits for it to land, plays a
+## pass or fail sound (not the plain critical / miss one), then shows the result.
+func test_lucky_coin_flip_animation() -> void:
+	var game = _game_at("combat")
+	var s = game.current
+	var c: Combat = s.combat
+	c.mods.one_die_coin_critical_faces = [5]
+	var m: Monster = null
+	for x in c.lineup:
+		if m == null and (x.is_ace() or x.value(game.cfg) != 5):
+			m = x
+	s._handle(c.select_target(m.id))
+	s._handle(c.roll(1))
+	s.rolling = false
+	c.dice = [5]
+	s._render_dice()
+	assert_true(s.lbl_preview.text.contains("COIN FLIP (50%)"), s.lbl_preview.text)
+	game.audio.history.clear()
+	s._confirm()
+	assert_true(s.rolling, "input waits while the coin is in the air")
+	assert_true(s.fx_layer.find_child("LuckyCoin", false, false) != null, "coin sprite")
+	assert_eq(game.audio.history, ["coin_flip"] as Array[String])
+	await game.get_tree().create_timer(s.COIN_AIR + s.COIN_HOLD + 0.2).timeout
+	assert_false(s.rolling)
+	var landed: String = game.audio.history[1]
+	assert_true(landed == "coin_heads" or landed == "coin_tails", str(game.audio.history))
+	assert_false(game.audio.history.has("critical") or game.audio.history.has("curse"), "the coin's sound replaces them")
+	for f in ["heads", "tails", "edge"]:
+		assert_true(Art.coin(f) != null, f)
+	game.queue_free()
+
 func test_audio_events_and_settings() -> void:
 	var game = _game_at("combat")
 	var s = game.current
@@ -849,9 +880,10 @@ func test_monster_tooltip_catch_rule_follows_mods() -> void:
 			m = x
 	var v := m.value(game.cfg)
 	assert_eq(s.catch_rule_text(m), "Catch: total %d, or a Critical (6 on one die / doubles)" % v, "plain rules")
-	c.mods.one_die_extra_critical_faces = [5]  # Lucky Coin
-	assert_true(s.catch_rule_text(m).contains("5 or 6 on one die"), s.catch_rule_text(m))
-	assert_true(s._monster_tooltip(m).contains("5 or 6 on one die"), "the tooltip uses it")
+	c.mods.one_die_coin_critical_faces = [5]  # Lucky Coin (KAN-102: a coin flip)
+	assert_true(s.catch_rule_text(m).contains("5 on one die + Lucky Coin heads"), s.catch_rule_text(m))
+	assert_true(s._monster_tooltip(m).contains("Lucky Coin heads"), "the tooltip uses it")
+	c.mods.one_die_coin_critical_faces = []
 	c.mods.doubles_critical = false  # Joker: no doubles
 	assert_false(s.catch_rule_text(m).contains("doubles"), s.catch_rule_text(m))
 	c.mods.exact_tolerance = 1  # Joker: Gift

@@ -49,7 +49,7 @@ var mods := {
 	"damage_bonus": 0,
 	"start_block": 0,
 	"doubles_critical": true,
-	"one_die_extra_critical_faces": [],
+	"one_die_coin_critical_faces": [],  # KAN-102: Lucky Coin (a heads makes it a Critical)
 	"exact_tolerance": 0,
 	"swap_traits": false,
 	"nudge_amount": -1,
@@ -140,9 +140,10 @@ func monster_damage(m: Monster) -> int:
 func catch_context(m: Monster) -> CatchRules.CatchContext:
 	var ctx := m.catch_context(cfg)
 	ctx.doubles_critical = ctx.doubles_critical and bool(mods.doubles_critical)
-	for f in mods.one_die_extra_critical_faces:
-		if not ctx.one_die_critical_faces.has(int(f)):
-			ctx.one_die_critical_faces.append(int(f))
+	# JSON gives the faces as floats (5.0): store whole numbers.
+	for f in mods.one_die_coin_critical_faces:
+		if not ctx.coin_flip_faces.has(int(f)):
+			ctx.coin_flip_faces.append(int(f))
 	ctx.exact_tolerance = int(mods.exact_tolerance)
 	for h in catch_context_hooks:
 		h.call(self, m, ctx)
@@ -160,7 +161,15 @@ func preview() -> Dictionary:
 		r["needs_confirm"] = true
 		r["chance"] = 1.0 if r.exact else 1.0 / 6.0
 		r.success = r.exact
+	# KAN-102: Lucky Coin. A heads makes it a Critical (and the Joker's second 6 may still be needed).
+	if r.coin_flip and not r.success:
+		r["needs_coin"] = true
+		r["chance"] = coin_heads_chance() * (1.0 / 6.0 if bool(mods.one_die_crit_needs_confirm) else 1.0)
 	return r
+
+## KAN-102: chance that the Lucky Coin lands heads [T].
+func coin_heads_chance() -> float:
+	return float(cfg.balance("catch.coin_flip_heads_chance"))
 
 func _needs_confirm(result: Dictionary) -> bool:
 	return bool(mods.one_die_crit_needs_confirm) and dice.size() == 1 and bool(result.critical)
@@ -171,15 +180,19 @@ func odds(monster_id: int, dice_count: int) -> float:
 	if m == null:
 		return 0.0
 	var ctx := catch_context(m)
-	if dice_count == 1 and bool(mods.one_die_crit_needs_confirm):
+	if dice_count == 1:
 		# KAN-041: a one-die Critical also needs a 6 on the confirmation roll (unless it is exact too).
+		# KAN-102: a Lucky Coin face catches on heads.
+		var crit_p := 1.0 / 6.0 if bool(mods.one_die_crit_needs_confirm) else 1.0
 		var p := 0.0
 		for face in range(1, 7):
 			var r := CatchRules.evaluate([face], ctx)
-			if r.critical and not r.exact:
-				p += 1.0 / 36.0
-			elif r.success:
+			if r.exact:
 				p += 1.0 / 6.0
+			elif r.critical:
+				p += crit_p / 6.0
+			elif r.coin_flip:
+				p += coin_heads_chance() * crit_p / 6.0
 		return p
 	return CatchRules.success_probability(dice_count, ctx)
 
@@ -410,6 +423,14 @@ func _confirm() -> Array:
 	if attempts_left < int(mods.attempts_delta):
 		_credit_relics("attempts_delta")  # an attempt only a relic gave
 	var ev := []
+	# KAN-102: Lucky Coin. A one-die 5 that would miss flips the coin; heads makes it a Critical.
+	if result.coin_flip and not result.success:
+		var heads := rng.chance(coin_heads_chance())
+		ev.append({"type": "coin_flip", "die": int(dice[0]), "heads": heads})
+		if heads:
+			result.critical = true
+			result.success = true
+			_credit_relics("one_die_coin_critical_faces")
 	# Joker "6 twice in a row" (A-11): a one-die Critical needs a confirmation 6.
 	if _needs_confirm(result):
 		var confirm_die := rng.roll_die()
@@ -422,9 +443,6 @@ func _confirm() -> Array:
 	if result.success:
 		exact_catches += 1 if result.exact else 0
 		critical_catches += 1 if result.critical else 0
-		# JSON gives the faces as floats (5.0): compare as whole numbers.
-		if result.critical and dice.size() == 1 and (mods.one_die_extra_critical_faces as Array).any(func(f): return int(f) == int(dice[0])):
-			_credit_relics("one_die_extra_critical_faces")
 	dice = []
 	if result.success:
 		ev.append_array(_hit(m, result))

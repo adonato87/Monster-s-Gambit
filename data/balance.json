@@ -13,7 +13,8 @@
   },
   "catch": {
     "one_die_critical_faces": [6],
-    "two_dice_doubles_critical": true
+    "two_dice_doubles_critical": true,
+    "coin_flip_heads_chance": 0.5
   },
   "card_play": {
     "fix_max_rank": 6,

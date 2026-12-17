@@ -35,6 +35,10 @@ static func monster_card(c: Card) -> Texture2D:
 static func die(value: int, color := DICE_COLOR) -> Texture2D:
 	return tex("res://Assets/dice/faces_128px/%s_%d.png" % [color, clampi(value, 1, 6)])
 
+## KAN-102: Lucky Coin sprites: "heads", "tails" or "edge".
+static func coin(face: String) -> Texture2D:
+	return tex("res://Assets/coin/coin_%s.png" % face)
+
 static func trait_icon(t: String) -> Texture2D:
 	return tex("res://Assets/Monsters/traits/trait-%s.png" % t)
 

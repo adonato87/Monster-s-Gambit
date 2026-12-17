@@ -97,10 +97,16 @@ All audio is original and generated procedurally by `tools/audio/generate_audio.
 | `sfx/miss.wav` | missed catch, failed purchase |
 | `sfx/hit.wav`, `sfx/block.wav`, `sfx/heal.wav`, `sfx/coin.wav` | damage, Guard, Mend, gold |
 | `sfx/curse.wav` | Witch Queen curse |
+| `sfx/coin_flip.wav` | KAN-102 Lucky Coin: thumb flick, then 0.95 s of air as the coin spins (the toss animation matches it) |
+| `sfx/coin_heads.wav`, `sfx/coin_tails.wav` | the coin lands: pass jingle (heads, Critical) / fail droop (tails); they replace the critical / miss sound for that catch |
 | `sfx/victory.wav`, `sfx/defeat.wav` | encounter won / run lost |
 | `Assets/Audio/music/<set>/{main,combat,boss,calm}.ogg` | KAN-093/094 soundtrack: four original sets (lounge, velvet, drift, jackpot), each one theme in four equal-length mixes. `data/music.json` chooses the file per screen. Ratings and details: `docs/MUSIC.md`. Made by `tools/audio/generate_music.py`. |
 
 Volumes (Master / Music / SFX) and fullscreen live in `user://settings.cfg`, edited from the **Settings** button in the top-right corner.
+
+## Lucky Coin (KAN-102)
+
+`Assets/coin/coin_{heads,tails,edge}.png` (128 px) are drawn at 16 px in the dice's style and palette (near-black outline, light rim top-left, dark rim bottom-right, the yellow die's colours) and scaled 8× like `Assets/dice/faces_128px`. Heads carries a crown, tails a crescent moon; `edge` is the coin seen side-on, shown mid-flip. Made by `python3 tools/art/generate_coins.py`.
 
 ## Rule cards (KAN-032)
 
