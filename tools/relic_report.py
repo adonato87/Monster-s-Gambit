@@ -115,15 +115,19 @@ def recap(a):
     wins = pct(sum(r["win"] for r in nat), n)
     top = max((v["win"] for k, v in pairs.items() if "+" in k), default=0)
     L = []
-    L.append("# Relic combinations: success rates (KAN-106)\n")
+    L.append(f"# Relic combinations: success rates ({a.label})\n")
     L.append("Strong bot. \"Win\" = share of runs won when the relic(s) are held **from the start of the run** "
              "(the worst case: in real runs they arrive later). \"Held\" = share of ordinary runs (relics found "
              f"during play, {n} runs) that hold the relic or pair entering Act 3 and when the final boss fight starts.\n")
     L.append(f"- Ordinary runs: **{wins:.1f}% wins**. Each table below has its own no-relic baseline on its own seeds; "
              "compare within a table.")
-    L.append(f"- Highest pair: **{top:.1f}%**. A pair is called game-breaking at 95%+ confirmed over 200 runs: "
-             f"{'none' if top < 95 else 'see the table'}.")
-    L.append("- Noise: 60 runs is about ±6 points, 100 runs ±5, 200 runs ±3. Pairs at 95%+ after 60 runs were rerun to 200.")
+    if a.simple:
+        sn = load(a.simple)
+        L.append(f"- Simple bot (a new player): {pct(sum(r['win'] for r in sn), len(sn)):.1f}% wins ({len(sn)} runs).")
+    L.append(f"- Highest pair: **{top:.1f}%** when held from the start.")
+    L.append("- Noise: run counts are in brackets; 60 runs is about ±6 points, 100 runs ±5, 200 runs ±3.")
+    if a.note:
+        L.append("\n" + open(a.note).read().strip() + "\n")
     L.append("- Pairs that share a kind tag are never offered together, so they are not listed (see the end).\n")
     L.append("## Single relics\n")
     L.append("| Relic | Rarity | Win | vs no relic | Held entering Act 3 | Held at final boss |")
@@ -136,13 +140,29 @@ def recap(a):
     pbase = pairs.get("none", {"win": base})["win"]
     L.append("\n## Every pair\n")
     L.append(f"No relic on the same seeds as this table: {pbase:.1f}% ({pairs.get('none', {}).get('runs', '?')} runs).\n")
-    L.append("| # | Pair | Win (runs) | vs no relic | Held entering Act 3 | Held at final boss |")
-    L.append("|---|---|---|---|---|---|")
     rows = sorted(((v["win"], k, v["runs"]) for k, v in pairs.items() if "+" in k), reverse=True)
+
+    def holders(ids, key):
+        return [r for r in nat if r[key] is not None and all(x in r[key] for x in ids)]
+
+    L.append("How often runs find a strong pair by luck (any pair at or above the line, held from the start):\n")
+    L.append("| Pair wins at least | Pairs | Runs holding one entering Act 3 | …at the final boss |")
+    L.append("|---|---|---|---|")
+    for t in (90, 85, 80, 75, 70):
+        strong = [k.split("+") for w, k, _ in rows if w >= t]
+        a3 = sum(1 for r in nat if r["act3"] is not None and any(all(x in r["act3"] for x in ids) for ids in strong))
+        fb = sum(1 for r in nat if r["final"] is not None and any(all(x in r["final"] for x in ids) for ids in strong))
+        L.append(f"| {t}% | {len(strong)} | {pct(a3, n):.1f}% | {pct(fb, n):.1f}% |")
+    L.append("\n\"Won when found\" = win rate of the ordinary runs that found the pair before Act 3 "
+             "(shown when at least 15 runs did; it is lower than \"win\" because the pair arrives mid-run).\n")
+    L.append("| # | Pair | Win if held from start (runs) | vs no relic | Found by Act 3 | Found by final boss | Won when found |")
+    L.append("|---|---|---|---|---|---|---|")
     for i, (w, k, runs) in enumerate(rows, 1):
         ids = k.split("+")
+        h = holders(ids, "act3")
+        won = f"{pct(sum(r['win'] for r in h), len(h)):.0f}% ({len(h)})" if len(h) >= 15 else "–"
         L.append(f"| {i} | {' + '.join(name.get(x, x) for x in ids)} | {w:.1f}% ({runs}) | {w - pbase:+.1f} | "
-                 f"{held(ids, 'act3'):.1f}% | {held(ids, 'final'):.1f}% |")
+                 f"{held(ids, 'act3'):.1f}% | {held(ids, 'final'):.1f}% | {won} |")
     tags = {r["id"]: set(([r["tag"]] if r.get("tag") else []) + r.get("tags", [])) for r in rel}
     never = [p for p in itertools.combinations([r["id"] for r in rel], 2) if tags[p[0]] & tags[p[1]]]
     L.append("\n## Never together (same kind)\n")
@@ -168,6 +188,9 @@ def main():
     ap.add_argument("--pairs", default="")
     ap.add_argument("--singles", default="")
     ap.add_argument("--md", default="")
+    ap.add_argument("--label", default="KAN-107")
+    ap.add_argument("--note", default="", help="markdown file inserted under the header")
+    ap.add_argument("--simple", default="", help="simple-bot natural runs for the header")
     a = ap.parse_args()
     {"run": run, "natural": natural, "power": power, "recap": recap}[a.cmd](a)
 

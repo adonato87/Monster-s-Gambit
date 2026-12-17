@@ -41,7 +41,7 @@ var lbl_points: Label
 var lbl_turn: Label
 var lbl_attempts: Label
 var lbl_piles: Label
-var lbl_relics: Label
+var lbl_relics: RichTextLabel
 var btn_relic: Button
 ## §13 companions: team line in the stats panel and the Prowler's free nudge buttons.
 var lbl_team: Label
@@ -556,7 +556,9 @@ func _render_stats() -> void:
 	lbl_piles.text = "Deck %d · Discard %d\nMonsters left %d" % [combat.piles.draw_pile.size(), combat.piles.discard_pile.size(), combat.encounter_deck.size()]
 	# KAN-088: once the fight is over nothing is incoming (a boss strike can end it mid-turn).
 	lbl_turn.text = "" if combat.is_over() else "Incoming damage  %d" % combat.total_intent()
-	var names := player.relics.map(func(id): return str(Relics.get_def(cfg, id).get("name", id)) + (" (SEALED)" if combat.relic_sealed(id) else ""))
+	var names := player.relics.map(func(id):
+		var d := Relics.get_def(cfg, id)
+		return "[color=#%s]%s[/color]" % [UITheme.rarity_color(d.get("rarity", "")).to_html(false), str(d.get("name", id))] + (" (SEALED)" if combat.relic_sealed(id) else ""))
 	lbl_relics.text = "Relics: " + (", ".join(names) if not names.is_empty() else "none")
 	lbl_relics.tooltip_text = "\n".join(player.relics.map(func(id): return "%s: %s" % [Relics.get_def(cfg, id).name, Relics.get_def(cfg, id).text]))
 	_render_team()
@@ -642,7 +644,8 @@ func _seal_icon() -> Control:
 				return t
 	# A relic or a suit: its name or symbol, big, on a tile.
 	var tile := PanelContainer.new()
-	tile.add_theme_stylebox_override("panel", UITheme.box(Color("2a1840") if combat.seal.kind == "relic" else Color("f3e2c0"), Color("c7a4ff") if combat.seal.kind == "relic" else UITheme.TAN, 2, 8))
+	var rarity = Relics.get_def(cfg, str(id)).get("rarity", "") if combat.seal.kind == "relic" else ""
+	tile.add_theme_stylebox_override("panel", UITheme.box(UITheme.rarity_bg(rarity) if combat.seal.kind == "relic" else Color("f3e2c0"), UITheme.rarity_color(rarity) if combat.seal.kind == "relic" else UITheme.TAN, 2, 8))
 	var l := Label.new()
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -654,7 +657,7 @@ func _seal_icon() -> Control:
 	else:
 		l.text = str(combat.seal.label)
 		l.add_theme_font_size_override("font_size", 20)
-		l.add_theme_color_override("font_color", Color("c7a4ff"))
+		l.add_theme_color_override("font_color", UITheme.rarity_color(rarity))
 	tile.add_child(l)
 	return tile
 
@@ -874,6 +877,12 @@ func _render_controls() -> void:
 		btn_roll1.tooltip_text = "Roll 1 die at %s: %d%% to catch without cards\n%s" % [t.label(), roundi(combat.odds(t.id, 1) * 100), _how_to_catch(t, 1)]
 		btn_roll2.tooltip_text = "Roll 2 dice at %s: %d%% to catch without cards\n%s" % [t.label(), roundi(combat.odds(t.id, 2) * 100), _how_to_catch(t, 2)]
 	btn_catch.disabled = not (active and combat.has_roll())
+	# KAN-107: on a Lucky Coin roll the catch button says what it does – it flips the coin.
+	var coin := t != null and combat.has_roll() and bool(combat.preview().get("needs_coin", false))
+	btn_catch.text = "FLIP COIN!" if coin else "CATCH!"
+	btn_catch.tooltip_text = "Flip the Lucky Coin: heads is a Critical (a catch), tails a miss." if coin else ""
+	btn_catch.add_theme_stylebox_override("normal", UITheme.box(Color("8a6a12") if coin else Color("3d6b2a"), UITheme.DARK, 3, 10))
+	btn_catch.add_theme_stylebox_override("hover", UITheme.box(Color("ffd35a") if coin else UITheme.GOOD, UITheme.DARK, 3, 10))
 	btn_end.disabled = not active or end_turn_locked
 	var uses := int(combat.relic_uses.get("loaded_die", 0))
 	btn_relic.visible = player.has_relic("loaded_die")
@@ -1210,8 +1219,13 @@ func _build_ui() -> void:
 	lbl_attempts = _label(col, 24)
 	lbl_turn = _label(col, 24, Color("ff7b54"))
 	lbl_piles = _label(col, 20, UITheme.TAN)
-	lbl_relics = _label(col, 20, Color("c7a4ff"))
-	lbl_relics.autowrap_mode = TextServer.AUTOWRAP_WORD
+	lbl_relics = RichTextLabel.new()  # KAN-107: each relic name in its rarity colour
+	lbl_relics.bbcode_enabled = true
+	lbl_relics.fit_content = true
+	lbl_relics.scroll_active = false
+	lbl_relics.add_theme_font_size_override("normal_font_size", 20)
+	lbl_relics.add_theme_color_override("default_color", UITheme.TAN)
+	col.add_child(lbl_relics)
 	lbl_relics.custom_minimum_size = Vector2(230, 0)
 	lbl_relics.mouse_filter = Control.MOUSE_FILTER_STOP
 	lbl_team = _label(col, 20, Color("8fd18f"))

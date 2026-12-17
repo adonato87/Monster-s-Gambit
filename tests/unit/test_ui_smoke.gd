@@ -112,13 +112,18 @@ func test_boss_relic_choice_on_reward_screen() -> void:
 	assert_eq(run.take_reward(""), "choose a relic first")
 	for id in run.reward.relic_choices:
 		assert_true(s.find_child("RelicChoice_" + id, true, false) != null, id)
-	assert_false(s.find_children("*", "Button", true, false).any(func(x): return x.text == "Skip card"), "the draft waits for the relic")
+	# KAN-107: the border shows the rarity – common green, uncommon blue, rare purple.
+	var want := {"whetstone": Color("7ed957"), "iron_hide": Color("5aa9ff"), "steady_hand": Color("c77dff")}
+	for id in want:
+		var box: StyleBoxFlat = s.find_child("RelicChoice_" + id, true, false).get_theme_stylebox("panel")
+		assert_eq(box.border_color, want[id], id)
+	assert_false(s.find_children("*", "Button", true, false).any(func(x): return x.text == "Continue"), "the draft waits for the relic")
 	var take: Button = s.find_child("RelicChoice_iron_hide", true, false).find_children("*", "Button", true, false)[0]
 	take.pressed.emit()
 	assert_true(run.player.has_relic("iron_hide"))
 	assert_false(run.player.has_relic("whetstone"))
 	assert_true(game.current.find_child("RelicChoice_whetstone", true, false) == null, "the offer closes")
-	assert_true(game.current.find_children("*", "Button", true, false).any(func(x): return x.text == "Skip card"), "then the draft")
+	assert_true(game.current.find_children("*", "Button", true, false).any(func(x): return x.text == "Continue"), "then the draft")
 	assert_eq(run.take_reward(""), "")
 	game.queue_free()
 
@@ -239,6 +244,8 @@ func test_lucky_coin_flip_animation() -> void:
 	c.dice = [5]
 	s._render_dice()
 	assert_true(s.lbl_preview.text.contains("COIN FLIP (50%)"), s.lbl_preview.text)
+	s._render_controls()
+	assert_eq(s.btn_catch.text, "FLIP COIN!", "KAN-107: the button says it flips the coin")
 	game.audio.history.clear()
 	s._confirm()
 	assert_true(s.rolling, "input waits while the coin is in the air")
@@ -1630,4 +1637,27 @@ func test_seal_shows_red_x() -> void:
 	assert_true(panel.find_child("RedX", true, false) != null, "with a red X")
 	assert_true(game.current.btn_relic.get_node_or_null("RedX") != null, "Loaded Die button crossed out")
 	r.cfg.data.bosses.seal.kinds = ["relic", "companion", "suit", "card"]
+	game.queue_free()
+
+## KAN-107: a card can be chosen before or after the companion; Continue finishes the reward.
+func test_reward_card_then_companion_then_continue() -> void:
+	var game = _game_at("reward")
+	var run: Run = game.run
+	run.reward.companion_choices = ["5S"]
+	game.show_current()
+	var s = game.current
+	var deck := run.player.deck.size()
+	var code: String = run.reward.card_choices[0]
+	var offers: Array = s.find_children("*", "CardView", true, false).filter(func(v): return v.payload is Card and not v.is_queued_for_deletion() and run.reward.card_choices.has(v.payload.code()))
+	offers[0].clicked.emit(offers[0])
+	assert_eq(run.screen, "reward", "choosing a card does not leave")
+	assert_eq(s.picked_card, code)
+	assert_eq(run.player.deck.size(), deck, "not taken yet")
+	s._keep("5S")
+	assert_eq(run.screen, "reward", "keeping a companion does not leave")
+	assert_eq(s.picked_card, code, "the choice survives the refresh")
+	var cont: Button = s.find_children("*", "Button", true, false).filter(func(x): return x.text == "Continue" and not x.is_queued_for_deletion())[0]
+	cont.pressed.emit()
+	assert_eq(run.player.deck.size(), deck + 1, "Continue takes the chosen card")
+	assert_eq(run.screen, "map")
 	game.queue_free()

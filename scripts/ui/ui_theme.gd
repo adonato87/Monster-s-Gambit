@@ -15,6 +15,16 @@ const ORANGE := Color("e43b00")
 const INK := Color("1a0f0a")
 const GOOD := Color("7ed957")
 
+## Relic rarity colours (owner request, KAN-107): common green, uncommon blue, rare purple.
+const RARITY := {"common": Color("7ed957"), "uncommon": Color("5aa9ff"), "rare": Color("c77dff")}
+const RARITY_BG := {"common": Color("15301c"), "uncommon": Color("14254a"), "rare": Color("2a1840")}
+
+static func rarity_color(rarity) -> Color:
+	return RARITY.get(str(rarity), CREAM)
+
+static func rarity_bg(rarity) -> Color:
+	return RARITY_BG.get(str(rarity), Color("2a1840"))
+
 static var font: Font = load("res://Assets/fonts/Jersey10-Regular.ttf")
 
 static func box(bg: Color, border: Color, width := 3, pad := 8, shadow := true) -> StyleBoxFlat:

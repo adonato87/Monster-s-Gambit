@@ -2,7 +2,7 @@ extends TestCase
 
 func test_loads_balance() -> void:
 	var cfg := GameConfig.default_config()
-	assert_eq(cfg.num("player.max_health"), 44, "KAN-106")
+	assert_eq(cfg.num("player.max_health"), 44, "KAN-106; KAN-107 tried 36, too hard for people")
 	assert_eq(cfg.num("player.hand_size"), 3)
 	assert_eq(cfg.num("player.catch_attempts"), 3)
 	assert_eq(cfg.balance("player.starting_deck"), ["2S", "3H", "4C", "5D", "6S"])

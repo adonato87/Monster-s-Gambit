@@ -1276,7 +1276,7 @@
         "KAN-106"
       ],
       "spec": "§10",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-107-relic-pair-frequency",
       "pr": "",
       "blocker": ""

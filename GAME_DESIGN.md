@@ -291,6 +291,8 @@ The sealed feature is shown crossed out with a red X: in a panel beside the boss
 | Hourglass (uncommon) | +1 catch attempt on the first turn of each encounter. |
 | Near Miss (rare) | Exact catches also work 1 above or below, but −1 catch attempt on the first turn of each encounter. |
 
+**Rarity colours (KAN-107):** relic panels, names and seal tiles are coloured by rarity – common green, uncommon blue, rare purple.
+
 **Same-kind rule (KAN-105/106):** relics carry tags for the resource they boost (attempts, hand, block, health, heal, exact). While you hold one, no other relic sharing a tag is offered, so one resource can't be stacked into a game-breaking combo. Steady Hand also carries hand and block: its pairs with Deep Pockets, Heavy Satchel and Thick Shell won 95–97% (KAN-106). The pool is 18 relics, so a run (about 7 found) sees a different set each time.
 
 **Balance (KAN-106):** relic numbers are tuned so no pair of relics, held from the start, wins 95% or more for the strong bot (highest 93.5%), and every single relic adds at most about +9 points. Per-relic and per-pair results, with how often runs hold each: `docs/RELIC_COMBOS.md`. Elites give a relic with chance [T `rewards.elite_relic_chance`] (1.0).

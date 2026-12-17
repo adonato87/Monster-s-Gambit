@@ -280,3 +280,21 @@ Steps (strong bot, small cycles; tools: `tools/relic_sim.gd`, `tools/relic_repor
 5. At 44 health, 27 pairs read 95%+ at 60 runs; reruns to 200 confirmed only Steady Hand + Thick Shell and Steady Hand + Deep Pockets (97%), then Steady Hand + Heavy Satchel (95.5%). Steady Hand now also carries the hand and block tags, so it is never offered with those relics.
 
 Result: highest confirmed pair 93.5%; **0% of runs can hold a 95%+ pair**. Ordinary runs 78.0% (600 runs), simple bot 25.5% (200). Every relic and pair: `docs/RELIC_COMBOS.md`.
+
+## KAN-107: strong pairs rarer? (tried max health 36, kept 44)
+Owner goal: a pair that nearly guarantees a clear should turn up in about 20% of runs. At 44 the strong bot wins 78% with no help, so most pairs reach 90%+ *for it* and 96% of runs hold one entering Act 3.
+
+Tried max health 36 (about 15,800 runs: every pair at 60–100 runs, 600 ordinary runs, singles):
+- Strong bot 52% wins, simple bot 11%. No pair reached 90% (highest 89%, Leech Fang + Hourglass).
+- Pairs winning 85%+ were held by 12% of runs entering Act 3 (20% at the final boss); 80%+ by 18% (24%).
+
+| Max health | Strong bot wins | Dies in Act 2 | Simple bot wins | Dies in Act 2 |
+|---|---|---|---|---|
+| 36 | 52% | 6% | 11% | 25% |
+| 40 | 65–75% | 3% | 18.5% | 19% |
+| 42 | 77.5% | 2% | 22% | 18% |
+| 44 | 78% | 1% | 25.5% | 11.5% |
+
+Playtest at 36: the owner lost three runs in a row in Act 2 (0 Elites beaten, 2–3 relics). The 50/50 target is for a person, and the strong bot plays the odds perfectly, so **max health stays 44**. The recap (`docs/RELIC_COMBOS.md`) is the 44 data. If the game should get harder later, tune it on playtests (people) and check pairs by their lift over the no-relic baseline, not the raw percentage.
+
+Also in KAN-107 (playtest fixes): relic rarity colours, the reward screen's Continue button (card and companion in either order), and the Lucky Coin's FLIP COIN! button.

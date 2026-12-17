@@ -88,9 +88,9 @@ func _step() -> void:
 			_rewards_taken += 1
 			var offers := _card_views(s)
 			if _rewards_taken % 2 == 1 and not offers.is_empty():
-				offers[0].clicked.emit(offers[0])
-			else:
-				_press(_find_button(s, "Skip card"))
+				offers[0].clicked.emit(offers[0])  # KAN-107: selects; Continue takes it
+				s = game.current
+			_press(_find_button(s, "Continue"))
 		"shop":
 			_bump("shop")
 			var heal := _find_button(s, "Heal")

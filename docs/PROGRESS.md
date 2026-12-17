@@ -116,7 +116,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-104 | Boss reward: pick 1 of 3 relics | COMPLETE | KAN-103 | https://github.com/adonato87/Monster-s-Gambit/pull/114 |
 | KAN-105 | More relics: new trade-off relics so each run sees a different set | COMPLETE | KAN-104 | https://github.com/adonato87/Monster-s-Gambit/pull/115 |
 | KAN-106 | Relic balance pass: game-breaking combos in 20% of runs or fewer | COMPLETE | KAN-105 | https://github.com/adonato87/Monster-s-Gambit/pull/116 |
-| KAN-107 | Relic balance: 90%+ clear pairs held by ~20% of runs entering Act 3 | IN PROGRESS | KAN-106 | – |
+| KAN-107 | Relic balance: 90%+ clear pairs held by ~20% of runs entering Act 3 | TESTING | KAN-106 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
@@ -146,6 +146,9 @@ _none_
 
 ### 2026-12-17 – Relic balance (KAN-103 to KAN-106)
 - The owner found relic combos game-breaking. Rarity now sets drop odds by Act (KAN-103), Bosses offer 3 relics to pick from (KAN-104), the pool grew to 18 with same-kind tags (KAN-105), and a balance pass in small sim cycles (KAN-106) tuned relics and max health so no pair reaches 95% wins, with the strong bot at 78%. Recap of every relic and pair: `docs/RELIC_COMBOS.md`.
+
+### 2026-12-17 – KAN-107 playtest fixes
+- Tried max health 36 for rarer strong relic pairs; the owner's playtests (three Act 2 losses) showed it too hard, so it stays 44 (see BALANCE.md). Relics are coloured by rarity; the reward screen has a Continue button; the Lucky Coin catch button reads FLIP COIN!.
 
 ## Next available task
 See the TO DO column of `docs/KANBAN.md`.
