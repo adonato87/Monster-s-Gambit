@@ -82,6 +82,9 @@ func _step() -> void:
 				_combat_step(s)
 		"reward":
 			_bump("reward")
+			if r.relic_pick_pending():  # KAN-104: press a Boss relic's Take button first
+				_press(_find_button(s, "Take"))
+				return
 			_rewards_taken += 1
 			var offers := _card_views(s)
 			if _rewards_taken % 2 == 1 and not offers.is_empty():

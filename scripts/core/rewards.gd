@@ -21,13 +21,16 @@ static func grant(cfg: GameConfig, rng: Rng, player: PlayerState, type: String, 
 		"gold": gold, "point_gold": point_gold, "bonus_gold": bonus, "relic_gold": relic_gold,
 		"card_choices": draft(cfg, rng, act_index, cfg.num("rewards.draft_choices"), rare),
 		"relic": "",
+		"relic_choices": [],  # KAN-104: a Boss offers relics to pick one from (Run.pick_relic)
 		"heal_next_act": type == Encounter.BOSS and bool(cfg.balance("rewards.boss_heal_to_full_on_next_act")),
 	}
-	if type == Encounter.ELITE or type == Encounter.BOSS:
+	if type == Encounter.ELITE:
 		var ids := Relics.random_ids(cfg, rng, player, 1, act_index)
 		if not ids.is_empty():
 			out.relic = ids[0]
 			Relics.acquire(cfg, player, ids[0])
+	elif type == Encounter.BOSS:
+		out.relic_choices = Relics.random_ids(cfg, rng, player, cfg.num("rewards.boss_relic_choices"), act_index)
 	return out
 
 ## n distinct card codes from the Act's reward pool (weighted by rank) or the rare pool.

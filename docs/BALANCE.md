@@ -258,3 +258,6 @@ Guidelines and the experiments behind them: `docs/RELIC_GUIDELINES.md`. Measured
 | KAN-103 (odds by Act) | 80% | 1.55 / 4.54 / 6.63 |
 
 Rares now arrive later, but by the final boss a run still holds 6.6 of the 8 relics, so any given pair is held in 60–75% of runs. Fixing that needs a bigger pool (KAN-105) and fewer relics per run (KAN-106).
+
+## Boss relic pick (KAN-104)
+200 ordinary runs, strong bot: win 91.5% (80% before). Taking the best of 3 makes runs stronger. Relics held: 1.55 / 4.74 / 6.89 entering Act 2 / Act 3 / the final boss. KAN-106 rebalances.

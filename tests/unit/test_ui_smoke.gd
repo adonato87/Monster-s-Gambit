@@ -102,6 +102,26 @@ func test_rest_and_reward_screens() -> void:
 	assert_eq(game.run.screen, "map")
 	game.queue_free()
 
+## KAN-104: a Boss reward shows its relics; Take adds one, and the card pick waits for it.
+func test_boss_relic_choice_on_reward_screen() -> void:
+	var game = _game_at("reward")
+	var run: Run = game.run
+	run.reward.relic_choices = ["whetstone", "iron_hide", "steady_hand"]
+	game.show_current()
+	var s = game.current
+	assert_eq(run.take_reward(""), "choose a relic first")
+	for id in run.reward.relic_choices:
+		assert_true(s.find_child("RelicChoice_" + id, true, false) != null, id)
+	assert_false(s.find_children("*", "Button", true, false).any(func(x): return x.text == "Skip card"), "the draft waits for the relic")
+	var take: Button = s.find_child("RelicChoice_iron_hide", true, false).find_children("*", "Button", true, false)[0]
+	take.pressed.emit()
+	assert_true(run.player.has_relic("iron_hide"))
+	assert_false(run.player.has_relic("whetstone"))
+	assert_true(game.current.find_child("RelicChoice_whetstone", true, false) == null, "the offer closes")
+	assert_true(game.current.find_children("*", "Button", true, false).any(func(x): return x.text == "Skip card"), "then the draft")
+	assert_eq(run.take_reward(""), "")
+	game.queue_free()
+
 ## KAN-065: a Rest upgrade ends the Rest; the map must follow (it used to leave an empty screen).
 func test_rest_upgrade_through_the_ui_moves_on_to_the_map() -> void:
 	var game = _game_at("rest")

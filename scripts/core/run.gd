@@ -183,11 +183,31 @@ func finish_combat() -> void:
 		reward = {}
 		screen = "victory"
 
+## KAN-104: takes one of the Boss's offered relics. Required before leaving a Boss reward.
+func pick_relic(id: String) -> String:
+	actions.append(["pick_relic", id])
+	if screen != "reward":
+		return "no reward"
+	if str(reward.get("relic", "")) != "":
+		return "already picked a relic"
+	if not reward.get("relic_choices", []).has(id):
+		return "not offered"
+	if not Relics.acquire(cfg, player, id):
+		return "can't take that relic"
+	reward.relic = id
+	return ""
+
+## Whether the reward still waits for a relic pick (KAN-104).
+func relic_pick_pending() -> bool:
+	return screen == "reward" and not reward.get("relic_choices", []).is_empty() and str(reward.get("relic", "")) == ""
+
 ## Takes a drafted card ("" = skip) and continues.
 func take_reward(code: String) -> String:
 	actions.append(["reward", code])
 	if screen != "reward":
 		return "no reward"
+	if relic_pick_pending():
+		return "choose a relic first"
 	if code != "":
 		if not reward.card_choices.has(code):
 			return "not offered"
@@ -382,6 +402,7 @@ func apply(a: Array) -> bool:
 				return false
 			finish_combat()
 		["reward", 2]: take_reward(str(a[1]))
+		["pick_relic", 2]: pick_relic(str(a[1]))
 		["keep", 3]: keep_companion(str(a[1]), int(a[2]))
 		["shop", 5]:
 			var kind := str(a[1])

@@ -268,6 +268,7 @@ The sealed feature is shown crossed out with a red X: in a panel beside the boss
 - Relics are passive effects that hook into game events (onRoll, onCatch, onDamage, onEncounterEnd, …).
 - Duplicates are not allowed by default [T `relics.allowDuplicates`].
 - **Drop odds (KAN-103):** rarity decides how often a relic turns up, at every source (Elite, Boss, Treasure, Shop). Each Act has its own weights [T `relics.rarity_weights_by_act`]: Act 1 common only; Act 2 common 6 : uncommon 3 : rare 1; Act 3 3 : 3 : 2. A relic's chance is its rarity's weight over the total weight of all relics the player could still gain. Rares never appear in Act 1, so the big finds come later in a run.
+- **Boss treasure (KAN-104):** a Boss (Acts 1 and 2) offers [T `rewards.boss_relic_choices` = 3] relics drawn with the Act's odds; the player takes one, then picks the card. Elites still give one random relic.
 
 | Relic | Effect |
 |---|---|

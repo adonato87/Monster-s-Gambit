@@ -1240,7 +1240,7 @@
         "KAN-103"
       ],
       "spec": "§10",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-104-boss-relic-pick",
       "pr": "",
       "blocker": ""

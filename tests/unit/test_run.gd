@@ -40,6 +40,8 @@ static func autoplay(r: Run, steps := 400) -> void:
 				play_combat(r)
 				r.finish_combat()
 			"reward":
+				if r.relic_pick_pending():
+					r.pick_relic(r.reward.relic_choices[0])
 				r.take_reward(r.reward.card_choices[0] if not r.reward.card_choices.is_empty() else "")
 			"shop", "treasure":
 				r.leave_node()
@@ -100,12 +102,39 @@ func test_act_transition_heals_and_new_map() -> void:
 	r.player.health = 5
 	r.finish_combat()
 	assert_eq(r.screen, "reward")
-	assert_ne(r.reward.relic, "")
+	# KAN-104: the Boss offers relics; one must be picked before moving on.
+	assert_eq(r.reward.relic, "")
+	var offer: Array = r.reward.relic_choices
+	assert_eq(offer.size(), cfg.num("rewards.boss_relic_choices"))
+	assert_false(offer.any(func(id): return r.player.has_relic(id)), "nothing taken yet")
+	assert_eq(r.take_reward(""), "choose a relic first")
+	assert_eq(r.pick_relic("no_such_relic"), "not offered")
+	assert_eq(r.pick_relic(offer[1]), "")
+	assert_true(r.player.has_relic(offer[1]))
+	assert_eq(r.pick_relic(offer[0]), "already picked a relic")
+	assert_false(r.player.has_relic(offer[0]))
 	r.take_reward("")
 	assert_eq(r.act_index, 1)
 	assert_eq(r.player.health, r.player.max_health)
 	assert_eq(r.screen, "map")
 	assert_eq(r.current_node, -1)
+
+## KAN-104: a picked Boss relic survives save and replay.
+func test_boss_relic_pick_replays() -> void:
+	var r := Run.start(cfg, 3)
+	var pick := ""
+	for step in 2000:
+		if r.is_over() or pick != "":
+			break
+		Bots.play_run(r, "strong", 1)
+		for a in r.actions:
+			if a[0] == "pick_relic":
+				pick = a[1]
+	assert_ne(pick, "", "the bot reached a Boss and picked a relic")
+	var copy := Run.from_save(cfg, JSON.parse_string(JSON.stringify(r.to_save())))
+	assert_true(copy != null, "replays")
+	assert_true(copy.player.has_relic(pick))
+	assert_eq(copy.player.relics, r.player.relics)
 
 func test_deterministic_runs() -> void:
 	var a := Run.start(cfg, 42)

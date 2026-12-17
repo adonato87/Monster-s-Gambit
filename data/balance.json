@@ -90,6 +90,7 @@
     "draft_choices": 3,
     "elite_gold": 15,
     "boss_gold": 30,
+    "boss_relic_choices": 3,
     "boss_heal_to_full_on_next_act": true,
     "rare_ranks": ["10", "J", "Q", "K", "A"]
   },

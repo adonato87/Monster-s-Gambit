@@ -88,6 +88,16 @@ func _reward() -> void:
 	_team_growth(top, r.get("companion_growth", []))
 	if r.relic != "":
 		_relic_panel(body, r.relic, "New Relic!")
+	elif not r.get("relic_choices", []).is_empty():
+		# KAN-104: the Boss's treasure, pick one.
+		_label(body, "Boss treasure: choose one relic", 26, Color("c7a4ff"))
+		var rrow := _row(body, 16)
+		for id in r.relic_choices:
+			var p := _relic_panel(rrow, id, "", 300)
+			p.name = "RelicChoice_" + id
+			_button(p.get_child(0), "Take", func(): _ok(run.pick_relic(id)), 120)
+		_label(body, "The card pick comes next.", 20, UITheme.TAN)
+		return  # one step at a time: the draft would push the buttons off the screen
 	if boss and r.get("heal_next_act", false):
 		_label(body, "You will heal to full as you travel to the next Act.", 22, UITheme.GOOD)
 	# Card draft on the left, the §13 companion keep offer on the right.
@@ -527,19 +537,20 @@ func _card_offer(parent: Control, c: Card, caption: String, action: Callable) ->
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	return cv
 
-func _relic_panel(parent: Control, id: String, caption: String) -> PanelContainer:
+func _relic_panel(parent: Control, id: String, caption: String, width := 440) -> PanelContainer:
 	var d := Relics.get_def(run.cfg, id)
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", UITheme.box(Color("2a1840"), Color("c7a4ff"), 3, 10))
-	p.custom_minimum_size = Vector2(440, 0)
+	p.custom_minimum_size = Vector2(width, 0)
 	parent.add_child(p)
 	var v := VBoxContainer.new()
 	p.add_child(v)
 	_label(v, "%s  ·  %s" % [d.get("name", id), str(d.get("rarity", "")).capitalize()], 28, Color("c7a4ff"))
 	var t := _label(v, str(d.get("text", "")), 22)
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD
-	t.custom_minimum_size = Vector2(410, 0)
-	_label(v, caption, 22, Color("ffd35a"))
+	t.custom_minimum_size = Vector2(width - 30, 0)
+	if caption != "":
+		_label(v, caption, 22, Color("ffd35a"))
 	return p
 
 func _big_choice(parent: Control, title: String, text: String, color: Color, action: Callable) -> Button:

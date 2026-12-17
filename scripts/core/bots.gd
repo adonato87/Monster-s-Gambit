@@ -22,6 +22,8 @@ static func play_run(r: Run, kind: String, max_steps := 600) -> void:
 				play_combat(r.combat, r.cfg, kind)
 				r.finish_combat()
 			"reward":
+				if r.relic_pick_pending():
+					r.pick_relic(best_relic(r.cfg, r.reward.relic_choices))
 				_keep_companion(r, kind)
 				r.take_reward(_choose_card(r, kind))
 			"shop":
@@ -150,6 +152,18 @@ static func _improve_roll(c: Combat, cfg: GameConfig, t: Monster, kind: String) 
 		if card.suit == Card.Suit.SPADES and not card.cursed:
 			c.play_card(card.uid, {"type": "reroll", "die": 0})
 			return
+
+## KAN-104: the bot's relic preference (best first), measured in docs/BALANCE.md. Unlisted = last.
+const RELIC_VALUE := ["steady_hand", "deep_pockets", "thick_shell", "iron_hide", "loaded_die", "whetstone", "lucky_coin", "trophy_case"]
+
+static func best_relic(_cfg: GameConfig, ids: Array) -> String:
+	var best: String = ids[0]
+	for id in ids:
+		var a := RELIC_VALUE.find(id)
+		var b := RELIC_VALUE.find(best)
+		if a >= 0 and (b < 0 or a < b):
+			best = id
+	return best
 
 ## Uses a Prowler nudge if that alone turns the roll into a success.
 static func _companion_nudge(c: Combat, t: Monster) -> bool:
