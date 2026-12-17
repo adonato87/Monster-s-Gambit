@@ -59,18 +59,20 @@ func _ready() -> void:
 			_cell(grid, str(s[k]), Color("ffd35a") if k == "total_points" else UITheme.CREAM)
 	_team()
 	_trainer()
-	var deck := HBoxContainer.new()
-	deck.position = Vector2(80, 520)
-	deck.add_theme_constant_override("separation", -40)
-	add_child(deck)
-	var cards := run.player.deck.duplicate()
-	cards.sort_custom(func(a, b): return a.rank < b.rank)
-	for c in cards.slice(0, 22):
-		deck.add_child(CardView.new().setup(Art.card(c), 0.9, c))
+	_highlights()
+	_next_steps(won)
 	var btns := HBoxContainer.new()
-	btns.position = Vector2(470, 650)
+	btns.name = "Buttons"
 	btns.add_theme_constant_override("separation", 20)
+	btns.alignment = BoxContainer.ALIGNMENT_CENTER
+	btns.position = Vector2(0, 656)
+	btns.size = Vector2(1280, 48)
 	add_child(btns)
+	var deck := Button.new()
+	deck.text = "View Deck"
+	deck.custom_minimum_size = Vector2(160, 48)
+	deck.pressed.connect(func(): DeckView.open(self, run, "Your Deck"))
+	btns.add_child(deck)
 	var again := Button.new()
 	again.text = "New Run"
 	again.custom_minimum_size = Vector2(160, 48)
@@ -82,10 +84,61 @@ func _ready() -> void:
 	menu.pressed.connect(func(): game.show_title())
 	btns.add_child(menu)
 
+## KAN-101: the run's highlights (most used relic, favourite card, …) as a strip of tiles.
+func _highlights() -> void:
+	var items := run.highlights()
+	var row := HBoxContainer.new()
+	row.name = "Highlights"
+	row.add_theme_constant_override("separation", 8)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.position = Vector2(0, 524)
+	row.size = Vector2(1280, 80)
+	add_child(row)
+	for h in items:
+		var p := PanelContainer.new()
+		p.add_theme_stylebox_override("panel", UITheme.box(Color("2a1810"), Color("8a6a3a"), 2, 6))
+		p.custom_minimum_size = Vector2(172, 76)
+		row.add_child(p)
+		var v := VBoxContainer.new()
+		v.alignment = BoxContainer.ALIGNMENT_CENTER
+		p.add_child(v)
+		for part in [[h.label, 15, UITheme.TAN], [h.value, 19, Color("ffd35a")]]:
+			var l := Label.new()
+			l.text = str(part[0])
+			l.add_theme_font_size_override("font_size", part[1])
+			l.add_theme_color_override("font_color", part[2])
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			l.autowrap_mode = TextServer.AUTOWRAP_WORD
+			l.custom_minimum_size = Vector2(160, 0)
+			v.add_child(l)
+
+## KAN-101: what to go for next: the next Challenge level (this game's New Game Plus), or the
+## Bestiary once every Challenge is beaten. On a defeat, what carries over.
+func _next_steps(won: bool) -> void:
+	var l := Label.new()
+	l.name = "NextSteps"
+	l.text = next_text(won)
+	l.add_theme_font_size_override("font_size", 20)
+	l.add_theme_color_override("font_color", Color("8fd18f"))
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.position = Vector2(0, 616)
+	l.size = Vector2(1280, 30)
+	add_child(l)
+
+func next_text(won: bool) -> String:
+	if not won:
+		return "Trainer XP and your Bestiary carry over. Try again: every run makes you stronger."
+	var played := int(run.setup.get("challenge", 0))
+	if played >= Meta.max_challenge(run.cfg):
+		return "You beat the hardest Challenge! Next: fill the Bestiary, or raise every family to an Ace."
+	# §14.4: a win always unlocks the next Challenge level.
+	var ch: Dictionary = Meta.challenge_levels(run.cfg)[played]
+	return "NEXT: Challenge %d unlocked · %s: %s Pick it on New Run." % [played + 1, ch.name, ch.text]
+
 func _cell(parent: Control, text: String, color: Color) -> void:
 	var l := Label.new()
 	l.text = text
-	l.add_theme_font_size_override("font_size", 30)
+	l.add_theme_font_size_override("font_size", 26)
 	l.add_theme_color_override("font_color", color)
 	parent.add_child(l)
 

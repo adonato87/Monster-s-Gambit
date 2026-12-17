@@ -40,6 +40,8 @@ static func random_ids(cfg: GameConfig, rng: Rng, player: PlayerState, n: int) -
 ## Applies every owned relic's mods to a combat (call before combat.start()).
 static func apply_to_combat(cfg: GameConfig, combat: Combat) -> void:
 	for id in combat.player.relics:
+		if combat.relic_sealed(id):
+			continue  # KAN-099: sealed by the boss for this fight
 		var mods: Dictionary = get_def(cfg, id).get("mods", {})
 		for k in mods:
 			var v = mods[k]

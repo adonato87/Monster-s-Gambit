@@ -221,7 +221,9 @@ func test_no_offer_after_the_final_boss() -> void:
 	r.combat.phase = Combat.Phase.WON
 	r.combat.caught.append(_mon("7S"))
 	r.finish_combat()
-	assert_eq(r.reward.companion_choices, [])
+	# KAN-101: the run is won: straight to the summary, so nothing is offered.
+	assert_eq(r.screen, "victory")
+	assert_true(r.reward.is_empty())
 
 func test_keep_and_predator_nudge_replay_from_a_save() -> void:
 	# Find a seed whose first offer has a ♠ (deterministic search).

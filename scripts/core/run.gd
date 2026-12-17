@@ -39,6 +39,8 @@ var stats := {
 	# §14.3 Bestiary inputs
 	"elites_defeated": 0, "evolutions": 0, "caught_codes": [], "kept_codes": [], "bosses_beaten": [],
 	"family_best": {},
+	# KAN-101 run highlights
+	"relic_uses": {}, "cards_played": {}, "exact_catches": 0, "critical_catches": 0,
 }
 
 ## A seed from typed text (title screen, --seed): whole numbers as they are, anything else (words,
@@ -111,6 +113,8 @@ func enter_node(id: int) -> String:
 func _start_combat() -> void:
 	combat = Encounter.make_combat(cfg, rng, player, encounter_def)
 	combat.recorder = func(a: Array): actions.append(["c"] + a)
+	if encounter_def.get("type", "") == Encounter.BOSS:
+		Bosses.choose_seal(cfg, rng, combat)  # KAN-099
 	Relics.apply_to_combat(cfg, combat)
 	Companions.apply_to_combat(cfg, combat)
 	screen = "combat"
@@ -126,6 +130,10 @@ func finish_combat() -> void:
 	stats.turns += combat.turn
 	stats.damage_taken += combat.damage_taken
 	stats.gold_earned += combat.gold_gained
+	_add_counts(stats.relic_uses, combat.relic_triggers)
+	_add_counts(stats.cards_played, combat.cards_played)
+	stats.exact_catches += combat.exact_catches
+	stats.critical_catches += combat.critical_catches
 	if combat.phase == Combat.Phase.LOST:
 		screen = "defeat"
 		return
@@ -145,6 +153,10 @@ func finish_combat() -> void:
 			stats.caught_codes.append(m.card.code())
 	reward = Rewards.grant(cfg, rng, player, type, act_index, pts)
 	stats.gold_earned += int(reward.gold)
+	if int(reward.relic_gold) > 0:
+		for id in player.relics:
+			if Relics.get_def(cfg, id).has("encounter_end"):
+				stats.relic_uses[id] = int(stats.relic_uses.get(id, 0)) + 1
 	# §13.5 Bonds: the team gains XP first, so a Monster kept from this fight starts at 0.
 	var before := []
 	for i in player.companions.size():
@@ -166,6 +178,10 @@ func finish_combat() -> void:
 	reward["companion_choices"] = [] if final_boss else Companions.offer(cfg, combat.caught)
 	reward["companion_kept"] = ""
 	screen = "reward"
+	if final_boss:
+		# KAN-101: the run is won; no card pick or "next Act" screen, straight to the summary.
+		reward = {}
+		screen = "victory"
 
 ## Takes a drafted card ("" = skip) and continues.
 func take_reward(code: String) -> String:
@@ -264,6 +280,44 @@ func leave_node() -> String:
 	return "can't leave now"
 
 # ---- summaries (§11.2, §11.3) -------------------------------------------------------------------
+
+static func _add_counts(into: Dictionary, add: Dictionary) -> void:
+	for k in add:
+		into[k] = int(into.get(k, 0)) + int(add[k])
+
+## KAN-101: the run's highlights for the summary: [{label, value}] in display order, only those that
+## happened (no "Most used relic" without relics).
+func highlights() -> Array:
+	var out := []
+	var top := func(d: Dictionary) -> String:
+		var best := ""
+		for k in d:
+			if best == "" or int(d[k]) > int(d[best]):
+				best = k
+		return best
+	var rid: String = top.call(stats.relic_uses)
+	if rid != "":
+		out.append({"label": "Most used relic", "value": "%s (%d×)" % [Relics.get_def(cfg, rid).get("name", rid), int(stats.relic_uses[rid])]})
+	var cc: String = top.call(stats.cards_played)
+	if cc != "":
+		out.append({"label": "Favourite card", "value": "%s (played %d×)" % [Card.from_code(cc).label(), int(stats.cards_played[cc])]})
+	var fam := {}
+	var biggest := ""
+	for code in stats.caught_codes:
+		var c := Card.from_code(code)
+		var n := str(cfg.get_value("companions.suits.%s.name" % Card.SUIT_LETTERS[c.suit], Card.SUIT_NAMES[c.suit]))
+		fam[n] = int(fam.get(n, 0)) + 1
+		if biggest == "" or c.rank > Card.from_code(biggest).rank:
+			biggest = code
+	var f: String = top.call(fam)
+	if f != "":
+		out.append({"label": "Most caught", "value": "%s (%d)" % [f, int(fam[f])]})
+	if biggest != "":
+		out.append({"label": "Biggest catch", "value": Card.from_code(biggest).label()})
+	out.append({"label": "Exact / Critical catches", "value": "%d / %d" % [int(stats.exact_catches), int(stats.critical_catches)]})
+	out.append({"label": "Damage taken", "value": str(stats.damage_taken)})
+	out.append({"label": "Turns played", "value": str(stats.turns)})
+	return out
 
 func summary() -> Dictionary:
 	var s := {

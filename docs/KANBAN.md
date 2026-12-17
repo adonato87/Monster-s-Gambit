@@ -40,14 +40,19 @@ Depends on: KAN-070
 
 _empty_
 
-## PR OPEN (1)
+## PR OPEN (2)
 
-**KAN-100 – Rest Train shows what the rank-up changes**  
-Status: PR OPEN · Spec: §13.5  
-Depends on: KAN-098  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/108  
+**KAN-101 – Run end: skip the final card pick, show run highlights and what to do next**  
+Status: PR OPEN · Spec: §11.2  
+Depends on: KAN-100  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/109  
 
-## COMPLETE (91)
+**KAN-099 – Boss seal: each boss fight seals your best relic, companion, suit or card (red X)**  
+Status: PR OPEN · Spec: §9  
+Depends on: KAN-101  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/110  
+
+## COMPLETE (92)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -488,6 +493,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/105
 Status: COMPLETE · Spec: §13.5  
 Depends on: KAN-097  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/106  
+
+**KAN-100 – Rest Train shows what the rank-up changes**  
+Status: COMPLETE · Spec: §13.5  
+Depends on: KAN-098  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/108  
 
 ## BLOCKED (0)
 

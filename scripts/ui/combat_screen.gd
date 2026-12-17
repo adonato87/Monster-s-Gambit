@@ -84,7 +84,9 @@ func _ready() -> void:
 	_build_ui()
 	var node_type: String = run.map.node(run.current_node).type if run.current_node >= 0 else "fight"
 	_log("[color=#c08b4c]— %s · Act %d —[/color]" % [node_type.capitalize(), run.act_index + 1])
+	_build_seal()
 	if combat.phase == Combat.Phase.NOT_STARTED:
+		_announce_seal()
 		_handle(run.start_combat())
 	else:  # continued from a save (KAN-034)
 		_log("[color=#c08b4c]Continued[/color]")
@@ -218,6 +220,9 @@ func _on_hand_card_clicked(view: CardView) -> void:
 	if combat.is_over() or rolling:
 		return
 	var c: Card = view.payload
+	if combat.card_sealed(c):  # KAN-099
+		_float_text("SEALED", view.global_position + Vector2(10, -10), RedX.COLOR, 28)
+		return
 	selected_card_uid = -1 if selected_card_uid == c.uid else c.uid
 	pending_play = {}
 	_refresh()
@@ -395,7 +400,7 @@ func _handle(events: Array) -> void:
 					_log("[color=#7ed957]%s %s on %s[/color]" % [_dice_str(e.dice), how.to_lower(), name])
 				else:
 					_float_text("Miss", Vector2(PLAY_X + 330, 400), UITheme.TAN, 36)
-					_sfx("miss")
+					_sfx("curse")
 					_log("%s missed %s" % [_dice_str(e.dice), name])
 			"armor_broken":
 				_float_text("Armor broken!", Vector2(PLAY_X + 330, 300), Color("9fb3c6"), 32)
@@ -526,7 +531,7 @@ func _render_stats() -> void:
 	lbl_piles.text = "Deck %d · Discard %d\nMonsters left %d" % [combat.piles.draw_pile.size(), combat.piles.discard_pile.size(), combat.encounter_deck.size()]
 	# KAN-088: once the fight is over nothing is incoming (a boss strike can end it mid-turn).
 	lbl_turn.text = "" if combat.is_over() else "Incoming damage  %d" % combat.total_intent()
-	var names := player.relics.map(func(id): return Relics.get_def(cfg, id).get("name", id))
+	var names := player.relics.map(func(id): return str(Relics.get_def(cfg, id).get("name", id)) + (" (SEALED)" if combat.relic_sealed(id) else ""))
 	lbl_relics.text = "Relics: " + (", ".join(names) if not names.is_empty() else "none")
 	lbl_relics.tooltip_text = "\n".join(player.relics.map(func(id): return "%s: %s" % [Relics.get_def(cfg, id).name, Relics.get_def(cfg, id).text]))
 	_render_team()
@@ -540,11 +545,104 @@ func _render_team() -> void:
 		var left := ""
 		if d.uses > 0 and i < combat.companion_uses.size():
 			left = " (%d left)" % int(combat.companion_uses[i])
+		if combat.companion_sealed(i):
+			left = " (SEALED)"
 		parts.append("%s %s%s %s" % [d.label, d.name, left, Companions.xp_pips(cfg, player, i)])
 		tips.append(Companions.tooltip(cfg, player, i))
 	lbl_team.visible = not parts.is_empty()
 	lbl_team.text = "Team: " + ", ".join(parts)
 	lbl_team.tooltip_text = "\n\n".join(tips)
+
+## KAN-099: the boss's seal, right of the boss: what it took, crossed out with a red X.
+func _build_seal() -> void:
+	if combat.seal.is_empty():
+		return
+	var p := PanelContainer.new()
+	p.name = "SealPanel"
+	p.add_theme_stylebox_override("panel", UITheme.box(Color(0.12, 0.03, 0.04, 0.92), RedX.COLOR, 3, 8))
+	p.position = Vector2(PLAY_X + 530, 70)
+	p.custom_minimum_size = Vector2(250, 0)
+	p.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(p)
+	var v := VBoxContainer.new()
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", 6)
+	p.add_child(v)
+	var head := _label(v, 20, RedX.COLOR)
+	head.text = "%s SEALED:" % _boss_name().to_upper()
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var icon := _seal_icon()
+	icon.custom_minimum_size = Vector2(92, 120)
+	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	v.add_child(icon)
+	RedX.cover(icon)
+	var what := _label(v, 22, UITheme.CREAM)
+	what.text = str(combat.seal.label)
+	what.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var why := _label(v, 16, UITheme.TAN)
+	why.text = seal_text()
+	why.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	why.autowrap_mode = TextServer.AUTOWRAP_WORD
+	why.custom_minimum_size = Vector2(240, 0)
+	p.tooltip_text = "Every boss seals one of your best things for its fight: a relic, a companion, a suit or a card.\n" + seal_text()
+
+## What the seal means for this fight, in a sentence.
+func seal_text() -> String:
+	match str(combat.seal.get("kind", "")):
+		"relic": return "This relic does nothing this fight."
+		"companion": return "This companion sits the fight out."
+		"suit": return "Cards of this suit can't be played this fight."
+		"card": return "This card is left out of the fight."
+	return ""
+
+func _seal_icon() -> Control:
+	var id = combat.seal.id
+	match str(combat.seal.kind):
+		"companion":
+			var t := TextureRect.new()
+			t.texture = Art.monster_card(Card.from_code(player.companions[int(id)]))
+			t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			return t
+		"card", "suit":
+			var c: Card = Card.new(Card.A, int(id)) if combat.seal.kind == "suit" else null  # a suit shows its Ace
+			for d in player.deck:
+				if combat.seal.kind == "card" and d.uid == int(id):
+					c = d
+			if c != null:
+				var t := TextureRect.new()
+				t.texture = Art.card(c)
+				t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+				t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+				return t
+	# A relic or a suit: its name or symbol, big, on a tile.
+	var tile := PanelContainer.new()
+	tile.add_theme_stylebox_override("panel", UITheme.box(Color("2a1840") if combat.seal.kind == "relic" else Color("f3e2c0"), Color("c7a4ff") if combat.seal.kind == "relic" else UITheme.TAN, 2, 8))
+	var l := Label.new()
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD
+	if combat.seal.kind == "suit":
+		l.text = Card.SUIT_SYMBOLS[int(id)]
+		l.add_theme_font_size_override("font_size", 64)
+		l.add_theme_color_override("font_color", Color("bf1929") if int(id) >= 2 else Color("1d2a6b"))
+	else:
+		l.text = str(combat.seal.label)
+		l.add_theme_font_size_override("font_size", 20)
+		l.add_theme_color_override("font_color", Color("c7a4ff"))
+	tile.add_child(l)
+	return tile
+
+func _boss_name() -> String:
+	return str(Bosses.get_def(cfg, str(run.encounter_def.get("boss", ""))).get("name", "The boss"))
+
+## KAN-099: at the start of the fight, the boss takes its seal with a red banner.
+func _announce_seal() -> void:
+	if combat.seal.is_empty():
+		return
+	_log("[color=#e0203a]%s seals your %s! %s[/color]" % [_boss_name(), combat.seal.label, seal_text()])
+	_float_text("%s SEALED!" % str(combat.seal.label).to_upper(), Vector2(PLAY_X + 140, 300), RedX.COLOR, 44)
+	_sfx("curse")
 
 func _companion_name(slot) -> String:
 	var i := int(slot)
@@ -691,10 +789,14 @@ func _render_hand() -> void:
 		var v := CardView.new().setup(Art.card(c), 1.0, c)
 		v.selected = c.uid == selected_card_uid
 		v.glow = catching.has(c.uid) and not rolling
-		v.dimmed = c.cursed
+		v.dimmed = c.cursed or combat.card_sealed(c)
 		if c.cursed:
 			v.add_layer(Art.overlay("cursed"))
 		v.tooltip_text = _card_tooltip(c)
+		if combat.card_sealed(c):  # KAN-099
+			v.glow = false
+			RedX.cover(v)
+			v.tooltip_text = "SEALED by the boss: %s can't be played this fight.\n\n%s" % [combat.seal.label, v.tooltip_text]
 		v.clicked.connect(_on_hand_card_clicked)
 		hand_box.add_child(v)
 		if not _seen_hand.has(c.uid):
@@ -749,6 +851,11 @@ func _render_controls() -> void:
 	btn_relic.visible = player.has_relic("loaded_die")
 	btn_relic.text = "Loaded Die → 6 (%d)" % uses
 	btn_relic.disabled = not (active and combat.has_roll() and uses > 0)
+	if combat.relic_sealed("loaded_die"):  # KAN-099
+		btn_relic.text = "Loaded Die: SEALED"
+		btn_relic.tooltip_text = "Sealed by the boss: no Loaded Die this fight."
+		if btn_relic.get_node_or_null("RedX") == null:
+			RedX.cover(btn_relic)
 	var has_prowler := player.companions.any(func(code): return Companions.get_def(cfg, code).effect == Companions.NUDGE)
 	nudge_box.visible = has_prowler
 	if has_prowler:
@@ -766,6 +873,14 @@ func _render_controls() -> void:
 			b.text = "%s %s1" % [who, "−" if delta < 0 else "+"]
 			b.disabled = not (ready and combat.dice.any(func(v): return clampi(int(v) + delta, 1, 6) != int(v)))
 			b.tooltip_text = "Free nudge: move a die %s1. %d left this fight." % ["−" if delta < 0 else "+", left]
+			# KAN-099: the boss sealed the only nudging companion.
+			var sealed_nudger: bool = combat.companion_sealed(int(combat.seal.get("id", -1))) and \
+				Companions.slot_def(cfg, player, int(combat.seal.id)).effect == Companions.NUDGE and left == 0
+			if sealed_nudger:
+				b.text = "%s SEALED" % _companion_name(combat.seal.id)
+				b.tooltip_text = "Sealed by the boss: this companion sits the fight out."
+				if b.get_node_or_null("RedX") == null:
+					RedX.cover(b)
 	# KAN-092: open card options sit over the companion nudge / Loaded Die buttons; hide those while
 	# they would be covered (they come back when the card is played or deselected).
 	if options_box.get_child_count() > 0:

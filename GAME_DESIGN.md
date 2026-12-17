@@ -253,6 +253,15 @@ Bosses are data-driven Monsters with **catch health** (number of successful catc
   - All Monster damage +1.
   - **Gift:** exact matches may be off by ±1.
 
+### §9.5 Boss seal (KAN-099)
+At the start of every boss fight the boss **seals** one of the player's features for that fight. It picks a kind at random among those the player has, then the best item of that kind [T `bosses.seal`]:
+- **Relic**: the first owned relic in `relic_priority` (only relics that act in a fight). It does nothing this fight.
+- **Companion**: the highest rank (then most stars). It sits the fight out.
+- **Suit**: the suit with the most cards in the deck. Its cards can't be played this fight.
+- **Card**: the highest-rank card. It is left out of this fight, but stays in the deck.
+
+The sealed feature is shown crossed out with a red X: in a panel beside the boss, and on the Loaded Die button, the nudge buttons and sealed hand cards.
+
 ---
 
 ## §10 Relics

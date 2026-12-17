@@ -12,6 +12,8 @@ var cfg: GameConfig
 var rng: Rng
 var player: PlayerState
 var piles: DeckPiles
+## KAN-099: what the boss sealed for this fight: {kind: relic|companion|suit|card, id, label}, or {}.
+var seal := {}
 
 var lineup: Array[Monster] = []
 var encounter_deck: Array[Monster] = []
@@ -34,6 +36,11 @@ var dice: Array = []
 var caught: Array[Monster] = []
 var gold_gained := 0
 var damage_taken := 0
+## KAN-101 run highlights: times each relic helped (id → n), cards played (code → n), catch kinds.
+var relic_triggers := {}
+var cards_played := {}
+var exact_catches := 0
+var critical_catches := 0
 
 ## Rule modifiers set by relics / bosses (KAN-011, KAN-012). Read every turn.
 var mods := {
@@ -81,6 +88,23 @@ func _init(cfg_in: GameConfig, rng_in: Rng, player_in: PlayerState, monsters: Ar
 	piles = DeckPiles.new(player.deck, rng)
 
 # ---- queries ------------------------------------------------------------------------------------
+
+## KAN-099: true when the boss's seal forbids playing this card (its suit is sealed).
+func card_sealed(card: Card) -> bool:
+	return str(seal.get("kind", "")) == "suit" and card.suit == int(seal.id)
+
+## KAN-099: true when the boss sealed this relic / companion slot for the fight.
+func relic_sealed(id: String) -> bool:
+	return str(seal.get("kind", "")) == "relic" and str(seal.id) == id
+
+func companion_sealed(slot: int) -> bool:
+	return str(seal.get("kind", "")) == "companion" and int(seal.id) == slot
+
+## KAN-101: counts one use for every owned relic whose mods set `mod_key`.
+func _credit_relics(mod_key: String) -> void:
+	for id in player.relics:
+		if not relic_sealed(id) and (Relics.get_def(cfg, id).get("mods", {}) as Dictionary).has(mod_key):
+			relic_triggers[id] = int(relic_triggers.get(id, 0)) + 1
 
 func is_over() -> bool:
 	return phase == Phase.WON or phase == Phase.LOST
@@ -168,6 +192,8 @@ func catching_plays() -> Array:
 		return out
 	var ctx := catch_context(m)
 	for card in piles.hand:
+		if card_sealed(card):
+			continue
 		for play in CardPlay.legal_plays(card, dice, cfg, int(mods.nudge_amount)):
 			if play.type == "reroll" or not CardPlay.needs_dice(play):
 				continue
@@ -231,9 +257,12 @@ func _begin_turn() -> Array:
 	ev.append({"type": "intents", "intents": intents.duplicate()})
 	# Start-of-turn block (Thick Shell)
 	if int(mods.start_block) > 0:
+		_credit_relics("start_block")
 		player.block += int(mods.start_block)
 		ev.append({"type": "block", "amount": int(mods.start_block), "source": "relic"})
 	# 2. Draw
+	if int(mods.hand_size_delta) > 0:
+		_credit_relics("hand_size_delta")
 	var drawn := piles.draw(hand_size(), rng)
 	ev.append({"type": "draw", "cards": drawn.map(func(c): return c.uid)})
 	# 3. Action
@@ -294,9 +323,14 @@ func play_card(card_uid: int, play: Dictionary) -> Array:
 	var card := piles.find_in_hand(card_uid)
 	if card == null:
 		return _err("card not in hand")
+	if card_sealed(card):
+		return _err("sealed by the boss")
 	var reason := CardPlay.validate(card, play, dice, cfg, int(mods.nudge_amount))
 	if reason != "":
 		return _err(reason)
+	cards_played[card.code()] = int(cards_played.get(card.code(), 0)) + 1
+	if play.type == "nudge" and absi(int(play.get("delta", 0))) > 1:
+		_credit_relics("nudge_amount")
 	var ev := [{"type": "card_played", "card": card_uid, "play": play.duplicate()}]
 	match play.type:
 		"fix", "reroll", "nudge", "shift":
@@ -332,6 +366,7 @@ func use_relic(id: String, die: int) -> Array:
 		_:
 			return _err("unknown relic ability")
 	relic_uses[id] = int(relic_uses[id]) - 1
+	relic_triggers[id] = int(relic_triggers.get(id, 0)) + 1
 	return [{"type": "relic_used", "relic": id}, {"type": "dice", "dice": dice.duplicate()}]
 
 ## §13 Prowler: nudges one die by `delta` without a card, using one of the companion's uses.
@@ -355,6 +390,8 @@ func use_companion(slot: int, die: int, delta: int) -> Array:
 		return _err("die cannot move that way")
 	dice[die] = nd
 	companion_uses[slot] = int(companion_uses[slot]) - 1
+	if absi(delta) > 1:
+		_credit_relics("nudge_amount")
 	return [{"type": "companion_used", "slot": slot, "code": player.companions[slot]}, {"type": "dice", "dice": dice.duplicate()}]
 
 ## Resolves the current roll against the target (§3.1).
@@ -370,6 +407,8 @@ func _confirm() -> Array:
 	var m := target()
 	var result := CatchRules.evaluate(dice, catch_context(m))
 	attempts_left -= 1
+	if attempts_left < int(mods.attempts_delta):
+		_credit_relics("attempts_delta")  # an attempt only a relic gave
 	var ev := []
 	# Joker "6 twice in a row" (A-11): a one-die Critical needs a confirmation 6.
 	if _needs_confirm(result):
@@ -380,6 +419,11 @@ func _confirm() -> Array:
 			result.success = result.exact
 	ev.append({"type": "catch_attempt", "monster": m.id, "dice": dice.duplicate(),
 		"success": result.success, "exact": result.exact, "critical": result.critical})
+	if result.success:
+		exact_catches += 1 if result.exact else 0
+		critical_catches += 1 if result.critical else 0
+		if result.critical and dice.size() == 1 and (mods.one_die_extra_critical_faces as Array).has(int(dice[0])):
+			_credit_relics("one_die_extra_critical_faces")
 	dice = []
 	if result.success:
 		ev.append_array(_hit(m, result))
