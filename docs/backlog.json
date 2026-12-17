@@ -1192,7 +1192,7 @@
         "KAN-100"
       ],
       "spec": "§11.2",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-101-run-end-stats",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/109",
       "blocker": ""
@@ -1204,7 +1204,7 @@
         "KAN-101"
       ],
       "spec": "§9",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-099-boss-seal",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/110",
       "blocker": ""
@@ -1216,8 +1216,8 @@
         "KAN-099"
       ],
       "spec": "§10",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-102-lucky-coin-flip",
       "pr": "",
       "blocker": ""
     }

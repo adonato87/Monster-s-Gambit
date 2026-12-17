@@ -20,7 +20,7 @@ Depends on: KAN-076, KAN-077
 Status: BACKLOG · Spec: P-07  
 Depends on: KAN-078, KAN-079  
 
-## TO DO (3)
+## TO DO (2)
 
 **KAN-076 – Core: Essence pool, earn on catch, companion actives, end-of-fight gold conversion, logged actions**  
 Status: TO DO · Spec: P-07 §3 §13.4  
@@ -30,33 +30,25 @@ Depends on: KAN-075
 Status: TO DO · Spec: P-07  
 Depends on: KAN-075  
 
-**KAN-102 – Lucky Coin: a one-die 5 flips a coin (animated); heads = Critical**  
-Status: TO DO · Spec: §10  
-Depends on: KAN-099  
-
-## IN PROGRESS (1)
+## IN PROGRESS (2)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
+**KAN-102 – Lucky Coin: a one-die 5 flips a coin (animated); heads = Critical**  
+Status: IN PROGRESS · Spec: §10  
+Depends on: KAN-099  
+
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (2)
+## PR OPEN (0)
 
-**KAN-101 – Run end: skip the final card pick, show run highlights and what to do next**  
-Status: PR OPEN · Spec: §11.2  
-Depends on: KAN-100  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/109  
+_empty_
 
-**KAN-099 – Boss seal: each boss fight seals your best relic, companion, suit or card (red X)**  
-Status: PR OPEN · Spec: §9  
-Depends on: KAN-101  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/110  
-
-## COMPLETE (92)
+## COMPLETE (94)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -502,6 +494,16 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/106
 Status: COMPLETE · Spec: §13.5  
 Depends on: KAN-098  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/108  
+
+**KAN-101 – Run end: skip the final card pick, show run highlights and what to do next**  
+Status: COMPLETE · Spec: §11.2  
+Depends on: KAN-100  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/109  
+
+**KAN-099 – Boss seal: each boss fight seals your best relic, companion, suit or card (red X)**  
+Status: COMPLETE · Spec: §9  
+Depends on: KAN-101  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/110  
 
 ## BLOCKED (0)
 
