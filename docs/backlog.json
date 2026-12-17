@@ -1084,7 +1084,7 @@
         "KAN-090"
       ],
       "spec": "§5.4",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-091-act3-landing-zone",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/99",
       "blocker": ""
@@ -1096,7 +1096,7 @@
         "KAN-091"
       ],
       "spec": "§11",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-092-options-overlap",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/100",
       "blocker": ""
@@ -1108,7 +1108,7 @@
         "KAN-092"
       ],
       "spec": "§11",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-093-soundtrack",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/101",
       "blocker": ""
@@ -1120,7 +1120,7 @@
         "KAN-093"
       ],
       "spec": "§11",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-094-soundtrack-sets",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/102",
       "blocker": ""
@@ -1132,7 +1132,7 @@
         "KAN-094"
       ],
       "spec": "§14.2",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-095-starter-tooltip",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/103",
       "blocker": ""
@@ -1144,8 +1144,8 @@
         "KAN-095"
       ],
       "spec": "§13.8",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-096-team-hover",
       "pr": "",
       "blocker": ""
     }
