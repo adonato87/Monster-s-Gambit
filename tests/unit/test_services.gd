@@ -81,9 +81,10 @@ func test_shop_upgrade_keeps_identity() -> void:
 func test_rest() -> void:
 	var p := _p()
 	p.health = 10
-	assert_eq(Services.rest_heal_amount(cfg, p), 9, "30% of 30")
-	assert_eq(Services.rest_heal(cfg, p), 9)
-	assert_eq(p.health, 19)
+	var amount := int(p.max_health * 0.3)
+	assert_eq(Services.rest_heal_amount(cfg, p), amount, "30% of max health")
+	assert_eq(Services.rest_heal(cfg, p), amount)
+	assert_eq(p.health, 10 + amount)
 	assert_eq(Services.rest_upgrade(p, p.deck[1].uid, "rank"), "")
 
 func test_treasure_kinds() -> void:

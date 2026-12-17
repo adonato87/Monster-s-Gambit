@@ -63,3 +63,11 @@ func test_no_relic_when_all_owned() -> void:
 	for r in Relics.all(cfg):
 		Relics.acquire(cfg, p, r.id)
 	assert_eq(Rewards.grant(cfg, Rng.new(1), p, Encounter.ELITE, 1, 1).relic, "")
+
+## KAN-106: an Elite's relic comes with balance.rewards.elite_relic_chance.
+func test_elite_relic_chance() -> void:
+	var c2 := cfg.duplicate_config()
+	c2.set_value("balance.rewards.elite_relic_chance", 0.0)
+	var p := PlayerState.new_run(c2)
+	assert_eq(Rewards.grant(c2, Rng.new(2), p, Encounter.ELITE, 1, 4).relic, "")
+	assert_eq(float(cfg.balance("rewards.elite_relic_chance")), 1.0, "default: always")

@@ -50,7 +50,7 @@ static func autoplay(r: Run, steps := 400) -> void:
 
 func test_new_run_state() -> void:
 	var r := Run.start(cfg, 1)
-	assert_eq(r.player.health, 30)
+	assert_eq(r.player.health, cfg.num("player.max_health"))
 	assert_eq(r.player.gold, 0)
 	assert_eq(r.player.deck.size(), 5)
 	assert_eq(r.player.relics.size(), 0)
@@ -155,5 +155,5 @@ func test_shop_and_rest_flow() -> void:
 	r.screen = "rest"
 	r.player.health = 10
 	assert_eq(r.rest("heal"), "")
-	assert_eq(r.player.health, 19)
+	assert_eq(r.player.health, 10 + int(cfg.num("player.max_health") * 0.3))
 	assert_eq(r.screen, "map")

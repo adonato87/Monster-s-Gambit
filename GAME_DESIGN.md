@@ -210,7 +210,7 @@ An upgraded card keeps its identity (it is the same card object) and is marked a
 ---
 
 ## §7 Health and block
-- Max health **30** [T]. Healing cannot exceed max health unless a Relic says otherwise.
+- Max health **44** [T] (30 until KAN-106: weaker relics were offset with health so the strong bot stays at 75–85% wins). Healing cannot exceed max health unless a Relic says otherwise.
 - Block absorbs damage and resets at Cleanup.
 
 ---
@@ -272,33 +272,35 @@ The sealed feature is shown crossed out with a red X: in a panel beside the boss
 
 | Relic | Effect |
 |---|---|
-| Loaded Die | Once per encounter, set one die to 6. |
-| Lucky Coin | With one die, a 5 flips the coin: on heads it counts as a Critical (chance [T] `catch.coin_flip_heads_chance`, 50%). No flip when the 5 already catches (an exact 5). Owner decision, KAN-102: a plain "5 is a Critical" doubled one-die odds on every target. |
-| Whetstone | ♠ nudges can move a die ±2. |
-| Trophy Case | +1 gold per Monster point at the end of each encounter. |
-| Iron Hide | +10 max health. |
-| Deep Pockets | Hand size +1. |
-| Steady Hand | +1 catch attempt per turn. |
-| Thick Shell | Start each turn with 2 Block. |
-| Glass Charm (common) | +1 catch attempt per turn, but −8 max health. |
-| Heavy Satchel (common) | Hand size +1, but Monsters deal +1 damage. |
-| Bandage Roll (common) | Heal 3 health after each encounter you win. |
+| Loaded Die (uncommon) | Once per encounter, set one die to 6. |
+| Lucky Coin (common) | With one die, a 5 flips the coin: on heads it counts as a Critical (chance [T] `catch.coin_flip_heads_chance`, 50%). No flip when the 5 already catches (an exact 5). Owner decision, KAN-102: a plain "5 is a Critical" doubled one-die odds on every target. |
+| Whetstone (common) | ♠ nudges can move a die ±2. |
+| Trophy Case (common) | +1 gold per Monster point at the end of each encounter. |
+| Iron Hide (uncommon) | +6 max health. |
+| Deep Pockets (rare) | Hand size +1, but −10 max health. |
+| Steady Hand (rare) | +1 catch attempt per turn, from the second turn of each encounter. |
+| Thick Shell (uncommon) | Start each turn with 1 Block. |
+| Glass Charm (common) | +1 catch attempt per turn, but −12 max health. |
+| Heavy Satchel (common) | Hand size +1, but −12 max health. |
+| Bandage Roll (uncommon) | Heal 2 health after each encounter you win. |
 | Copper Tooth (common) | +8 gold after each encounter you win. |
-| Tortoise Charm (common) | +5 max health. |
+| Tortoise Charm (common) | +4 max health. |
 | Merchant's Token (common) | Cards and relics in shops cost 20% less. |
-| Spiked Collar (uncommon) | Start each turn with 4 Block, but hand size −1. |
-| Leech Fang (uncommon) | Heal 1 health for every Monster caught in an encounter you win. |
-| Hourglass (uncommon) | +2 catch attempts on the first turn of each encounter. |
-| Near Miss (rare) | Exact catches also work 1 above or below, but Monsters deal +1 damage. |
+| Spiked Collar (uncommon) | Start each turn with 3 Block, but hand size −1. |
+| Leech Fang (uncommon) | Heal 1 health for every 2 Monsters caught in an encounter you win. |
+| Hourglass (uncommon) | +1 catch attempt on the first turn of each encounter. |
+| Near Miss (rare) | Exact catches also work 1 above or below, but −1 catch attempt on the first turn of each encounter. |
 
-**Same-kind rule (KAN-105):** relics carry a tag for the resource they boost (attempts, hand, block, health, heal, exact). While you hold one, no other relic with that tag is offered, so one resource can't be stacked into a game-breaking combo. The pool is 18 relics, so a run (about 7 found) sees a different set each time.
+**Same-kind rule (KAN-105/106):** relics carry tags for the resource they boost (attempts, hand, block, health, heal, exact). While you hold one, no other relic sharing a tag is offered, so one resource can't be stacked into a game-breaking combo. Steady Hand also carries hand and block: its pairs with Deep Pockets, Heavy Satchel and Thick Shell won 95–97% (KAN-106). The pool is 18 relics, so a run (about 7 found) sees a different set each time.
+
+**Balance (KAN-106):** relic numbers are tuned so no pair of relics, held from the start, wins 95% or more for the strong bot (highest 93.5%), and every single relic adds at most about +9 points. Per-relic and per-pair results, with how often runs hold each: `docs/RELIC_COMBOS.md`. Elites give a relic with chance [T `rewards.elite_relic_chance`] (1.0).
 
 ---
 
 ## §11 Run lifecycle
 
 ### §11.1 New run
-Health = max (30). Gold = 0. Starting deck (§2.4). No Relics. Empty Trophy Collection. Act 1. New map from a new seed. Trainer perks and the Challenge level (§14) may change these at the start.
+Health = max (44). Gold = 0. Starting deck (§2.4). No Relics. Empty Trophy Collection. Act 1. New map from a new seed. Trainer perks and the Challenge level (§14) may change these at the start.
 
 ### §11.2 Victory summary
 Total Monster points, Monsters caught, total gold earned, cards acquired, Relics collected, bosses defeated, encounters completed, seed.

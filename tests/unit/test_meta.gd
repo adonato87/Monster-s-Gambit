@@ -46,10 +46,10 @@ func test_challenge_config_stacks_ops_without_touching_the_base() -> void:
 	assert_eq(c5.num("shop.heal_price"), 31, "25 × 1.25 rounded down")
 	for i in cfg.act_count():
 		assert_eq(int(c5.act(i).lineup_size), int(cfg.act(i).lineup_size) + 1)
-	assert_eq(cfg.num("player.max_health"), 30, "base config untouched")
+	assert_eq(cfg.num("player.max_health"), 44, "base config untouched")
 	var c1 := Meta.challenge_config(cfg, 1)
-	assert_eq(c1.num("player.max_health"), 30, "level 1 only adds damage")
-	assert_eq(Meta.challenge_config(cfg, 99).num("player.max_health"), 25, "clamped to the top level")
+	assert_eq(c1.num("player.max_health"), 44, "level 1 only adds damage")
+	assert_eq(Meta.challenge_config(cfg, 99).num("player.max_health"), 39, "clamped to the top level")
 
 # ---- setup ----------------------------------------------------------------------------------------
 
@@ -79,7 +79,7 @@ func test_run_start_applies_setup_and_replays() -> void:
 	var setup := Meta.make_setup(cfg, prof, 2, "H")
 	var r := Run.start(cfg, 5, setup)
 	var relic_hp := int(Relics.get_def(cfg, r.player.relics[0]).get("on_acquire", {}).get("max_health", 0))  # KAN-105
-	assert_eq(r.player.max_health, 30 + 6 - 5 + relic_hp, "perk +6, Challenge 2 −5, plus the start relic")
+	assert_eq(r.player.max_health, 44 + 6 - 5 + relic_hp, "perk +6, Challenge 2 −5, plus the start relic")
 	assert_eq(r.player.health, r.player.max_health)
 	assert_eq(r.player.gold, 30)
 	assert_eq(r.player.relics.size(), 1, "a random common Relic")
@@ -93,7 +93,7 @@ func test_run_start_applies_setup_and_replays() -> void:
 	var back := Run.from_save(cfg, JSON.parse_string(JSON.stringify(r.to_save())))
 	assert_true(back != null, "save with a setup replays")
 	assert_eq(back.fingerprint(), r.fingerprint())
-	assert_eq(back.cfg.num("player.max_health"), 25, "Challenge config rebuilt from the save")
+	assert_eq(back.cfg.num("player.max_health"), 39, "Challenge config rebuilt from the save")
 
 func test_same_seed_same_setup_same_run_and_default_unchanged() -> void:
 	var a := Run.start(cfg, 77)

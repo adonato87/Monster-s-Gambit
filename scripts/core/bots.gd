@@ -153,8 +153,9 @@ static func _improve_roll(c: Combat, cfg: GameConfig, t: Monster, kind: String) 
 			c.play_card(card.uid, {"type": "reroll", "die": 0})
 			return
 
-## KAN-104/105: how much the strong bot values each relic: its measured win-rate gain when held
-## from the start (docs/BALANCE.md, 100 runs each). Unlisted = 0.
+## KAN-104/105: how much the strong bot values each relic (its win-rate gain when held from the
+## start, measured before the KAN-106 tuning; docs/BALANCE.md). Used as a ranking and a "worth
+## buying" line; KAN-106 kept it fixed so its measurements stay comparable. Unlisted = 0.
 const RELIC_VALUE := {
 	"steady_hand": 38, "leech_fang": 38, "iron_hide": 32, "spiked_collar": 30, "deep_pockets": 28,
 	"thick_shell": 28, "bandage_roll": 27, "hourglass": 25, "loaded_die": 20, "tortoise_charm": 20,

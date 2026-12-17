@@ -48,4 +48,10 @@ The flat 6:3:1 odds are statistically just as good, but they give no "rares come
 3. Design 8–12 new relics (mostly common side-grades), each checked against its power budget.
 4. Retest everything after 1–3.
 
-Status: 1 = KAN-103, 2 = KAN-104, 3 = KAN-105, 4 = KAN-106.
+Status: 1 = KAN-103, 2 = KAN-104, 3 = KAN-105, 4 = KAN-106. All done (2026-12-17).
+
+## Where it ended (KAN-106)
+- Strong bot 78% wins on ordinary runs (simple bot 25.5%); max health 44.
+- No pair of relics wins 95%+ even when held from the start (highest 93.5%); single relics add at most about +9.
+- The game-breaking pairs found on the way all ran through Steady Hand; it now never comes with hand or block relics.
+- Lesson for new relics: with the strong bot near 80%, "95% when held" is only +15, so budgets are tight. Test every new relic alone (100 runs) and in pairs with the top relics (200 runs) before shipping, and record it in `docs/RELIC_COMBOS.md` (`python3 tools/relic_report.py recap ...`).

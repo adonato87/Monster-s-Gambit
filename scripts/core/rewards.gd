@@ -24,7 +24,9 @@ static func grant(cfg: GameConfig, rng: Rng, player: PlayerState, type: String, 
 		"relic_choices": [],  # KAN-104: a Boss offers relics to pick one from (Run.pick_relic)
 		"heal_next_act": type == Encounter.BOSS and bool(cfg.balance("rewards.boss_heal_to_full_on_next_act")),
 	}
-	if type == Encounter.ELITE:
+	# KAN-106: an Elite gives a relic only some of the time [T rewards.elite_relic_chance].
+	var elite_chance := float(cfg.balance("rewards.elite_relic_chance", 1.0))
+	if type == Encounter.ELITE and (elite_chance >= 1.0 or rng.chance(elite_chance)):
 		var ids := Relics.random_ids(cfg, rng, player, 1, act_index)
 		if not ids.is_empty():
 			out.relic = ids[0]

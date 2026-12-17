@@ -1,6 +1,7 @@
 ## Relic balance probe (KAN-103..106). Strong bot by default. Prints one "JSON {...}" line per run.
 ##   godot4 --headless --path . --script res://tools/relic_sim.gd -- runs=50 seed=1 [bot=strong] [relics=a+b]
 ## relics=... gives those relics at the start (power test); without it the run finds relics as usual.
+## cfg.<path>=<json> overrides a config value for the batch (tuning without editing data/*.json).
 ## Per run: relics held entering Act 2, Act 3, and at the start of the final boss fight ("final"),
 ## whether the run was won, and the highest Act reached. Summarise with tools/relic_report.py.
 extends SceneTree
@@ -12,6 +13,10 @@ func _initialize() -> void:
 		if kv.size() == 2:
 			a[kv[0]] = kv[1]
 	var cfg := GameConfig.default_config()
+	# Tuning without editing data: cfg.<path>=<json>, e.g. cfg.balance.shop.relics_shown=1
+	for k in a:
+		if str(k).begins_with("cfg."):
+			cfg.set_value(str(k).substr(4), JSON.parse_string(a[k]))
 	var given: Array = [] if a.relics == "" else Array(a.relics.split("+"))
 	var last_act := cfg.act_count() - 1
 	for i in int(a.runs):

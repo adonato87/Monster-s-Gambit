@@ -13,16 +13,25 @@ static func get_def(cfg: GameConfig, id: String) -> Dictionary:
 	return {}
 
 ## Ids the player could still gain (duplicates only if balance.relics.allow_duplicates).
-## KAN-105: a relic is not offered while the player holds another relic with the same tag.
+## KAN-105/106: a relic's kind tags: "tag" (one) plus "tags" (more, e.g. Steady Hand).
+static func tags_of(def: Dictionary) -> Array:
+	var out: Array = []
+	if str(def.get("tag", "")) != "":
+		out.append(str(def.tag))
+	for t in def.get("tags", []):
+		if not out.has(str(t)):
+			out.append(str(t))
+	return out
+
+## KAN-105: a relic is not offered while the player holds another relic sharing one of its tags.
 static func available(cfg: GameConfig, player: PlayerState) -> Array:
 	var dup := bool(cfg.balance("relics.allow_duplicates"))
 	var held_tags := {}
 	for id in player.relics:
-		var t := str(get_def(cfg, id).get("tag", ""))
-		if t != "":
+		for t in tags_of(get_def(cfg, id)):
 			held_tags[t] = true
-	return all(cfg).filter(func(r): return (dup or not player.has_relic(r.id)) and not held_tags.has(str(r.get("tag", "")))) \
-		.map(func(r): return r.id)
+	return all(cfg).filter(func(r): return (dup or not player.has_relic(r.id)) \
+		and not tags_of(r).any(func(t): return held_tags.has(t))).map(func(r): return r.id)
 
 ## Gives a relic and applies its on-acquire effect. Returns false if not allowed.
 static func acquire(cfg: GameConfig, player: PlayerState, id: String) -> bool:
@@ -102,7 +111,7 @@ static func encounter_end_heal(cfg: GameConfig, player: PlayerState, caught: int
 	var h := 0
 	for id in player.relics:
 		var ee: Dictionary = get_def(cfg, id).get("encounter_end", {})
-		h += int(ee.get("heal", 0)) + int(ee.get("heal_per_catch", 0)) * caught
+		h += int(ee.get("heal", 0)) + floori(float(ee.get("heal_per_catch", 0)) * caught)
 	return h
 
 ## KAN-105: fraction off shop prices (Merchant's Token), at most 90%.
