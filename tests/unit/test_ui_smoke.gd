@@ -1661,3 +1661,21 @@ func test_reward_card_then_companion_then_continue() -> void:
 	assert_eq(run.player.deck.size(), deck + 1, "Continue takes the chosen card")
 	assert_eq(run.screen, "map")
 	game.queue_free()
+
+## KAN-107: on a Boss reward (relic panel, heal line, draft) the Continue button stays on screen.
+func test_boss_reward_continue_on_screen() -> void:
+	var game = _game_at("reward")
+	var run: Run = game.run
+	run.encounter_def["type"] = Encounter.BOSS
+	run.reward.relic = "lucky_coin"
+	run.reward.heal_next_act = true
+	game.show_current()
+	var s = game.current
+	var offers: Array = s.find_children("*", "CardView", true, false).filter(func(v): return v.payload is Card and run.reward.card_choices.has(v.payload.code()))
+	offers[0].clicked.emit(offers[0])
+	await game.get_tree().process_frame
+	await game.get_tree().process_frame
+	var cont: Button = game.current.find_children("*", "Button", true, false).filter(func(x): return x.text == "Continue" and not x.is_queued_for_deletion())[0]
+	var r: Rect2 = cont.get_global_rect()
+	assert_true(r.end.y <= 720.0 and r.end.x <= 1280.0, "on screen: %s" % r)
+	game.queue_free()

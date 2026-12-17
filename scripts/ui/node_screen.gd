@@ -33,6 +33,9 @@ func _ready() -> void:
 
 func _build() -> void:
 	shown_screen = run.screen
+	for tw in growth_tweens:  # KAN-107: a rebuild mid-animation (choosing a card) shows the end state
+		tw.kill()
+	growth_tweens.clear()
 	Companions.sync_bonds(run.player)
 	for ch in get_children():
 		if ch != level_banner:  # the level-up banner outlives a refresh, e.g. keeping a companion (KAN-066)
@@ -111,16 +114,21 @@ func _reward() -> void:
 	split.add_child(left)
 	# KAN-107: clicking a card only selects it (click again to clear), so the card and the
 	# companion can be chosen in either order; Continue takes the selected card (or none).
-	_label(left, "Choose a card to add to your deck:", 26)
+	# Continue sits beside the heading, not under the cards: a Boss reward (relic, heal line,
+	# draft) would push it off the bottom of the screen.
+	var head := _row(left, 24)
+	var hl := _label(head, "Choose a card to add:" if picked_card == "" else "Card chosen:", 26)
+	hl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var cont := _button(head, "Continue", func(): _ok(run.take_reward(picked_card)), 200)
+	cont.tooltip_text = "Add the chosen card and move on." if picked_card != "" else "Move on without a card."
 	var row := _row(left, 40)
 	for code in r.card_choices:
-		var cv := _card_offer(row, Card.from_code(code), "Chosen" if code == picked_card else "", func():
+		var cv := _card_offer(row, Card.from_code(code), "", func():
 			picked_card = "" if picked_card == code else code
 			_build())
-		cv.selected = code == picked_card
-	var cont := _button(left, "Continue", func(): _ok(run.take_reward(picked_card)), 260)
-	cont.tooltip_text = "Add the chosen card and move on." if picked_card != "" else "Move on without a card."
-	_label(left, "Click a card to choose it." if picked_card == "" else "", 20, UITheme.TAN)
+		cv.selected = code == picked_card  # lifted, with a gold outline
+		cv.outline = code == picked_card
+		cv.tooltip_text += "\n" + ("Click again to un-choose." if code == picked_card else "Click to choose, then Continue.")
 	_companion_offer(split, r)
 
 # ---- companions (§13) -------------------------------------------------------------------------------
@@ -150,6 +158,7 @@ func _companion_title(code: String, stars := 0) -> String:
 ## §13.8: each companion's XP filling up after the win, one pip at a time. Plays once per reward;
 ## a refresh (keeping a companion) shows the end state.
 var growth_played := false
+var growth_tweens: Array[Tween] = []  # stopped on a rebuild, which frees the labels they fill
 var growth_rows: Array = []
 
 func _team_growth(parent: Control, growth: Array) -> void:
@@ -198,6 +207,7 @@ func _team_growth(parent: Control, growth: Array) -> void:
 			continue
 		show.call(steps[0], "")
 		var tw := create_tween()
+		growth_tweens.append(tw)
 		tw.tween_interval(delay)
 		for k in range(1, steps.size()):
 			var st: Dictionary = steps[k]
