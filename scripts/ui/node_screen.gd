@@ -402,6 +402,14 @@ func _pick_train() -> void:
 		if label == "Max":
 			for b in row.find_children("*", "Button", true, false):
 				b.disabled = true
+		# KAN-100: what this training changes (evolution, Ace / Mastery star, or the road there).
+		var preview := Companions.train_preview(run.cfg, run.player, slot)
+		if preview != "":
+			var col: VBoxContainer = row.find_children("*", "VBoxContainer", true, false)[0]
+			var pl := _label(col, preview, 16, Color("ffd35a"))
+			pl.name = "TrainPreview_%d" % slot
+			pl.autowrap_mode = TextServer.AUTOWRAP_WORD
+			pl.custom_minimum_size = Vector2(COMPANION_W - 160, 0)
 	_button(v, "Cancel", shade.queue_free, 0)
 
 # ---- treasure ---------------------------------------------------------------------------------------
@@ -409,16 +417,31 @@ func _pick_train() -> void:
 func _treasure() -> void:
 	_title("TREASURE")
 	var t: Dictionary = run.treasure
+	# KAN-100: the find sits in the middle of the play area, centred, not under the title at the left.
+	var center := CenterContainer.new()
+	center.name = "TreasureCenter"
+	center.position = Vector2(AREA_X, 0)
+	center.size = Vector2(1280 - AREA_X, 720)
+	add_child(center)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 18)
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	center.add_child(v)
 	match t.get("kind", ""):
 		"relic":
-			_relic_panel(body, t.relic, "You found a Relic!")
+			var p := _relic_panel(v, t.relic, "You found a Relic!")
+			p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			for l in p.find_children("*", "Label", true, false):
+				l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		"gold":
-			_label(body, "You found %d gold!" % t.gold, 40, Color("ffd35a"))
+			_label(v, "You found %d gold!" % t.gold, 40, Color("ffd35a")).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		"rare_card":
-			_label(body, "You found a rare card!", 32, Color("ffd35a"))
-			var row := _row(body, 0)
+			_label(v, "You found a rare card!", 32, Color("ffd35a")).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			var row := _row(v, 0)
+			row.alignment = BoxContainer.ALIGNMENT_CENTER
 			_card_offer(row, Card.from_code(t.card), "added to your deck", Callable())
-	_button(body, "Continue", func(): _ok(run.leave_node()), 260)
+	var cont := _button(v, "Continue", func(): _ok(run.leave_node()), 260)
+	cont.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 
 # ---- upgrade flow -----------------------------------------------------------------------------------
 
