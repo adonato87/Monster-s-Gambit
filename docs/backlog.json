@@ -1168,7 +1168,7 @@
         "KAN-097"
       ],
       "spec": "§13.5",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-098-levelup-tooltip",
       "pr": "",
       "blocker": ""

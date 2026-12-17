@@ -311,18 +311,50 @@ static func growth_steps(cfg: GameConfig, g: Dictionary) -> Array:
 ## Tooltip line for one companion: name, ability and Bonds progress.
 static func tooltip(cfg: GameConfig, player: PlayerState, slot: int) -> String:
 	var d := slot_def(cfg, player, slot)
-	var line := "%s: %s" % [title(d), d.text]
+	var lines := ["%s: %s" % [title(d), d.text]]
+	var xp := int(player.companion_xp[slot])
 	if can_rank_up(d.code):
+		var per_level := xp_per_level(cfg)
 		var next := Card.from_code(d.code)
 		next.rank_up()
-		var nd := get_def(cfg, next.code())
-		line += "\n   XP %d/%d to %s%s" % [player.companion_xp[slot], xp_per_level(cfg), next.label(),
-			(" (evolves into %s)" % nd.name) if nd.band != d.band else ""]
+		lines.append("Level: XP %d/%d → %s" % [xp, per_level, next.label()])
+		# KAN-098: say what the levels are for – the ability only changes when the companion evolves.
+		var evo := next_evolution(cfg, d.code)
+		if not evo.is_empty():
+			var need: int = int(evo.levels) * per_level - xp
+			var nd: Dictionary = evo.def
+			lines.append("%s → EVOLVES at %s into %s: %s" % [
+				"Next level" if int(evo.levels) == 1 else "%d more levels (%d XP)" % [evo.levels, need],
+				nd.label, nd.name, nd.text])
+		else:
+			var card := Card.from_code(d.code)
+			var to_ace := Card.A - card.rank
+			lines.append("%s → %s: then every %d XP adds a Mastery star (%s)" % [
+				"Next level" if to_ace == 1 else "%d more levels" % to_ace, Card.new(Card.A, card.suit).label(),
+				xp_per_star(cfg), _star_text(cfg, d.code)])
 	elif can_grow(cfg, player, slot):
-		line += "\n   Mastery XP %d/%d to star %d (%s)" % [player.companion_xp[slot], xp_per_star(cfg), d.stars + 1,
-			str(cfg.get_value("companions.suits.%s.star_text" % Card.SUIT_LETTERS[Card.from_code(d.code).suit], ""))]
+		lines.append("Mastery: XP %d/%d → star %d: %s" % [xp, xp_per_star(cfg), d.stars + 1, _star_text(cfg, d.code)])
 	else:
-		line += "\n   Fully mastered"
+		lines.append("Fully mastered")
+	if can_grow(cfg, player, slot):
+		lines.append("XP per win: +%d fight, +%d elite, +%d boss" % [int(cfg.get_value("companions.bonds.xp_per_win.normal", 0)),
+			int(cfg.get_value("companions.bonds.xp_per_win.elite", 0)), int(cfg.get_value("companions.bonds.xp_per_win.boss", 0))])
 	if player.companion_origin[slot] != d.code:
-		line += " · caught as %s" % Card.from_code(player.companion_origin[slot]).label()
-	return line
+		lines.append("Caught as %s" % Card.from_code(player.companion_origin[slot]).label())
+	return "\n".join(PackedStringArray(lines))
+
+## KAN-098: the first rank above `code` where the companion evolves into a new form (its ability
+## numbers change): {levels, code, def}, or {} when no evolution is left (already in the top band).
+static func next_evolution(cfg: GameConfig, code: String) -> Dictionary:
+	var c := Card.from_code(code)
+	var b0 := band(cfg, c.rank)
+	var levels := 0
+	while c.can_rank_up():
+		c.rank_up()
+		levels += 1
+		if band(cfg, c.rank) != b0:
+			return {"levels": levels, "code": c.code(), "def": get_def(cfg, c.code())}
+	return {}
+
+static func _star_text(cfg: GameConfig, code: String) -> String:
+	return str(cfg.get_value("companions.suits.%s.star_text" % Card.SUIT_LETTERS[Card.from_code(code).suit], ""))

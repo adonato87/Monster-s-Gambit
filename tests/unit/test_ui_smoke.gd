@@ -973,7 +973,7 @@ func test_rest_train_choice_and_picker() -> void:
 	assert_eq(game.run.screen, "map")
 	var team: Array = game.current.find_children("*", "Label", true, false).filter(func(l): return l.text.begins_with("Team:"))
 	assert_true(team[0].text.contains("6♠ Prowler ○○○") and team[0].text.contains("A♥ Heartbloom ⭒⭒⭒ ○○○"), team[0].text)
-	assert_true(team[0].tooltip_text.contains("caught as 5♠"), team[0].tooltip_text)
+	assert_true(team[0].tooltip_text.contains("Caught as 5♠"), team[0].tooltip_text)
 	game.queue_free()
 
 func test_rest_has_no_train_without_a_team_and_disables_it_for_aces() -> void:
@@ -1422,3 +1422,25 @@ func test_catching_nudge_glows() -> void:
 	s._refresh()
 	assert_true(s.btn_nudge_up.get_node_or_null("Glow") == null, "no glow when the nudge would not catch")
 	game.queue_free()
+
+## KAN-098: the companion hover says what levelling up is for (the next evolution and its new ability).
+func test_companion_tooltip_explains_evolution() -> void:
+	var cfg := GameConfig.default_config()
+	var p := PlayerState.new()
+	p.companions.assign(["10S", "4H", "JC", "AS"])
+	p.companion_origin.assign(["10S", "4H", "9C", "AS"])
+	p.companion_xp.assign([1, 0, 2, 1])
+	p.companion_stars.assign([0, 0, 0, 0])
+	var t0 := Companions.tooltip(cfg, p, 0)
+	assert_true(t0.contains("Next level → EVOLVES at J♠ into Nightfang"), t0)
+	assert_true(t0.contains(Companions.get_def(cfg, "JS").text), "shows the new ability: " + t0)
+	var t1 := Companions.tooltip(cfg, p, 1)
+	assert_true(t1.contains("3 more levels (9 XP) → EVOLVES at 7♥"), t1)
+	var t2 := Companions.tooltip(cfg, p, 2)
+	assert_true(t2.contains("3 more levels → A♣") and t2.contains("Mastery star"), t2)
+	assert_true(t2.contains("Caught as 9♣"), t2)
+	var t3 := Companions.tooltip(cfg, p, 3)
+	assert_true(t3.contains("Mastery: XP 1/3 → star 1"), t3)
+	assert_true(t0.contains("XP per win"), "explains where XP comes from")
+	assert_eq(Companions.next_evolution(cfg, "QS"), {}, "top band: no evolution left")
+	assert_eq(int(Companions.next_evolution(cfg, "6S").levels), 1)

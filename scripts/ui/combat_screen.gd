@@ -544,7 +544,7 @@ func _render_team() -> void:
 		tips.append(Companions.tooltip(cfg, player, i))
 	lbl_team.visible = not parts.is_empty()
 	lbl_team.text = "Team: " + ", ".join(parts)
-	lbl_team.tooltip_text = "\n".join(tips)
+	lbl_team.tooltip_text = "\n\n".join(tips)
 
 func _companion_name(slot) -> String:
 	var i := int(slot)

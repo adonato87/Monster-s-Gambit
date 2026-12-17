@@ -40,7 +40,7 @@ static func build(game: Node, run: Run, parent: Control) -> PanelContainer:
 		tl.autowrap_mode = TextServer.AUTOWRAP_WORD
 		tl.custom_minimum_size = Vector2(230, 0)
 		tl.mouse_filter = Control.MOUSE_FILTER_STOP
-		tl.tooltip_text = "\n".join(tips)
+		tl.tooltip_text = "\n\n".join(tips)
 	var b := Button.new()
 	b.text = "View Deck"
 	b.pressed.connect(func(): DeckView.open(parent, run))
