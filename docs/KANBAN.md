@@ -36,18 +36,21 @@ Depends on: KAN-075
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-097 – Companion nudge button glows gold when the nudge catches**  
-Status: TESTING · Spec: §13  
-Depends on: KAN-096  
+_empty_
 
-## PR OPEN (1)
+## PR OPEN (2)
 
 **KAN-096 – Reward screen team rows show the companion's ability on hover**  
 Status: PR OPEN · Spec: §13.8  
 Depends on: KAN-095  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/104  
+
+**KAN-097 – Companion nudge button glows gold when the nudge catches**  
+Status: PR OPEN · Spec: §13  
+Depends on: KAN-096  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/105  
 
 ## COMPLETE (88)
 

@@ -106,12 +106,13 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-094 | Three more soundtrack sets + per-screen music picks (data/music.json) | COMPLETE | KAN-093 | https://github.com/adonato87/Monster-s-Gambit/pull/102 |
 | KAN-095 | Starter companion buttons explain what the companion does | COMPLETE | KAN-094 | https://github.com/adonato87/Monster-s-Gambit/pull/103 |
 | KAN-096 | Reward screen team rows show the companion's ability on hover | PR OPEN | KAN-095 | https://github.com/adonato87/Monster-s-Gambit/pull/104 |
-| KAN-097 | Companion nudge button glows gold when the nudge catches | TESTING | KAN-096 | – |
+| KAN-097 | Companion nudge button glows gold when the nudge catches | PR OPEN | KAN-096 | https://github.com/adonato87/Monster-s-Gambit/pull/105 |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
 - KAN-096 – Reward screen team rows show the companion's ability on hover: https://github.com/adonato87/Monster-s-Gambit/pull/104 (branch `feature/KAN-096-team-hover`)
+- KAN-097 – Companion nudge button glows gold when the nudge catches: https://github.com/adonato87/Monster-s-Gambit/pull/105 (branch `feature/KAN-097-nudge-glow`)
 <!-- PRS:END -->
 
 ## Session log
