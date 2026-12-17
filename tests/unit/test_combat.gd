@@ -86,7 +86,7 @@ func test_enemy_response_block_and_cleanup() -> void:
 	assert_eq(dmg.amount, 5)
 	assert_eq(dmg.blocked, 2)
 	assert_eq(dmg.taken, 3)
-	assert_eq(c.player.health, 27)
+	assert_eq(c.player.health, c.player.max_health - 3)
 	assert_eq(c.player.block, 0, "block resets")
 	assert_eq(c.piles.hand.size(), 3, "new hand drawn")
 	assert_eq(c.turn, 2)
@@ -183,9 +183,9 @@ func test_dice_play_needs_roll_but_power_does_not() -> void:
 	assert_eq(c.play_card(by_code["3S"].uid, {"type": "fix", "die": 0})[0].type, "error")
 	c.play_card(by_code["4D"].uid, {"type": "loot"})
 	assert_eq(c.player.gold, 4)
-	c.player.health = 29
+	c.player.health = c.player.max_health - 1
 	c.play_card(by_code["8H"].uid, {"type": "mend"})
-	assert_eq(c.player.health, 30, "heal capped at max")
+	assert_eq(c.player.health, c.player.max_health, "heal capped at max")
 
 func test_end_turn_resolves_pending_roll() -> void:
 	var c := _combat(["5D", "2D", "3D", "4D"])

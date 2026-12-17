@@ -92,7 +92,7 @@ func test_rest_and_reward_screens() -> void:
 	var game = _game_at("rest")
 	game.run.player.health = 10
 	game.current._ok(game.run.rest("heal"))
-	assert_eq(game.run.player.health, 19)
+	assert_eq(game.run.player.health, 10 + int(game.run.player.max_health * 0.3))
 	assert_eq(game.run.screen, "map")
 	game.queue_free()
 	game = _game_at("reward")
@@ -100,6 +100,26 @@ func test_rest_and_reward_screens() -> void:
 	game.current._ok(game.run.take_reward(code))
 	assert_eq(game.run.player.deck.size(), 6)
 	assert_eq(game.run.screen, "map")
+	game.queue_free()
+
+## KAN-104: a Boss reward shows its relics; Take adds one, and the card pick waits for it.
+func test_boss_relic_choice_on_reward_screen() -> void:
+	var game = _game_at("reward")
+	var run: Run = game.run
+	run.reward.relic_choices = ["whetstone", "iron_hide", "steady_hand"]
+	game.show_current()
+	var s = game.current
+	assert_eq(run.take_reward(""), "choose a relic first")
+	for id in run.reward.relic_choices:
+		assert_true(s.find_child("RelicChoice_" + id, true, false) != null, id)
+	assert_false(s.find_children("*", "Button", true, false).any(func(x): return x.text == "Skip card"), "the draft waits for the relic")
+	var take: Button = s.find_child("RelicChoice_iron_hide", true, false).find_children("*", "Button", true, false)[0]
+	take.pressed.emit()
+	assert_true(run.player.has_relic("iron_hide"))
+	assert_false(run.player.has_relic("whetstone"))
+	assert_true(game.current.find_child("RelicChoice_whetstone", true, false) == null, "the offer closes")
+	assert_true(game.current.find_children("*", "Button", true, false).any(func(x): return x.text == "Skip card"), "then the draft")
+	assert_eq(run.take_reward(""), "")
 	game.queue_free()
 
 ## KAN-065: a Rest upgrade ends the Rest; the map must follow (it used to leave an empty screen).
@@ -1296,7 +1316,7 @@ func test_rules_book_uses_challenge_numbers() -> void:
 	var book = game.open_rules()
 	var all := "\n".join(book.pages.map(func(p): return str(p.text)))
 	assert_true(all.contains("heal 20%"), "Short Rests shows 20%")
-	assert_true(all.contains("25 health"), "Lean Rations shows 25 health")
+	assert_true(all.contains("%d health" % (game.cfg.num("player.max_health") - 5)), "Lean Rations shows max health − 5")
 	book.close()
 	game.show_title()
 	assert_eq(game.rules_cfg(), game.cfg, "the title shows the plain rules")
@@ -1565,7 +1585,7 @@ func test_boss_seal_takes_the_best() -> void:
 	var r := _sealed_boss("relic")
 	assert_eq(r.combat.seal.id, "loaded_die", "first owned relic in relic_priority")
 	assert_eq(int(r.combat.relic_uses.get("loaded_die", 0)), 0, "sealed: no uses")
-	assert_eq(int(r.combat.mods.start_block), 2, "the other relic still works")
+	assert_eq(int(r.combat.mods.start_block), 1, "the other relic still works (Thick Shell)")
 	r = _sealed_boss("companion")
 	assert_eq(r.player.companions[int(r.combat.seal.id)], "9S", "highest companion")
 	assert_eq(int(r.combat.companion_uses[int(r.combat.seal.id)]), 0)

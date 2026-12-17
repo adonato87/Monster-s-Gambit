@@ -247,3 +247,36 @@ The old Lucky Coin made a one-die 5 a Critical: one die became as good as or bet
 | New coin (5 = coin flip, 50% heads) | 86.4% | 90.4% | ~0.9 |
 
 The simple bot never triggered the old coin either, so its numbers say nothing about it. With the flip, one die on a 6+ target is 25% (was 33%; plain 17%), so the strong bot goes back to rolling two dice for most targets. The new coin sits within noise of no relic for that bot: it now helps mostly against Aces and face cards. To strengthen it, raise `catch.coin_flip_heads_chance`.
+
+## Relic odds by Act (KAN-103)
+
+Guidelines and the experiments behind them: `docs/RELIC_GUIDELINES.md`. Measured with `tools/relic_report.py` (200 ordinary runs, strong bot):
+
+| | Win | Relics held entering Act 2 / Act 3 / final boss |
+|---|---|---|
+| Before (equal odds) | 89% | 1.5 / 4.6 / about 7 |
+| KAN-103 (odds by Act) | 80% | 1.55 / 4.54 / 6.63 |
+
+Rares now arrive later, but by the final boss a run still holds 6.6 of the 8 relics, so any given pair is held in 60–75% of runs. Fixing that needs a bigger pool (KAN-105) and fewer relics per run (KAN-106).
+
+## Boss relic pick (KAN-104)
+200 ordinary runs, strong bot: win 91.5% (80% before). Taking the best of 3 makes runs stronger. Relics held: 1.55 / 4.74 / 6.89 entering Act 2 / Act 3 / the final boss. KAN-106 rebalances.
+
+## New relics (KAN-105)
+18 relics, same-kind tags. The strong bot now values relics by their measured gain and skips weak trade-offs in shops (`Bots.RELIC_VALUE`, `RELIC_BUY_MIN`); buying everything dropped it to 52%.
+
+Each relic alone from the start (100 runs, strong bot, baseline 52% with the old buy-everything bot): Steady Hand +38, Leech Fang +38, Iron Hide +32, Spiked Collar +30, Deep Pockets +28, Thick Shell +28, Bandage Roll +27, Hourglass +25, Loaded Die +20, Tortoise Charm +20, Copper Tooth +18, Glass Charm +17, Merchant's Token +17, Whetstone +14, Trophy Case +10, Lucky Coin +8, Heavy Satchel +5, Near Miss −7.
+
+200 ordinary runs: win 73.5%; relics 1.54 / 4.66 / 7.04 entering Act 2 / Act 3 / the final boss. The most common pair at the final boss is held by 38.5% of runs (84% before). KAN-106 tunes the outliers.
+
+## Relic balance pass (KAN-106)
+Goal: no relic combination that nearly guarantees a win (95%+ when held from the start) should turn up in more than 20% of runs, with the strong bot at 75–85% wins.
+
+Steps (strong bot, small cycles; tools: `tools/relic_sim.gd`, `tools/relic_report.py`):
+1. All 146 legal pairs at 60 runs: 31 pairs at 95%+. Five relics were far over budget alone (Steady Hand +30, Deep Pockets +27, Thick Shell +25, Hourglass +23, Iron Hide / Leech Fang +22).
+2. Cutting relic supply instead (Elite 50%, less treasure, 1 shop relic) still left 33% / 43% of runs holding a 95% pair entering Act 3 / at the final boss, and dropped wins to 55–64%. Rejected.
+3. Weakened the outliers: Steady Hand from turn 2; Deep Pockets −10 max health; Thick Shell 1 Block (uncommon); Hourglass +1; Iron Hide +6; Leech Fang 1 per 2 catches; Spiked Collar 3 Block; Bandage Roll 2 (uncommon); Tortoise Charm +4; Glass Charm −12 max health; Near Miss −1 first-turn attempt (and no +1 damage); Heavy Satchel −12 max health instead of +1 damage (that version was a trap, −10).
+4. Weaker relics dropped ordinary runs to 48%; max health 30 → 44 brought them back (78%).
+5. At 44 health, 27 pairs read 95%+ at 60 runs; reruns to 200 confirmed only Steady Hand + Thick Shell and Steady Hand + Deep Pockets (97%), then Steady Hand + Heavy Satchel (95.5%). Steady Hand now also carries the hand and block tags, so it is never offered with those relics.
+
+Result: highest confirmed pair 93.5%; **0% of runs can hold a 95%+ pair**. Ordinary runs 78.0% (600 runs), simple bot 25.5% (200). Every relic and pair: `docs/RELIC_COMBOS.md`.

@@ -1216,9 +1216,57 @@
         "KAN-099"
       ],
       "spec": "§10",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-102-lucky-coin-flip",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/111",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-103",
+      "title": "Relic odds: rarity decides how often a relic drops, by Act (rares from Act 2)",
+      "depends_on": [
+        "KAN-102"
+      ],
+      "spec": "§10",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-103-relic-rarity-odds",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/113",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-104",
+      "title": "Boss reward: pick 1 of 3 relics",
+      "depends_on": [
+        "KAN-103"
+      ],
+      "spec": "§10",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-104-boss-relic-pick",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/114",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-105",
+      "title": "More relics: new trade-off relics so each run sees a different set",
+      "depends_on": [
+        "KAN-104"
+      ],
+      "spec": "§10",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-105-more-relics",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/115",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-106",
+      "title": "Relic balance pass: game-breaking combos in 20% of runs or fewer",
+      "depends_on": [
+        "KAN-105"
+      ],
+      "spec": "§10",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-106-relic-balance-pass",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/116",
       "blocker": ""
     }
   ]

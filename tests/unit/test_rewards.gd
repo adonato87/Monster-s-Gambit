@@ -22,7 +22,11 @@ func test_boss_rewards_rare_pool() -> void:
 	var p := PlayerState.new_run(cfg)
 	var r := Rewards.grant(cfg, Rng.new(3), p, Encounter.BOSS, 0, 6)
 	assert_eq(r.gold, 12 + 30)
-	assert_ne(r.relic, "")
+	assert_eq(r.relic, "", "KAN-104: the Boss offers relics instead of giving one")
+	assert_eq(r.relic_choices.size(), 3)
+	for id in r.relic_choices:
+		assert_eq(r.relic_choices.count(id), 1)
+		assert_false(p.has_relic(id))
 	assert_true(r.heal_next_act)
 	for code in r.card_choices:
 		assert_true(cfg.balance("rewards.rare_ranks").has(code.left(code.length() - 1)), code)
@@ -59,3 +63,11 @@ func test_no_relic_when_all_owned() -> void:
 	for r in Relics.all(cfg):
 		Relics.acquire(cfg, p, r.id)
 	assert_eq(Rewards.grant(cfg, Rng.new(1), p, Encounter.ELITE, 1, 1).relic, "")
+
+## KAN-106: an Elite's relic comes with balance.rewards.elite_relic_chance.
+func test_elite_relic_chance() -> void:
+	var c2 := cfg.duplicate_config()
+	c2.set_value("balance.rewards.elite_relic_chance", 0.0)
+	var p := PlayerState.new_run(c2)
+	assert_eq(Rewards.grant(c2, Rng.new(2), p, Encounter.ELITE, 1, 4).relic, "")
+	assert_eq(float(cfg.balance("rewards.elite_relic_chance")), 1.0, "default: always")

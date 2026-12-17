@@ -14,8 +14,8 @@ func _combat(relics: Array, codes := ["5D", "2D", "3D", "4D"]) -> Combat:
 	c.start()
 	return c
 
-func test_eight_relics_defined() -> void:
-	assert_eq(Relics.all(cfg).size(), 8)
+func test_relics_defined() -> void:
+	assert_eq(Relics.all(cfg).size(), 18, "KAN-105: 8 + 10 new")
 	for r in Relics.all(cfg):
 		assert_true(r.has("name") and r.has("text") and r.has("rarity"), r.id)
 
@@ -37,16 +37,18 @@ func test_iron_hide() -> void:
 	var p := PlayerState.new_run(cfg)
 	p.health = 20
 	Relics.acquire(cfg, p, "iron_hide")
-	assert_eq(p.max_health, 40)
-	assert_eq(p.health, 30)
+	assert_eq(p.max_health, cfg.num("player.max_health") + 6)
+	assert_eq(p.health, 26)
 
 func test_deep_pockets_steady_hand_thick_shell() -> void:
-	var c := _combat(["deep_pockets", "steady_hand", "thick_shell"])
+	# Given directly (offers never pair Steady Hand with these, KAN-106).
+	var c := _combat(["deep_pockets", "steady_hand", "thick_shell"], ["5D", "2D", "3D", "4D", "6D", "7D", "8D"])
 	assert_eq(c.piles.hand.size(), 4)
-	assert_eq(c.attempts_left, 4)
-	assert_eq(c.player.block, 2)
+	assert_eq(c.attempts_left, 3, "Steady Hand starts on turn 2")
+	assert_eq(c.player.block, 1)
 	c.end_turn()
-	assert_eq(c.player.block, 2, "each turn")
+	assert_eq(c.player.block, 1, "each turn")
+	assert_eq(c.attempts_left, 4)
 
 func test_lucky_coin() -> void:
 	var c := _combat(["lucky_coin"], ["9D", "2D", "3D"])
@@ -165,6 +167,121 @@ func test_trophy_case_gold() -> void:
 func test_random_ids_respect_ownership() -> void:
 	var p := PlayerState.new_run(cfg)
 	Relics.acquire(cfg, p, "whetstone")
-	var ids := Relics.random_ids(cfg, Rng.new(3), p, 10)
-	assert_eq(ids.size(), 7)
+	var ids := Relics.random_ids(cfg, Rng.new(3), p, 50)
+	assert_eq(ids.size(), Relics.all(cfg).size() - 1)
 	assert_false(ids.has("whetstone"))
+
+## KAN-103: rarity decides the drop odds per Act; rares cannot drop in Act 1.
+func test_rarity_odds_by_act() -> void:
+	var p := PlayerState.new_run(cfg)
+	var rng := Rng.new(5)
+	var seen := {"common": 0, "uncommon": 0, "rare": 0}
+	for i in 300:
+		for id in Relics.random_ids(cfg, rng, p, 2, 0):
+			seen[Relics.get_def(cfg, id).rarity] += 1
+	assert_eq(seen.uncommon + seen.rare, 0, "Act 1: commons only")
+	seen = {"common": 0, "uncommon": 0, "rare": 0}
+	for i in 3000:
+		seen[Relics.get_def(cfg, Relics.random_ids(cfg, rng, p, 1, 1)[0]).rarity] += 1
+	# Each relic weighs its rarity's Act 2 weight, so a rarity's share = count × weight / total.
+	var w := Relics.rarity_weights(cfg, 1)
+	var total := 0.0
+	for r in Relics.all(cfg):
+		total += float(w[r.rarity])
+	for rarity in ["common", "rare"]:
+		var n := Relics.all(cfg).filter(func(r): return r.rarity == rarity).size()
+		assert_near(seen[rarity] / 3000.0, n * float(w[rarity]) / total, 0.04, str(seen))
+	var ids := Relics.random_ids(cfg, rng, p, 50, 2)
+	assert_eq(ids.size(), Relics.all(cfg).size(), "Act 3: every relic can appear")
+	assert_eq(ids, ids.filter(func(id): return ids.count(id) == 1), "no repeats")
+
+func test_rarity_odds_skip_owned_and_run_out() -> void:
+	var p := PlayerState.new_run(cfg)
+	for r in Relics.all(cfg):
+		if r.rarity == "common":
+			Relics.acquire(cfg, p, r.id)
+	assert_eq(Relics.random_ids(cfg, Rng.new(1), p, 2, 0), [], "Act 1 has nothing left to find")
+	assert_eq(Services.open_treasure(cfg, Rng.new(1), p, 0).kind != "relic", true)
+
+# ---- KAN-105 new relics ---------------------------------------------------------------------------
+
+## A held tag blocks other relics with that tag (no stacking the same resource).
+func test_tags_block_same_kind() -> void:
+	var p := PlayerState.new_run(cfg)
+	Relics.acquire(cfg, p, "steady_hand")
+	var avail := Relics.available(cfg, p)
+	assert_false(avail.has("glass_charm"))
+	assert_false(avail.has("hourglass"))
+	assert_true(avail.has("iron_hide"))
+	for i in 50:
+		assert_false(Relics.random_ids(cfg, Rng.new(i), p, 3, 2).has("hourglass"))
+
+func test_glass_charm() -> void:
+	var p := PlayerState.new_run(cfg)
+	var mh := p.max_health
+	Relics.acquire(cfg, p, "glass_charm")
+	assert_eq(p.max_health, mh - 12)
+	assert_true(p.health <= p.max_health)
+	var c := _combat(["glass_charm"])
+	assert_eq(c.attempts_left, cfg.num("player.catch_attempts") + 1)
+
+func test_heavy_satchel() -> void:
+	var c := _combat(["heavy_satchel"])
+	assert_eq(c.hand_size(), cfg.num("player.hand_size") + 1)
+	assert_eq(c.player.max_health, cfg.num("player.max_health") - 12)
+
+## KAN-106: Steady Hand also blocks hand and block relics (and they block it): its pairs broke the game.
+func test_steady_hand_blocks_hand_and_block_relics() -> void:
+	var p := PlayerState.new_run(cfg)
+	Relics.acquire(cfg, p, "steady_hand")
+	var avail := Relics.available(cfg, p)
+	for id in ["deep_pockets", "heavy_satchel", "thick_shell", "spiked_collar", "glass_charm", "hourglass"]:
+		assert_false(avail.has(id), id)
+	assert_true(avail.has("iron_hide"))
+	var q := PlayerState.new_run(cfg)
+	Relics.acquire(cfg, q, "thick_shell")
+	assert_false(Relics.available(cfg, q).has("steady_hand"), "both ways")
+
+func test_spiked_collar() -> void:
+	var c := _combat(["spiked_collar"])
+	assert_eq(c.player.block, 3)
+	assert_eq(c.hand_size(), cfg.num("player.hand_size") - 1)
+
+func test_hourglass_first_turn_only() -> void:
+	var c := _combat(["hourglass"], ["9D", "9C", "9H", "9S", "8D", "8C"])
+	var base := cfg.num("player.catch_attempts")
+	assert_eq(c.attempts_left, base + 1)
+	c.end_turn()
+	assert_eq(c.attempts_left, base)
+
+func test_near_miss() -> void:
+	var c := _combat(["near_miss"], ["8D", "9C", "9H"])
+	c.select_target(c.lineup[0].id)
+	c.roll(2)
+	c.dice = [3, 4]
+	assert_true(c.preview().success, "7 catches an 8")
+	assert_eq(int(c.mods.damage_bonus), 0, "KAN-106: no downside")
+
+func test_encounter_end_heal_and_gold() -> void:
+	var p := PlayerState.new_run(cfg)
+	Relics.acquire(cfg, p, "bandage_roll")
+	Relics.acquire(cfg, p, "copper_tooth")
+	assert_eq(Relics.encounter_end_heal(cfg, p, 3), 2)
+	assert_eq(Relics.encounter_end_gold(cfg, p, 5), 8)
+	var q := PlayerState.new_run(cfg)
+	Relics.acquire(cfg, q, "leech_fang")
+	assert_eq(Relics.encounter_end_heal(cfg, q, 4), 2, "1 per 2 catches")
+	assert_eq(Relics.encounter_end_heal(cfg, q, 3), 1, "rounded down")
+
+func test_tortoise_charm() -> void:
+	var p := PlayerState.new_run(cfg)
+	var mh := p.max_health
+	Relics.acquire(cfg, p, "tortoise_charm")
+	assert_eq(p.max_health, mh + 4)
+
+func test_merchants_token() -> void:
+	var p := PlayerState.new_run(cfg)
+	var plain := Services.make_shop(cfg, Rng.new(4), p, 1)
+	Relics.acquire(cfg, p, "merchants_token")
+	var cheap := Services.make_shop(cfg, Rng.new(4), p, 1)
+	assert_eq(cheap.cards[0].price, roundi(plain.cards[0].price * 0.8))

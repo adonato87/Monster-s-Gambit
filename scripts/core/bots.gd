@@ -22,6 +22,8 @@ static func play_run(r: Run, kind: String, max_steps := 600) -> void:
 				play_combat(r.combat, r.cfg, kind)
 				r.finish_combat()
 			"reward":
+				if r.relic_pick_pending():
+					r.pick_relic(best_relic(r.cfg, r.reward.relic_choices))
 				_keep_companion(r, kind)
 				r.take_reward(_choose_card(r, kind))
 			"shop":
@@ -151,6 +153,28 @@ static func _improve_roll(c: Combat, cfg: GameConfig, t: Monster, kind: String) 
 			c.play_card(card.uid, {"type": "reroll", "die": 0})
 			return
 
+## KAN-104/105: how much the strong bot values each relic (its win-rate gain when held from the
+## start, measured before the KAN-106 tuning; docs/BALANCE.md). Used as a ranking and a "worth
+## buying" line; KAN-106 kept it fixed so its measurements stay comparable. Unlisted = 0.
+const RELIC_VALUE := {
+	"steady_hand": 38, "leech_fang": 38, "iron_hide": 32, "spiked_collar": 30, "deep_pockets": 28,
+	"thick_shell": 28, "bandage_roll": 27, "hourglass": 25, "loaded_die": 20, "tortoise_charm": 20,
+	"copper_tooth": 18, "glass_charm": 17, "merchants_token": 17, "whetstone": 14, "trophy_case": 10,
+	"lucky_coin": 8, "heavy_satchel": 5, "near_miss": -7,
+}
+## The strong bot only buys relics worth at least this much (a player skips the weak trade-offs).
+const RELIC_BUY_MIN := 10
+
+static func relic_value(id: String) -> int:
+	return int(RELIC_VALUE.get(id, 0))
+
+static func best_relic(_cfg: GameConfig, ids: Array) -> String:
+	var best: String = ids[0]
+	for id in ids:
+		if relic_value(id) > relic_value(best):
+			best = id
+	return best
+
 ## Uses a Prowler nudge if that alone turns the roll into a success.
 static func _companion_nudge(c: Combat, t: Monster) -> bool:
 	var n := Companions.catching_nudge(c, t)
@@ -269,7 +293,8 @@ static func _shop(r: Run) -> void:
 	if r.player.health < r.player.max_health * 0.6:
 		r.shop_buy("heal", 0)
 	for i in r.shop.relics.size():
-		r.shop_buy("relic", i)
+		if relic_value(r.shop.relics[i].id) >= RELIC_BUY_MIN:
+			r.shop_buy("relic", i)
 	for i in r.shop.cards.size():
 		if Card.from_code(r.shop.cards[i].code).is_ace():
 			r.shop_buy("card", i)

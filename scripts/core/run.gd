@@ -104,7 +104,7 @@ func enter_node(id: int) -> String:
 		"treasure":
 			var gold_before := player.gold
 			var cards_before := player.deck.size()
-			treasure = Services.open_treasure(cfg, rng, player)
+			treasure = Services.open_treasure(cfg, rng, player, act_index)
 			stats.gold_earned += maxi(0, player.gold - gold_before)
 			stats.cards_acquired += player.deck.size() - cards_before
 			screen = "treasure"
@@ -152,10 +152,11 @@ func finish_combat() -> void:
 		if not m.is_boss and m.card != null:
 			stats.caught_codes.append(m.card.code())
 	reward = Rewards.grant(cfg, rng, player, type, act_index, pts)
+	reward["relic_heal"] = player.heal(Relics.encounter_end_heal(cfg, player, combat.caught.size()))  # KAN-105
 	stats.gold_earned += int(reward.gold)
 	if int(reward.relic_gold) > 0:
 		for id in player.relics:
-			if Relics.get_def(cfg, id).has("encounter_end"):
+			if int(Relics.get_def(cfg, id).get("encounter_end", {}).get("gold_per_point", 0)) > 0 or int(Relics.get_def(cfg, id).get("encounter_end", {}).get("gold", 0)) > 0:
 				stats.relic_uses[id] = int(stats.relic_uses.get(id, 0)) + 1
 	# §13.5 Bonds: the team gains XP first, so a Monster kept from this fight starts at 0.
 	var before := []
@@ -183,11 +184,31 @@ func finish_combat() -> void:
 		reward = {}
 		screen = "victory"
 
+## KAN-104: takes one of the Boss's offered relics. Required before leaving a Boss reward.
+func pick_relic(id: String) -> String:
+	actions.append(["pick_relic", id])
+	if screen != "reward":
+		return "no reward"
+	if str(reward.get("relic", "")) != "":
+		return "already picked a relic"
+	if not reward.get("relic_choices", []).has(id):
+		return "not offered"
+	if not Relics.acquire(cfg, player, id):
+		return "can't take that relic"
+	reward.relic = id
+	return ""
+
+## Whether the reward still waits for a relic pick (KAN-104).
+func relic_pick_pending() -> bool:
+	return screen == "reward" and not reward.get("relic_choices", []).is_empty() and str(reward.get("relic", "")) == ""
+
 ## Takes a drafted card ("" = skip) and continues.
 func take_reward(code: String) -> String:
 	actions.append(["reward", code])
 	if screen != "reward":
 		return "no reward"
+	if relic_pick_pending():
+		return "choose a relic first"
 	if code != "":
 		if not reward.card_choices.has(code):
 			return "not offered"
@@ -382,6 +403,7 @@ func apply(a: Array) -> bool:
 				return false
 			finish_combat()
 		["reward", 2]: take_reward(str(a[1]))
+		["pick_relic", 2]: pick_relic(str(a[1]))
 		["keep", 3]: keep_companion(str(a[1]), int(a[2]))
 		["shop", 5]:
 			var kind := str(a[1])

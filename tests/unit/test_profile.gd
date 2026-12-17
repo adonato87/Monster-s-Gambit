@@ -86,7 +86,7 @@ func test_new_runs_use_the_profile_perks_and_last_choices() -> void:
 	var r: Run = game.run
 	assert_eq(r.setup.challenge, 1)
 	assert_eq(r.player.companions, ["4C"] as Array[String])
-	assert_eq([r.player.gold, r.player.max_health], [15, 33])
+	assert_eq([r.player.gold, r.player.max_health], [15, 47])
 	game.queue_free()
 	var dbg = _game(false)
 	dbg.new_run(42)

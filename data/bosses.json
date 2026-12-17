@@ -4,7 +4,7 @@
     "_doc": "KAN-099: at the start of every boss fight the boss seals one of the player's features for that fight. A kind is picked at random among those the player has, then the best item of it: relic = the first owned in relic_priority (in-fight relics only); companion = the highest rank (then most stars); suit = the suit with the most cards in the deck (its cards cannot be played); card = the highest-rank card (left out of the fight). Simulated (1,000 runs x 3 seeds): win rate 34.4% -> 31.7% (simple bot), 89.8% -> 88.8% (strong bot).",
     "enabled": true,
     "kinds": ["relic", "companion", "suit", "card"],
-    "relic_priority": ["steady_hand", "deep_pockets", "loaded_die", "lucky_coin", "whetstone", "thick_shell"]
+    "relic_priority": ["steady_hand", "deep_pockets", "near_miss", "hourglass", "loaded_die", "glass_charm", "heavy_satchel", "spiked_collar", "lucky_coin", "whetstone", "thick_shell"]
   },
   "by_act": ["king_of_beasts", "witch_queen", "joker"],
   "list": [
