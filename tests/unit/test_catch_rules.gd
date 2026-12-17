@@ -35,8 +35,15 @@ func test_ace_only_by_critical() -> void:
 
 func test_lucky_coin_and_rule_breaks() -> void:
 	var c := _ctx_for("9D")
-	c.one_die_critical_faces = [5, 6]
-	assert_true(CatchRules.evaluate([5], c).critical)
+	c.coin_flip_faces = [5]  # KAN-102: a 5 is only a coin flip, never a Critical by itself
+	var r := CatchRules.evaluate([5], c)
+	assert_true(r.coin_flip)
+	assert_false(r.success)
+	assert_false(CatchRules.evaluate([6], c).coin_flip, "a 6 is a Critical already")
+	assert_false(CatchRules.evaluate([5, 5], c).coin_flip, "one die only")
+	var five := _ctx_for("5D")
+	five.coin_flip_faces = [5]
+	assert_true(CatchRules.evaluate([5], five).success, "an exact 5 catches without the coin")
 	c.doubles_critical = false
 	assert_false(CatchRules.evaluate([3, 3], c).success)
 	var g := _ctx_for("8S")

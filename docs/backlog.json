@@ -1216,7 +1216,7 @@
         "KAN-099"
       ],
       "spec": "§10",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-102-lucky-coin-flip",
       "pr": "",
       "blocker": ""

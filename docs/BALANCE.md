@@ -235,3 +235,15 @@ Runs were dying in Act 3: 77% cleared Act 2, but only about 1 in 7 of those won.
 
 Act 3 damage per fight (simple): landing rows 1–4 about 7, rows 5–7 about 16–18, Joker 18.6. 50 full playthroughs through the real screens: simple 49 / 40 / 18 won, strong 50 / 49 / 47. No script errors; every save replays. To get back to about 20%, shrink the landing zone to rows 1–2 (`acts[2].stages[0].rows`).
 
+
+## Lucky Coin coin flip (KAN-102)
+
+The old Lucky Coin made a one-die 5 a Critical: one die became as good as or better than two against every target, and Ace odds doubled. Measured with the relic given at the start (250 runs, seed 7):
+
+| Strong bot | Win | Reached Act 3 | Coin Criticals per run |
+|---|---|---|---|
+| No relic | 89.6% | 95.6% | – |
+| Old coin (5 = Critical) | 92.4% | 97.2% | ~59 |
+| New coin (5 = coin flip, 50% heads) | 86.4% | 90.4% | ~0.9 |
+
+The simple bot never triggered the old coin either, so its numbers say nothing about it. With the flip, one die on a 6+ target is 25% (was 33%; plain 17%), so the strong bot goes back to rolling two dice for most targets. The new coin sits within noise of no relic for that bot: it now helps mostly against Aces and face cards. To strengthen it, raise `catch.coin_flip_heads_chance`.

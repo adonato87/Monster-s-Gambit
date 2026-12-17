@@ -18,6 +18,8 @@ static func pick(c: Combat, card_selected := false) -> Dictionary:
 	var p := c.preview()
 	if p.get("needs_confirm", false) and not p.success:
 		return _h("confirm", "This Critical needs a second 6 (1 in 6). CATCH! rolls for it.", "catch")
+	if p.get("needs_coin", false):  # KAN-102
+		return _h("coin", "Lucky Coin: CATCH! flips the coin. Heads makes this %d a Critical (%d%%). A card can still make it a sure catch." % [int(c.dice[0]), roundi(float(p.chance) * 100)], "catch")
 	if bool(p.get("success", false)):
 		# KAN-055: a hit on an Armored Monster or a boss doesn't catch it yet.
 		var m := c.target()
