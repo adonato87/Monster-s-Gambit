@@ -1148,6 +1148,18 @@
       "branch": "feature/KAN-096-team-hover",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/104",
       "blocker": ""
+    },
+    {
+      "id": "KAN-097",
+      "title": "Companion nudge button glows gold when the nudge catches",
+      "depends_on": [
+        "KAN-096"
+      ],
+      "spec": "§13",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }
