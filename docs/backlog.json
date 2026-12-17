@@ -1228,9 +1228,9 @@
         "KAN-102"
       ],
       "spec": "§10",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-103-relic-rarity-odds",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/113",
       "blocker": ""
     },
     {
@@ -1240,7 +1240,7 @@
         "KAN-103"
       ],
       "spec": "§10",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""

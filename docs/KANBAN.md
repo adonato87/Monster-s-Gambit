@@ -2,7 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (7)
+## BACKLOG (6)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: BACKLOG · Spec: §13 §14  
@@ -20,10 +20,6 @@ Depends on: KAN-076, KAN-077
 Status: BACKLOG · Spec: P-07  
 Depends on: KAN-078, KAN-079  
 
-**KAN-104 – Boss reward: pick 1 of 3 relics**  
-Status: BACKLOG · Spec: §10  
-Depends on: KAN-103  
-
 **KAN-105 – More relics: new trade-off relics so each run sees a different set**  
 Status: BACKLOG · Spec: §10  
 Depends on: KAN-104  
@@ -32,7 +28,7 @@ Depends on: KAN-104
 Status: BACKLOG · Spec: §10  
 Depends on: KAN-105  
 
-## TO DO (2)
+## TO DO (3)
 
 **KAN-076 – Core: Essence pool, earn on catch, companion actives, end-of-fight gold conversion, logged actions**  
 Status: TO DO · Spec: P-07 §3 §13.4  
@@ -42,21 +38,26 @@ Depends on: KAN-075
 Status: TO DO · Spec: P-07  
 Depends on: KAN-075  
 
+**KAN-104 – Boss reward: pick 1 of 3 relics**  
+Status: TO DO · Spec: §10  
+Depends on: KAN-103  
+
 ## IN PROGRESS (1)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## TESTING (1)
-
-**KAN-103 – Relic odds: rarity decides how often a relic drops, by Act (rares from Act 2)**  
-Status: TESTING · Spec: §10  
-Depends on: KAN-102  
-
-## PR OPEN (0)
+## TESTING (0)
 
 _empty_
+
+## PR OPEN (1)
+
+**KAN-103 – Relic odds: rarity decides how often a relic drops, by Act (rares from Act 2)**  
+Status: PR OPEN · Spec: §10  
+Depends on: KAN-102  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/113  
 
 ## COMPLETE (95)
 
