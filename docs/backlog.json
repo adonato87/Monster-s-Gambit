@@ -1180,7 +1180,7 @@
         "KAN-098"
       ],
       "spec": "§13.5",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-100-train-preview",
       "pr": "",
       "blocker": ""

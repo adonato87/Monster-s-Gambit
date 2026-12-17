@@ -343,6 +343,32 @@ static func tooltip(cfg: GameConfig, player: PlayerState, slot: int) -> String:
 		lines.append("Caught as %s" % Card.from_code(player.companion_origin[slot]).label())
 	return "\n".join(PackedStringArray(lines))
 
+## KAN-100: what training this companion at a Rest changes, for the Train picker. "" if fully mastered.
+static func train_preview(cfg: GameConfig, player: PlayerState, slot: int) -> String:
+	if not can_grow(cfg, player, slot):
+		return ""
+	var d := slot_def(cfg, player, slot)
+	var code: String = d.code
+	if not can_rank_up(code):
+		var after := get_def(cfg, code, int(d.stars) + 1)
+		return "⭑%d Mastery: %s (now: %s)" % [int(d.stars) + 1, after.text, d.text]
+	var c := Card.from_code(code)
+	for k in int(cfg.get_value("companions.bonds.rest_train_ranks", 1)):
+		if c.can_rank_up():
+			c.rank_up()
+	var nd := get_def(cfg, c.code())
+	if nd.band != d.band:
+		return "EVOLVES into %s %s: %s (now: %s)" % [nd.label, nd.name, nd.text, d.text]
+	if not c.can_rank_up():
+		return "Reaches %s: unlocks Mastery stars, each %s" % [nd.label, _star_text(cfg, code)]
+	var evo := next_evolution(cfg, c.code())
+	if evo.is_empty():
+		return "→ %s: same ability; %d more to %s, then Mastery stars (%s each)" % [nd.label, Card.A - c.rank,
+			Card.new(Card.A, c.suit).label(), _star_text(cfg, code)]
+	var ed: Dictionary = evo.def
+	return "→ %s: same ability for now; %s at %s into %s: %s" % [nd.label,
+		"evolves next level" if int(evo.levels) == 1 else "evolves in %d levels" % int(evo.levels), ed.label, ed.name, ed.text]
+
 ## KAN-098: the first rank above `code` where the companion evolves into a new form (its ability
 ## numbers change): {levels, code, def}, or {} when no evolution is left (already in the top band).
 static func next_evolution(cfg: GameConfig, code: String) -> Dictionary:

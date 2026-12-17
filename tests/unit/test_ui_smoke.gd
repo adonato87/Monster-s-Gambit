@@ -1444,3 +1444,43 @@ func test_companion_tooltip_explains_evolution() -> void:
 	assert_true(t0.contains("XP per win"), "explains where XP comes from")
 	assert_eq(Companions.next_evolution(cfg, "QS"), {}, "top band: no evolution left")
 	assert_eq(int(Companions.next_evolution(cfg, "6S").levels), 1)
+
+## KAN-100: the Rest Train picker shows what each companion's rank-up changes.
+func test_train_preview() -> void:
+	var cfg := GameConfig.default_config()
+	var p := PlayerState.new()
+	p.companions.assign(["KC", "10S", "4H", "AS"])
+	p.companion_origin.assign(p.companions.duplicate())
+	p.companion_xp.assign([0, 0, 0, 0])
+	p.companion_stars.assign([0, 0, 0, 1])
+	assert_true(Companions.train_preview(cfg, p, 0).begins_with("Reaches A♣: unlocks Mastery stars"))
+	assert_true(Companions.train_preview(cfg, p, 1).begins_with("EVOLVES into J♠ Nightfang"))
+	assert_true(Companions.train_preview(cfg, p, 2).contains("evolves in 2 levels at 7♥"))
+	assert_true(Companions.train_preview(cfg, p, 3).begins_with("⭑2 Mastery"))
+	p.companion_stars[3] = Companions.max_stars(cfg)
+	assert_eq(Companions.train_preview(cfg, p, 3), "", "fully mastered: nothing to preview")
+	var game = load("res://scenes/main.tscn").instantiate()
+	game.skip_title = true
+	game.autosave = false
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	Companions.keep(game.run.cfg, game.run.player, "10S")
+	DebugJump.go(game, game.run, "rest")
+	game.show_current()
+	game.current._pick_train()
+	var l: Label = game.current.find_child("TrainPreview_0", true, false)
+	assert_true(l != null and l.text.contains("EVOLVES"), "shown in the picker")
+	game.queue_free()
+
+## KAN-100: a treasure find is centred in the play area.
+func test_treasure_centred() -> void:
+	var game = load("res://scenes/main.tscn").instantiate()
+	game.skip_title = true
+	game.autosave = false
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	DebugJump.go(game, game.run, "treasure")
+	game.run.treasure = {"kind": "gold", "gold": 45}
+	game.show_current()
+	var c: Control = game.current.find_child("TreasureCenter", true, false)
+	assert_true(c != null)
+	assert_near(c.position.x + c.size.x / 2.0, (290.0 + 1280.0) / 2.0, 1.0, "centred in the play area")
+	game.queue_free()
