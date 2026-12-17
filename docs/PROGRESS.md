@@ -111,6 +111,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-100 | Rest Train shows what the rank-up changes | COMPLETE | KAN-098 | https://github.com/adonato87/Monster-s-Gambit/pull/108 |
 | KAN-101 | Run end: skip the final card pick, show run highlights and what to do next | PR OPEN | KAN-100 | https://github.com/adonato87/Monster-s-Gambit/pull/109 |
 | KAN-099 | Boss seal: each boss fight seals your best relic, companion, suit or card (red X) | PR OPEN | KAN-101 | https://github.com/adonato87/Monster-s-Gambit/pull/110 |
+| KAN-102 | Lucky Coin: a one-die 5 flips a coin (animated); heads = Critical | TO DO | KAN-099 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
