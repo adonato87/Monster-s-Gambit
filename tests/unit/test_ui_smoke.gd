@@ -1484,3 +1484,33 @@ func test_treasure_centred() -> void:
 	assert_true(c != null)
 	assert_near(c.position.x + c.size.x / 2.0, (290.0 + 1280.0) / 2.0, 1.0, "centred in the play area")
 	game.queue_free()
+
+## KAN-101: beating the final boss goes straight to the victory summary (no card pick), and the
+## summary shows the run's highlights and what to do next.
+func test_final_boss_goes_to_victory_with_highlights() -> void:
+	var cfg := GameConfig.default_config()
+	var r: Run
+	for seed in range(1, 60):
+		r = Run.start(cfg, seed)
+		Bots.play_run(r, "strong", 5000)
+		if r.screen == "victory":
+			break
+	assert_eq(r.screen, "victory")
+	assert_false(r.actions.any(func(a): return a[0] == "reward" and r.actions.find(a) > r.actions.rfind(["finish_combat"])), "no card pick after the final boss")
+	assert_true(r.reward.is_empty())
+	var labels: Array = r.highlights().map(func(h): return h.label)
+	for want in ["Favourite card", "Most caught", "Biggest catch", "Damage taken", "Turns played"]:
+		assert_true(labels.has(want), want)
+	var used: int = r.stats.relic_uses.values().reduce(func(a, b): return a + b, 0)
+	assert_true(r.player.relics.is_empty() or used > 0, "relic uses are counted")
+	var saved := Run.from_save(cfg, JSON.parse_string(JSON.stringify(r.to_save())))
+	assert_true(saved != null and saved.screen == "victory", "the won run still replays")
+	var game = load("res://scenes/main.tscn").instantiate()
+	game.skip_title = true
+	game.autosave = false
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	game.run = r
+	game.show_current()
+	assert_eq(game.current.find_child("Highlights", true, false).get_child_count(), labels.size())
+	assert_true(game.current.find_child("NextSteps", true, false).text.begins_with("NEXT: Challenge 1"))
+	game.queue_free()

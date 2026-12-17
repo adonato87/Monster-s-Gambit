@@ -109,7 +109,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-097 | Companion nudge button glows gold when the nudge catches | COMPLETE | KAN-096 | https://github.com/adonato87/Monster-s-Gambit/pull/105 |
 | KAN-098 | Companion hover explains what levelling up unlocks | COMPLETE | KAN-097 | https://github.com/adonato87/Monster-s-Gambit/pull/106 |
 | KAN-100 | Rest Train shows what the rank-up changes | COMPLETE | KAN-098 | https://github.com/adonato87/Monster-s-Gambit/pull/108 |
-| KAN-101 | Run end: skip the final card pick, show run highlights and what to do next | IN PROGRESS | KAN-100 | – |
+| KAN-101 | Run end: skip the final card pick, show run highlights and what to do next | TESTING | KAN-100 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests

@@ -1192,7 +1192,7 @@
         "KAN-100"
       ],
       "spec": "§11.2",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-101-run-end-stats",
       "pr": "",
       "blocker": ""
