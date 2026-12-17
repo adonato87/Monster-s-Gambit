@@ -1252,8 +1252,8 @@
         "KAN-104"
       ],
       "spec": "§10",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-105-more-relics",
       "pr": "",
       "blocker": ""
     },

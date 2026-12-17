@@ -24,7 +24,7 @@ Depends on: KAN-078, KAN-079
 Status: BACKLOG · Spec: §10  
 Depends on: KAN-105  
 
-## TO DO (3)
+## TO DO (2)
 
 **KAN-076 – Core: Essence pool, earn on catch, companion actives, end-of-fight gold conversion, logged actions**  
 Status: TO DO · Spec: P-07 §3 §13.4  
@@ -34,15 +34,15 @@ Depends on: KAN-075
 Status: TO DO · Spec: P-07  
 Depends on: KAN-075  
 
-**KAN-105 – More relics: new trade-off relics so each run sees a different set**  
-Status: TO DO · Spec: §10  
-Depends on: KAN-104  
-
-## IN PROGRESS (1)
+## IN PROGRESS (2)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
+
+**KAN-105 – More relics: new trade-off relics so each run sees a different set**  
+Status: IN PROGRESS · Spec: §10  
+Depends on: KAN-104  
 
 ## TESTING (0)
 
