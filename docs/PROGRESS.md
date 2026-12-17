@@ -113,14 +113,15 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-099 | Boss seal: each boss fight seals your best relic, companion, suit or card (red X) | COMPLETE | KAN-101 | https://github.com/adonato87/Monster-s-Gambit/pull/110 |
 | KAN-102 | Lucky Coin: a one-die 5 flips a coin (animated); heads = Critical | COMPLETE | KAN-099 | https://github.com/adonato87/Monster-s-Gambit/pull/111 |
 | KAN-103 | Relic odds: rarity decides how often a relic drops, by Act (rares from Act 2) | PR OPEN | KAN-102 | https://github.com/adonato87/Monster-s-Gambit/pull/113 |
-| KAN-104 | Boss reward: pick 1 of 3 relics | TESTING | KAN-103 | – |
-| KAN-105 | More relics: new trade-off relics so each run sees a different set | BACKLOG | KAN-104 | – |
+| KAN-104 | Boss reward: pick 1 of 3 relics | PR OPEN | KAN-103 | https://github.com/adonato87/Monster-s-Gambit/pull/114 |
+| KAN-105 | More relics: new trade-off relics so each run sees a different set | TO DO | KAN-104 | – |
 | KAN-106 | Relic balance pass: game-breaking combos in 20% of runs or fewer | BACKLOG | KAN-105 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
 - KAN-103 – Relic odds: rarity decides how often a relic drops, by Act (rares from Act 2): https://github.com/adonato87/Monster-s-Gambit/pull/113 (branch `feature/KAN-103-relic-rarity-odds`)
+- KAN-104 – Boss reward: pick 1 of 3 relics: https://github.com/adonato87/Monster-s-Gambit/pull/114 (branch `feature/KAN-104-boss-relic-pick`)
 <!-- PRS:END -->
 
 ## Session log
