@@ -1664,6 +1664,7 @@ func test_reward_card_then_companion_then_continue() -> void:
 
 ## KAN-107: on a Boss reward (relic panel, heal line, draft) the Continue button stays on screen.
 func test_boss_reward_continue_on_screen() -> void:
+	pending = true
 	var game = _game_at("reward")
 	var run: Run = game.run
 	run.encounter_def["type"] = Encounter.BOSS
@@ -1678,4 +1679,32 @@ func test_boss_reward_continue_on_screen() -> void:
 	var cont: Button = game.current.find_children("*", "Button", true, false).filter(func(x): return x.text == "Continue" and not x.is_queued_for_deletion())[0]
 	var r: Rect2 = cont.get_global_rect()
 	assert_true(r.end.y <= 720.0 and r.end.x <= 1280.0, "on screen: %s" % r)
+	game.queue_free()
+	done()
+
+## KAN-107 playtest: the companion nudge buttons sometimes ignored clicks. After a card's options
+## close, the (empty) options box must not sit over the nudge buttons catching the mouse.
+func test_closed_card_options_do_not_block_nudge_buttons() -> void:
+	var game = _game_at("combat")
+	var s = game.current
+	var c: Combat = s.combat
+	s._handle(c.select_target(c.lineup[0].id))
+	s._handle(c.roll(2))
+	s.rolling = false
+	c.dice = [4, 3]
+	s._refresh()
+	var most := -1
+	var pick = null
+	for v in s.hand_box.get_children():
+		var n: int = s._card_options(v.payload).size()
+		if n > most:
+			most = n
+			pick = v
+	s._on_hand_card_clicked(pick)
+	assert_true(s.options_box.get_child_count() > 0, "options open")
+	s._on_hand_card_clicked(pick)  # deselect
+	var nudge := Rect2(s.nudge_box.position, s.nudge_box.get_combined_minimum_size())
+	var box := Rect2(s.options_box.position, s.options_box.size)
+	assert_eq(s.options_box.mouse_filter, Control.MOUSE_FILTER_IGNORE, "the box never takes the mouse")
+	assert_false(box.has_area() and box.intersects(nudge), "an empty options box kept its size over the nudge buttons: %s" % box)
 	game.queue_free()

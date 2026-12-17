@@ -149,6 +149,25 @@ func test_regenerate_returns_last_caught() -> void:
 	assert_true(c.lineup.has(b))
 	assert_eq(c.points_earned(), 1)
 
+## KAN-107 (playtest): two ♥ in the lineup still return only one Monster per turn.
+func test_regenerate_capped_per_turn() -> void:
+	var c := _combat(["5H", "6H", "2D", "3S", "9S"], 4)
+	_attempt(c, c.lineup[2], [2])
+	_attempt(c, c.lineup[2], [3])
+	assert_eq(c.caught.size(), 2)
+	var ev := c.end_turn()
+	assert_eq(_types(ev).count("regenerate"), cfg.num("traits.regenerate_per_turn"), "one per turn")
+	assert_eq(c.caught.size(), 1)
+	# 0 = no cap: each ♥ returns one, as before.
+	var c2 := cfg.duplicate_config()
+	c2.set_value("balance.traits.regenerate_per_turn", 0)
+	var p := PlayerState.new_run(c2)
+	var d := Combat.new(c2, Rng.new(1), p, _monsters(["5H", "6H", "2D", "3S", "9S"]), 4)
+	d.start()
+	_attempt(d, d.lineup[2], [2])
+	_attempt(d, d.lineup[2], [3])
+	assert_eq(_types(d.end_turn()).count("regenerate"), 2)
+
 func test_regenerate_nothing_to_return() -> void:
 	var c := _combat(["5H", "2D", "3S"])
 	var ev := c.end_turn()

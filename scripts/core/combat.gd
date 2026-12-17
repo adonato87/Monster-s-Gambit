@@ -534,9 +534,17 @@ func end_turn() -> Array:
 
 ## §4.4 Regenerate: each ♥ Monster still in the lineup returns the most recently caught Monster of
 ## this encounter to the bottom of the encounter deck (A-06, A-07).
+## KAN-107 (playtest): at most `traits.regenerate_per_turn` Monsters come back per turn, however
+## many ♥ are in the lineup (three ♥ in an Act 2 Elite undid every catch). 0 or less = no cap.
+var regenerations := 0
+
 func _regenerate() -> Array:
 	var ev := []
+	var cap := int(cfg.balance("traits.regenerate_per_turn", 0))
+	var done := 0
 	for m in lineup:
+		if cap > 0 and done >= cap:
+			break
 		if not m.has_trait(Monster.REGENERATE, bool(mods.swap_traits)):
 			continue
 		var idx := caught.size() - 1
@@ -548,6 +556,8 @@ func _regenerate() -> Array:
 		caught.remove_at(idx)
 		_reset_monster(back)
 		encounter_deck.append(back)
+		done += 1
+		regenerations += 1
 		ev.append({"type": "regenerate", "by": m.id, "monster": back.id})
 	return ev
 

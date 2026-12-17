@@ -123,7 +123,7 @@ The automated test suite must verify these odds by exhaustive enumeration.
 |---|---|---|
 | ♠ | Fierce | +1 damage. |
 | ♣ | Armored | Needs 2 successful catches. The first one removes the armor (show this visually). |
-| ♥ | Regenerate | At the end of the Enemy response, if it is still in the lineup, the most recently caught Monster from **this encounter** leaves the Trophy Collection and goes to the bottom of the encounter deck. |
+| ♥ | Regenerate | At the end of the Enemy response, if it is still in the lineup, the most recently caught Monster from **this encounter** leaves the Trophy Collection and goes to the bottom of the encounter deck. At most [T `traits.regenerate_per_turn`] (1) Monster returns per turn, however many ♥ are in the lineup (KAN-107 playtest: three ♥ in an Act 2 Elite undid every catch). |
 | ♦ | Treasure | When caught: +Gold equal to its numeric value [T]. |
 
 - Traits may be disabled per Act through config (e.g. Act 1 has only Fierce and Treasure) [T].

@@ -7,7 +7,7 @@ const FAMILY := ["Prowler", "Shellback", "Bloomslime", "Gemling"]
 const TRAIT_TEXT := {
 	"fierce": "Fierce: +1 damage",
 	"armored": "Armored: needs 2 catches",
-	"regenerate": "Regenerate: returns your latest catch",
+	"regenerate": "Regenerate: returns your latest catch (one per turn in all)",
 	"treasure": "Treasure: gold when caught",
 }
 const W := 1280
@@ -692,7 +692,11 @@ func _render_lineup() -> void:
 		slot.alignment = BoxContainer.ALIGNMENT_CENTER
 		slot.add_theme_constant_override("separation", 2)
 		var intent := Label.new()
-		intent.text = "⚔ %d" % int(combat.intents.get(m.id, combat.monster_damage(m)))
+		var dmg := int(combat.intents.get(m.id, combat.monster_damage(m)))
+		intent.text = "⚔ %d" % dmg
+		# KAN-107: playtest – the number read as health. It is the Monster's hit, not its health.
+		intent.tooltip_text = "Hits you for %d at the end of your turn.\nCatch it (one success) to stop the hit." % dmg
+		intent.mouse_filter = Control.MOUSE_FILTER_STOP
 		intent.add_theme_font_size_override("font_size", 30)
 		intent.add_theme_color_override("font_color", Color("ff7b54"))
 		intent.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -837,6 +841,7 @@ func _render_hand() -> void:
 	for c in options_box.get_children():
 		options_box.remove_child(c)  # out now, so _fit_options measures only the new buttons
 		c.queue_free()
+	options_box.reset_size()  # KAN-107: an emptied box kept its old size over the nudge buttons
 	if selected_card_uid < 0:
 		return
 	var card := combat.piles.find_in_hand(selected_card_uid)
@@ -1335,6 +1340,9 @@ func _build_ui() -> void:
 	add_child(hand_box)
 	options_box = GridContainer.new()
 	options_box.columns = 2
+	# KAN-107 (playtest): the box itself never takes the mouse – only its buttons do. As a "pass"
+	# container it swallowed clicks on the companion nudge buttons under it after it closed.
+	options_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	options_box.position = Vector2(PLAY_X + 560, 566)
 	options_box.add_theme_constant_override("h_separation", 8)
 	options_box.add_theme_constant_override("v_separation", 8)

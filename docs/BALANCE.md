@@ -298,3 +298,15 @@ Tried max health 36 (about 15,800 runs: every pair at 60–100 runs, 600 ordinar
 Playtest at 36: the owner lost three runs in a row in Act 2 (0 Elites beaten, 2–3 relics). The 50/50 target is for a person, and the strong bot plays the odds perfectly, so **max health stays 44**. The recap (`docs/RELIC_COMBOS.md`) is the 44 data. If the game should get harder later, tune it on playtests (people) and check pairs by their lift over the no-relic baseline, not the raw percentage.
 
 Also in KAN-107 (playtest fixes): relic rarity colours, the reward screen's Continue button (card and companion in either order), and the Lucky Coin's FLIP COIN! button.
+
+### KAN-107 playtest: Regenerate capped at 1 per turn
+The owner kept losing health in an Act 2 Elite: three ♥ (regenerate) Monsters returned three catches every turn. Now at most `traits.regenerate_per_turn` (1) Monster returns per turn. `./simulate.sh 200 <bot> 1` (800 runs), per-fight-type table added to the simulator:
+
+| | Strong bot, before → after | Simple bot, before → after |
+|---|---|---|
+| Run wins | 77.5% → 84.0% | 32.0% → 38.5% |
+| Act 2 Elite: died in it | 1.1% → 0.5% | 7.5% → 3.3% |
+| Act 2 Elite: damage / turns / regenerations | 7.6 / 3.7 / 1.0 → 7.7 / 3.6 / 0.8 | 13.6 / 4.4 / 2.1 → 12.5 / 4.3 / 1.7 |
+| Act 3 Elite: died in it | 3.6% → 1.3% | 19.2% → 11.2% |
+
+Bots catch fast, so they see about 1–2 regenerations per Elite. A person who takes 6+ turns with three ♥ standing saw up to 3 per turn; now at most 1.

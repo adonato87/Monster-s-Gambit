@@ -257,7 +257,7 @@ static func build_pages(cfg: GameConfig) -> Array:
 		"A Monster's suit is its trait:\n\n" +
 		_trait("fierce") + " " + _c(BLUE, "♠ Fierce") + ": +%d damage\n" % fierce +
 		_trait("armored") + " " + _c(BLUE, "♣ Armored") + ": catch it %d times\n" % armor +
-		_trait("regenerate") + " " + _c(RED, "♥ Regenerate") + ": while it stands, your last catch escapes\n" +
+		_trait("regenerate") + " " + _c(RED, "♥ Regenerate") + ": while it stands, your last catch escapes (one per turn)\n" +
 		_trait("treasure") + " " + _c(RED, "♦ Treasure") + ": gold equal to its value\n\n" +
 		"Act 1 has only Fierce and Treasure. " + _b("Elites") + " are J, Q or K with a second trait.\n\n" +
 		"Attack: 2-5 hit for %d, 6-9 for %d, 10-K for %d, A for %d." % [int(dmg["2"]), int(dmg["6"]), int(dmg["10"]), int(dmg["A"])]})
