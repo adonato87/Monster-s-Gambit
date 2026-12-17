@@ -1252,7 +1252,7 @@
         "KAN-104"
       ],
       "spec": "§10",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-105-more-relics",
       "pr": "",
       "blocker": ""

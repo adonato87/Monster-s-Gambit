@@ -153,15 +153,24 @@ static func _improve_roll(c: Combat, cfg: GameConfig, t: Monster, kind: String) 
 			c.play_card(card.uid, {"type": "reroll", "die": 0})
 			return
 
-## KAN-104: the bot's relic preference (best first), measured in docs/BALANCE.md. Unlisted = last.
-const RELIC_VALUE := ["steady_hand", "deep_pockets", "thick_shell", "iron_hide", "loaded_die", "whetstone", "lucky_coin", "trophy_case"]
+## KAN-104/105: how much the strong bot values each relic: its measured win-rate gain when held
+## from the start (docs/BALANCE.md, 100 runs each). Unlisted = 0.
+const RELIC_VALUE := {
+	"steady_hand": 38, "leech_fang": 38, "iron_hide": 32, "spiked_collar": 30, "deep_pockets": 28,
+	"thick_shell": 28, "bandage_roll": 27, "hourglass": 25, "loaded_die": 20, "tortoise_charm": 20,
+	"copper_tooth": 18, "glass_charm": 17, "merchants_token": 17, "whetstone": 14, "trophy_case": 10,
+	"lucky_coin": 8, "heavy_satchel": 5, "near_miss": -7,
+}
+## The strong bot only buys relics worth at least this much (a player skips the weak trade-offs).
+const RELIC_BUY_MIN := 10
+
+static func relic_value(id: String) -> int:
+	return int(RELIC_VALUE.get(id, 0))
 
 static func best_relic(_cfg: GameConfig, ids: Array) -> String:
 	var best: String = ids[0]
 	for id in ids:
-		var a := RELIC_VALUE.find(id)
-		var b := RELIC_VALUE.find(best)
-		if a >= 0 and (b < 0 or a < b):
+		if relic_value(id) > relic_value(best):
 			best = id
 	return best
 
@@ -283,7 +292,8 @@ static func _shop(r: Run) -> void:
 	if r.player.health < r.player.max_health * 0.6:
 		r.shop_buy("heal", 0)
 	for i in r.shop.relics.size():
-		r.shop_buy("relic", i)
+		if relic_value(r.shop.relics[i].id) >= RELIC_BUY_MIN:
+			r.shop_buy("relic", i)
 	for i in r.shop.cards.size():
 		if Card.from_code(r.shop.cards[i].code).is_ace():
 			r.shop_buy("card", i)

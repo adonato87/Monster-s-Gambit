@@ -280,6 +280,18 @@ The sealed feature is shown crossed out with a red X: in a panel beside the boss
 | Deep Pockets | Hand size +1. |
 | Steady Hand | +1 catch attempt per turn. |
 | Thick Shell | Start each turn with 2 Block. |
+| Glass Charm (common) | +1 catch attempt per turn, but −8 max health. |
+| Heavy Satchel (common) | Hand size +1, but Monsters deal +1 damage. |
+| Bandage Roll (common) | Heal 3 health after each encounter you win. |
+| Copper Tooth (common) | +8 gold after each encounter you win. |
+| Tortoise Charm (common) | +5 max health. |
+| Merchant's Token (common) | Cards and relics in shops cost 20% less. |
+| Spiked Collar (uncommon) | Start each turn with 4 Block, but hand size −1. |
+| Leech Fang (uncommon) | Heal 1 health for every Monster caught in an encounter you win. |
+| Hourglass (uncommon) | +2 catch attempts on the first turn of each encounter. |
+| Near Miss (rare) | Exact catches also work 1 above or below, but Monsters deal +1 damage. |
+
+**Same-kind rule (KAN-105):** relics carry a tag for the resource they boost (attempts, hand, block, health, heal, exact). While you hold one, no other relic with that tag is offered, so one resource can't be stacked into a game-breaking combo. The pool is 18 relics, so a run (about 7 found) sees a different set each time.
 
 ---
 

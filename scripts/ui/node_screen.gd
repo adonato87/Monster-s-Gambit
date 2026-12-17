@@ -79,7 +79,9 @@ func _reward() -> void:
 	if r.bonus_gold > 0:
 		lines.append("Bonus  +%d gold" % r.bonus_gold)
 	if r.relic_gold > 0:
-		lines.append("Trophy Case  +%d gold" % r.relic_gold)
+		lines.append("Relics  +%d gold" % r.relic_gold)
+	if int(r.get("relic_heal", 0)) > 0:
+		lines.append("Relics  +%d health" % int(r.relic_heal))
 	# §13.8: the gold lines with the team's XP fill beside them.
 	var top := _row(body, 30)
 	var gold := _label(top, "\n".join(lines), 28, Color("ffd35a"))

@@ -54,6 +54,7 @@ var mods := {
 	"swap_traits": false,
 	"nudge_amount": -1,
 	"one_die_crit_needs_confirm": false,
+	"first_turn_attempts": 0,  # KAN-105: Hourglass
 }
 ## Mods as set by relics before the fight; rule breaks are applied on top each turn.
 var base_mods := {}
@@ -114,7 +115,7 @@ func hand_size() -> int:
 
 func attempts_per_turn() -> int:
 	var base := base_attempts if base_attempts >= 0 else cfg.num("player.catch_attempts")
-	return maxi(0, base + int(mods.attempts_delta))
+	return maxi(0, base + int(mods.attempts_delta) + (int(mods.first_turn_attempts) if turn <= 1 else 0))
 
 func find_monster(id: int) -> Monster:
 	for m in lineup:

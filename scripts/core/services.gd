@@ -36,11 +36,12 @@ static func remove_price(cfg: GameConfig, player: PlayerState) -> int:
 ## Shop stock: {cards: [{code, price, sold}], relics: [{id, price, sold}]}.
 static func make_shop(cfg: GameConfig, rng: Rng, player: PlayerState, act_index: int) -> Dictionary:
 	var cards := []
+	var off := 1.0 - Relics.shop_discount(cfg, player)  # KAN-105: Merchant's Token
 	for code in Rewards.draft(cfg, rng, act_index, cfg.num("shop.cards_shown")):
-		cards.append({"code": code, "price": card_price(cfg, code), "sold": false})
+		cards.append({"code": code, "price": roundi(card_price(cfg, code) * off), "sold": false})
 	var relics := []
 	for id in Relics.random_ids(cfg, rng, player, cfg.num("shop.relics_shown"), act_index):
-		relics.append({"id": id, "price": relic_price(cfg, id), "sold": false})
+		relics.append({"id": id, "price": roundi(relic_price(cfg, id) * off), "sold": false})
 	return {"cards": cards, "relics": relics}
 
 static func _pay(player: PlayerState, price: int) -> String:

@@ -152,10 +152,11 @@ func finish_combat() -> void:
 		if not m.is_boss and m.card != null:
 			stats.caught_codes.append(m.card.code())
 	reward = Rewards.grant(cfg, rng, player, type, act_index, pts)
+	reward["relic_heal"] = player.heal(Relics.encounter_end_heal(cfg, player, combat.caught.size()))  # KAN-105
 	stats.gold_earned += int(reward.gold)
 	if int(reward.relic_gold) > 0:
 		for id in player.relics:
-			if Relics.get_def(cfg, id).has("encounter_end"):
+			if int(Relics.get_def(cfg, id).get("encounter_end", {}).get("gold_per_point", 0)) > 0 or int(Relics.get_def(cfg, id).get("encounter_end", {}).get("gold", 0)) > 0:
 				stats.relic_uses[id] = int(stats.relic_uses.get(id, 0)) + 1
 	# §13.5 Bonds: the team gains XP first, so a Monster kept from this fight starts at 0.
 	var before := []

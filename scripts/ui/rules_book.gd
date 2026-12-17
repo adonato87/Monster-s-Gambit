@@ -267,9 +267,9 @@ static func build_pages(cfg: GameConfig) -> Array:
 		_b("REST") + ": heal %d%% or upgrade a card.\n" % rest_pct +
 		_b("SHOP") + ": cards, Relics, healing, card removal and upgrades.\n" +
 		_b("TREASURE") + ": a Relic, gold or a rare card.\n" +
-		_b("BOSS") + ": ends the Act. Win to heal to full.\n\n" +
+		_b("BOSS") + ": ends the Act. Pick 1 of 3 Relics, heal to full.\n\n" +
 		_b("Upgrade") + " = +1 rank, or change a card's suit.\n\n" +
-		_b("Relics") + " are lasting bonuses. Hover them to read them."})
+		_b("Relics") + " are lasting bonuses. Rare ones turn up from Act 2, and you never get two of the same kind. Hover them to read them."})
 	var boss_text := ""
 	for i in cfg.act_count():
 		var d := Bosses.get_def(cfg, Bosses.for_act(cfg, i))

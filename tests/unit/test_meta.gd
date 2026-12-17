@@ -78,7 +78,8 @@ func test_run_start_applies_setup_and_replays() -> void:
 	prof.bestiary.kept["9H"] = 1
 	var setup := Meta.make_setup(cfg, prof, 2, "H")
 	var r := Run.start(cfg, 5, setup)
-	assert_eq(r.player.max_health, 30 + 6 - 5, "perk +6, Challenge 2 −5")
+	var relic_hp := int(Relics.get_def(cfg, r.player.relics[0]).get("on_acquire", {}).get("max_health", 0))  # KAN-105
+	assert_eq(r.player.max_health, 30 + 6 - 5 + relic_hp, "perk +6, Challenge 2 −5, plus the start relic")
 	assert_eq(r.player.health, r.player.max_health)
 	assert_eq(r.player.gold, 30)
 	assert_eq(r.player.relics.size(), 1, "a random common Relic")

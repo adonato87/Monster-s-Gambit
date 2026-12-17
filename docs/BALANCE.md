@@ -261,3 +261,10 @@ Rares now arrive later, but by the final boss a run still holds 6.6 of the 8 rel
 
 ## Boss relic pick (KAN-104)
 200 ordinary runs, strong bot: win 91.5% (80% before). Taking the best of 3 makes runs stronger. Relics held: 1.55 / 4.74 / 6.89 entering Act 2 / Act 3 / the final boss. KAN-106 rebalances.
+
+## New relics (KAN-105)
+18 relics, same-kind tags. The strong bot now values relics by their measured gain and skips weak trade-offs in shops (`Bots.RELIC_VALUE`, `RELIC_BUY_MIN`); buying everything dropped it to 52%.
+
+Each relic alone from the start (100 runs, strong bot, baseline 52% with the old buy-everything bot): Steady Hand +38, Leech Fang +38, Iron Hide +32, Spiked Collar +30, Deep Pockets +28, Thick Shell +28, Bandage Roll +27, Hourglass +25, Loaded Die +20, Tortoise Charm +20, Copper Tooth +18, Glass Charm +17, Merchant's Token +17, Whetstone +14, Trophy Case +10, Lucky Coin +8, Heavy Satchel +5, Near Miss −7.
+
+200 ordinary runs: win 73.5%; relics 1.54 / 4.66 / 7.04 entering Act 2 / Act 3 / the final boss. The most common pair at the final boss is held by 38.5% of runs (84% before). KAN-106 tunes the outliers.

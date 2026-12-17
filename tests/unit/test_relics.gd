@@ -14,8 +14,8 @@ func _combat(relics: Array, codes := ["5D", "2D", "3D", "4D"]) -> Combat:
 	c.start()
 	return c
 
-func test_eight_relics_defined() -> void:
-	assert_eq(Relics.all(cfg).size(), 8)
+func test_relics_defined() -> void:
+	assert_eq(Relics.all(cfg).size(), 18, "KAN-105: 8 + 10 new")
 	for r in Relics.all(cfg):
 		assert_true(r.has("name") and r.has("text") and r.has("rarity"), r.id)
 
@@ -165,8 +165,8 @@ func test_trophy_case_gold() -> void:
 func test_random_ids_respect_ownership() -> void:
 	var p := PlayerState.new_run(cfg)
 	Relics.acquire(cfg, p, "whetstone")
-	var ids := Relics.random_ids(cfg, Rng.new(3), p, 10)
-	assert_eq(ids.size(), 7)
+	var ids := Relics.random_ids(cfg, Rng.new(3), p, 50)
+	assert_eq(ids.size(), Relics.all(cfg).size() - 1)
 	assert_false(ids.has("whetstone"))
 
 ## KAN-103: rarity decides the drop odds per Act; rares cannot drop in Act 1.
@@ -189,7 +189,7 @@ func test_rarity_odds_by_act() -> void:
 	for rarity in ["common", "rare"]:
 		var n := Relics.all(cfg).filter(func(r): return r.rarity == rarity).size()
 		assert_near(seen[rarity] / 3000.0, n * float(w[rarity]) / total, 0.04, str(seen))
-	var ids := Relics.random_ids(cfg, rng, p, 10, 2)
+	var ids := Relics.random_ids(cfg, rng, p, 50, 2)
 	assert_eq(ids.size(), Relics.all(cfg).size(), "Act 3: every relic can appear")
 	assert_eq(ids, ids.filter(func(id): return ids.count(id) == 1), "no repeats")
 
@@ -200,3 +200,73 @@ func test_rarity_odds_skip_owned_and_run_out() -> void:
 			Relics.acquire(cfg, p, r.id)
 	assert_eq(Relics.random_ids(cfg, Rng.new(1), p, 2, 0), [], "Act 1 has nothing left to find")
 	assert_eq(Services.open_treasure(cfg, Rng.new(1), p, 0).kind != "relic", true)
+
+# ---- KAN-105 new relics ---------------------------------------------------------------------------
+
+## A held tag blocks other relics with that tag (no stacking the same resource).
+func test_tags_block_same_kind() -> void:
+	var p := PlayerState.new_run(cfg)
+	Relics.acquire(cfg, p, "steady_hand")
+	var avail := Relics.available(cfg, p)
+	assert_false(avail.has("glass_charm"))
+	assert_false(avail.has("hourglass"))
+	assert_true(avail.has("deep_pockets"))
+	for i in 50:
+		assert_false(Relics.random_ids(cfg, Rng.new(i), p, 3, 2).has("hourglass"))
+
+func test_glass_charm() -> void:
+	var p := PlayerState.new_run(cfg)
+	var mh := p.max_health
+	Relics.acquire(cfg, p, "glass_charm")
+	assert_eq(p.max_health, mh - 8)
+	assert_true(p.health <= p.max_health)
+	var c := _combat(["glass_charm"])
+	assert_eq(c.attempts_left, cfg.num("player.catch_attempts") + 1)
+
+func test_heavy_satchel() -> void:
+	var c := _combat(["heavy_satchel"])
+	assert_eq(c.hand_size(), cfg.num("player.hand_size") + 1)
+	assert_eq(int(c.mods.damage_bonus), 1)
+
+func test_spiked_collar() -> void:
+	var c := _combat(["spiked_collar"])
+	assert_eq(c.player.block, 4)
+	assert_eq(c.hand_size(), cfg.num("player.hand_size") - 1)
+
+func test_hourglass_first_turn_only() -> void:
+	var c := _combat(["hourglass"], ["9D", "9C", "9H", "9S", "8D", "8C"])
+	var base := cfg.num("player.catch_attempts")
+	assert_eq(c.attempts_left, base + 2)
+	c.end_turn()
+	assert_eq(c.attempts_left, base)
+
+func test_near_miss() -> void:
+	var c := _combat(["near_miss"], ["8D", "9C", "9H"])
+	c.select_target(c.lineup[0].id)
+	c.roll(2)
+	c.dice = [3, 4]
+	assert_true(c.preview().success, "7 catches an 8")
+	assert_eq(int(c.mods.damage_bonus), 1)
+
+func test_encounter_end_heal_and_gold() -> void:
+	var p := PlayerState.new_run(cfg)
+	Relics.acquire(cfg, p, "bandage_roll")
+	Relics.acquire(cfg, p, "copper_tooth")
+	assert_eq(Relics.encounter_end_heal(cfg, p, 3), 3)
+	assert_eq(Relics.encounter_end_gold(cfg, p, 5), 8)
+	var q := PlayerState.new_run(cfg)
+	Relics.acquire(cfg, q, "leech_fang")
+	assert_eq(Relics.encounter_end_heal(cfg, q, 4), 4)
+
+func test_tortoise_charm() -> void:
+	var p := PlayerState.new_run(cfg)
+	var mh := p.max_health
+	Relics.acquire(cfg, p, "tortoise_charm")
+	assert_eq(p.max_health, mh + 5)
+
+func test_merchants_token() -> void:
+	var p := PlayerState.new_run(cfg)
+	var plain := Services.make_shop(cfg, Rng.new(4), p, 1)
+	Relics.acquire(cfg, p, "merchants_token")
+	var cheap := Services.make_shop(cfg, Rng.new(4), p, 1)
+	assert_eq(cheap.cards[0].price, roundi(plain.cards[0].price * 0.8))

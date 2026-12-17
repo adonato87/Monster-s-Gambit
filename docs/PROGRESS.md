@@ -114,7 +114,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-102 | Lucky Coin: a one-die 5 flips a coin (animated); heads = Critical | COMPLETE | KAN-099 | https://github.com/adonato87/Monster-s-Gambit/pull/111 |
 | KAN-103 | Relic odds: rarity decides how often a relic drops, by Act (rares from Act 2) | PR OPEN | KAN-102 | https://github.com/adonato87/Monster-s-Gambit/pull/113 |
 | KAN-104 | Boss reward: pick 1 of 3 relics | PR OPEN | KAN-103 | https://github.com/adonato87/Monster-s-Gambit/pull/114 |
-| KAN-105 | More relics: new trade-off relics so each run sees a different set | IN PROGRESS | KAN-104 | – |
+| KAN-105 | More relics: new trade-off relics so each run sees a different set | TESTING | KAN-104 | – |
 | KAN-106 | Relic balance pass: game-breaking combos in 20% of runs or fewer | BACKLOG | KAN-105 | – |
 <!-- TASKS:END -->
 
