@@ -69,6 +69,8 @@ func _say(err: String) -> void:
 
 # ---- reward -----------------------------------------------------------------------------------------
 
+var picked_card := ""  # KAN-107: the drafted card chosen but not yet taken
+
 func _reward() -> void:
 	var r: Dictionary = run.reward
 	var boss: bool = run.encounter_def.get("type", "") == Encounter.BOSS
@@ -107,11 +109,18 @@ func _reward() -> void:
 	var left := VBoxContainer.new()
 	left.add_theme_constant_override("separation", 14)
 	split.add_child(left)
+	# KAN-107: clicking a card only selects it (click again to clear), so the card and the
+	# companion can be chosen in either order; Continue takes the selected card (or none).
 	_label(left, "Choose a card to add to your deck:", 26)
 	var row := _row(left, 40)
 	for code in r.card_choices:
-		_card_offer(row, Card.from_code(code), "", func(): _ok(run.take_reward(code)))
-	_button(left, "Skip card", func(): _ok(run.take_reward("")), 260)
+		var cv := _card_offer(row, Card.from_code(code), "Chosen" if code == picked_card else "", func():
+			picked_card = "" if picked_card == code else code
+			_build())
+		cv.selected = code == picked_card
+	var cont := _button(left, "Continue", func(): _ok(run.take_reward(picked_card)), 260)
+	cont.tooltip_text = "Add the chosen card and move on." if picked_card != "" else "Move on without a card."
+	_label(left, "Click a card to choose it." if picked_card == "" else "", 20, UITheme.TAN)
 	_companion_offer(split, r)
 
 # ---- companions (§13) -------------------------------------------------------------------------------
@@ -541,13 +550,14 @@ func _card_offer(parent: Control, c: Card, caption: String, action: Callable) ->
 
 func _relic_panel(parent: Control, id: String, caption: String, width := 440) -> PanelContainer:
 	var d := Relics.get_def(run.cfg, id)
+	var rarity := str(d.get("rarity", ""))
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", UITheme.box(Color("2a1840"), Color("c7a4ff"), 3, 10))
+	p.add_theme_stylebox_override("panel", UITheme.box(UITheme.rarity_bg(rarity), UITheme.rarity_color(rarity), 3, 10))
 	p.custom_minimum_size = Vector2(width, 0)
 	parent.add_child(p)
 	var v := VBoxContainer.new()
 	p.add_child(v)
-	_label(v, "%s  ·  %s" % [d.get("name", id), str(d.get("rarity", "")).capitalize()], 28, Color("c7a4ff"))
+	_label(v, "%s  ·  %s" % [d.get("name", id), rarity.capitalize()], 28, UITheme.rarity_color(rarity))
 	var t := _label(v, str(d.get("text", "")), 22)
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD
 	t.custom_minimum_size = Vector2(width - 30, 0)

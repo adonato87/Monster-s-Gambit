@@ -40,29 +40,14 @@ Depends on: KAN-070
 
 _empty_
 
-## PR OPEN (4)
+## PR OPEN (1)
 
-**KAN-103 – Relic odds: rarity decides how often a relic drops, by Act (rares from Act 2)**  
+**KAN-107 – Relic balance: 90%+ clear pairs held by ~20% of runs entering Act 3**  
 Status: PR OPEN · Spec: §10  
-Depends on: KAN-102  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/113  
+Depends on: KAN-106  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/117  
 
-**KAN-104 – Boss reward: pick 1 of 3 relics**  
-Status: PR OPEN · Spec: §10  
-Depends on: KAN-103  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/114  
-
-**KAN-105 – More relics: new trade-off relics so each run sees a different set**  
-Status: PR OPEN · Spec: §10  
-Depends on: KAN-104  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/115  
-
-**KAN-106 – Relic balance pass: game-breaking combos in 20% of runs or fewer**  
-Status: PR OPEN · Spec: §10  
-Depends on: KAN-105  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/116  
-
-## COMPLETE (95)
+## COMPLETE (99)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -523,6 +508,26 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/110
 Status: COMPLETE · Spec: §10  
 Depends on: KAN-099  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/111  
+
+**KAN-103 – Relic odds: rarity decides how often a relic drops, by Act (rares from Act 2)**  
+Status: COMPLETE · Spec: §10  
+Depends on: KAN-102  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/113  
+
+**KAN-104 – Boss reward: pick 1 of 3 relics**  
+Status: COMPLETE · Spec: §10  
+Depends on: KAN-103  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/114  
+
+**KAN-105 – More relics: new trade-off relics so each run sees a different set**  
+Status: COMPLETE · Spec: §10  
+Depends on: KAN-104  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/115  
+
+**KAN-106 – Relic balance pass: game-breaking combos in 20% of runs or fewer**  
+Status: COMPLETE · Spec: §10  
+Depends on: KAN-105  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/116  
 
 ## BLOCKED (0)
 
