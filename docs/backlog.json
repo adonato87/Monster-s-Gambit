@@ -1172,6 +1172,18 @@
       "branch": "feature/KAN-098-levelup-tooltip",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/106",
       "blocker": ""
+    },
+    {
+      "id": "KAN-100",
+      "title": "Rest Train shows what the rank-up changes",
+      "depends_on": [
+        "KAN-098"
+      ],
+      "spec": "§13.5",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }
