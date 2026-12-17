@@ -1208,6 +1208,18 @@
       "branch": "feature/KAN-099-boss-seal",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/110",
       "blocker": ""
+    },
+    {
+      "id": "KAN-102",
+      "title": "Lucky Coin: a one-die 5 flips a coin (animated); heads = Critical",
+      "depends_on": [
+        "KAN-099"
+      ],
+      "spec": "§10",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }
