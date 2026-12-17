@@ -247,3 +247,14 @@ The old Lucky Coin made a one-die 5 a Critical: one die became as good as or bet
 | New coin (5 = coin flip, 50% heads) | 86.4% | 90.4% | ~0.9 |
 
 The simple bot never triggered the old coin either, so its numbers say nothing about it. With the flip, one die on a 6+ target is 25% (was 33%; plain 17%), so the strong bot goes back to rolling two dice for most targets. The new coin sits within noise of no relic for that bot: it now helps mostly against Aces and face cards. To strengthen it, raise `catch.coin_flip_heads_chance`.
+
+## Relic odds by Act (KAN-103)
+
+Guidelines and the experiments behind them: `docs/RELIC_GUIDELINES.md`. Measured with `tools/relic_report.py` (200 ordinary runs, strong bot):
+
+| | Win | Relics held entering Act 2 / Act 3 / final boss |
+|---|---|---|
+| Before (equal odds) | 89% | 1.5 / 4.6 / about 7 |
+| KAN-103 (odds by Act) | 80% | 1.55 / 4.54 / 6.63 |
+
+Rares now arrive later, but by the final boss a run still holds 6.6 of the 8 relics, so any given pair is held in 60–75% of runs. Fixing that needs a bigger pool (KAN-105) and fewer relics per run (KAN-106).

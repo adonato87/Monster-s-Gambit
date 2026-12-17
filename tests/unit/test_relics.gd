@@ -168,3 +168,35 @@ func test_random_ids_respect_ownership() -> void:
 	var ids := Relics.random_ids(cfg, Rng.new(3), p, 10)
 	assert_eq(ids.size(), 7)
 	assert_false(ids.has("whetstone"))
+
+## KAN-103: rarity decides the drop odds per Act; rares cannot drop in Act 1.
+func test_rarity_odds_by_act() -> void:
+	var p := PlayerState.new_run(cfg)
+	var rng := Rng.new(5)
+	var seen := {"common": 0, "uncommon": 0, "rare": 0}
+	for i in 300:
+		for id in Relics.random_ids(cfg, rng, p, 2, 0):
+			seen[Relics.get_def(cfg, id).rarity] += 1
+	assert_eq(seen.uncommon + seen.rare, 0, "Act 1: commons only")
+	seen = {"common": 0, "uncommon": 0, "rare": 0}
+	for i in 3000:
+		seen[Relics.get_def(cfg, Relics.random_ids(cfg, rng, p, 1, 1)[0]).rarity] += 1
+	# Each relic weighs its rarity's Act 2 weight, so a rarity's share = count × weight / total.
+	var w := Relics.rarity_weights(cfg, 1)
+	var total := 0.0
+	for r in Relics.all(cfg):
+		total += float(w[r.rarity])
+	for rarity in ["common", "rare"]:
+		var n := Relics.all(cfg).filter(func(r): return r.rarity == rarity).size()
+		assert_near(seen[rarity] / 3000.0, n * float(w[rarity]) / total, 0.04, str(seen))
+	var ids := Relics.random_ids(cfg, rng, p, 10, 2)
+	assert_eq(ids.size(), Relics.all(cfg).size(), "Act 3: every relic can appear")
+	assert_eq(ids, ids.filter(func(id): return ids.count(id) == 1), "no repeats")
+
+func test_rarity_odds_skip_owned_and_run_out() -> void:
+	var p := PlayerState.new_run(cfg)
+	for r in Relics.all(cfg):
+		if r.rarity == "common":
+			Relics.acquire(cfg, p, r.id)
+	assert_eq(Relics.random_ids(cfg, Rng.new(1), p, 2, 0), [], "Act 1 has nothing left to find")
+	assert_eq(Services.open_treasure(cfg, Rng.new(1), p, 0).kind != "relic", true)

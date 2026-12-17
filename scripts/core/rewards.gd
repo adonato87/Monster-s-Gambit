@@ -24,7 +24,7 @@ static func grant(cfg: GameConfig, rng: Rng, player: PlayerState, type: String, 
 		"heal_next_act": type == Encounter.BOSS and bool(cfg.balance("rewards.boss_heal_to_full_on_next_act")),
 	}
 	if type == Encounter.ELITE or type == Encounter.BOSS:
-		var ids := Relics.random_ids(cfg, rng, player, 1)
+		var ids := Relics.random_ids(cfg, rng, player, 1, act_index)
 		if not ids.is_empty():
 			out.relic = ids[0]
 			Relics.acquire(cfg, player, ids[0])

@@ -39,7 +39,7 @@ static func make_shop(cfg: GameConfig, rng: Rng, player: PlayerState, act_index:
 	for code in Rewards.draft(cfg, rng, act_index, cfg.num("shop.cards_shown")):
 		cards.append({"code": code, "price": card_price(cfg, code), "sold": false})
 	var relics := []
-	for id in Relics.random_ids(cfg, rng, player, cfg.num("shop.relics_shown")):
+	for id in Relics.random_ids(cfg, rng, player, cfg.num("shop.relics_shown"), act_index):
 		relics.append({"id": id, "price": relic_price(cfg, id), "sold": false})
 	return {"cards": cards, "relics": relics}
 
@@ -116,10 +116,10 @@ static func rest_upgrade(player: PlayerState, uid: int, mode: String, new_suit :
 # ---- treasure (§6.5) ------------------------------------------------------------------------------
 
 ## Gives one random reward. Returns {kind: relic|gold|rare_card, relic?, gold?, card?}.
-static func open_treasure(cfg: GameConfig, rng: Rng, player: PlayerState) -> Dictionary:
+static func open_treasure(cfg: GameConfig, rng: Rng, player: PlayerState, act_index := -1) -> Dictionary:
 	var kind: String = rng.weighted_key(cfg.balance("treasure.weights"))
 	if kind == "relic":
-		var ids := Relics.random_ids(cfg, rng, player, 1)
+		var ids := Relics.random_ids(cfg, rng, player, 1, act_index)
 		if ids.is_empty():
 			kind = "gold"  # nothing left to find
 		else:

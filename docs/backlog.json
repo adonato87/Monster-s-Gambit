@@ -1228,7 +1228,7 @@
         "KAN-102"
       ],
       "spec": "§10",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-103-relic-rarity-odds",
       "pr": "",
       "blocker": ""

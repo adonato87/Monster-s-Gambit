@@ -104,7 +104,7 @@ func enter_node(id: int) -> String:
 		"treasure":
 			var gold_before := player.gold
 			var cards_before := player.deck.size()
-			treasure = Services.open_treasure(cfg, rng, player)
+			treasure = Services.open_treasure(cfg, rng, player, act_index)
 			stats.gold_earned += maxi(0, player.gold - gold_before)
 			stats.cards_acquired += player.deck.size() - cards_before
 			screen = "treasure"

@@ -1,7 +1,8 @@
-# Relic balance guidelines (experiment, 2026-12-17)
+# Relic balance guidelines (2026-12-17)
 
-Experiment branch only (`experiment/relic-limits`); nothing here is in the game yet.
+Written from the relic experiments (local branch `experiment/relic-limits`, not merged), then put into the game by KAN-103 to KAN-106.
 All numbers: strong bot, ordinary runs (relics found during play), 500 runs per variant, seeds 31–35.
+Tools: `tools/relic_sim.gd` and `tools/relic_report.py` (small cycles).
 
 ## The problem
 - 8 relics in the pool, about 7 found per run. By the end a run owns almost everything, so a "combo" is a certainty, not luck.
@@ -47,4 +48,4 @@ The flat 6:3:1 odds are statistically just as good, but they give no "rares come
 3. Design 8–12 new relics (mostly common side-grades), each checked against its power budget.
 4. Retest everything after 1–3.
 
-Sim script: `docs/experiments/relic_strategy_sim.gd` (variants S0–S5, T1–T6).
+Status: 1 = KAN-103, 2 = KAN-104, 3 = KAN-105, 4 = KAN-106.

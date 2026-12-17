@@ -123,6 +123,12 @@
     "no_repeat_types": ["rest", "shop"]
   },
   "relics": {
-    "allow_duplicates": false
+    "allow_duplicates": false,
+    "_rarity_doc": "KAN-103: drop weight of each rarity per Act (Act 1, Act 2, Act 3+). 0 = cannot drop in that Act. Applies to Elite, Boss, Treasure and Shop relics.",
+    "rarity_weights_by_act": [
+      {"common": 1, "uncommon": 0, "rare": 0},
+      {"common": 6, "uncommon": 3, "rare": 1},
+      {"common": 3, "uncommon": 3, "rare": 2}
+    ]
   }
 }

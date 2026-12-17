@@ -32,10 +32,30 @@ static func acquire(cfg: GameConfig, player: PlayerState, id: String) -> bool:
 		player.heal(int(oa.heal))  # A-14
 	return true
 
-static func random_ids(cfg: GameConfig, rng: Rng, player: PlayerState, n: int) -> Array:
+## KAN-103: the drop weight of each rarity in an Act (balance.relics.rarity_weights_by_act; the last
+## entry covers later Acts). {} = every relic equally likely.
+static func rarity_weights(cfg: GameConfig, act_index: int) -> Dictionary:
+	var by_act: Array = cfg.balance("relics.rarity_weights_by_act", [])
+	if act_index < 0 or by_act.is_empty():
+		return {}
+	return by_act[mini(act_index, by_act.size() - 1)]
+
+## Up to n distinct relics the player could gain. KAN-103: with an Act, drawn by rarity weight
+## without replacement; a rarity with weight 0 cannot appear in that Act (rares wait for Act 2).
+static func random_ids(cfg: GameConfig, rng: Rng, player: PlayerState, n: int, act_index := -1) -> Array:
 	var pool := available(cfg, player)
-	rng.shuffle(pool)
-	return pool.slice(0, n)
+	var w := rarity_weights(cfg, act_index)
+	if w.is_empty():
+		rng.shuffle(pool)
+		return pool.slice(0, n)
+	var weight_of := func(id): return float(w.get(str(get_def(cfg, id).get("rarity", "common")), 0))
+	pool = pool.filter(func(id): return weight_of.call(id) > 0.0)
+	var out := []
+	while out.size() < n and not pool.is_empty():
+		var i := rng.weighted_index(pool.map(weight_of))
+		out.append(pool[i])
+		pool.remove_at(i)
+	return out
 
 ## Applies every owned relic's mods to a combat (call before combat.start()).
 static func apply_to_combat(cfg: GameConfig, combat: Combat) -> void:
