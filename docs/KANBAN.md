@@ -36,15 +36,16 @@ Depends on: KAN-075
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## TESTING (1)
-
-**KAN-101 – Run end: skip the final card pick, show run highlights and what to do next**  
-Status: TESTING · Spec: §11.2  
-Depends on: KAN-100  
-
-## PR OPEN (0)
+## TESTING (0)
 
 _empty_
+
+## PR OPEN (1)
+
+**KAN-101 – Run end: skip the final card pick, show run highlights and what to do next**  
+Status: PR OPEN · Spec: §11.2  
+Depends on: KAN-100  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/109  
 
 ## COMPLETE (92)
 

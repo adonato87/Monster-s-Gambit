@@ -1192,9 +1192,9 @@
         "KAN-100"
       ],
       "spec": "§11.2",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-101-run-end-stats",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/109",
       "blocker": ""
     }
   ]
