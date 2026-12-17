@@ -1144,9 +1144,9 @@
         "KAN-095"
       ],
       "spec": "§13.8",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-096-team-hover",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/104",
       "blocker": ""
     }
   ]
