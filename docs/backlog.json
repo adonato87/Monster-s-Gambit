@@ -1252,9 +1252,9 @@
         "KAN-104"
       ],
       "spec": "§10",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-105-more-relics",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/115",
       "blocker": ""
     },
     {
@@ -1264,7 +1264,7 @@
         "KAN-105"
       ],
       "spec": "§10",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
