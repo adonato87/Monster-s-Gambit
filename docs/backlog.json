@@ -1160,6 +1160,18 @@
       "branch": "feature/KAN-097-nudge-glow",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/105",
       "blocker": ""
+    },
+    {
+      "id": "KAN-098",
+      "title": "Companion hover explains what levelling up unlocks",
+      "depends_on": [
+        "KAN-097"
+      ],
+      "spec": "§13.5",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }
