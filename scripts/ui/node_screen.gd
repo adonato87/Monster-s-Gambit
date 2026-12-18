@@ -110,7 +110,8 @@ func _reward() -> void:
 	# Card draft on the left, the §13 companion keep offer on the right.
 	var split := _row(body, 36)
 	var left := VBoxContainer.new()
-	left.add_theme_constant_override("separation", 14)
+	# 36: room for the chosen card's 18 px lift and gold outline below the Continue button.
+	left.add_theme_constant_override("separation", 36)
 	split.add_child(left)
 	# KAN-107: clicking a card only selects it (click again to clear), so the card and the
 	# companion can be chosen in either order; Continue takes the selected card (or none).

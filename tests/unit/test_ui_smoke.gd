@@ -1679,6 +1679,9 @@ func test_boss_reward_continue_on_screen() -> void:
 	var cont: Button = game.current.find_children("*", "Button", true, false).filter(func(x): return x.text == "Continue" and not x.is_queued_for_deletion())[0]
 	var r: Rect2 = cont.get_global_rect()
 	assert_true(r.end.y <= 720.0 and r.end.x <= 1280.0, "on screen: %s" % r)
+	# The chosen card lifts 18 px and its gold outline reaches ~8 px further: clear of Continue.
+	var chosen = game.current.find_children("*", "CardView", true, false).filter(func(v): return v.payload is Card and v.selected and not v.is_queued_for_deletion())[0]
+	assert_true(chosen.get_global_rect().position.y - 26.0 >= r.end.y, "lifted card overlaps Continue: card top %s, button bottom %s" % [chosen.get_global_rect().position.y, r.end.y])
 	game.queue_free()
 	done()
 
