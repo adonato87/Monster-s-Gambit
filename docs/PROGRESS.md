@@ -123,7 +123,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-111 | Card options always fit right of the hand, below the dice and End Turn | COMPLETE | KAN-092 | https://github.com/adonato87/Monster-s-Gambit/pull/124 |
 | KAN-112 | Reward screen: companion swap animation; Your team shows the kept companion | COMPLETE | KAN-096 | https://github.com/adonato87/Monster-s-Gambit/pull/125 |
 | KAN-113 | Board cleared with Monsters waiting: banner, empty-board note, End Turn glows | PR OPEN | KAN-090 | https://github.com/adonato87/Monster-s-Gambit/pull/126 |
-| KAN-114 | Boss caption fits above the dice tray (wider for a lone boss) | IN PROGRESS | KAN-087 | – |
+| KAN-114 | Boss caption fits above the dice tray (wider for a lone boss) | TESTING | KAN-087 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
@@ -171,6 +171,9 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 
 ### 2026-12-18 – KAN-113
 - Catching every Monster on the board while more wait: BOARD CLEARED! banner, the empty board says how many arrive next turn, the hint says End Turn and End Turn glows. Also fixed the flaky `test_treasure_centred` (random seed without a treasure).
+
+### 2026-12-18 – KAN-114
+- A boss alone gets a caption up to 210 px wide (between the rule-break box and the seal panel), so the Joker's caption no longer runs under the dice tray. Tested over every boss, relic setup, rule break, catches left and turn.
 
 ## Next available task
 See the TO DO column of `docs/KANBAN.md`.

@@ -15,6 +15,7 @@ const H := 720
 const PLAY_X := 280  # left edge of the play area (right of the stats panel)
 const CURSE_COLOR := Color("c7a4ff")  # KAN-109: the curse purple, as the "Cursed!" float text
 const OPTIONS_TOP := 548  # KAN-111: card options stay below the dice tray (372 + 168) and End Turn
+const BOSS_CAPTION_W := 210.0  # KAN-114: fits between the rule box (ends PLAY_X + 260) and the seal panel (PLAY_X + 530)
 const RULE_W := 250  # KAN-107: rule-break box width (as wide as the seal panel)
 const LINEUP_RIGHT := 1128  # right edge of the lineup: the global ? / Settings buttons start at 1144
 
@@ -751,6 +752,7 @@ func _render_lineup() -> void:
 		intent.z_index = 2
 		slot.add_child(intent)
 		var v := CardView.new().setup(Art.monster(m), factor, m)
+		v.size_flags_horizontal = Control.SIZE_SHRINK_CENTER  # KAN-114: a wider caption must not stretch the card
 		if m.is_elite:
 			v.add_layer(Art.overlay("elite"))
 		if m.traits.has(Monster.ARMORED) and not m.armored_intact:
@@ -785,6 +787,11 @@ func _render_lineup() -> void:
 		need.add_theme_font_size_override("font_size", 22)
 		need.add_theme_color_override("font_color", UITheme.TAN)
 		var room := maxf(56.0, card_w - 34.0 * m.traits.size())
+		# KAN-114 (playtest): a boss alone has the space between the rule-break box and the seal panel;
+		# the Joker's caption ("Critical: 6 or doubles or 5 + heads ×5", "⚔ 4 per try (+2 a turn)")
+		# wrapped to five lines under its card width and ran into the dice tray.
+		if m.is_boss and combat.lineup.size() == 1:
+			room = maxf(room, BOSS_CAPTION_W - 34.0 * m.traits.size())
 		var font := need.get_theme_font("font")
 		if font and font.get_string_size(need.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x > room:
 			need.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # too long: wrap under the card

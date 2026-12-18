@@ -1360,7 +1360,7 @@
         "KAN-087"
       ],
       "spec": "§9",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-114-boss-caption-fit",
       "pr": "",
       "blocker": ""
