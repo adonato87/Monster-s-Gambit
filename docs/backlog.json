@@ -1420,8 +1420,8 @@
         "KAN-118"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-119-vfx-boss-shimmer",
       "pr": "",
       "blocker": ""
     },
