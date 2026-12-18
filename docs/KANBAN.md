@@ -36,15 +36,16 @@ Depends on: KAN-075
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## TESTING (1)
-
-**KAN-109 – Cursed and sealed hand cards: explaining tooltip and a CURSED / SEALED tag**  
-Status: TESTING · Spec: §9.3  
-Depends on: KAN-099  
-
-## PR OPEN (0)
+## TESTING (0)
 
 _empty_
+
+## PR OPEN (1)
+
+**KAN-109 – Cursed and sealed hand cards: explaining tooltip and a CURSED / SEALED tag**  
+Status: PR OPEN · Spec: §9.3  
+Depends on: KAN-099  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/121  
 
 ## COMPLETE (101)
 
