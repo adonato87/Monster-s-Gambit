@@ -117,12 +117,13 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-105 | More relics: new trade-off relics so each run sees a different set | COMPLETE | KAN-104 | https://github.com/adonato87/Monster-s-Gambit/pull/115 |
 | KAN-106 | Relic balance pass: game-breaking combos in 20% of runs or fewer | COMPLETE | KAN-105 | https://github.com/adonato87/Monster-s-Gambit/pull/116 |
 | KAN-107 | Relic balance: 90%+ clear pairs held by ~20% of runs entering Act 3 | COMPLETE | KAN-106 | https://github.com/adonato87/Monster-s-Gambit/pull/117 |
-| KAN-108 | macOS export build (universal, ad-hoc signed) | PR OPEN | KAN-026 | https://github.com/adonato87/Monster-s-Gambit/pull/120 |
+| KAN-108 | macOS export build (universal, ad-hoc signed) | COMPLETE | KAN-026 | https://github.com/adonato87/Monster-s-Gambit/pull/120 |
+| KAN-109 | Cursed and sealed hand cards: explaining tooltip and a CURSED / SEALED tag | IN PROGRESS | KAN-099 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-- KAN-108 – macOS export build (universal, ad-hoc signed): https://github.com/adonato87/Monster-s-Gambit/pull/120 (branch `feature/KAN-108-macos-export`)
+_none_
 <!-- PRS:END -->
 
 ## Session log
