@@ -2,7 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (11)
+## BACKLOG (4)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: BACKLOG · Spec: §13 §14  
@@ -20,34 +20,6 @@ Depends on: KAN-076, KAN-077
 Status: BACKLOG · Spec: P-07  
 Depends on: KAN-078, KAN-079  
 
-**KAN-118 – VFX: damage splatter particles at Health**  
-Status: BACKLOG · Spec: docs/vfx-plan.md  
-Depends on: KAN-117  
-
-**KAN-119 – VFX: foil shimmer on Boss cards**  
-Status: BACKLOG · Spec: docs/vfx-plan.md  
-Depends on: KAN-118  
-
-**KAN-120 – VFX: title logo letters bob**  
-Status: BACKLOG · Spec: docs/vfx-plan.md  
-Depends on: KAN-119  
-
-**KAN-121 – VFX: treasure open burst**  
-Status: BACKLOG · Spec: docs/vfx-plan.md  
-Depends on: KAN-120  
-
-**KAN-122 – VFX: reward card flip-in**  
-Status: BACKLOG · Spec: docs/vfx-plan.md  
-Depends on: KAN-121  
-
-**KAN-123 – VFX: Monster fly-in when entering the board**  
-Status: BACKLOG · Spec: docs/vfx-plan.md  
-Depends on: KAN-122  
-
-**KAN-124 – VFX: Boss intro focus (dim + zoom)**  
-Status: BACKLOG · Spec: docs/vfx-plan.md  
-Depends on: KAN-123  
-
 ## TO DO (2)
 
 **KAN-076 – Core: Essence pool, earn on catch, companion actives, end-of-fight gold conversion, logged actions**  
@@ -58,28 +30,59 @@ Depends on: KAN-075
 Status: TO DO · Spec: P-07  
 Depends on: KAN-075  
 
-## IN PROGRESS (2)
+## IN PROGRESS (1)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-**KAN-117 – VFX: counter pop when Health/Gold/Points change**  
-Status: IN PROGRESS · Spec: docs/vfx-plan.md  
-Depends on: KAN-116  
-
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (1)
+## PR OPEN (8)
 
-**KAN-116 – VFX: setup (autoload, toggles, own RNG) + button press squash**  
+**KAN-117 – VFX: counter pop when Health/Gold/Points change**  
 Status: PR OPEN · Spec: docs/vfx-plan.md  
-Depends on: KAN-115  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/130  
+Depends on: KAN-116  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/132  
 
-## COMPLETE (108)
+**KAN-118 – VFX: damage splatter particles at Health**  
+Status: PR OPEN · Spec: docs/vfx-plan.md  
+Depends on: KAN-117  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/133  
+
+**KAN-119 – VFX: foil shimmer on Boss cards**  
+Status: PR OPEN · Spec: docs/vfx-plan.md  
+Depends on: KAN-118  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/134  
+
+**KAN-120 – VFX: title logo letters bob**  
+Status: PR OPEN · Spec: docs/vfx-plan.md  
+Depends on: KAN-119  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/135  
+
+**KAN-121 – VFX: treasure open burst**  
+Status: PR OPEN · Spec: docs/vfx-plan.md  
+Depends on: KAN-120  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/136  
+
+**KAN-122 – VFX: reward card flip-in**  
+Status: PR OPEN · Spec: docs/vfx-plan.md  
+Depends on: KAN-121  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/137  
+
+**KAN-123 – VFX: Monster fly-in when entering the board**  
+Status: PR OPEN · Spec: docs/vfx-plan.md  
+Depends on: KAN-122  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/138  
+
+**KAN-124 – VFX: Boss intro focus (dim + zoom)**  
+Status: PR OPEN · Spec: docs/vfx-plan.md  
+Depends on: KAN-123  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/139  
+
+## COMPLETE (109)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -605,6 +608,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/128
 Status: COMPLETE · Spec: §1  
 Depends on: KAN-114  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/129  
+
+**KAN-116 – VFX: setup (autoload, toggles, own RNG) + button press squash**  
+Status: COMPLETE · Spec: docs/vfx-plan.md  
+Depends on: KAN-115  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/130  
 
 ## BLOCKED (0)
 

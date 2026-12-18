@@ -379,6 +379,7 @@ func _handle(events: Array) -> void:
 	var roll_anim := false
 	var spin_dice: Array = []  # KAN-081: dice a reroll card changed; they spin on their own
 	for e in events:
+		VFX.combat_events.emit(self, [e])  # KAN-117: visual effects only (vfx/), never game state
 		match e.type:
 			"error":
 				_float_text(str(e.reason).capitalize(), Vector2(PLAY_X + 340, 430), UITheme.TAN)

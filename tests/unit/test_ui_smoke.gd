@@ -467,6 +467,7 @@ func test_board_cleared_with_monsters_waiting() -> void:
 ## to two digits): the lineup stays above the tray, on screen, clear of the rule and seal boxes.
 func test_boss_caption_above_tray_all_combinations() -> void:
 	pending = true
+	VFXSettings.set_all(false)  # KAN-124: measures the settled layout, not the Boss's entrance animation
 	var cfg := GameConfig.default_config()
 	var checked := 0
 	for act in 3:
@@ -522,6 +523,7 @@ func test_boss_caption_above_tray_all_combinations() -> void:
 			g.queue_free()
 			await (Engine.get_main_loop() as SceneTree).process_frame
 	assert_true(checked >= 2 * (1 + 1 + 6) * 9, "%d layouts" % checked)
+	VFXSettings.set_all(true)
 	done()
 
 func test_juice_effects_spawn_and_clean_up() -> void:

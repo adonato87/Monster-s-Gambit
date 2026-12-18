@@ -6,6 +6,14 @@ extends RefCounted
 
 const DEFAULTS := {
 	"button_squash": true,
+	"counter_pop": true,
+	"damage_splatter": true,
+	"boss_shimmer": true,
+	"logo_bob": true,
+	"treasure_burst": true,
+	"reward_flip": true,
+	"monster_fly_in": true,
+	"boss_intro": true,
 }
 
 static var path := "user://vfx.cfg"

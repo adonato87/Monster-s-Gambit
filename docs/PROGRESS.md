@@ -125,20 +125,27 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-113 | Board cleared with Monsters waiting: banner, empty-board note, End Turn glows | COMPLETE | KAN-090 | https://github.com/adonato87/Monster-s-Gambit/pull/126 |
 | KAN-114 | Boss caption fits above the dice tray (wider for a lone boss) | COMPLETE | KAN-087 | https://github.com/adonato87/Monster-s-Gambit/pull/128 |
 | KAN-115 | Milestone: rename the game to Cavaldo (logo, title, side panels, exports, icon, save migration) | COMPLETE | KAN-114 | https://github.com/adonato87/Monster-s-Gambit/pull/129 |
-| KAN-116 | VFX: setup (autoload, toggles, own RNG) + button press squash | PR OPEN | KAN-115 | https://github.com/adonato87/Monster-s-Gambit/pull/130 |
-| KAN-117 | VFX: counter pop when Health/Gold/Points change | IN PROGRESS | KAN-116 | – |
-| KAN-118 | VFX: damage splatter particles at Health | BACKLOG | KAN-117 | – |
-| KAN-119 | VFX: foil shimmer on Boss cards | BACKLOG | KAN-118 | – |
-| KAN-120 | VFX: title logo letters bob | BACKLOG | KAN-119 | – |
-| KAN-121 | VFX: treasure open burst | BACKLOG | KAN-120 | – |
-| KAN-122 | VFX: reward card flip-in | BACKLOG | KAN-121 | – |
-| KAN-123 | VFX: Monster fly-in when entering the board | BACKLOG | KAN-122 | – |
-| KAN-124 | VFX: Boss intro focus (dim + zoom) | BACKLOG | KAN-123 | – |
+| KAN-116 | VFX: setup (autoload, toggles, own RNG) + button press squash | COMPLETE | KAN-115 | https://github.com/adonato87/Monster-s-Gambit/pull/130 |
+| KAN-117 | VFX: counter pop when Health/Gold/Points change | PR OPEN | KAN-116 | https://github.com/adonato87/Monster-s-Gambit/pull/132 |
+| KAN-118 | VFX: damage splatter particles at Health | PR OPEN | KAN-117 | https://github.com/adonato87/Monster-s-Gambit/pull/133 |
+| KAN-119 | VFX: foil shimmer on Boss cards | PR OPEN | KAN-118 | https://github.com/adonato87/Monster-s-Gambit/pull/134 |
+| KAN-120 | VFX: title logo letters bob | PR OPEN | KAN-119 | https://github.com/adonato87/Monster-s-Gambit/pull/135 |
+| KAN-121 | VFX: treasure open burst | PR OPEN | KAN-120 | https://github.com/adonato87/Monster-s-Gambit/pull/136 |
+| KAN-122 | VFX: reward card flip-in | PR OPEN | KAN-121 | https://github.com/adonato87/Monster-s-Gambit/pull/137 |
+| KAN-123 | VFX: Monster fly-in when entering the board | PR OPEN | KAN-122 | https://github.com/adonato87/Monster-s-Gambit/pull/138 |
+| KAN-124 | VFX: Boss intro focus (dim + zoom) | PR OPEN | KAN-123 | https://github.com/adonato87/Monster-s-Gambit/pull/139 |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-- KAN-116 – VFX: setup (autoload, toggles, own RNG) + button press squash: https://github.com/adonato87/Monster-s-Gambit/pull/130 (branch `feature/KAN-116-vfx-button-squash`)
+- KAN-117 – VFX: counter pop when Health/Gold/Points change: https://github.com/adonato87/Monster-s-Gambit/pull/132 (branch `feature/KAN-117-vfx-counter-pop`)
+- KAN-118 – VFX: damage splatter particles at Health: https://github.com/adonato87/Monster-s-Gambit/pull/133 (branch `feature/KAN-118-vfx-damage-splatter`)
+- KAN-119 – VFX: foil shimmer on Boss cards: https://github.com/adonato87/Monster-s-Gambit/pull/134 (branch `feature/KAN-119-vfx-boss-shimmer`)
+- KAN-120 – VFX: title logo letters bob: https://github.com/adonato87/Monster-s-Gambit/pull/135 (branch `feature/KAN-120-vfx-logo-bob`)
+- KAN-121 – VFX: treasure open burst: https://github.com/adonato87/Monster-s-Gambit/pull/136 (branch `feature/KAN-121-vfx-treasure-burst`)
+- KAN-122 – VFX: reward card flip-in: https://github.com/adonato87/Monster-s-Gambit/pull/137 (branch `feature/KAN-122-vfx-reward-flip`)
+- KAN-123 – VFX: Monster fly-in when entering the board: https://github.com/adonato87/Monster-s-Gambit/pull/138 (branch `feature/KAN-123-vfx-monster-fly-in`)
+- KAN-124 – VFX: Boss intro focus (dim + zoom): https://github.com/adonato87/Monster-s-Gambit/pull/139 (branch `feature/KAN-124-vfx-boss-intro`)
 <!-- PRS:END -->
 
 ## Session log
@@ -190,6 +197,31 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 
 ### 2026-12-18 – KAN-116 (VFX)
 - VFX layer started (`docs/vfx-plan.md`): `VFX` autoload with its own RNG and an overlay layer, toggles in `user://vfx.cfg` (all on by default), GIF recorder `tools/vfx_gif.sh`. First effect: buttons squash and spring back when pressed.
+
+### 2026-12-18 – KAN-117 (VFX)
+- In combat, Health, Gold and Block now pulse when they change, like Points already did (toggle `counter_pop`). Combat events reach the VFX layer through one line in `combat_screen._handle`.
+
+### 2026-12-18 – KAN-118 (VFX)
+- Taking damage sprays red pixel drops from the end of the Health bar (toggle `damage_splatter`), aimed away from the "-N HP" number. `VFXBurst` draws particles with the VFX layer's own RNG (Godot's CPU particles would use the global random stream).
+
+### 2026-12-18 – KAN-119 (VFX)
+- Boss cards (title fan, Boss fights) get a holographic foil sweep every few seconds (toggle `boss_shimmer`): an additive overlay inside the card's art node, using the card texture only as a mask. A fixed phase per Boss keeps the sweep smooth when combat rebuilds its cards.
+
+### 2026-12-18 – KAN-120 (VFX)
+- The title logo's letters bob and rock gently, each on its own phase (toggle `logo_bob`). Per-letter copies are drawn layer by layer like the logo (glow, shadow, body, top), so outlines never cut into neighbours. Side-panel logos stay still.
+
+### 2026-12-18 – KAN-121 (VFX)
+- Opening a treasure: the find springs in from small and gold/cream confetti bursts out from behind it (toggle `treasure_burst`). The confetti is drawn under the treasure column so it never covers the text; Continue isn't animated.
+
+### 2026-12-18 – KAN-122 (VFX)
+- The reward card draft is dealt face-down (the game's card back) and the cards flip face-up one after another (toggle `reward_flip`). Only the first reveal flips; rebuilds after a click don't.
+
+### 2026-12-18 – KAN-123 (VFX)
+- Monsters arriving on the board (opening lineup, refills) drop in from above, fade and grow in, and settle with a small bounce, one after another (toggle `monster_fly_in`). Monsters already on the board never re-animate when the lineup rebuilds.
+
+### 2026-12-18 – KAN-124 (VFX)
+- A Boss fight opens with the Boss card slamming down: a fall from off-screen, a landing squash, one short screen shake and a dust puff (toggle `boss_intro`). It replaces the planned dim + zoom, which would have covered the seal banner. With the toggle off, the Boss flies in like any Monster (KAN-123).
+- Test fixes: the Boss caption layout test runs with VFX off (it measures the settled layout); the KAN-121 treasure test no longer depends on the random map having a treasure room.
 
 ## Next available task
 See the TO DO column of `docs/KANBAN.md`.

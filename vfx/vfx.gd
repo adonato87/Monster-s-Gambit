@@ -16,6 +16,14 @@ var layer: CanvasLayer
 
 const EFFECTS := [
 	"res://vfx/effects/button_squash.gd",
+	"res://vfx/effects/counter_pop.gd",
+	"res://vfx/effects/damage_splatter.gd",
+	"res://vfx/effects/boss_shimmer.gd",
+	"res://vfx/effects/logo_bob.gd",
+	"res://vfx/effects/treasure_burst.gd",
+	"res://vfx/effects/reward_flip.gd",
+	"res://vfx/effects/monster_fly_in.gd",
+	"res://vfx/effects/boss_intro.gd",
 ]
 
 func _ready() -> void:
