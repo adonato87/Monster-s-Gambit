@@ -17,6 +17,8 @@ func _ready() -> void:
 
 func _on_node_added(n: Node) -> void:
 	if n is CardView and n.payload is Monster:
+		if n.payload.is_boss and VFXSettings.enabled("boss_intro"):
+			return  # the Boss gets its own, heavier entrance (KAN-124)
 		_maybe_fly.call_deferred(n)
 
 static func combat_screen_of(n: Node) -> Node:

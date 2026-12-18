@@ -1480,7 +1480,7 @@
         "KAN-123"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-124-vfx-boss-intro",
       "pr": "",
       "blocker": ""

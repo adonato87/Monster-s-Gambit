@@ -275,6 +275,7 @@ func _treasure_game(t: Dictionary) -> Node:
 	game.skip_title = true
 	(Engine.get_main_loop() as SceneTree).root.add_child(game)
 	DebugJump.go(game, game.run, "treasure")
+	game.run.screen = "treasure"  # not every random map has a treasure room for the jump to find
 	game.run.treasure = t
 	game.show_current()
 	return game
@@ -436,5 +437,77 @@ func test_monster_fly_in_off_does_nothing() -> void:
 	_vfx().get_node("monster_fly_in")._maybe_fly(cv)
 	assert_eq(cv.content().position.y, 0.0)
 	assert_eq(cv.content().modulate.a, 1.0)
+	game.free()
+	VFXSettings.set_all(true)
+
+# ---- KAN-124 boss intro -------------------------------------------------------------------------
+
+func _boss_game() -> Node:
+	var game = load("res://scenes/main.tscn").instantiate()
+	game.skip_title = true
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	DebugJump.go(game, game.run, "boss")
+	game.show_current()
+	return game
+
+func _boss_card(game) -> CardView:
+	for v in _lineup_cards(game):
+		if v.payload.is_boss:
+			return v
+	return null
+
+func test_boss_intro_slams_and_restores() -> void:
+	VFXSettings.set_all(true)
+	var game = _boss_game()
+	var cv := _boss_card(game)
+	assert_true(cv != null, "Boss on the board")
+	var screen: Control = game.current
+	var home := screen.position
+	var bi = _vfx().get_node("boss_intro")
+	var tw: Tween = bi.slam(cv, screen)
+	assert_true(cv.content().position.y < -100.0, "falls from high above")
+	tw.custom_step(0.3)  # landed: shake and dust start
+	var shake: Tween = screen.get_meta("vfx_shake")
+	assert_true(shake != null and shake.is_valid(), "the screen shakes on landing")
+	tw.custom_step(2.0)
+	shake.custom_step(2.0)
+	assert_eq(screen.position, home, "screen shake restored exactly")
+	assert_eq(cv.content().position.y, -18.0 if cv.selected else 0.0)
+	assert_eq(cv.content().scale, Vector2.ONE)
+	assert_eq(cv.content().modulate.a, 1.0)
+	var bursts: Array = bi.dust(Vector2(600, 300))
+	for b in bursts:
+		assert_true(b.parts.size() <= VFXBurst.MAX)
+		b.free()
+	game.free()
+
+func test_boss_intro_once_and_only_for_bosses() -> void:
+	VFXSettings.set_all(true)
+	var bi = _vfx().get_node("boss_intro")
+	var game = _boss_game()
+	var cv := _boss_card(game)
+	game.current.set_meta("vfx_boss_slam", [cv.payload.get_instance_id(), Engine.get_process_frames() - 4])
+	cv.content().position.y = 0.0
+	bi._maybe_slam(cv)
+	assert_eq(cv.content().position.y, 0.0, "no second slam on a rebuild")
+	game.free()
+	var g2 = _combat_game()
+	for v in _lineup_cards(g2):
+		assert_false(v.payload.is_boss, "a normal fight has no Boss to slam")
+	g2.free()
+
+func test_boss_intro_off_leaves_the_boss_to_fly_in() -> void:
+	VFXSettings.set_all(true)
+	VFXSettings.set_enabled("boss_intro", false)
+	var game = _boss_game()
+	var cv := _boss_card(game)
+	var home: Vector2 = game.current.position
+	game.current.remove_meta("vfx_boss_slam") if game.current.has_meta("vfx_boss_slam") else null
+	_vfx().get_node("boss_intro")._maybe_slam(cv)
+	assert_false(game.current.has_meta("vfx_shake"), "no shake")
+	assert_eq(game.current.position, home)
+	game.current.set_meta("vfx_seen_monsters", {})
+	_vfx().get_node("monster_fly_in")._maybe_fly(cv)
+	assert_true(cv.content().position.y < 0.0, "with boss_intro off the Boss flies in like any Monster")
 	game.free()
 	VFXSettings.set_all(true)

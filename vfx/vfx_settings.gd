@@ -13,6 +13,7 @@ const DEFAULTS := {
 	"treasure_burst": true,
 	"reward_flip": true,
 	"monster_fly_in": true,
+	"boss_intro": true,
 }
 
 static var path := "user://vfx.cfg"

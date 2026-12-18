@@ -23,6 +23,7 @@ const EFFECTS := [
 	"res://vfx/effects/treasure_burst.gd",
 	"res://vfx/effects/reward_flip.gd",
 	"res://vfx/effects/monster_fly_in.gd",
+	"res://vfx/effects/boss_intro.gd",
 ]
 
 func _ready() -> void:

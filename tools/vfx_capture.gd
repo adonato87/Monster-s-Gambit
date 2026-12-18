@@ -128,3 +128,11 @@ func _scene_monster_fly_in() -> void:
 		c.lineup.pop_front()
 		_combat()._handle(c._refill_lineup())
 		_combat()._refresh()
+
+func _scene_boss_intro() -> void:
+	game.skip_title = true
+	root.add_child(game)
+	length = 60
+	crop = Rect2i(270, 0, 1010, 400)
+	steps[-12] = func(): DebugJump.go(game, game.run, "boss")
+	steps[6] = func(): game.show_current()

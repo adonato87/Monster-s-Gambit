@@ -133,7 +133,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-121 | VFX: treasure open burst | PR OPEN | KAN-120 | https://github.com/adonato87/Monster-s-Gambit/pull/136 |
 | KAN-122 | VFX: reward card flip-in | PR OPEN | KAN-121 | https://github.com/adonato87/Monster-s-Gambit/pull/137 |
 | KAN-123 | VFX: Monster fly-in when entering the board | PR OPEN | KAN-122 | https://github.com/adonato87/Monster-s-Gambit/pull/138 |
-| KAN-124 | VFX: Boss intro focus (dim + zoom) | IN PROGRESS | KAN-123 | – |
+| KAN-124 | VFX: Boss intro focus (dim + zoom) | TESTING | KAN-123 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
@@ -217,6 +217,10 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 
 ### 2026-12-18 – KAN-123 (VFX)
 - Monsters arriving on the board (opening lineup, refills) drop in from above, fade and grow in, and settle with a small bounce, one after another (toggle `monster_fly_in`). Monsters already on the board never re-animate when the lineup rebuilds.
+
+### 2026-12-18 – KAN-124 (VFX)
+- A Boss fight opens with the Boss card slamming down: a fall from off-screen, a landing squash, one short screen shake and a dust puff (toggle `boss_intro`). It replaces the planned dim + zoom, which would have covered the seal banner. With the toggle off, the Boss flies in like any Monster (KAN-123).
+- Test fixes: the Boss caption layout test runs with VFX off (it measures the settled layout); the KAN-121 treasure test no longer depends on the random map having a treasure room.
 
 ## Next available task
 See the TO DO column of `docs/KANBAN.md`.
