@@ -30,24 +30,25 @@ Depends on: KAN-075
 Status: TO DO · Spec: P-07  
 Depends on: KAN-075  
 
-## IN PROGRESS (1)
+## IN PROGRESS (2)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
+**KAN-110 – Whetstone text: only ♠ card nudges move ±2 (companion nudges stay ±1)**  
+Status: IN PROGRESS · Spec: §10  
+Depends on: KAN-105  
+
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (1)
+## PR OPEN (0)
 
-**KAN-109 – Cursed and sealed hand cards: explaining tooltip and a CURSED / SEALED tag**  
-Status: PR OPEN · Spec: §9.3  
-Depends on: KAN-099  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/121  
+_empty_
 
-## COMPLETE (101)
+## COMPLETE (102)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -538,6 +539,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/117
 Status: COMPLETE · Spec: §-  
 Depends on: KAN-026  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/120  
+
+**KAN-109 – Cursed and sealed hand cards: explaining tooltip and a CURSED / SEALED tag**  
+Status: COMPLETE · Spec: §9.3  
+Depends on: KAN-099  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/121  
 
 ## BLOCKED (0)
 
