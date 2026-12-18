@@ -1408,8 +1408,8 @@
         "KAN-117"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-118-vfx-damage-splatter",
       "pr": "",
       "blocker": ""
     },
