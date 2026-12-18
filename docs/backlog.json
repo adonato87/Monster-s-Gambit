@@ -1444,9 +1444,9 @@
         "KAN-120"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-121-vfx-treasure-burst",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/136",
       "blocker": ""
     },
     {
@@ -1456,7 +1456,7 @@
         "KAN-121"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
