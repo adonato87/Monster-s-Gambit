@@ -1396,8 +1396,8 @@
         "KAN-116"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-117-vfx-counter-pop",
       "pr": "",
       "blocker": ""
     },
