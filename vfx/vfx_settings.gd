@@ -11,6 +11,7 @@ const DEFAULTS := {
 	"boss_shimmer": true,
 	"logo_bob": true,
 	"treasure_burst": true,
+	"reward_flip": true,
 }
 
 static var path := "user://vfx.cfg"

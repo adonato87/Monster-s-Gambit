@@ -107,3 +107,11 @@ func _scene_treasure_burst() -> void:
 		DebugJump.go(game, game.run, "treasure")
 		game.run.treasure = {"kind": "relic", "relic": "lucky_coin"}
 	steps[6] = func(): game.show_current()
+
+func _scene_reward_flip() -> void:
+	game.skip_title = true
+	root.add_child(game)
+	length = 45
+	crop = Rect2i(280, 60, 760, 420)
+	steps[-12] = func(): DebugJump.go(game, game.run, "reward")
+	steps[6] = func(): game.show_current()

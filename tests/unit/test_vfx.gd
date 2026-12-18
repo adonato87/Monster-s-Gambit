@@ -324,3 +324,62 @@ func test_treasure_confetti_is_drawn_behind_the_find() -> void:
 		assert_eq(b.get_parent(), center.get_parent(), "in the screen, not on top")
 		assert_true(b.get_index() < center.get_index(), "drawn before (under) the treasure column")
 	game.free()
+
+# ---- KAN-122 reward flip ------------------------------------------------------------------------
+
+func _reward_game() -> Node:
+	var game = load("res://scenes/main.tscn").instantiate()
+	game.skip_title = true
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	DebugJump.go(game, game.run, "reward")
+	game.show_current()
+	return game
+
+func _draft(screen: Node) -> Array:
+	return screen.find_children("*", "CardView", true, false).filter(func(v): return v.payload is Card and Modal._alive(v))
+
+func test_reward_flip_shows_the_back_then_the_face() -> void:
+	VFXSettings.set_all(true)
+	var game = _reward_game()
+	var cards := _draft(game.current)
+	assert_true(cards.size() >= 2, "reward draft on screen")
+	var cv: CardView = cards[0]
+	var tw: Tween = _vfx().get_node("reward_flip").flip(cv)
+	assert_true(cv.content().has_node("VFXBack"), "starts face-down (the game's card back)")
+	assert_eq((cv.content().get_node("VFXBack") as TextureRect).texture, Art.card_back())
+	tw.custom_step(0.05)
+	assert_true(cv.content().scale.x < 1.0, "turning edge-on")
+	tw.custom_step(1.0)
+	assert_eq(cv.content().scale, Vector2.ONE, "face-up at full size")
+	assert_eq(cv.texture, cv.content().texture, "the card's face is its own art")
+	game.free()
+
+func test_reward_flip_only_on_reward_and_only_first_build() -> void:
+	VFXSettings.set_all(true)
+	var rf = _vfx().get_node("reward_flip")
+	var game = _reward_game()
+	var cards := _draft(game.current)
+	assert_true(rf.reward_screen_of(cards[0]) != null)
+	game.current.set_meta("vfx_flip_frame", Engine.get_process_frames() - 5)  # first reveal was earlier
+	rf._maybe_flip(cards[0])
+	assert_false(cards[0].content().has_node("VFXBack"), "a rebuild after a click doesn't flip again")
+	game.free()
+	var shop = load("res://scenes/main.tscn").instantiate()
+	shop.skip_title = true
+	(Engine.get_main_loop() as SceneTree).root.add_child(shop)
+	DebugJump.go(shop, shop.run, "shop")
+	shop.show_current()
+	for v in _draft(shop.current):
+		assert_true(rf.reward_screen_of(v) == null, "shop cards don't flip")
+	shop.free()
+
+func test_reward_flip_off_does_nothing() -> void:
+	VFXSettings.set_all(false)
+	var game = _reward_game()
+	var cards := _draft(game.current)
+	game.current.remove_meta("vfx_flip_frame") if game.current.has_meta("vfx_flip_frame") else null
+	_vfx().get_node("reward_flip")._maybe_flip(cards[0])
+	assert_false(cards[0].content().has_node("VFXBack"))
+	assert_eq(cards[0].content().scale, Vector2.ONE)
+	game.free()
+	VFXSettings.set_all(true)
