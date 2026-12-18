@@ -127,8 +127,8 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-115 | Milestone: rename the game to Cavaldo (logo, title, side panels, exports, icon, save migration) | COMPLETE | KAN-114 | https://github.com/adonato87/Monster-s-Gambit/pull/129 |
 | KAN-116 | VFX: setup (autoload, toggles, own RNG) + button press squash | COMPLETE | KAN-115 | https://github.com/adonato87/Monster-s-Gambit/pull/130 |
 | KAN-117 | VFX: counter pop when Health/Gold/Points change | PR OPEN | KAN-116 | https://github.com/adonato87/Monster-s-Gambit/pull/132 |
-| KAN-118 | VFX: damage splatter particles at Health | TESTING | KAN-117 | – |
-| KAN-119 | VFX: foil shimmer on Boss cards | BACKLOG | KAN-118 | – |
+| KAN-118 | VFX: damage splatter particles at Health | PR OPEN | KAN-117 | https://github.com/adonato87/Monster-s-Gambit/pull/133 |
+| KAN-119 | VFX: foil shimmer on Boss cards | TO DO | KAN-118 | – |
 | KAN-120 | VFX: title logo letters bob | BACKLOG | KAN-119 | – |
 | KAN-121 | VFX: treasure open burst | BACKLOG | KAN-120 | – |
 | KAN-122 | VFX: reward card flip-in | BACKLOG | KAN-121 | – |
@@ -139,6 +139,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 ## Open pull requests
 <!-- PRS:BEGIN -->
 - KAN-117 – VFX: counter pop when Health/Gold/Points change: https://github.com/adonato87/Monster-s-Gambit/pull/132 (branch `feature/KAN-117-vfx-counter-pop`)
+- KAN-118 – VFX: damage splatter particles at Health: https://github.com/adonato87/Monster-s-Gambit/pull/133 (branch `feature/KAN-118-vfx-damage-splatter`)
 <!-- PRS:END -->
 
 ## Session log
