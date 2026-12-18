@@ -44,5 +44,10 @@ In the game, press **?** (top right) or **How to Play** on the title screen for 
 | Windows Desktop | `build/windows/MonstersGambit.exe` (single file, data embedded) | `windows_release_x86_64.exe` |
 | Linux | `build/linux/MonstersGambit.x86_64` | `linux_release.x86_64` |
 | Web | `build/web/index.html` (no-threads build, works on any static host) | `web_nothreads_release.zip` |
+| macOS | `build/macos/MonstersGambit.zip` (universal Intel + Apple Silicon `.app`, ad-hoc signed) | `macos.zip` |
 
 Install templates from the Godot editor (**Editor → Manage Export Templates**), or unpack the official `.tpz` into `~/.local/share/godot/export_templates/<version>.stable/`. `./export.sh windows` builds a single target.
+
+**macOS notes:** the app is ad-hoc signed, not notarized (that needs an Apple Developer account), so macOS will refuse to open it on the first try. Unzip it, then either right-click `Monster's Gambit.app` → **Open** → **Open**, or run `xattr -dr com.apple.quarantine "Monster's Gambit.app"`. The template alone can be pulled out of the official `.tpz` without downloading the whole 1.3 GB package (any zip reader with HTTP range support).
+
+All presets exclude `build/` and `reference screenshots/` (reference material, including third-party music, must never ship).

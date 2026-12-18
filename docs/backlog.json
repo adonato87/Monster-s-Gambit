@@ -1288,9 +1288,9 @@
         "KAN-026"
       ],
       "spec": "§-",
-      "status": "IN PROGRESS",
+      "status": "PR OPEN",
       "branch": "feature/KAN-108-macos-export",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/120",
       "blocker": ""
     }
   ]
