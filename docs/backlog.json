@@ -1352,6 +1352,18 @@
       "branch": "feature/KAN-113-board-cleared-note",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/126",
       "blocker": ""
+    },
+    {
+      "id": "KAN-114",
+      "title": "Boss caption fits above the dice tray (wider for a lone boss)",
+      "depends_on": [
+        "KAN-087"
+      ],
+      "spec": "§9",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-114-boss-caption-fit",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }

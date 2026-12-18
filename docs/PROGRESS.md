@@ -123,6 +123,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-111 | Card options always fit right of the hand, below the dice and End Turn | COMPLETE | KAN-092 | https://github.com/adonato87/Monster-s-Gambit/pull/124 |
 | KAN-112 | Reward screen: companion swap animation; Your team shows the kept companion | COMPLETE | KAN-096 | https://github.com/adonato87/Monster-s-Gambit/pull/125 |
 | KAN-113 | Board cleared with Monsters waiting: banner, empty-board note, End Turn glows | PR OPEN | KAN-090 | https://github.com/adonato87/Monster-s-Gambit/pull/126 |
+| KAN-114 | Boss caption fits above the dice tray (wider for a lone boss) | IN PROGRESS | KAN-087 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
