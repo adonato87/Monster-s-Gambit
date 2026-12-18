@@ -1456,9 +1456,9 @@
         "KAN-121"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-122-vfx-reward-flip",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/137",
       "blocker": ""
     },
     {
@@ -1468,7 +1468,7 @@
         "KAN-122"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
