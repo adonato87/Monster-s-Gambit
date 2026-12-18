@@ -1384,7 +1384,7 @@
         "KAN-115"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-116-vfx-button-squash",
       "pr": "",
       "blocker": ""

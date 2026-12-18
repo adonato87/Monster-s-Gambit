@@ -125,7 +125,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-113 | Board cleared with Monsters waiting: banner, empty-board note, End Turn glows | COMPLETE | KAN-090 | https://github.com/adonato87/Monster-s-Gambit/pull/126 |
 | KAN-114 | Boss caption fits above the dice tray (wider for a lone boss) | COMPLETE | KAN-087 | https://github.com/adonato87/Monster-s-Gambit/pull/128 |
 | KAN-115 | Milestone: rename the game to Cavaldo (logo, title, side panels, exports, icon, save migration) | COMPLETE | KAN-114 | https://github.com/adonato87/Monster-s-Gambit/pull/129 |
-| KAN-116 | VFX: setup (autoload, toggles, own RNG) + button press squash | IN PROGRESS | KAN-115 | – |
+| KAN-116 | VFX: setup (autoload, toggles, own RNG) + button press squash | TESTING | KAN-115 | – |
 | KAN-117 | VFX: counter pop when Health/Gold/Points change | BACKLOG | KAN-116 | – |
 | KAN-118 | VFX: damage splatter particles at Health | BACKLOG | KAN-117 | – |
 | KAN-119 | VFX: foil shimmer on Boss cards | BACKLOG | KAN-118 | – |
@@ -187,6 +187,9 @@ _none_
 
 ### 2026-12-18 – KAN-115 (milestone)
 - The game is now **Cavaldo** (formerly Monster's Gambit; name vetted on Steam, itch.io, the web, game wikis and trademarks). New gold wordmark with a purple glow (`LogoView`) on the title screen (as large as fits above the tagline, which is unchanged), the side panel and the combat panel; royal-purple title background; new app icon (`Assets/icon/`, rendered by `tools/art/render_icon.gd`); exports are `Cavaldo.exe` / `.x86_64` / `.zip`. Godot keeps saves in a folder named after the project, so `LegacyData` copies the player's save, settings, record and profile from the old `Monster's Gambit` folder on first start (never overwriting).
+
+### 2026-12-18 – KAN-116 (VFX)
+- VFX layer started (`docs/vfx-plan.md`): `VFX` autoload with its own RNG and an overlay layer, toggles in `user://vfx.cfg` (all on by default), GIF recorder `tools/vfx_gif.sh`. First effect: buttons squash and spring back when pressed.
 
 ## Next available task
 See the TO DO column of `docs/KANBAN.md`.
