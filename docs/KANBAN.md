@@ -36,18 +36,21 @@ Depends on: KAN-075
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-115 – Milestone: rename the game to Cavaldo (logo, title, side panels, exports, icon, save migration)**  
-Status: TESTING · Spec: §1  
-Depends on: KAN-114  
+_empty_
 
-## PR OPEN (1)
+## PR OPEN (2)
 
 **KAN-114 – Boss caption fits above the dice tray (wider for a lone boss)**  
 Status: PR OPEN · Spec: §9  
 Depends on: KAN-087  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/128  
+
+**KAN-115 – Milestone: rename the game to Cavaldo (logo, title, side panels, exports, icon, save migration)**  
+Status: PR OPEN · Spec: §1  
+Depends on: KAN-114  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/129  
 
 ## COMPLETE (106)
 

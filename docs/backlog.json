@@ -1372,9 +1372,9 @@
         "KAN-114"
       ],
       "spec": "§1",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-115-rename-cavaldo",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/129",
       "blocker": ""
     }
   ]
