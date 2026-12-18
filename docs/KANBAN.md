@@ -36,15 +36,16 @@ Depends on: KAN-075
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## TESTING (1)
-
-**KAN-110 – Whetstone text: only ♠ card nudges move ±2 (companion nudges stay ±1)**  
-Status: TESTING · Spec: §10  
-Depends on: KAN-105  
-
-## PR OPEN (0)
+## TESTING (0)
 
 _empty_
+
+## PR OPEN (1)
+
+**KAN-110 – Whetstone text: only ♠ card nudges move ±2 (companion nudges stay ±1)**  
+Status: PR OPEN · Spec: §10  
+Depends on: KAN-105  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/122  
 
 ## COMPLETE (102)
 

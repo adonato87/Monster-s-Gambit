@@ -1312,9 +1312,9 @@
         "KAN-105"
       ],
       "spec": "§10",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-110-whetstone-text",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/122",
       "blocker": ""
     }
   ]
