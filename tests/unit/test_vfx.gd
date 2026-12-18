@@ -150,3 +150,34 @@ func test_counter_pop_survives_the_container_resorting() -> void:
 	(l.get_meta("vfx_tween") as Tween).custom_step(1.0)
 	assert_eq(l.scale, Vector2.ONE)
 	game.free()
+
+# ---- KAN-118 damage splatter --------------------------------------------------------------------
+
+func test_damage_splatter_bursts_bounded_and_frees() -> void:
+	VFXSettings.set_all(true)
+	var ds = _vfx().get_node("damage_splatter")
+	assert_eq(ds.drops_for(1), 11)
+	assert_eq(ds.drops_for(30), VFXBurst.MAX, "particle count is bounded")
+	var game = _combat_game()
+	var layer: CanvasLayer = _vfx().layer
+	var before := layer.get_child_count()
+	ds._on_events(game.current, [{"type": "damage", "amount": 4, "taken": 4, "blocked": 0}])
+	assert_eq(layer.get_child_count(), before + 1, "one burst on the overlay layer")
+	var b: VFXBurst = layer.get_child(layer.get_child_count() - 1)
+	assert_eq(b.parts.size(), ds.drops_for(4))
+	for i in 60:
+		b._process(1.0 / 30.0)
+	assert_true(b.is_queued_for_deletion(), "frees itself when done")
+	ds._on_events(game.current, [{"type": "damage", "amount": 4, "taken": 0, "blocked": 4}])
+	assert_eq(layer.get_child_count(), before + 1, "a fully blocked hit doesn't splatter")
+	game.free()
+
+func test_damage_splatter_off_does_nothing() -> void:
+	VFXSettings.set_all(false)
+	var game = _combat_game()
+	var layer: CanvasLayer = _vfx().layer
+	var before := layer.get_child_count()
+	_vfx().get_node("damage_splatter")._on_events(game.current, [{"type": "damage", "amount": 4, "taken": 4, "blocked": 0}])
+	assert_eq(layer.get_child_count(), before)
+	game.free()
+	VFXSettings.set_all(true)

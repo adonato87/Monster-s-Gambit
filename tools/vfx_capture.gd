@@ -78,3 +78,12 @@ func _scene_counter_pop() -> void:
 	steps[10] = func(): _event({"type": "gold", "amount": 3, "source": "Midas"}, func(p): p.gold += 3)
 	steps[36] = func(): _event({"type": "damage", "amount": 4, "taken": 4, "blocked": 0}, func(p): p.health -= 4)
 	steps[64] = func(): _event({"type": "heal", "amount": 2}, func(p): p.health += 2)
+
+func _scene_damage_splatter() -> void:
+	game.skip_title = true
+	root.add_child(game)
+	length = 84
+	crop = Rect2i(0, 60, 420, 300)
+	steps[-10] = _start_combat
+	steps[8] = func(): _event({"type": "damage", "amount": 2, "taken": 2, "blocked": 0}, func(p): p.health -= 2)
+	steps[44] = func(): _event({"type": "damage", "amount": 7, "taken": 7, "blocked": 0}, func(p): p.health -= 7)
