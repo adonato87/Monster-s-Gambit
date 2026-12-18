@@ -61,11 +61,20 @@ func _initialize() -> void:
 		float(act1_normal.dmg) / maxi(act1_normal.fights, 1), float(act1_normal.turns) / maxi(act1_normal.fights, 1)])
 	print("act 1 boss: avg damage %.2f over %d fights (target ~10-15)" % [float(act1_boss.dmg) / maxi(act1_boss.fights, 1), act1_boss.fights])
 	_print_rows(by_row, cfg)
+	print("per act and fight type: fights / died in it / avg damage / avg turns / regenerations")
+	var keys := by_type.keys()
+	keys.sort()
+	for k in keys:
+		var ft: Dictionary = by_type[k]
+		var f := maxi(int(ft.fights), 1)
+		print("  %-16s %5d  died %5.1f%%  dmg %5.1f  turns %4.1f  regen %4.1f" % [k, int(ft.fights), 100.0 * ft.lost / f, float(ft.dmg) / f, float(ft.turns) / f, float(ft.regen) / f])
 	print("companions at run end: %s" % (str(kept) if not kept.is_empty() else "none"))
 	print("bonds: %.2f ranks gained per run, %d companions evolved" % [float(ranks_gained) / n, evolved])
 	quit()
 
 ## Same as Bots.play_run, but records per-fight numbers for Act 1.
+var by_type := {}
+
 func _play_tracked(r: Run, kind: String, a1n: Dictionary, a1b: Dictionary, by_row: Dictionary) -> void:
 	for step in 600:
 		if r.is_over():
@@ -84,6 +93,15 @@ func _play_tracked(r: Run, kind: String, a1n: Dictionary, a1b: Dictionary, by_ro
 			row.turns += r.combat.turn
 			row.sevens += sevens
 			by_row[key] = row
+			# KAN-107: per Act and fight type – deaths, damage, turns, ♥ regenerations.
+			var tk := "act %d %s" % [r.act_index + 1, r.encounter_def.get("type", "normal")]
+			var ft: Dictionary = by_type.get(tk, {"fights": 0, "dmg": 0, "turns": 0, "lost": 0, "regen": 0})
+			ft.fights += 1
+			ft.dmg += r.combat.damage_taken
+			ft.turns += r.combat.turn
+			ft.lost += 1 if r.player.health <= 0 else 0
+			ft.regen += r.combat.regenerations
+			by_type[tk] = ft
 			if r.act_index == 0:
 				var t: String = r.encounter_def.get("type", "normal")
 				if t == "normal":

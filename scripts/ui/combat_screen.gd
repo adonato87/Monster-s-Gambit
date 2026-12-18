@@ -7,12 +7,13 @@ const FAMILY := ["Prowler", "Shellback", "Bloomslime", "Gemling"]
 const TRAIT_TEXT := {
 	"fierce": "Fierce: +1 damage",
 	"armored": "Armored: needs 2 catches",
-	"regenerate": "Regenerate: returns your latest catch",
+	"regenerate": "Regenerate: returns your latest catch (one per turn in all)",
 	"treasure": "Treasure: gold when caught",
 }
 const W := 1280
 const H := 720
 const PLAY_X := 280  # left edge of the play area (right of the stats panel)
+const RULE_W := 250  # KAN-107: rule-break box width (as wide as the seal panel)
 const LINEUP_RIGHT := 1128  # right edge of the lineup: the global ? / Settings buttons start at 1144
 
 ## Set by Game before the node enters the tree.
@@ -53,6 +54,7 @@ var lbl_target: Label
 var lbl_preview: Label
 var lbl_hint: Label
 var lbl_rule: Label
+var rule_panel: PanelContainer  # KAN-107: the Joker's rule break, left of the boss card
 var log_box: RichTextLabel
 var btn_roll1: Button
 var btn_roll2: Button
@@ -450,7 +452,7 @@ func _handle(events: Array) -> void:
 				_float_text("Cursed!", Vector2(PLAY_X + 120, 520), Color("c7a4ff"), 32)
 				_log("[color=#c7a4ff]The Witch Queen curses %s[/color]" % _card_label(e.card))
 			"rule_break":
-				_float_text("RULE BREAK", Vector2(PLAY_X + 300, 330), Color("ffd35a"), 40)
+				_float_text("RULE BREAK", Vector2(PLAY_X + 20, 30), Color("ffd35a"), 40)
 				_log("[color=#ffd35a]Rule break: %s[/color]" % e.text)
 			"coin_flip":
 				pass  # handled above (_flip_coin_then)
@@ -692,7 +694,11 @@ func _render_lineup() -> void:
 		slot.alignment = BoxContainer.ALIGNMENT_CENTER
 		slot.add_theme_constant_override("separation", 2)
 		var intent := Label.new()
-		intent.text = "⚔ %d" % int(combat.intents.get(m.id, combat.monster_damage(m)))
+		var dmg := int(combat.intents.get(m.id, combat.monster_damage(m)))
+		intent.text = "⚔ %d" % dmg
+		# KAN-107: playtest – the number read as health. It is the Monster's hit, not its health.
+		intent.tooltip_text = "Hits you for %d at the end of your turn.\nCatch it (one success) to stop the hit." % dmg
+		intent.mouse_filter = Control.MOUSE_FILTER_STOP
 		intent.add_theme_font_size_override("font_size", 30)
 		intent.add_theme_color_override("font_color", Color("ff7b54"))
 		intent.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -726,7 +732,10 @@ func _render_lineup() -> void:
 		if m.catches_needed > 1:
 			need.text += " ×%d" % m.catches_needed
 		if m.is_boss and Bosses.strike(cfg, m.boss_id) > 0:  # KAN-087: after "×N", which belongs to the need
-			need.text += "\n⚔ %d per try" % Bosses.strike(cfg, m.boss_id)
+			need.text += "\n⚔ %d per try" % Bosses.strike(cfg, m.boss_id, maxi(1, combat.turn))
+			var growth := int(Bosses.get_def(cfg, m.boss_id).get("strike_growth", 0))
+			if growth > 0:  # KAN-107: escalating strike
+				need.text += " (+%d a turn)" % growth
 		need.add_theme_font_size_override("font_size", 22)
 		need.add_theme_color_override("font_color", UITheme.TAN)
 		var room := maxf(56.0, card_w - 34.0 * m.traits.size())
@@ -756,9 +765,10 @@ func _render_dice() -> void:
 				dv.modulate = Color(1.7, 1.45, 0.5)  # KAN-097: this die is the one the nudge catches with
 		else:
 			dv.visible = false
-	lbl_rule.visible = not combat.active_rule.is_empty()
-	if lbl_rule.visible:
-		lbl_rule.text = "RULE BREAK: " + str(combat.active_rule.text)
+	rule_panel.visible = not combat.active_rule.is_empty()
+	if rule_panel.visible:
+		lbl_rule.text = "RULE BREAK:\n" + str(combat.active_rule.text)
+		rule_panel.reset_size()  # a shorter rule than the last one: shrink the box
 	var m := combat.target()
 	if m == null:
 		lbl_target.text = "Pick a Monster to catch"
@@ -800,6 +810,8 @@ func _render_dice() -> void:
 	elif combat.has_roll() and not rolling and combat.phase == Combat.Phase.ACTION and not Companions.catching_nudge(combat, combat.target()).is_empty():
 		var nudge := Companions.catching_nudge(combat, combat.target())
 		lbl_hint.text = "%s %s1 makes it a CATCH, for free!" % [_companion_name(int(nudge.slot)), "+" if int(nudge.delta) > 0 else "−"]
+	elif combat.has_roll() and not rolling and combat.phase == Combat.Phase.ACTION and player.has_relic("loaded_die") and combat.catching_relic_die("loaded_die") >= 0:
+		lbl_hint.text = "The Loaded Die makes it a CATCH!"
 	elif combat.has_roll() and not rolling and not combat.catching_plays().is_empty():
 		lbl_hint.text = "A glowing card makes it a CATCH!"
 	elif combat.has_roll():
@@ -837,6 +849,7 @@ func _render_hand() -> void:
 	for c in options_box.get_children():
 		options_box.remove_child(c)  # out now, so _fit_options measures only the new buttons
 		c.queue_free()
+	options_box.reset_size()  # KAN-107: an emptied box kept its old size over the nudge buttons
 	if selected_card_uid < 0:
 		return
 	var card := combat.piles.find_in_hand(selected_card_uid)
@@ -888,6 +901,8 @@ func _render_controls() -> void:
 	btn_relic.visible = player.has_relic("loaded_die")
 	btn_relic.text = "Loaded Die → 6 (%d)" % uses
 	btn_relic.disabled = not (active and combat.has_roll() and uses > 0)
+	# KAN-107: like a glowing card, the Loaded Die glows gold when setting a die to 6 makes it a catch.
+	_set_glow(btn_relic, active and player.has_relic("loaded_die") and combat.catching_relic_die("loaded_die") >= 0)
 	if combat.relic_sealed("loaded_die"):  # KAN-099
 		btn_relic.text = "Loaded Die: SEALED"
 		btn_relic.tooltip_text = "Sealed by the boss: no Loaded Die this fight."
@@ -1335,18 +1350,31 @@ func _build_ui() -> void:
 	add_child(hand_box)
 	options_box = GridContainer.new()
 	options_box.columns = 2
+	# KAN-107 (playtest): the box itself never takes the mouse – only its buttons do. As a "pass"
+	# container it swallowed clicks on the companion nudge buttons under it after it closed.
+	options_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	options_box.position = Vector2(PLAY_X + 560, 566)
 	options_box.add_theme_constant_override("h_separation", 8)
 	options_box.add_theme_constant_override("v_separation", 8)
 	add_child(options_box)
 
+	# KAN-107 (playtest): the rule break sat at y 340, under the lineup, where a long boss caption
+	# (Critical: 6 or doubles or 5 + heads ×N, ⚔ per try) ran into it. It now mirrors the seal panel:
+	# a wrapped box left of the boss card (the Joker fights alone, so that side is always free).
+	rule_panel = PanelContainer.new()
+	rule_panel.position = Vector2(PLAY_X + 10, 70)
+	rule_panel.custom_minimum_size = Vector2(RULE_W, 0)
+	rule_panel.add_theme_stylebox_override("panel", UITheme.box(Color(0.14, 0.1, 0.02, 0.92), Color("ffd35a"), 3, 8))
+	rule_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rule_panel.visible = false
+	add_child(rule_panel)
 	lbl_rule = Label.new()
-	lbl_rule.position = Vector2(PLAY_X + 10, 340)
-	lbl_rule.custom_minimum_size = Vector2(700, 0)
-	lbl_rule.add_theme_font_size_override("font_size", 24)
+	lbl_rule.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lbl_rule.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl_rule.custom_minimum_size = Vector2(RULE_W - 24, 0)
+	lbl_rule.add_theme_font_size_override("font_size", 22)
 	lbl_rule.add_theme_color_override("font_color", Color("ffd35a"))
-	lbl_rule.visible = false
-	add_child(lbl_rule)
+	rule_panel.add_child(lbl_rule)
 
 	hint_frame = Panel.new()
 	var fs := StyleBoxFlat.new()

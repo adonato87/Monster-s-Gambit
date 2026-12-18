@@ -141,13 +141,10 @@ static func _improve_roll(c: Combat, cfg: GameConfig, t: Monster, kind: String) 
 							c.play_card(a.uid, pa)
 							c.use_companion(Companions.ready_nudge_slot(c), i, delta)
 							return
-	if int(c.relic_uses.get("loaded_die", 0)) > 0:
-		for i in c.dice.size():
-			var nd := c.dice.duplicate()
-			nd[i] = 6
-			if CatchRules.evaluate(nd, c.catch_context(t)).success:
-				c.use_relic("loaded_die", i)
-				return
+	var loaded := c.catching_relic_die("loaded_die")
+	if loaded >= 0:
+		c.use_relic("loaded_die", loaded)
+		return
 	for card in _usable_hand(c):  # last resort: reroll with a spade
 		if card.suit == Card.Suit.SPADES and not card.cursed:
 			c.play_card(card.uid, {"type": "reroll", "die": 0})

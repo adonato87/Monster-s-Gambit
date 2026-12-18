@@ -3,7 +3,7 @@
 ## relics=... gives those relics at the start (power test); without it the run finds relics as usual.
 ## cfg.<path>=<json> overrides a config value for the batch (tuning without editing data/*.json).
 ## Per run: relics held entering Act 2, Act 3, and at the start of the final boss fight ("final"),
-## whether the run was won, and the highest Act reached. Summarise with tools/relic_report.py.
+## whether the run was won, the highest Act reached, and where a lost run died (died_in). Summarise with tools/relic_report.py.
 extends SceneTree
 
 func _initialize() -> void:
@@ -39,5 +39,7 @@ func _initialize() -> void:
 		rec["end"] = r.player.relics.duplicate()
 		rec["win"] = r.screen == "victory"
 		rec["act"] = int(r.stats.highest_act)
+		# KAN-107: where a lost run died ("2 boss" = the Act 2 Boss), for per-boss death rates.
+		rec["died_in"] = "" if rec.win else "%d %s" % [r.act_index + 1, str(r.encounter_def.get("type", ""))]
 		print("JSON " + JSON.stringify(rec))
 	quit()

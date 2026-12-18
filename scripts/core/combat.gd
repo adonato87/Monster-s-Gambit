@@ -14,6 +14,8 @@ var player: PlayerState
 var piles: DeckPiles
 ## KAN-099: what the boss sealed for this fight: {kind: relic|companion|suit|card, id, label}, or {}.
 var seal := {}
+## KAN-107: every seal this fight (a boss with a seal_set seals more than one); seal is the first.
+var seals: Array = []
 
 var lineup: Array[Monster] = []
 var encounter_deck: Array[Monster] = []
@@ -92,14 +94,14 @@ func _init(cfg_in: GameConfig, rng_in: Rng, player_in: PlayerState, monsters: Ar
 
 ## KAN-099: true when the boss's seal forbids playing this card (its suit is sealed).
 func card_sealed(card: Card) -> bool:
-	return str(seal.get("kind", "")) == "suit" and card.suit == int(seal.id)
+	return seals.any(func(s): return str(s.kind) == "suit" and card.suit == int(s.id))
 
 ## KAN-099: true when the boss sealed this relic / companion slot for the fight.
 func relic_sealed(id: String) -> bool:
-	return str(seal.get("kind", "")) == "relic" and str(seal.id) == id
+	return seals.any(func(s): return str(s.kind) == "relic" and str(s.id) == id)
 
 func companion_sealed(slot: int) -> bool:
-	return str(seal.get("kind", "")) == "companion" and int(seal.id) == slot
+	return seals.any(func(s): return str(s.kind) == "companion" and int(s.id) == slot)
 
 ## KAN-101: counts one use for every owned relic whose mods set `mod_key`.
 func _credit_relics(mod_key: String) -> void:
@@ -364,6 +366,22 @@ func play_card(card_uid: int, play: Dictionary) -> Array:
 	piles.discard_from_hand(card)
 	return ev
 
+## KAN-107: the die an active "set_die" relic (Loaded Die) would turn into a catch on the current
+## roll, or -1 (not ready, sealed, no roll, or no die works).
+func catching_relic_die(id: String) -> int:
+	var t := target()
+	if t == null or phase != Phase.ACTION or not has_roll() or int(relic_uses.get(id, 0)) <= 0 or relic_sealed(id):
+		return -1
+	var active: Dictionary = Relics.get_def(cfg, id).get("active", {})
+	if active.get("type", "") != "set_die":
+		return -1
+	for i in dice.size():
+		var nd: Array = dice.duplicate()
+		nd[i] = int(active.face)
+		if nd[i] != int(dice[i]) and CatchRules.evaluate(nd, catch_context(t)).success:
+			return i
+	return -1
+
 ## Uses an active relic (e.g. Loaded Die: set one die to 6, once per encounter).
 func use_relic(id: String, die: int) -> Array:
 	_rec(["relic", id, die])
@@ -534,9 +552,17 @@ func end_turn() -> Array:
 
 ## §4.4 Regenerate: each ♥ Monster still in the lineup returns the most recently caught Monster of
 ## this encounter to the bottom of the encounter deck (A-06, A-07).
+## KAN-107 (playtest): at most `traits.regenerate_per_turn` Monsters come back per turn, however
+## many ♥ are in the lineup (three ♥ in an Act 2 Elite undid every catch). 0 or less = no cap.
+var regenerations := 0
+
 func _regenerate() -> Array:
 	var ev := []
+	var cap := int(cfg.balance("traits.regenerate_per_turn", 0))
+	var done := 0
 	for m in lineup:
+		if cap > 0 and done >= cap:
+			break
 		if not m.has_trait(Monster.REGENERATE, bool(mods.swap_traits)):
 			continue
 		var idx := caught.size() - 1
@@ -548,6 +574,8 @@ func _regenerate() -> Array:
 		caught.remove_at(idx)
 		_reset_monster(back)
 		encounter_deck.append(back)
+		done += 1
+		regenerations += 1
 		ev.append({"type": "regenerate", "by": m.id, "monster": back.id})
 	return ev
 

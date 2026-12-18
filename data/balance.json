@@ -31,7 +31,8 @@
     "fierce_bonus_damage": 1,
     "armored_catches": 2,
     "treasure_gold_multiplier": 1,
-    "elite_extra_traits": 1
+    "elite_extra_traits": 1,
+    "regenerate_per_turn": 1
   },
   "acts": [
     {

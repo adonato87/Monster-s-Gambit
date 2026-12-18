@@ -158,6 +158,21 @@ func test_loaded_die_once_per_encounter() -> void:
 	assert_eq(c.use_relic("loaded_die", 0)[0].type, "error", "used up")
 	assert_eq(_combat([]).use_relic("loaded_die", 0)[0].type, "error", "not owned")
 
+## KAN-107 playtest: a 6 and a 5 → the Loaded Die sets the 5 to 6 for a doubles Critical.
+func test_catching_relic_die_finds_the_loaded_die_catch() -> void:
+	var c := _combat(["loaded_die"], ["5D", "2D", "3D", "4D"])
+	c.select_target(c.lineup[0].id)
+	c.roll(2)
+	c.dice = [6, 5]
+	assert_eq(c.catching_relic_die("loaded_die"), 1, "the 5 becomes a 6: doubles")
+	c.dice = [3, 1]
+	assert_eq(c.catching_relic_die("loaded_die"), -1, "6+1 or 3+6 is no catch on a 5")
+	c.dice = [6, 5]
+	c.use_relic("loaded_die", 1)
+	c.dice = [6, 5]
+	assert_eq(c.catching_relic_die("loaded_die"), -1, "used up")
+	assert_eq(_combat([]).catching_relic_die("loaded_die"), -1, "not owned")
+
 func test_trophy_case_gold() -> void:
 	var p := PlayerState.new_run(cfg)
 	assert_eq(Relics.encounter_end_gold(cfg, p, 5), 0)

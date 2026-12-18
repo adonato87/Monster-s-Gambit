@@ -212,6 +212,60 @@ func test_need_text_for_joker_is_critical_only() -> void:
 	assert_true(g.current.need_text(joker).begins_with("Critical"), g.current.need_text(joker))
 	g.queue_free()
 
+## KAN-107 playtest: the Joker's RULE BREAK text ran into the boss caption ("Critical: 6 or doubles or
+## 5 + heads", "⚔ 4 per try"). Every rule break × relic setup (Lucky Coin lengthens the caption, a
+## second relic changes the seal) × catches left: the rule box overlaps nothing and stays on screen.
+func test_rule_break_box_clear_of_boss_caption_and_seal() -> void:
+	pending = true
+	var cfg := GameConfig.default_config()
+	var checked := 0
+	for relics in [[], ["lucky_coin"], ["loaded_die", "lucky_coin"], ["hourglass", "whetstone", "lucky_coin"]]:
+		var run := Run.start(cfg, 5)
+		for id in relics:
+			Relics.acquire(cfg, run.player, id)
+		run.act_index = 2
+		run.current_node = run.map.rows[6][0]
+		run.encounter_def = Bosses.encounter_def(cfg, run.rng, 2)
+		run._start_combat()
+		var g = load("res://scenes/main.tscn").instantiate()
+		g.skip_title = true
+		g.autosave = false
+		(Engine.get_main_loop() as SceneTree).root.add_child(g)
+		g.run = run
+		g.show_current()
+		var s = g.current
+		var c: Combat = run.combat
+		var joker: Monster = c.lineup.filter(func(m): return m.is_boss)[0]
+		var rules: Array = Bosses.get_def(cfg, "joker").rule_breaks
+		for rb in rules:
+			for left in range(1, 7):
+				for k in c.base_mods:  # as Bosses._rule_break: reset, then this rule's mods
+					c.mods[k] = c.base_mods[k] if not (c.base_mods[k] is Array) else c.base_mods[k].duplicate()
+				for k in rb.mods:
+					var v = rb.mods[k]
+					c.mods[k] = int(c.mods[k]) + int(v) if (v is int or v is float) and c.mods.has(k) and not (c.mods[k] is bool) else v
+				c.active_rule = rb
+				joker.catches_needed = left
+				s._refresh()
+				await g.get_tree().process_frame
+				await g.get_tree().process_frame
+				var box: Rect2 = s.rule_panel.get_global_rect()
+				var what := "%s / %s / %d left" % [rb.id, str(relics), left]
+				assert_true(s.rule_panel.visible, what)
+				assert_true(Rect2(0, 0, 1280, 720).encloses(box), "on screen: %s %s" % [what, box])
+				assert_true(box.end.y <= 372.0, "above the dice tray: %s %s" % [what, box])
+				for ctl in s.lineup_box.find_children("*", "Control", true, false):
+					if ctl.is_visible_in_tree() and not ctl.is_queued_for_deletion() and ctl.get_global_rect().has_area():
+						assert_false(box.intersects(ctl.get_global_rect()), "rule box %s overlaps %s %s (%s)" % [box, ctl.get_class(), ctl.get_global_rect(), what])
+				var seal = s.get_node_or_null("SealPanel")
+				if seal:
+					assert_false(box.intersects(seal.get_global_rect()), "overlaps the seal: %s" % what)
+				checked += 1
+		g.queue_free()
+		await (Engine.get_main_loop() as SceneTree).process_frame
+	assert_eq(checked, 4 * 6 * 6)
+	done()
+
 func test_juice_effects_spawn_and_clean_up() -> void:
 	var game = _game_at("combat")
 	var s = game.current
@@ -1482,6 +1536,27 @@ func test_catching_nudge_glows() -> void:
 	assert_true(s.btn_nudge_up.get_node_or_null("Glow") == null, "no glow when the nudge would not catch")
 	game.queue_free()
 
+## KAN-107 playtest: the Loaded Die glows gold like a catching card (6 and 5 → 6 and 6).
+func test_catching_loaded_die_glows() -> void:
+	var game = _game_at("combat")
+	var s = game.current
+	var c: Combat = game.run.combat
+	Relics.acquire(game.run.cfg, game.run.player, "loaded_die")
+	c.relic_uses["loaded_die"] = 1
+	var m: Monster = c.lineup[0]
+	m.card = Card.from_code("5H")
+	s._handle(c.select_target(m.id))
+	c.roll(2)
+	c.dice = [6, 5]
+	s.rolling = false
+	s._refresh()
+	assert_true(s.btn_relic.get_node_or_null("Glow") != null, "Loaded Die glows")
+	assert_true(s.lbl_hint.text.contains("Loaded Die makes it a CATCH"), s.lbl_hint.text)
+	c.dice = [3, 1]
+	s._refresh()
+	assert_true(s.btn_relic.get_node_or_null("Glow") == null, "no glow when a 6 would not catch")
+	game.queue_free()
+
 ## KAN-098: the companion hover says what levelling up is for (the next evolution and its new ability).
 func test_companion_tooltip_explains_evolution() -> void:
 	var cfg := GameConfig.default_config()
@@ -1660,4 +1735,54 @@ func test_reward_card_then_companion_then_continue() -> void:
 	cont.pressed.emit()
 	assert_eq(run.player.deck.size(), deck + 1, "Continue takes the chosen card")
 	assert_eq(run.screen, "map")
+	game.queue_free()
+
+## KAN-107: on a Boss reward (relic panel, heal line, draft) the Continue button stays on screen.
+func test_boss_reward_continue_on_screen() -> void:
+	pending = true
+	var game = _game_at("reward")
+	var run: Run = game.run
+	run.encounter_def["type"] = Encounter.BOSS
+	run.reward.relic = "lucky_coin"
+	run.reward.heal_next_act = true
+	game.show_current()
+	var s = game.current
+	var offers: Array = s.find_children("*", "CardView", true, false).filter(func(v): return v.payload is Card and run.reward.card_choices.has(v.payload.code()))
+	offers[0].clicked.emit(offers[0])
+	await game.get_tree().process_frame
+	await game.get_tree().process_frame
+	var cont: Button = game.current.find_children("*", "Button", true, false).filter(func(x): return x.text == "Continue" and not x.is_queued_for_deletion())[0]
+	var r: Rect2 = cont.get_global_rect()
+	assert_true(r.end.y <= 720.0 and r.end.x <= 1280.0, "on screen: %s" % r)
+	# The chosen card lifts 18 px and its gold outline reaches ~8 px further: clear of Continue.
+	var chosen = game.current.find_children("*", "CardView", true, false).filter(func(v): return v.payload is Card and v.selected and not v.is_queued_for_deletion())[0]
+	assert_true(chosen.get_global_rect().position.y - 26.0 >= r.end.y, "lifted card overlaps Continue: card top %s, button bottom %s" % [chosen.get_global_rect().position.y, r.end.y])
+	game.queue_free()
+	done()
+
+## KAN-107 playtest: the companion nudge buttons sometimes ignored clicks. After a card's options
+## close, the (empty) options box must not sit over the nudge buttons catching the mouse.
+func test_closed_card_options_do_not_block_nudge_buttons() -> void:
+	var game = _game_at("combat")
+	var s = game.current
+	var c: Combat = s.combat
+	s._handle(c.select_target(c.lineup[0].id))
+	s._handle(c.roll(2))
+	s.rolling = false
+	c.dice = [4, 3]
+	s._refresh()
+	var most := -1
+	var pick = null
+	for v in s.hand_box.get_children():
+		var n: int = s._card_options(v.payload).size()
+		if n > most:
+			most = n
+			pick = v
+	s._on_hand_card_clicked(pick)
+	assert_true(s.options_box.get_child_count() > 0, "options open")
+	s._on_hand_card_clicked(pick)  # deselect
+	var nudge := Rect2(s.nudge_box.position, s.nudge_box.get_combined_minimum_size())
+	var box := Rect2(s.options_box.position, s.options_box.size)
+	assert_eq(s.options_box.mouse_filter, Control.MOUSE_FILTER_IGNORE, "the box never takes the mouse")
+	assert_false(box.has_area() and box.intersects(nudge), "an empty options box kept its size over the nudge buttons: %s" % box)
 	game.queue_free()

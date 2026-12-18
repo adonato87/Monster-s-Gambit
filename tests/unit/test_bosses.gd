@@ -91,7 +91,7 @@ func test_joker_basics() -> void:
 	var c := _boss_combat(2)
 	var j := _boss(c)
 	assert_eq(j.label(), "The Joker")
-	assert_eq(j.catches_needed, 4)
+	assert_eq(j.catches_needed, int(Bosses.get_def(c.cfg, "joker").catch_health), "catch_health [T]")
 	assert_true(c.catch_context(j).critical_only)
 	assert_false(c.active_rule.is_empty(), "a rule break is active")
 
@@ -213,3 +213,44 @@ func test_boss_strike_can_end_the_run() -> void:
 	var ev := _hit_boss(c, [1, 2])
 	assert_eq(c.phase, Combat.Phase.LOST)
 	assert_true(ev.any(func(e): return e.type == "defeat"))
+
+## KAN-107: strike_growth makes the strike climb each turn (escalating boss); 0 keeps it flat.
+func test_strike_growth_per_turn() -> void:
+	var c2 := cfg.duplicate_config()
+	c2.set_value("bosses.list.2.strike", 4)
+	c2.set_value("bosses.list.2.strike_growth", 2)
+	assert_eq(Bosses.strike(c2, "joker", 1), 4)
+	assert_eq(Bosses.strike(c2, "joker", 3), 8)
+	c2.set_value("bosses.list.2.strike_growth", 0)
+	assert_eq(Bosses.strike(c2, "joker", 5), 4, "no growth")
+	c2.set_value("bosses.list.2.strike", 0)
+	c2.set_value("bosses.list.2.strike_growth", 2)
+	assert_eq(Bosses.strike(c2, "joker", 5), 0, "no strike, nothing to grow")
+
+## KAN-107: a seal_set seals each listed kind (best card + a relic); with no relic, the fallback
+## (two cards: the two highest).
+func test_seal_set_card_and_relic_or_two_cards() -> void:
+	var c2 := cfg.duplicate_config()
+	c2.set_value("bosses.list.2.seal_set", ["card", "relic"])
+	c2.set_value("bosses.list.2.seal_fallback", ["card", "card"])
+	for relics in [["loaded_die"], []]:
+		var run := Run.start(c2, 5)
+		for id in relics:
+			Relics.acquire(c2, run.player, id)
+		run.act_index = 2
+		run.current_node = run.map.rows[6][0]
+		run.encounter_def = Bosses.encounter_def(c2, run.rng, 2)
+		run._start_combat()
+		var c := run.combat
+		var kinds: Array = c.seals.map(func(s): return s.kind)
+		var ranks: Array = run.player.deck.map(func(x): return x.rank)
+		ranks.sort()
+		if relics.is_empty():
+			assert_eq(kinds, ["card", "card"], "no relic: two cards")
+			assert_ne(c.seals[0].id, c.seals[1].id, "two different cards")
+			assert_eq(c.piles.draw_pile.size(), run.player.deck.size() - 2)
+		else:
+			assert_eq(kinds, ["card", "relic"])
+			assert_true(c.relic_sealed("loaded_die"))
+			assert_eq(c.piles.draw_pile.size(), run.player.deck.size() - 1)
+		assert_eq(c.seal, c.seals[0], "seal is the first (UI)")
