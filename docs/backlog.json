@@ -1468,9 +1468,9 @@
         "KAN-122"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-123-vfx-monster-fly-in",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/138",
       "blocker": ""
     },
     {
@@ -1480,7 +1480,7 @@
         "KAN-123"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""

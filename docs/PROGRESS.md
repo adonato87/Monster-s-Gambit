@@ -132,8 +132,8 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-120 | VFX: title logo letters bob | PR OPEN | KAN-119 | https://github.com/adonato87/Monster-s-Gambit/pull/135 |
 | KAN-121 | VFX: treasure open burst | PR OPEN | KAN-120 | https://github.com/adonato87/Monster-s-Gambit/pull/136 |
 | KAN-122 | VFX: reward card flip-in | PR OPEN | KAN-121 | https://github.com/adonato87/Monster-s-Gambit/pull/137 |
-| KAN-123 | VFX: Monster fly-in when entering the board | TESTING | KAN-122 | – |
-| KAN-124 | VFX: Boss intro focus (dim + zoom) | BACKLOG | KAN-123 | – |
+| KAN-123 | VFX: Monster fly-in when entering the board | PR OPEN | KAN-122 | https://github.com/adonato87/Monster-s-Gambit/pull/138 |
+| KAN-124 | VFX: Boss intro focus (dim + zoom) | TO DO | KAN-123 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
@@ -144,6 +144,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 - KAN-120 – VFX: title logo letters bob: https://github.com/adonato87/Monster-s-Gambit/pull/135 (branch `feature/KAN-120-vfx-logo-bob`)
 - KAN-121 – VFX: treasure open burst: https://github.com/adonato87/Monster-s-Gambit/pull/136 (branch `feature/KAN-121-vfx-treasure-burst`)
 - KAN-122 – VFX: reward card flip-in: https://github.com/adonato87/Monster-s-Gambit/pull/137 (branch `feature/KAN-122-vfx-reward-flip`)
+- KAN-123 – VFX: Monster fly-in when entering the board: https://github.com/adonato87/Monster-s-Gambit/pull/138 (branch `feature/KAN-123-vfx-monster-fly-in`)
 <!-- PRS:END -->
 
 ## Session log
