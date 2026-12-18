@@ -1348,7 +1348,7 @@
         "KAN-090"
       ],
       "spec": "§4",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-113-board-cleared-note",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/126",
       "blocker": ""
@@ -1360,9 +1360,9 @@
         "KAN-087"
       ],
       "spec": "§9",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-114-boss-caption-fit",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/128",
       "blocker": ""
     }
   ]

@@ -36,20 +36,18 @@ Depends on: KAN-075
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-114 – Boss caption fits above the dice tray (wider for a lone boss)**  
-Status: TESTING · Spec: §9  
-Depends on: KAN-087  
+_empty_
 
 ## PR OPEN (1)
 
-**KAN-113 – Board cleared with Monsters waiting: banner, empty-board note, End Turn glows**  
-Status: PR OPEN · Spec: §4  
-Depends on: KAN-090  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/126  
+**KAN-114 – Boss caption fits above the dice tray (wider for a lone boss)**  
+Status: PR OPEN · Spec: §9  
+Depends on: KAN-087  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/128  
 
-## COMPLETE (105)
+## COMPLETE (106)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -560,6 +558,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/124
 Status: COMPLETE · Spec: §13.8  
 Depends on: KAN-096  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/125  
+
+**KAN-113 – Board cleared with Monsters waiting: banner, empty-board note, End Turn glows**  
+Status: COMPLETE · Spec: §4  
+Depends on: KAN-090  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/126  
 
 ## BLOCKED (0)
 

@@ -122,13 +122,13 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-110 | Whetstone text: only ♠ card nudges move ±2 (companion nudges stay ±1) | COMPLETE | KAN-105 | https://github.com/adonato87/Monster-s-Gambit/pull/122 |
 | KAN-111 | Card options always fit right of the hand, below the dice and End Turn | COMPLETE | KAN-092 | https://github.com/adonato87/Monster-s-Gambit/pull/124 |
 | KAN-112 | Reward screen: companion swap animation; Your team shows the kept companion | COMPLETE | KAN-096 | https://github.com/adonato87/Monster-s-Gambit/pull/125 |
-| KAN-113 | Board cleared with Monsters waiting: banner, empty-board note, End Turn glows | PR OPEN | KAN-090 | https://github.com/adonato87/Monster-s-Gambit/pull/126 |
-| KAN-114 | Boss caption fits above the dice tray (wider for a lone boss) | TESTING | KAN-087 | – |
+| KAN-113 | Board cleared with Monsters waiting: banner, empty-board note, End Turn glows | COMPLETE | KAN-090 | https://github.com/adonato87/Monster-s-Gambit/pull/126 |
+| KAN-114 | Boss caption fits above the dice tray (wider for a lone boss) | PR OPEN | KAN-087 | https://github.com/adonato87/Monster-s-Gambit/pull/128 |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-- KAN-113 – Board cleared with Monsters waiting: banner, empty-board note, End Turn glows: https://github.com/adonato87/Monster-s-Gambit/pull/126 (branch `feature/KAN-113-board-cleared-note`)
+- KAN-114 – Boss caption fits above the dice tray (wider for a lone boss): https://github.com/adonato87/Monster-s-Gambit/pull/128 (branch `feature/KAN-114-boss-caption-fit`)
 <!-- PRS:END -->
 
 ## Session log
