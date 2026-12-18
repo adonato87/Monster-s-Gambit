@@ -1,4 +1,6 @@
-# Monster's Gambit – Game Design Spec
+# Cavaldo – Game Design Spec
+
+> Formerly *Monster's Gambit* (renamed in KAN-115). *Cavaldo* blends Italian *cavallo* (the Knight of an Italian deck) and *dado* (die): the Knight's Die.
 
 > Source of truth for game rules. Every requirement in `docs/backlog.json` points back to a section here (`§` numbers).
 > All numbers marked **[T]** are tunable and must live in data/config files (see §12), never hard-coded.

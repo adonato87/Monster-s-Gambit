@@ -1313,11 +1313,8 @@ func _build_ui() -> void:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 6)
 	panel.add_child(col)
-	var title := Label.new()
-	title.text = "MONSTER'S\nGAMBIT"
-	title.add_theme_font_size_override("font_size", 44)
-	title.add_theme_color_override("font_color", Color("ffd35a"))
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var title := LogoView.fit(230, 84)  # KAN-115
+	title.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	col.add_child(title)
 	lbl_fight = _label(col, 22, UITheme.TAN)
 	lbl_hp = _label(col, 26)

@@ -1372,7 +1372,7 @@
         "KAN-114"
       ],
       "spec": "§1",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-115-rename-cavaldo",
       "pr": "",
       "blocker": ""

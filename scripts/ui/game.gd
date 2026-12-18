@@ -37,7 +37,7 @@ var _report := {}
 
 ## Background palettes (dark, mid, light, accent): title, then one per Act.
 const PALETTES := [
-	["120c0a", "2a1a14", "4a2c1c", "7a4a24"],   # title: warm table
+	["0c0618", "221040", "3c1a66", "7a5a1a"],   # title: royal purple behind the gold logo (KAN-115)
 	["111c17", "213626", "3e4f2e", "5c4024"],   # Act 1 Wilderness: moss and bark
 	["150f22", "2a1d40", "4a2f5e", "2f5a52"],   # Act 2 Cursed Forest: violet with sickly teal
 	["1a0a0d", "3a1016", "6a1c1c", "a04a1a"],   # Act 3 Monster Realm: crimson and ember
@@ -59,6 +59,7 @@ func _ready() -> void:
 	mat.shader = load("res://shaders/swirl_background.gdshader")
 	bg.material = mat
 	add_child(bg)
+	LegacyData.migrate()  # KAN-115: bring saves over from the "Monster's Gambit" data folder
 	Settings.load_settings()
 	audio = GameAudio.new()
 	add_child(audio)

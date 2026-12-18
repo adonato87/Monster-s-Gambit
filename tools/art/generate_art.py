@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pixel-art generator for Monster's Gambit monster cards, bosses, trait icons and overlays.
+"""Pixel-art generator for Cavaldo monster cards, bosses, trait icons and overlays.
 
 Everything is drawn with the existing deck's palette and layout so it matches Assets/Playing Cards.
 See docs/ART_ASSETS.md. Deterministic: same code → same pixels.

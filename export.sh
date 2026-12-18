@@ -12,7 +12,7 @@ VER="$("$GODOT" --version | sed -E 's/^([0-9]+\.[0-9]+(\.[0-9]+)?)\.([a-z]+).*/\
 TPL="${GODOT_TEMPLATES:-$HOME/.local/share/godot/export_templates/$VER}"
 declare -A NAME=([windows]="Windows Desktop" [linux]="Linux" [web]="Web" [macos]="macOS")
 declare -A FILE=([windows]="windows_release_x86_64.exe" [linux]="linux_release.x86_64" [web]="web_nothreads_release.zip" [macos]="macos.zip")
-declare -A OUT=([windows]="build/windows/MonstersGambit.exe" [linux]="build/linux/MonstersGambit.x86_64" [web]="build/web/index.html" [macos]="build/macos/MonstersGambit.zip")
+declare -A OUT=([windows]="build/windows/Cavaldo.exe" [linux]="build/linux/Cavaldo.x86_64" [web]="build/web/index.html" [macos]="build/macos/Cavaldo.zip")
 targets=("${@:-windows linux web}")
 [ $# -eq 0 ] && targets=(windows linux web macos)
 "$GODOT" --headless --path . --import >/dev/null 2>&1

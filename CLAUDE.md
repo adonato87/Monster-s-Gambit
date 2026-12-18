@@ -1,4 +1,4 @@
-# Monster's Gambit – working notes for Claude Code
+# Cavaldo – working notes for Claude Code
 
 - Rules source of truth: `GAME_DESIGN.md` (§ numbers). `Concept.txt` is the older tabletop concept; where they conflict the spec wins (see `docs/AMBIGUITIES.md`).
 - Godot 4.8 / GDScript. Run tests: `./run_tests.sh [filter]`. Simulator: `./simulate.sh` (once KAN-017 lands).

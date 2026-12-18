@@ -11,7 +11,9 @@ static func build(game: Node, run: Run, parent: Control) -> PanelContainer:
 	col.add_theme_constant_override("separation", 8)
 	panel.add_child(col)
 	var p := run.player
-	_l(col, "MONSTER'S\nGAMBIT", 44, Color("ffd35a"), true)
+	var logo := LogoView.fit(230, 84)  # KAN-115
+	logo.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	col.add_child(logo)
 	_l(col, "Act %d · %s" % [run.act_index + 1, run.cfg.act(run.act_index).name], 22, UITheme.TAN)
 	_l(col, "Health  %d / %d" % [p.health, p.max_health], 26)
 	var bar := ProgressBar.new()

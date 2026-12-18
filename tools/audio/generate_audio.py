@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Procedurally generates Monster's Gambit's original chiptune SFX (KAN-025). Music: generate_music.py.
+"""Procedurally generates Cavaldo's original chiptune SFX (KAN-025). Music: generate_music.py.
 
 Usage: python3 tools/audio/generate_audio.py [--out Assets/Audio]
 Deterministic: the same script always produces the same files. Needs numpy only.

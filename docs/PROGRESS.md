@@ -124,7 +124,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-112 | Reward screen: companion swap animation; Your team shows the kept companion | COMPLETE | KAN-096 | https://github.com/adonato87/Monster-s-Gambit/pull/125 |
 | KAN-113 | Board cleared with Monsters waiting: banner, empty-board note, End Turn glows | COMPLETE | KAN-090 | https://github.com/adonato87/Monster-s-Gambit/pull/126 |
 | KAN-114 | Boss caption fits above the dice tray (wider for a lone boss) | PR OPEN | KAN-087 | https://github.com/adonato87/Monster-s-Gambit/pull/128 |
-| KAN-115 | Milestone: rename the game to Cavaldo (logo, title, side panels, exports, icon, save migration) | IN PROGRESS | KAN-114 | – |
+| KAN-115 | Milestone: rename the game to Cavaldo (logo, title, side panels, exports, icon, save migration) | TESTING | KAN-114 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
@@ -175,6 +175,9 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 
 ### 2026-12-18 – KAN-114
 - A boss alone gets a caption up to 210 px wide (between the rule-break box and the seal panel), so the Joker's caption no longer runs under the dice tray. Tested over every boss, relic setup, rule break, catches left and turn.
+
+### 2026-12-18 – KAN-115 (milestone)
+- The game is now **Cavaldo** (formerly Monster's Gambit; name vetted on Steam, itch.io, the web, game wikis and trademarks). New gold wordmark with a purple glow (`LogoView`) on the title screen (as large as fits above the tagline, which is unchanged), the side panel and the combat panel; royal-purple title background; new app icon (`Assets/icon/`, rendered by `tools/art/render_icon.gd`); exports are `Cavaldo.exe` / `.x86_64` / `.zip`. Godot keeps saves in a folder named after the project, so `LegacyData` copies the player's save, settings, record and profile from the old `Monster's Gambit` folder on first start (never overwriting).
 
 ## Next available task
 See the TO DO column of `docs/KANBAN.md`.

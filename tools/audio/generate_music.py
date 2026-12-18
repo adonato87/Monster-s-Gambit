@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Monster's Gambit soundtrack (KAN-093, KAN-094): original themes, each in four synced mixes.
+"""Cavaldo soundtrack (KAN-093, KAN-094): original themes, each in four synced mixes.
 
 A hypnotic lounge / psychedelic-jazz loop on warm analog-style synths: round bouncy bass, FM electric
 piano stabs, detuned saw pads, a woozy vibrato lead, soft lo-fi drums, and a tape-wobble master.
