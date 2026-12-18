@@ -123,13 +123,22 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-111 | Card options always fit right of the hand, below the dice and End Turn | COMPLETE | KAN-092 | https://github.com/adonato87/Monster-s-Gambit/pull/124 |
 | KAN-112 | Reward screen: companion swap animation; Your team shows the kept companion | COMPLETE | KAN-096 | https://github.com/adonato87/Monster-s-Gambit/pull/125 |
 | KAN-113 | Board cleared with Monsters waiting: banner, empty-board note, End Turn glows | COMPLETE | KAN-090 | https://github.com/adonato87/Monster-s-Gambit/pull/126 |
-| KAN-114 | Boss caption fits above the dice tray (wider for a lone boss) | PR OPEN | KAN-087 | https://github.com/adonato87/Monster-s-Gambit/pull/128 |
-| KAN-115 | Milestone: rename the game to Cavaldo (logo, title, side panels, exports, icon, save migration) | TESTING | KAN-114 | – |
+| KAN-114 | Boss caption fits above the dice tray (wider for a lone boss) | COMPLETE | KAN-087 | https://github.com/adonato87/Monster-s-Gambit/pull/128 |
+| KAN-115 | Milestone: rename the game to Cavaldo (logo, title, side panels, exports, icon, save migration) | COMPLETE | KAN-114 | https://github.com/adonato87/Monster-s-Gambit/pull/129 |
+| KAN-116 | VFX: setup (autoload, toggles, own RNG) + button press squash | PR OPEN | KAN-115 | https://github.com/adonato87/Monster-s-Gambit/pull/130 |
+| KAN-117 | VFX: counter pop when Health/Gold/Points change | IN PROGRESS | KAN-116 | – |
+| KAN-118 | VFX: damage splatter particles at Health | BACKLOG | KAN-117 | – |
+| KAN-119 | VFX: foil shimmer on Boss cards | BACKLOG | KAN-118 | – |
+| KAN-120 | VFX: title logo letters bob | BACKLOG | KAN-119 | – |
+| KAN-121 | VFX: treasure open burst | BACKLOG | KAN-120 | – |
+| KAN-122 | VFX: reward card flip-in | BACKLOG | KAN-121 | – |
+| KAN-123 | VFX: Monster fly-in when entering the board | BACKLOG | KAN-122 | – |
+| KAN-124 | VFX: Boss intro focus (dim + zoom) | BACKLOG | KAN-123 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-- KAN-114 – Boss caption fits above the dice tray (wider for a lone boss): https://github.com/adonato87/Monster-s-Gambit/pull/128 (branch `feature/KAN-114-boss-caption-fit`)
+- KAN-116 – VFX: setup (autoload, toggles, own RNG) + button press squash: https://github.com/adonato87/Monster-s-Gambit/pull/130 (branch `feature/KAN-116-vfx-button-squash`)
 <!-- PRS:END -->
 
 ## Session log
@@ -178,6 +187,9 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 
 ### 2026-12-18 – KAN-115 (milestone)
 - The game is now **Cavaldo** (formerly Monster's Gambit; name vetted on Steam, itch.io, the web, game wikis and trademarks). New gold wordmark with a purple glow (`LogoView`) on the title screen (as large as fits above the tagline, which is unchanged), the side panel and the combat panel; royal-purple title background; new app icon (`Assets/icon/`, rendered by `tools/art/render_icon.gd`); exports are `Cavaldo.exe` / `.x86_64` / `.zip`. Godot keeps saves in a folder named after the project, so `LegacyData` copies the player's save, settings, record and profile from the old `Monster's Gambit` folder on first start (never overwriting).
+
+### 2026-12-18 – KAN-116 (VFX)
+- VFX layer started (`docs/vfx-plan.md`): `VFX` autoload with its own RNG and an overlay layer, toggles in `user://vfx.cfg` (all on by default), GIF recorder `tools/vfx_gif.sh`. First effect: buttons squash and spring back when pressed.
 
 ## Next available task
 See the TO DO column of `docs/KANBAN.md`.

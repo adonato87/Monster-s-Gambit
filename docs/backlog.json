@@ -1360,7 +1360,7 @@
         "KAN-087"
       ],
       "spec": "§9",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-114-boss-caption-fit",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/128",
       "blocker": ""
@@ -1372,8 +1372,116 @@
         "KAN-114"
       ],
       "spec": "§1",
-      "status": "TESTING",
+      "status": "COMPLETE",
       "branch": "feature/KAN-115-rename-cavaldo",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/129",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-116",
+      "title": "VFX: setup (autoload, toggles, own RNG) + button press squash",
+      "depends_on": [
+        "KAN-115"
+      ],
+      "spec": "docs/vfx-plan.md",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-116-vfx-button-squash",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/130",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-117",
+      "title": "VFX: counter pop when Health/Gold/Points change",
+      "depends_on": [
+        "KAN-116"
+      ],
+      "spec": "docs/vfx-plan.md",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-117-vfx-counter-pop",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-118",
+      "title": "VFX: damage splatter particles at Health",
+      "depends_on": [
+        "KAN-117"
+      ],
+      "spec": "docs/vfx-plan.md",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-119",
+      "title": "VFX: foil shimmer on Boss cards",
+      "depends_on": [
+        "KAN-118"
+      ],
+      "spec": "docs/vfx-plan.md",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-120",
+      "title": "VFX: title logo letters bob",
+      "depends_on": [
+        "KAN-119"
+      ],
+      "spec": "docs/vfx-plan.md",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-121",
+      "title": "VFX: treasure open burst",
+      "depends_on": [
+        "KAN-120"
+      ],
+      "spec": "docs/vfx-plan.md",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-122",
+      "title": "VFX: reward card flip-in",
+      "depends_on": [
+        "KAN-121"
+      ],
+      "spec": "docs/vfx-plan.md",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-123",
+      "title": "VFX: Monster fly-in when entering the board",
+      "depends_on": [
+        "KAN-122"
+      ],
+      "spec": "docs/vfx-plan.md",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-124",
+      "title": "VFX: Boss intro focus (dim + zoom)",
+      "depends_on": [
+        "KAN-123"
+      ],
+      "spec": "docs/vfx-plan.md",
+      "status": "BACKLOG",
+      "branch": "",
       "pr": "",
       "blocker": ""
     }
