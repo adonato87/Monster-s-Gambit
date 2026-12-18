@@ -130,7 +130,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-118 | VFX: damage splatter particles at Health | PR OPEN | KAN-117 | https://github.com/adonato87/Monster-s-Gambit/pull/133 |
 | KAN-119 | VFX: foil shimmer on Boss cards | PR OPEN | KAN-118 | https://github.com/adonato87/Monster-s-Gambit/pull/134 |
 | KAN-120 | VFX: title logo letters bob | PR OPEN | KAN-119 | https://github.com/adonato87/Monster-s-Gambit/pull/135 |
-| KAN-121 | VFX: treasure open burst | IN PROGRESS | KAN-120 | – |
+| KAN-121 | VFX: treasure open burst | TESTING | KAN-120 | – |
 | KAN-122 | VFX: reward card flip-in | BACKLOG | KAN-121 | – |
 | KAN-123 | VFX: Monster fly-in when entering the board | BACKLOG | KAN-122 | – |
 | KAN-124 | VFX: Boss intro focus (dim + zoom) | BACKLOG | KAN-123 | – |
@@ -205,6 +205,9 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 
 ### 2026-12-18 – KAN-120 (VFX)
 - The title logo's letters bob and rock gently, each on its own phase (toggle `logo_bob`). Per-letter copies are drawn layer by layer like the logo (glow, shadow, body, top), so outlines never cut into neighbours. Side-panel logos stay still.
+
+### 2026-12-18 – KAN-121 (VFX)
+- Opening a treasure: the find springs in from small and gold/cream confetti bursts out from behind it (toggle `treasure_burst`). The confetti is drawn under the treasure column so it never covers the text; Continue isn't animated.
 
 ## Next available task
 See the TO DO column of `docs/KANBAN.md`.

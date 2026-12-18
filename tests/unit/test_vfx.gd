@@ -267,3 +267,60 @@ func test_logo_bob_only_on_title_and_off_does_nothing() -> void:
 		assert_true((c as CanvasItem).visible, "logo drawn as usual")
 	game.free()
 	VFXSettings.set_all(true)
+
+# ---- KAN-121 treasure burst ---------------------------------------------------------------------
+
+func _treasure_game(t: Dictionary) -> Node:
+	var game = load("res://scenes/main.tscn").instantiate()
+	game.skip_title = true
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	DebugJump.go(game, game.run, "treasure")
+	game.run.treasure = t
+	game.show_current()
+	return game
+
+func test_treasure_burst_springs_every_kind_of_find() -> void:
+	VFXSettings.set_all(true)
+	var tb = _vfx().get_node("treasure_burst")
+	for t in [{"kind": "gold", "gold": 59}, {"kind": "relic", "relic": "lucky_coin"}, {"kind": "rare_card", "card": "QH"}]:
+		var game = _treasure_game(t)
+		var center: Control = game.current.find_child("TreasureCenter", true, false)
+		assert_true(center != null, "%s: treasure screen" % t.kind)
+		var items: Array = tb.finds(center)
+		assert_true(items.size() >= 1, "%s: the find is animated" % t.kind)
+		for c in items:
+			assert_false(c is Button, "Continue is never animated")
+			tb.spring(c)
+			assert_true(c.scale.x < 1.0)
+			(c.get_meta("vfx_tween") as Tween).custom_step(1.0)
+			assert_eq(c.scale, Vector2.ONE, "%s: back to full size" % t.kind)
+		var bursts: Array = tb.burst(Vector2(700, 360))
+		var n := 0
+		for b in bursts:
+			n += b.parts.size()
+			b.free()
+		assert_true(n > 0 and n <= 2 * VFXBurst.MAX, "confetti bounded (%d)" % n)
+		game.free()
+
+func test_treasure_burst_off_does_nothing() -> void:
+	VFXSettings.set_all(false)
+	var game = _treasure_game({"kind": "gold", "gold": 59})
+	var center: Control = game.current.find_child("TreasureCenter", true, false)
+	var before: int = _vfx().layer.get_child_count()
+	_vfx().get_node("treasure_burst").celebrate(center)
+	for c in _vfx().get_node("treasure_burst").finds(center):
+		assert_eq(c.scale, Vector2.ONE)
+		assert_false(c.has_meta("vfx_tween"))
+	assert_eq(_vfx().layer.get_child_count(), before)
+	game.free()
+	VFXSettings.set_all(true)
+
+func test_treasure_confetti_is_drawn_behind_the_find() -> void:
+	VFXSettings.set_all(true)
+	var game = _treasure_game({"kind": "relic", "relic": "lucky_coin"})
+	var center: Control = game.current.find_child("TreasureCenter", true, false)
+	var bursts: Array = _vfx().get_node("treasure_burst").burst(Vector2(700, 360), center)
+	for b in bursts:
+		assert_eq(b.get_parent(), center.get_parent(), "in the screen, not on top")
+		assert_true(b.get_index() < center.get_index(), "drawn before (under) the treasure column")
+	game.free()

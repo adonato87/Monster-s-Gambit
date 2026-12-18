@@ -10,6 +10,7 @@ const DEFAULTS := {
 	"damage_splatter": true,
 	"boss_shimmer": true,
 	"logo_bob": true,
+	"treasure_burst": true,
 }
 
 static var path := "user://vfx.cfg"

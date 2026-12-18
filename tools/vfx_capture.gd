@@ -97,3 +97,13 @@ func _scene_logo_bob() -> void:
 	root.add_child(game)
 	length = 90
 	crop = Rect2i(330, 0, 620, 200)
+
+func _scene_treasure_burst() -> void:
+	game.skip_title = true
+	root.add_child(game)
+	length = 75
+	crop = Rect2i(430, 110, 720, 470)
+	steps[-12] = func():
+		DebugJump.go(game, game.run, "treasure")
+		game.run.treasure = {"kind": "relic", "relic": "lucky_coin"}
+	steps[6] = func(): game.show_current()
