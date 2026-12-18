@@ -36,16 +36,16 @@ Depends on: KAN-075
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## TESTING (1)
-
-**KAN-107 – Relic balance: 90%+ clear pairs held by ~20% of runs entering Act 3**  
-Status: TESTING · Spec: §10  
-Depends on: KAN-106  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/117  
-
-## PR OPEN (0)
+## TESTING (0)
 
 _empty_
+
+## PR OPEN (1)
+
+**KAN-107 – Relic balance: 90%+ clear pairs held by ~20% of runs entering Act 3**  
+Status: PR OPEN · Spec: §10  
+Depends on: KAN-106  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/117  
 
 ## COMPLETE (99)
 
