@@ -1300,9 +1300,33 @@
         "KAN-099"
       ],
       "spec": "§9.3",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-109-cursed-sealed-tags",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/121",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-110",
+      "title": "Whetstone text: only ♠ card nudges move ±2 (companion nudges stay ±1)",
+      "depends_on": [
+        "KAN-105"
+      ],
+      "spec": "§10",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-110-whetstone-text",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/122",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-111",
+      "title": "Card options always fit right of the hand, below the dice and End Turn",
+      "depends_on": [
+        "KAN-092"
+      ],
+      "spec": "§-",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-111-card-options-fit",
+      "pr": "",
       "blocker": ""
     }
   ]

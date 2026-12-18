@@ -277,7 +277,7 @@ The sealed feature is shown crossed out with a red X: in a panel beside the boss
 |---|---|
 | Loaded Die (uncommon) | Once per encounter, set one die to 6. |
 | Lucky Coin (common) | With one die, a 5 flips the coin: on heads it counts as a Critical (chance [T] `catch.coin_flip_heads_chance`, 50%). No flip when the 5 already catches (an exact 5). Owner decision, KAN-102: a plain "5 is a Critical" doubled one-die odds on every target. |
-| Whetstone (common) | ♠ nudges can move a die ±2. |
+| Whetstone (common) | Nudges from ♠ cards move a die ±2 (companion nudges stay ±1, KAN-110). |
 | Trophy Case (common) | +1 gold per Monster point at the end of each encounter. |
 | Iron Hide (uncommon) | +6 max health. |
 | Deep Pockets (rare) | Hand size +1, but −10 max health. |

@@ -8,7 +8,7 @@
      "text": "With one die, a 5 flips the coin: heads, it counts as a Critical.",
      "mods": {"one_die_coin_critical_faces": [5]}},
     {"id": "whetstone", "name": "Whetstone", "rarity": "common",
-     "text": "♠ nudges can move a die ±2.",
+     "text": "Nudges from ♠ cards move a die ±2 (companion nudges stay ±1).",
      "mods": {"nudge_amount": 2}},
     {"id": "trophy_case", "name": "Trophy Case", "rarity": "common",
      "text": "+1 gold per Monster point at the end of each encounter.",
