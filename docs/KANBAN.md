@@ -36,20 +36,18 @@ Depends on: KAN-075
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-111 – Card options always fit right of the hand, below the dice and End Turn**  
-Status: TESTING · Spec: §-  
-Depends on: KAN-092  
+_empty_
 
 ## PR OPEN (1)
 
-**KAN-110 – Whetstone text: only ♠ card nudges move ±2 (companion nudges stay ±1)**  
-Status: PR OPEN · Spec: §10  
-Depends on: KAN-105  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/122  
+**KAN-111 – Card options always fit right of the hand, below the dice and End Turn**  
+Status: PR OPEN · Spec: §-  
+Depends on: KAN-092  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/124  
 
-## COMPLETE (102)
+## COMPLETE (103)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -545,6 +543,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/120
 Status: COMPLETE · Spec: §9.3  
 Depends on: KAN-099  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/121  
+
+**KAN-110 – Whetstone text: only ♠ card nudges move ±2 (companion nudges stay ±1)**  
+Status: COMPLETE · Spec: §10  
+Depends on: KAN-105  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/122  
 
 ## BLOCKED (0)
 

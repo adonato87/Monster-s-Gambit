@@ -119,13 +119,13 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-107 | Relic balance: 90%+ clear pairs held by ~20% of runs entering Act 3 | COMPLETE | KAN-106 | https://github.com/adonato87/Monster-s-Gambit/pull/117 |
 | KAN-108 | macOS export build (universal, ad-hoc signed) | COMPLETE | KAN-026 | https://github.com/adonato87/Monster-s-Gambit/pull/120 |
 | KAN-109 | Cursed and sealed hand cards: explaining tooltip and a CURSED / SEALED tag | COMPLETE | KAN-099 | https://github.com/adonato87/Monster-s-Gambit/pull/121 |
-| KAN-110 | Whetstone text: only ♠ card nudges move ±2 (companion nudges stay ±1) | PR OPEN | KAN-105 | https://github.com/adonato87/Monster-s-Gambit/pull/122 |
-| KAN-111 | Card options always fit right of the hand, below the dice and End Turn | TESTING | KAN-092 | – |
+| KAN-110 | Whetstone text: only ♠ card nudges move ±2 (companion nudges stay ±1) | COMPLETE | KAN-105 | https://github.com/adonato87/Monster-s-Gambit/pull/122 |
+| KAN-111 | Card options always fit right of the hand, below the dice and End Turn | PR OPEN | KAN-092 | https://github.com/adonato87/Monster-s-Gambit/pull/124 |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-- KAN-110 – Whetstone text: only ♠ card nudges move ±2 (companion nudges stay ±1): https://github.com/adonato87/Monster-s-Gambit/pull/122 (branch `feature/KAN-110-whetstone-text`)
+- KAN-111 – Card options always fit right of the hand, below the dice and End Turn: https://github.com/adonato87/Monster-s-Gambit/pull/124 (branch `feature/KAN-111-card-options-fit`)
 <!-- PRS:END -->
 
 ## Session log
