@@ -13,6 +13,7 @@ const TRAIT_TEXT := {
 const W := 1280
 const H := 720
 const PLAY_X := 280  # left edge of the play area (right of the stats panel)
+const RULE_W := 250  # KAN-107: rule-break box width (as wide as the seal panel)
 const LINEUP_RIGHT := 1128  # right edge of the lineup: the global ? / Settings buttons start at 1144
 
 ## Set by Game before the node enters the tree.
@@ -53,6 +54,7 @@ var lbl_target: Label
 var lbl_preview: Label
 var lbl_hint: Label
 var lbl_rule: Label
+var rule_panel: PanelContainer  # KAN-107: the Joker's rule break, left of the boss card
 var log_box: RichTextLabel
 var btn_roll1: Button
 var btn_roll2: Button
@@ -450,7 +452,7 @@ func _handle(events: Array) -> void:
 				_float_text("Cursed!", Vector2(PLAY_X + 120, 520), Color("c7a4ff"), 32)
 				_log("[color=#c7a4ff]The Witch Queen curses %s[/color]" % _card_label(e.card))
 			"rule_break":
-				_float_text("RULE BREAK", Vector2(PLAY_X + 300, 330), Color("ffd35a"), 40)
+				_float_text("RULE BREAK", Vector2(PLAY_X + 20, 30), Color("ffd35a"), 40)
 				_log("[color=#ffd35a]Rule break: %s[/color]" % e.text)
 			"coin_flip":
 				pass  # handled above (_flip_coin_then)
@@ -730,7 +732,10 @@ func _render_lineup() -> void:
 		if m.catches_needed > 1:
 			need.text += " ×%d" % m.catches_needed
 		if m.is_boss and Bosses.strike(cfg, m.boss_id) > 0:  # KAN-087: after "×N", which belongs to the need
-			need.text += "\n⚔ %d per try" % Bosses.strike(cfg, m.boss_id)
+			need.text += "\n⚔ %d per try" % Bosses.strike(cfg, m.boss_id, maxi(1, combat.turn))
+			var growth := int(Bosses.get_def(cfg, m.boss_id).get("strike_growth", 0))
+			if growth > 0:  # KAN-107: escalating strike
+				need.text += " (+%d a turn)" % growth
 		need.add_theme_font_size_override("font_size", 22)
 		need.add_theme_color_override("font_color", UITheme.TAN)
 		var room := maxf(56.0, card_w - 34.0 * m.traits.size())
@@ -760,9 +765,10 @@ func _render_dice() -> void:
 				dv.modulate = Color(1.7, 1.45, 0.5)  # KAN-097: this die is the one the nudge catches with
 		else:
 			dv.visible = false
-	lbl_rule.visible = not combat.active_rule.is_empty()
-	if lbl_rule.visible:
-		lbl_rule.text = "RULE BREAK: " + str(combat.active_rule.text)
+	rule_panel.visible = not combat.active_rule.is_empty()
+	if rule_panel.visible:
+		lbl_rule.text = "RULE BREAK:\n" + str(combat.active_rule.text)
+		rule_panel.reset_size()  # a shorter rule than the last one: shrink the box
 	var m := combat.target()
 	if m == null:
 		lbl_target.text = "Pick a Monster to catch"
@@ -1352,13 +1358,23 @@ func _build_ui() -> void:
 	options_box.add_theme_constant_override("v_separation", 8)
 	add_child(options_box)
 
+	# KAN-107 (playtest): the rule break sat at y 340, under the lineup, where a long boss caption
+	# (Critical: 6 or doubles or 5 + heads ×N, ⚔ per try) ran into it. It now mirrors the seal panel:
+	# a wrapped box left of the boss card (the Joker fights alone, so that side is always free).
+	rule_panel = PanelContainer.new()
+	rule_panel.position = Vector2(PLAY_X + 10, 70)
+	rule_panel.custom_minimum_size = Vector2(RULE_W, 0)
+	rule_panel.add_theme_stylebox_override("panel", UITheme.box(Color(0.14, 0.1, 0.02, 0.92), Color("ffd35a"), 3, 8))
+	rule_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rule_panel.visible = false
+	add_child(rule_panel)
 	lbl_rule = Label.new()
-	lbl_rule.position = Vector2(PLAY_X + 10, 340)
-	lbl_rule.custom_minimum_size = Vector2(700, 0)
-	lbl_rule.add_theme_font_size_override("font_size", 24)
+	lbl_rule.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lbl_rule.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl_rule.custom_minimum_size = Vector2(RULE_W - 24, 0)
+	lbl_rule.add_theme_font_size_override("font_size", 22)
 	lbl_rule.add_theme_color_override("font_color", Color("ffd35a"))
-	lbl_rule.visible = false
-	add_child(lbl_rule)
+	rule_panel.add_child(lbl_rule)
 
 	hint_frame = Panel.new()
 	var fs := StyleBoxFlat.new()

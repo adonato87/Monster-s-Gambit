@@ -48,7 +48,7 @@ static func install(cfg: GameConfig, combat: Combat, boss: Monster) -> void:
 	# (not when the attempt catches it and ends the fight). Attempts at minions are not punished.
 	if strike(cfg, boss.boss_id) > 0:
 		combat.attempt_hooks.append(func(c: Combat, m: Monster, _r: Dictionary) -> Array:
-			return c.strike_player(strike(cfg, boss.boss_id), "boss_strike") if m == boss and _boss_present(c, boss) else [])
+			return c.strike_player(strike(cfg, boss.boss_id, c.turn), "boss_strike") if m == boss and _boss_present(c, boss) else [])
 	for rule in def.get("rules", []):
 		match rule:
 			"summon_minion":
@@ -59,8 +59,11 @@ static func install(cfg: GameConfig, combat: Combat, boss: Monster) -> void:
 				combat.turn_start_hooks.append(func(c: Combat) -> Array: return _rule_break(c, boss, def))
 
 ## KAN-087: damage the boss deals after each catch attempt [T bosses.list[i].strike].
-static func strike(cfg: GameConfig, id: String) -> int:
-	return int(get_def(cfg, id).get("strike", 0))
+## KAN-107: `strike_growth` [T] adds that much more on every turn after the first (an escalating boss).
+static func strike(cfg: GameConfig, id: String, turn := 1) -> int:
+	var d := get_def(cfg, id)
+	var base := int(d.get("strike", 0))
+	return base + int(d.get("strike_growth", 0)) * maxi(0, turn - 1) if base > 0 else 0
 
 static func _boss_present(c: Combat, boss: Monster) -> bool:
 	return c.lineup.has(boss)
@@ -109,40 +112,76 @@ static func _rule_break(c: Combat, boss: Monster, def: Dictionary) -> Array:
 static func choose_seal(cfg: GameConfig, rng: Rng, combat: Combat) -> Dictionary:
 	if not bool(cfg.get_value("bosses.seal.enabled", false)):
 		return {}
-	var p := combat.player
-	var options := {}
-	for id in cfg.get_value("bosses.seal.relic_priority", []):
-		if p.relics.has(id):
-			options["relic"] = id
-			break
-	if not p.companions.is_empty():
-		var best := 0
-		for i in p.companions.size():
-			var a := Card.from_code(p.companions[i])
-			var b := Card.from_code(p.companions[best])
-			if a.rank > b.rank or (a.rank == b.rank and int(p.companion_stars[i]) > int(p.companion_stars[best])):
-				best = i
-		options["companion"] = best
-	if not p.deck.is_empty():
-		var counts := {}
-		for c in p.deck:
-			counts[c.suit] = int(counts.get(c.suit, 0)) + 1
-		var top := -1
-		for su in range(4):
-			if counts.has(su) and (top < 0 or counts[su] > counts[top]):
-				top = su
-		options["suit"] = top
-	if p.deck.size() > 1:
-		var bc: Card = p.deck[0]
-		for c in p.deck:
-			if c.rank > bc.rank:
-				bc = c
-		options["card"] = bc.uid
-	var kinds := (cfg.get_value("bosses.seal.kinds", []) as Array).filter(func(k): return options.has(k))
+	# KAN-107: a boss with "seal_set" seals each kind listed (e.g. card + relic) instead of one random
+	# kind; "seal_fallback" is used when a kind in the set is missing (no relic → two cards).
+	var boss := _boss_id(combat)
+	var def := get_def(cfg, boss) if boss != "" else {}
+	if def.has("seal_set"):
+		var set_kinds: Array = def.seal_set
+		if not set_kinds.all(func(k): return _seal_option(cfg, combat, k, []) != null):
+			set_kinds = def.get("seal_fallback", [])
+		for k in set_kinds:
+			var taken: Array = combat.seals.filter(func(x): return x.kind == k).map(func(x): return x.id)
+			var item = _seal_option(cfg, combat, k, taken)
+			if item != null:
+				_apply_seal(cfg, combat, k, item)
+		return combat.seal
+	var kinds := (cfg.get_value("bosses.seal.kinds", []) as Array).filter(func(k): return _seal_option(cfg, combat, k, []) != null)
 	if kinds.is_empty():
 		return {}
 	var kind: String = rng.pick(kinds)
-	var id = options[kind]
+	_apply_seal(cfg, combat, kind, _seal_option(cfg, combat, kind, []))
+	return combat.seal
+
+static func _boss_id(combat: Combat) -> String:
+	for m in combat.encounter_deck + combat.lineup:
+		if m.is_boss:
+			return m.boss_id
+	return ""
+
+## The best item of `kind` the player has (not one already in `taken`), or null. KAN-099 rules: relic =
+## first owned in relic_priority; companion = highest rank, then stars; suit = most cards in the deck;
+## card = highest rank (only with more than one card in the deck).
+static func _seal_option(cfg: GameConfig, combat: Combat, kind: String, taken: Array):
+	var p := combat.player
+	match kind:
+		"relic":
+			for id in cfg.get_value("bosses.seal.relic_priority", []):
+				if p.relics.has(id) and not taken.has(id):
+					return id
+		"companion":
+			if p.companions.is_empty():
+				return null
+			var best := 0
+			for i in p.companions.size():
+				var a := Card.from_code(p.companions[i])
+				var b := Card.from_code(p.companions[best])
+				if a.rank > b.rank or (a.rank == b.rank and int(p.companion_stars[i]) > int(p.companion_stars[best])):
+					best = i
+			return best
+		"suit":
+			if p.deck.is_empty():
+				return null
+			var counts := {}
+			for c in p.deck:
+				counts[c.suit] = int(counts.get(c.suit, 0)) + 1
+			var top := -1
+			for su in range(4):
+				if counts.has(su) and (top < 0 or counts[su] > counts[top]):
+					top = su
+			return top
+		"card":
+			if p.deck.size() - taken.size() <= 1:
+				return null
+			var bc: Card = null
+			for c in p.deck:
+				if not taken.has(c.uid) and (bc == null or c.rank > bc.rank):
+					bc = c
+			return bc.uid if bc else null
+	return null
+
+static func _apply_seal(cfg: GameConfig, combat: Combat, kind: String, id) -> void:
+	var p := combat.player
 	var label := ""
 	match kind:
 		"relic":
@@ -158,5 +197,7 @@ static func choose_seal(cfg: GameConfig, rng: Rng, combat: Combat) -> Dictionary
 					label = c.label()
 					combat.piles.draw_pile.erase(c)
 					break
-	combat.seal = {"kind": kind, "id": id, "label": label}
-	return combat.seal
+	var s := {"kind": kind, "id": id, "label": label}
+	combat.seals.append(s)
+	if combat.seal.is_empty():
+		combat.seal = s

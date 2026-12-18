@@ -14,6 +14,8 @@ var player: PlayerState
 var piles: DeckPiles
 ## KAN-099: what the boss sealed for this fight: {kind: relic|companion|suit|card, id, label}, or {}.
 var seal := {}
+## KAN-107: every seal this fight (a boss with a seal_set seals more than one); seal is the first.
+var seals: Array = []
 
 var lineup: Array[Monster] = []
 var encounter_deck: Array[Monster] = []
@@ -92,14 +94,14 @@ func _init(cfg_in: GameConfig, rng_in: Rng, player_in: PlayerState, monsters: Ar
 
 ## KAN-099: true when the boss's seal forbids playing this card (its suit is sealed).
 func card_sealed(card: Card) -> bool:
-	return str(seal.get("kind", "")) == "suit" and card.suit == int(seal.id)
+	return seals.any(func(s): return str(s.kind) == "suit" and card.suit == int(s.id))
 
 ## KAN-099: true when the boss sealed this relic / companion slot for the fight.
 func relic_sealed(id: String) -> bool:
-	return str(seal.get("kind", "")) == "relic" and str(seal.id) == id
+	return seals.any(func(s): return str(s.kind) == "relic" and str(s.id) == id)
 
 func companion_sealed(slot: int) -> bool:
-	return str(seal.get("kind", "")) == "companion" and int(seal.id) == slot
+	return seals.any(func(s): return str(s.kind) == "companion" and int(s.id) == slot)
 
 ## KAN-101: counts one use for every owned relic whose mods set `mod_key`.
 func _credit_relics(mod_key: String) -> void:

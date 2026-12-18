@@ -212,6 +212,60 @@ func test_need_text_for_joker_is_critical_only() -> void:
 	assert_true(g.current.need_text(joker).begins_with("Critical"), g.current.need_text(joker))
 	g.queue_free()
 
+## KAN-107 playtest: the Joker's RULE BREAK text ran into the boss caption ("Critical: 6 or doubles or
+## 5 + heads", "⚔ 4 per try"). Every rule break × relic setup (Lucky Coin lengthens the caption, a
+## second relic changes the seal) × catches left: the rule box overlaps nothing and stays on screen.
+func test_rule_break_box_clear_of_boss_caption_and_seal() -> void:
+	pending = true
+	var cfg := GameConfig.default_config()
+	var checked := 0
+	for relics in [[], ["lucky_coin"], ["loaded_die", "lucky_coin"], ["hourglass", "whetstone", "lucky_coin"]]:
+		var run := Run.start(cfg, 5)
+		for id in relics:
+			Relics.acquire(cfg, run.player, id)
+		run.act_index = 2
+		run.current_node = run.map.rows[6][0]
+		run.encounter_def = Bosses.encounter_def(cfg, run.rng, 2)
+		run._start_combat()
+		var g = load("res://scenes/main.tscn").instantiate()
+		g.skip_title = true
+		g.autosave = false
+		(Engine.get_main_loop() as SceneTree).root.add_child(g)
+		g.run = run
+		g.show_current()
+		var s = g.current
+		var c: Combat = run.combat
+		var joker: Monster = c.lineup.filter(func(m): return m.is_boss)[0]
+		var rules: Array = Bosses.get_def(cfg, "joker").rule_breaks
+		for rb in rules:
+			for left in range(1, 7):
+				for k in c.base_mods:  # as Bosses._rule_break: reset, then this rule's mods
+					c.mods[k] = c.base_mods[k] if not (c.base_mods[k] is Array) else c.base_mods[k].duplicate()
+				for k in rb.mods:
+					var v = rb.mods[k]
+					c.mods[k] = int(c.mods[k]) + int(v) if (v is int or v is float) and c.mods.has(k) and not (c.mods[k] is bool) else v
+				c.active_rule = rb
+				joker.catches_needed = left
+				s._refresh()
+				await g.get_tree().process_frame
+				await g.get_tree().process_frame
+				var box: Rect2 = s.rule_panel.get_global_rect()
+				var what := "%s / %s / %d left" % [rb.id, str(relics), left]
+				assert_true(s.rule_panel.visible, what)
+				assert_true(Rect2(0, 0, 1280, 720).encloses(box), "on screen: %s %s" % [what, box])
+				assert_true(box.end.y <= 372.0, "above the dice tray: %s %s" % [what, box])
+				for ctl in s.lineup_box.find_children("*", "Control", true, false):
+					if ctl.is_visible_in_tree() and not ctl.is_queued_for_deletion() and ctl.get_global_rect().has_area():
+						assert_false(box.intersects(ctl.get_global_rect()), "rule box %s overlaps %s %s (%s)" % [box, ctl.get_class(), ctl.get_global_rect(), what])
+				var seal = s.get_node_or_null("SealPanel")
+				if seal:
+					assert_false(box.intersects(seal.get_global_rect()), "overlaps the seal: %s" % what)
+				checked += 1
+		g.queue_free()
+		await (Engine.get_main_loop() as SceneTree).process_frame
+	assert_eq(checked, 4 * 6 * 6)
+	done()
+
 func test_juice_effects_spawn_and_clean_up() -> void:
 	var game = _game_at("combat")
 	var s = game.current
