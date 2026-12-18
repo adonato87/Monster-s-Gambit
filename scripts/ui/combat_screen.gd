@@ -583,9 +583,12 @@ func _render_team() -> void:
 	lbl_team.tooltip_text = "\n\n".join(tips)
 
 ## KAN-099: the boss's seal, right of the boss: what it took, crossed out with a red X.
+## KAN-107: one column per seal (the Joker seals a card and a relic, or two cards).
 func _build_seal() -> void:
-	if combat.seal.is_empty():
+	if combat.seals.is_empty():
 		return
+	var two := combat.seals.size() > 1
+	var col_w := 116.0 if two else 240.0
 	var p := PanelContainer.new()
 	p.name = "SealPanel"
 	p.add_theme_stylebox_override("panel", UITheme.box(Color(0.12, 0.03, 0.04, 0.92), RedX.COLOR, 3, 8))
@@ -600,33 +603,48 @@ func _build_seal() -> void:
 	var head := _label(v, 20, RedX.COLOR)
 	head.text = "%s SEALED:" % _boss_name().to_upper()
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var icon := _seal_icon()
-	icon.custom_minimum_size = Vector2(92, 120)
-	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	v.add_child(icon)
-	RedX.cover(icon)
-	var what := _label(v, 22, UITheme.CREAM)
-	what.text = str(combat.seal.label)
-	what.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var why := _label(v, 16, UITheme.TAN)
-	why.text = seal_text()
-	why.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	why.autowrap_mode = TextServer.AUTOWRAP_WORD
-	why.custom_minimum_size = Vector2(240, 0)
-	p.tooltip_text = "Every boss seals one of your best things for its fight: a relic, a companion, a suit or a card.\n" + seal_text()
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 6)
+	v.add_child(row)
+	var tips := []
+	for seal in combat.seals:
+		var col := VBoxContainer.new()
+		col.add_theme_constant_override("separation", 4)
+		col.custom_minimum_size = Vector2(col_w, 0)
+		row.add_child(col)
+		var icon := _seal_icon(seal)
+		icon.custom_minimum_size = Vector2(80, 104) if two else Vector2(92, 120)
+		icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		col.add_child(icon)
+		RedX.cover(icon)
+		var what := _label(col, 18 if two else 22, UITheme.CREAM)
+		what.text = str(seal.label)
+		what.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		what.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		what.custom_minimum_size = Vector2(col_w, 0)
+		var why := _label(col, 14 if two else 16, UITheme.TAN)
+		why.text = seal_text(seal)
+		why.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		why.autowrap_mode = TextServer.AUTOWRAP_WORD
+		why.custom_minimum_size = Vector2(col_w, 0)
+		tips.append("%s: %s" % [seal.label, seal_text(seal)])
+	p.tooltip_text = "Every boss seals your best things for its fight: a relic, a companion, a suit or a card.\n" + "\n".join(tips)
 
-## What the seal means for this fight, in a sentence.
-func seal_text() -> String:
-	match str(combat.seal.get("kind", "")):
+## What a seal means for this fight, in a sentence.
+func seal_text(seal: Dictionary = {}) -> String:
+	if seal.is_empty():
+		seal = combat.seal
+	match str(seal.get("kind", "")):
 		"relic": return "This relic does nothing this fight."
 		"companion": return "This companion sits the fight out."
 		"suit": return "Cards of this suit can't be played this fight."
 		"card": return "This card is left out of the fight."
 	return ""
 
-func _seal_icon() -> Control:
-	var id = combat.seal.id
-	match str(combat.seal.kind):
+func _seal_icon(seal: Dictionary) -> Control:
+	var id = seal.id
+	match str(seal.kind):
 		"companion":
 			var t := TextureRect.new()
 			t.texture = Art.monster_card(Card.from_code(player.companions[int(id)]))
@@ -634,9 +652,9 @@ func _seal_icon() -> Control:
 			t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			return t
 		"card", "suit":
-			var c: Card = Card.new(Card.A, int(id)) if combat.seal.kind == "suit" else null  # a suit shows its Ace
+			var c: Card = Card.new(Card.A, int(id)) if seal.kind == "suit" else null  # a suit shows its Ace
 			for d in player.deck:
-				if combat.seal.kind == "card" and d.uid == int(id):
+				if seal.kind == "card" and d.uid == int(id):
 					c = d
 			if c != null:
 				var t := TextureRect.new()
@@ -646,18 +664,18 @@ func _seal_icon() -> Control:
 				return t
 	# A relic or a suit: its name or symbol, big, on a tile.
 	var tile := PanelContainer.new()
-	var rarity = Relics.get_def(cfg, str(id)).get("rarity", "") if combat.seal.kind == "relic" else ""
-	tile.add_theme_stylebox_override("panel", UITheme.box(UITheme.rarity_bg(rarity) if combat.seal.kind == "relic" else Color("f3e2c0"), UITheme.rarity_color(rarity) if combat.seal.kind == "relic" else UITheme.TAN, 2, 8))
+	var rarity = Relics.get_def(cfg, str(id)).get("rarity", "") if seal.kind == "relic" else ""
+	tile.add_theme_stylebox_override("panel", UITheme.box(UITheme.rarity_bg(rarity) if seal.kind == "relic" else Color("f3e2c0"), UITheme.rarity_color(rarity) if seal.kind == "relic" else UITheme.TAN, 2, 8))
 	var l := Label.new()
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD
-	if combat.seal.kind == "suit":
+	if seal.kind == "suit":
 		l.text = Card.SUIT_SYMBOLS[int(id)]
 		l.add_theme_font_size_override("font_size", 64)
 		l.add_theme_color_override("font_color", Color("bf1929") if int(id) >= 2 else Color("1d2a6b"))
 	else:
-		l.text = str(combat.seal.label)
+		l.text = str(seal.label)
 		l.add_theme_font_size_override("font_size", 20)
 		l.add_theme_color_override("font_color", UITheme.rarity_color(rarity))
 	tile.add_child(l)
@@ -668,10 +686,12 @@ func _boss_name() -> String:
 
 ## KAN-099: at the start of the fight, the boss takes its seal with a red banner.
 func _announce_seal() -> void:
-	if combat.seal.is_empty():
+	if combat.seals.is_empty():
 		return
-	_log("[color=#e0203a]%s seals your %s! %s[/color]" % [_boss_name(), combat.seal.label, seal_text()])
-	_float_text("%s SEALED!" % str(combat.seal.label).to_upper(), Vector2(PLAY_X + 140, 300), RedX.COLOR, 44)
+	for seal in combat.seals:
+		_log("[color=#e0203a]%s seals your %s! %s[/color]" % [_boss_name(), seal.label, seal_text(seal)])
+	var names := " + ".join(combat.seals.map(func(x): return str(x.label).to_upper()))
+	_float_text("%s SEALED!" % names, Vector2(PLAY_X + 140, 300), RedX.COLOR, 44)
 	_sfx("curse")
 
 func _companion_name(slot) -> String:

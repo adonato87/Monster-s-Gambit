@@ -150,5 +150,8 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 ### 2026-12-17 – KAN-107 playtest fixes
 - Tried max health 36 for rarer strong relic pairs; the owner's playtests (three Act 2 losses) showed it too hard, so it stays 44 (see BALANCE.md). Relics are coloured by rarity; the reward screen has a Continue button; the Lucky Coin catch button reads FLIP COIN!.
 
+### 2026-12-18 – KAN-107 playtest: Bosses
+- Witch Queen 5 catches / strike 5; Joker 5 catches, strike 4 +2 a turn, seals the best card and a relic (two cards without relics). Strong bot: 24% die to the Witch Queen, 41% to the Joker, 41% win (BALANCE.md). Loaded Die glows when it makes a catch; the Joker's rule break has its own box; reward cards clear the Continue button.
+
 ## Next available task
 See the TO DO column of `docs/KANBAN.md`.

@@ -310,3 +310,22 @@ The owner kept losing health in an Act 2 Elite: three ♥ (regenerate) Monsters 
 | Act 3 Elite: died in it | 3.6% → 1.3% | 19.2% → 11.2% |
 
 Bots catch fast, so they see about 1–2 regenerations per Elite. A person who takes 6+ turns with three ♥ standing saw up to 3 per turn; now at most 1.
+
+### KAN-107 playtest: Bosses that are not pushovers (scenario H)
+The owner beat the 3-catch Witch Queen in one turn and found the Joker easy. Target: about 30% of runs die at each of the Act 2 and Act 3 Bosses, and at most ~40% of runs win; Act 1 stays easy. The owner plays close to the strong bot, so it is the yardstick. Nine setups, `./simulate.sh 200 <bot> 21 <overrides>` (3,600 runs):
+
+| Setup | Strong: dies to WQ | Strong: dies to Joker | Strong wins | Simple wins |
+|---|---|---|---|---|
+| WQ 5 catches, Joker 6 | 8.5% | 45% | 46.5% | 16% |
+| A: WQ strike 5; Joker 6 catches, strike 6, hit 6 | 24% | 96% | 3% | 3% |
+| B: Joker 5 catches, strike 6, hit 5 | 8.5% | 71% | 24.5% | 11% |
+| C: WQ strike 5; Joker 4 catches, strike 7, hit 7 | 24% | 59% | 29% | 13% |
+| D: Joker 5 catches, strike 4 +1 a turn | 8.5% | 35% | 55% | 20.5% |
+| E: D + Joker seals best card + relic | 8.5% | 33% | 56.5% | 22% |
+| F: E + WQ strike 5 | 24% | 31% | 48.5% | 19.5% |
+| G: F with a 6-catch Joker | 24% | 63% | 26% | 10% |
+| **H: F with the strike +2 a turn (chosen)** | **24%** | **41%** | **41%** | **16.5%** |
+
+The card + relic seal on its own changes little (D vs E): the old single random seal sometimes took a whole suit or the best companion. Act 1 is unchanged (King: 0% deaths).
+
+Relic-pair check on H (strong bot, every pair given at the start, 153 × 10 = 1,530 runs, `tools/relic_sim.gd`, which now records `died_in`): the Witch Queen kills 26.2% of the runs that reach her, the Joker 26.4%; 52.5% win (two relics from the start is stronger than finding them). Per relic, when held from the start: Steady Hand 85% wins, Hourglass 68%, Leech Fang 66%; Glass Charm 32%, Near Miss 39%. No pair makes the Joker harmless except Steady Hand pairs (rare; KAN-107 keeps strong pairs to ~20% of runs).
