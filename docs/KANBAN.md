@@ -30,29 +30,28 @@ Depends on: KAN-075
 Status: TO DO · Spec: P-07  
 Depends on: KAN-075  
 
-## IN PROGRESS (1)
+## IN PROGRESS (2)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
+**KAN-114 – Boss caption fits above the dice tray (wider for a lone boss)**  
+Status: IN PROGRESS · Spec: §9  
+Depends on: KAN-087  
+
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (2)
+## PR OPEN (1)
 
-**KAN-111 – Card options always fit right of the hand, below the dice and End Turn**  
-Status: PR OPEN · Spec: §-  
-Depends on: KAN-092  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/124  
+**KAN-113 – Board cleared with Monsters waiting: banner, empty-board note, End Turn glows**  
+Status: PR OPEN · Spec: §4  
+Depends on: KAN-090  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/126  
 
-**KAN-112 – Reward screen: companion swap animation; Your team shows the kept companion**  
-Status: PR OPEN · Spec: §13.8  
-Depends on: KAN-096  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/125  
-
-## COMPLETE (103)
+## COMPLETE (105)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -553,6 +552,16 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/121
 Status: COMPLETE · Spec: §10  
 Depends on: KAN-105  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/122  
+
+**KAN-111 – Card options always fit right of the hand, below the dice and End Turn**  
+Status: COMPLETE · Spec: §-  
+Depends on: KAN-092  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/124  
+
+**KAN-112 – Reward screen: companion swap animation; Your team shows the kept companion**  
+Status: COMPLETE · Spec: §13.8  
+Depends on: KAN-096  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/125  
 
 ## BLOCKED (0)
 

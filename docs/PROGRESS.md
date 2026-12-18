@@ -120,14 +120,15 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-108 | macOS export build (universal, ad-hoc signed) | COMPLETE | KAN-026 | https://github.com/adonato87/Monster-s-Gambit/pull/120 |
 | KAN-109 | Cursed and sealed hand cards: explaining tooltip and a CURSED / SEALED tag | COMPLETE | KAN-099 | https://github.com/adonato87/Monster-s-Gambit/pull/121 |
 | KAN-110 | Whetstone text: only ♠ card nudges move ±2 (companion nudges stay ±1) | COMPLETE | KAN-105 | https://github.com/adonato87/Monster-s-Gambit/pull/122 |
-| KAN-111 | Card options always fit right of the hand, below the dice and End Turn | PR OPEN | KAN-092 | https://github.com/adonato87/Monster-s-Gambit/pull/124 |
-| KAN-112 | Reward screen: companion swap animation; Your team shows the kept companion | PR OPEN | KAN-096 | https://github.com/adonato87/Monster-s-Gambit/pull/125 |
+| KAN-111 | Card options always fit right of the hand, below the dice and End Turn | COMPLETE | KAN-092 | https://github.com/adonato87/Monster-s-Gambit/pull/124 |
+| KAN-112 | Reward screen: companion swap animation; Your team shows the kept companion | COMPLETE | KAN-096 | https://github.com/adonato87/Monster-s-Gambit/pull/125 |
+| KAN-113 | Board cleared with Monsters waiting: banner, empty-board note, End Turn glows | PR OPEN | KAN-090 | https://github.com/adonato87/Monster-s-Gambit/pull/126 |
+| KAN-114 | Boss caption fits above the dice tray (wider for a lone boss) | IN PROGRESS | KAN-087 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-- KAN-111 – Card options always fit right of the hand, below the dice and End Turn: https://github.com/adonato87/Monster-s-Gambit/pull/124 (branch `feature/KAN-111-card-options-fit`)
-- KAN-112 – Reward screen: companion swap animation; Your team shows the kept companion: https://github.com/adonato87/Monster-s-Gambit/pull/125 (branch `feature/KAN-112-companion-swap`)
+- KAN-113 – Board cleared with Monsters waiting: banner, empty-board note, End Turn glows: https://github.com/adonato87/Monster-s-Gambit/pull/126 (branch `feature/KAN-113-board-cleared-note`)
 <!-- PRS:END -->
 
 ## Session log
@@ -167,6 +168,9 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 
 ### 2026-12-18 – KAN-112
 - Keeping a companion animates in "Your team": the one that leaves slides out, the new one grows in (it used to keep showing the one that left). GIF: `docs/media/KAN-112-companion-swap.gif`.
+
+### 2026-12-18 – KAN-113
+- Catching every Monster on the board while more wait: BOARD CLEARED! banner, the empty board says how many arrive next turn, the hint says End Turn and End Turn glows. Also fixed the flaky `test_treasure_centred` (random seed without a treasure).
 
 ## Next available task
 See the TO DO column of `docs/KANBAN.md`.

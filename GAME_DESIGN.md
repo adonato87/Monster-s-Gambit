@@ -74,7 +74,7 @@ A combat turn runs these steps in order (implement as an explicit state machine)
    - Companion actives and Focus (§15.2) may be used at any time during the Action step, like suit powers.
    - When the Action step ends, the turn's Trophy hand pays out (§15.3).
 4. **Enemy response** – every Monster still in the lineup deals its intent damage. Block absorbs damage first. Then trait effects at end of turn resolve (§4.4).
-5. **Cleanup** – discard the hand (played and unplayed). Block resets to 0. Refill the lineup from the encounter deck up to the lineup size.
+5. **Cleanup** – discard the hand (played and unplayed). Block resets to 0. Refill the lineup from the encounter deck up to the lineup size. (If the player catches the whole lineup while Monsters still wait, the board says how many arrive next turn and End Turn glows, KAN-113.)
 6. **Encounter check** – if the lineup and encounter deck are both empty, the encounter is won (§5.2). If health ≤ 0, the run ends in defeat (§11).
 
 ### §3.1 Catch resolution

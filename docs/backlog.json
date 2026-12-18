@@ -1324,7 +1324,7 @@
         "KAN-092"
       ],
       "spec": "§-",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-111-card-options-fit",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/124",
       "blocker": ""
@@ -1336,9 +1336,33 @@
         "KAN-096"
       ],
       "spec": "§13.8",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-112-companion-swap",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/125",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-113",
+      "title": "Board cleared with Monsters waiting: banner, empty-board note, End Turn glows",
+      "depends_on": [
+        "KAN-090"
+      ],
+      "spec": "§4",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-113-board-cleared-note",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/126",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-114",
+      "title": "Boss caption fits above the dice tray (wider for a lone boss)",
+      "depends_on": [
+        "KAN-087"
+      ],
+      "spec": "§9",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-114-boss-caption-fit",
+      "pr": "",
       "blocker": ""
     }
   ]

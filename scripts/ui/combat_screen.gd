@@ -439,6 +439,9 @@ func _handle(events: Array) -> void:
 				var cm := _monster_by_id(e.monster)
 				_float_text("+%d pts" % e.points, Vector2(PLAY_X + 360, 250), Color("ffd35a"), 34)
 				_log("[color=#ffd35a]Caught %s (+%d)[/color]" % [cm.label() if cm else "?", e.points])
+				if board_waiting() > 0:  # KAN-113: the board is empty but the fight goes on
+					_float_text("BOARD CLEARED!", Vector2(PLAY_X + 250, 140), UITheme.GOOD, 44)
+					_log("[color=#8fd18f]Board cleared! %s next turn.[/color]" % waiting_text())
 			"damage":
 				if e.taken > 0:
 					_sfx("hit")
@@ -702,9 +705,30 @@ func _companion_name(slot) -> String:
 		return "Companion"
 	return Companions.slot_def(cfg, player, i).name
 
+## KAN-113 (playtest): Monsters still waiting in the encounter deck while the board is empty (they
+## come in when the turn ends, §4 step 5), or 0. The fight is not won until they are caught too.
+func board_waiting() -> int:
+	if combat.is_over() or not combat.lineup.is_empty():
+		return 0
+	return combat.encounter_deck.size()
+
+func waiting_text() -> String:
+	var n := board_waiting()
+	return "%d more Monster%s arrive%s" % [n, "" if n == 1 else "s", "s" if n == 1 else ""]
+
 func _render_lineup() -> void:
 	for c in lineup_box.get_children():
 		c.queue_free()
+	if board_waiting() > 0:  # KAN-113: say why the board is empty and what to do
+		var note := Label.new()
+		note.name = "WaitingNote"
+		note.text = "Board cleared!\n%s next turn.\nEnd Turn to bring them in." % waiting_text()
+		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		note.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		note.add_theme_font_size_override("font_size", 32)
+		note.add_theme_color_override("font_color", UITheme.GOOD)
+		lineup_box.add_child(note)
+		return
 	var n := maxi(combat.lineup_size, combat.lineup.size())
 	var factor := 2.0 if n <= 3 else 1.5
 	# KAN-083: 6+ Monsters (Act 3, Crowded Wilds) shrink the cards and gaps to stay left of the ? / Settings buttons.
@@ -793,7 +817,7 @@ func _render_dice() -> void:
 		rule_panel.reset_size()  # a shorter rule than the last one: shrink the box
 	var m := combat.target()
 	if m == null:
-		lbl_target.text = "Pick a Monster to catch"
+		lbl_target.text = "Board cleared!" if board_waiting() > 0 else "Pick a Monster to catch"
 		lbl_preview.text = ""
 	else:
 		var o1 := roundi(combat.odds(m.id, 1) * 100)
@@ -825,6 +849,8 @@ func _render_dice() -> void:
 			lbl_preview.text = ""
 	if combat.is_over():
 		lbl_hint.text = ""  # KAN-088: no "Roll 1 or 2 dice" after the fight has ended
+	elif board_waiting() > 0:
+		lbl_hint.text = "%s next turn – End Turn  [E]" % waiting_text()
 	elif awaiting_die:
 		lbl_hint.text = "Click a die" + (" for the Loaded Die" if pending_play.has("_relic") else (" for the " + _companion_name(pending_play._companion) if pending_play.has("_companion") else ""))
 	elif pending_play.get("_await", "") == "face":
@@ -960,6 +986,7 @@ func _render_controls() -> void:
 	btn_catch.add_theme_stylebox_override("normal", UITheme.box(Color("8a6a12") if coin else Color("3d6b2a"), UITheme.DARK, 3, 10))
 	btn_catch.add_theme_stylebox_override("hover", UITheme.box(Color("ffd35a") if coin else UITheme.GOOD, UITheme.DARK, 3, 10))
 	btn_end.disabled = not active or end_turn_locked
+	_set_glow(btn_end, active and board_waiting() > 0)  # KAN-113: the only thing left to do this turn
 	var uses := int(combat.relic_uses.get("loaded_die", 0))
 	btn_relic.visible = player.has_relic("loaded_die")
 	btn_relic.text = "Loaded Die → 6 (%d)" % uses

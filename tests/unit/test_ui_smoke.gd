@@ -425,6 +425,43 @@ func test_card_options_never_cover_dice_buttons_or_hand() -> void:
 	game.queue_free()
 	done()
 
+## KAN-113 playtest: catching every Monster on the board while more wait in the encounter deck left an
+## empty board and no word on what to do. The board says how many arrive next turn, End Turn glows,
+## and ending the turn brings them in.
+func test_board_cleared_with_monsters_waiting() -> void:
+	var game = _game_at("combat")
+	var s = game.current
+	var c: Combat = game.run.combat
+	assert_false(c.encounter_deck.is_empty(), "this fight has Monsters waiting")
+	var waiting := c.encounter_deck.size()
+	assert_eq(s.board_waiting(), 0, "board not empty yet")
+	assert_true(s.btn_end.get_node_or_null("Glow") == null, "no glow while Monsters are on the board")
+	while not c.lineup.is_empty():  # catch everything on the board
+		var m: Monster = c.lineup[0]
+		s._handle(c.select_target(m.id))
+		c.roll(1)
+		c.dice = [6]
+		s._handle(c.confirm())
+		c.attempts_left = 3
+	s.rolling = false
+	s._refresh()
+	assert_false(c.is_over(), "not won: Monsters still waiting")
+	assert_eq(s.board_waiting(), waiting)
+	var is_note := func(x): return x is Label and x.text.begins_with("Board cleared!") and Modal._alive(x)
+	var notes: Array = s.lineup_box.get_children().filter(is_note)
+	assert_eq(notes.size(), 1, "a note where the Monsters were")
+	assert_true(notes[0].text.contains("%d more Monster" % waiting), notes[0].text)
+	assert_true(s.lbl_hint.text.contains("End Turn"), s.lbl_hint.text)
+	assert_eq(s.lbl_target.text, "Board cleared!")
+	assert_true(s.btn_end.get_node_or_null("Glow") != null, "End Turn glows")
+	s._handle(c.end_turn())
+	s._refresh()
+	assert_false(c.lineup.is_empty(), "they came in")
+	assert_eq(s.board_waiting(), 0)
+	assert_true(s.btn_end.get_node_or_null("Glow") == null, "glow off again")
+	assert_eq(s.lineup_box.get_children().filter(is_note).size(), 0)
+	game.queue_free()
+
 func test_juice_effects_spawn_and_clean_up() -> void:
 	var game = _game_at("combat")
 	var s = game.current
@@ -1770,6 +1807,12 @@ func test_treasure_centred() -> void:
 	game.skip_title = true
 	game.autosave = false
 	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	# KAN-113: the game starts from a random seed and not every Act 1 map has a treasure (the test
+	# failed now and then): use the first seed whose map has one.
+	for seed in range(1, 200):
+		game.new_run(seed)
+		if range(game.run.map.nodes.size()).any(func(id): return game.run.map.node(id).type == "treasure"):
+			break
 	DebugJump.go(game, game.run, "treasure")
 	game.run.treasure = {"kind": "gold", "gold": 45}
 	game.show_current()
