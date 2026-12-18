@@ -122,7 +122,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-110 | Whetstone text: only ♠ card nudges move ±2 (companion nudges stay ±1) | COMPLETE | KAN-105 | https://github.com/adonato87/Monster-s-Gambit/pull/122 |
 | KAN-111 | Card options always fit right of the hand, below the dice and End Turn | COMPLETE | KAN-092 | https://github.com/adonato87/Monster-s-Gambit/pull/124 |
 | KAN-112 | Reward screen: companion swap animation; Your team shows the kept companion | COMPLETE | KAN-096 | https://github.com/adonato87/Monster-s-Gambit/pull/125 |
-| KAN-113 | Board cleared with Monsters waiting: banner, empty-board note, End Turn glows | IN PROGRESS | KAN-090 | – |
+| KAN-113 | Board cleared with Monsters waiting: banner, empty-board note, End Turn glows | TESTING | KAN-090 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
@@ -167,6 +167,9 @@ _none_
 
 ### 2026-12-18 – KAN-112
 - Keeping a companion animates in "Your team": the one that leaves slides out, the new one grows in (it used to keep showing the one that left). GIF: `docs/media/KAN-112-companion-swap.gif`.
+
+### 2026-12-18 – KAN-113
+- Catching every Monster on the board while more wait: BOARD CLEARED! banner, the empty board says how many arrive next turn, the hint says End Turn and End Turn glows. Also fixed the flaky `test_treasure_centred` (random seed without a treasure).
 
 ## Next available task
 See the TO DO column of `docs/KANBAN.md`.
