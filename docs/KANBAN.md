@@ -2,7 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (4)
+## BACKLOG (12)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: BACKLOG · Spec: §13 §14  
@@ -20,6 +20,38 @@ Depends on: KAN-076, KAN-077
 Status: BACKLOG · Spec: P-07  
 Depends on: KAN-078, KAN-079  
 
+**KAN-117 – VFX: counter pop when Health/Gold/Points change**  
+Status: BACKLOG · Spec: docs/vfx-plan.md  
+Depends on: KAN-116  
+
+**KAN-118 – VFX: damage splatter particles at Health**  
+Status: BACKLOG · Spec: docs/vfx-plan.md  
+Depends on: KAN-117  
+
+**KAN-119 – VFX: foil shimmer on Boss cards**  
+Status: BACKLOG · Spec: docs/vfx-plan.md  
+Depends on: KAN-118  
+
+**KAN-120 – VFX: title logo letters bob**  
+Status: BACKLOG · Spec: docs/vfx-plan.md  
+Depends on: KAN-119  
+
+**KAN-121 – VFX: treasure open burst**  
+Status: BACKLOG · Spec: docs/vfx-plan.md  
+Depends on: KAN-120  
+
+**KAN-122 – VFX: reward card flip-in**  
+Status: BACKLOG · Spec: docs/vfx-plan.md  
+Depends on: KAN-121  
+
+**KAN-123 – VFX: Monster fly-in when entering the board**  
+Status: BACKLOG · Spec: docs/vfx-plan.md  
+Depends on: KAN-122  
+
+**KAN-124 – VFX: Boss intro focus (dim + zoom)**  
+Status: BACKLOG · Spec: docs/vfx-plan.md  
+Depends on: KAN-123  
+
 ## TO DO (2)
 
 **KAN-076 – Core: Essence pool, earn on catch, companion actives, end-of-fight gold conversion, logged actions**  
@@ -30,29 +62,25 @@ Depends on: KAN-075
 Status: TO DO · Spec: P-07  
 Depends on: KAN-075  
 
-## IN PROGRESS (1)
+## IN PROGRESS (2)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
+**KAN-116 – VFX: setup (autoload, toggles, own RNG) + button press squash**  
+Status: IN PROGRESS · Spec: docs/vfx-plan.md  
+Depends on: KAN-115  
+
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (2)
+## PR OPEN (0)
 
-**KAN-114 – Boss caption fits above the dice tray (wider for a lone boss)**  
-Status: PR OPEN · Spec: §9  
-Depends on: KAN-087  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/128  
+_empty_
 
-**KAN-115 – Milestone: rename the game to Cavaldo (logo, title, side panels, exports, icon, save migration)**  
-Status: PR OPEN · Spec: §1  
-Depends on: KAN-114  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/129  
-
-## COMPLETE (106)
+## COMPLETE (108)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -568,6 +596,16 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/125
 Status: COMPLETE · Spec: §4  
 Depends on: KAN-090  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/126  
+
+**KAN-114 – Boss caption fits above the dice tray (wider for a lone boss)**  
+Status: COMPLETE · Spec: §9  
+Depends on: KAN-087  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/128  
+
+**KAN-115 – Milestone: rename the game to Cavaldo (logo, title, side panels, exports, icon, save migration)**  
+Status: COMPLETE · Spec: §1  
+Depends on: KAN-114  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/129  
 
 ## BLOCKED (0)
 

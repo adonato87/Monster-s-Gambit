@@ -123,14 +123,22 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-111 | Card options always fit right of the hand, below the dice and End Turn | COMPLETE | KAN-092 | https://github.com/adonato87/Monster-s-Gambit/pull/124 |
 | KAN-112 | Reward screen: companion swap animation; Your team shows the kept companion | COMPLETE | KAN-096 | https://github.com/adonato87/Monster-s-Gambit/pull/125 |
 | KAN-113 | Board cleared with Monsters waiting: banner, empty-board note, End Turn glows | COMPLETE | KAN-090 | https://github.com/adonato87/Monster-s-Gambit/pull/126 |
-| KAN-114 | Boss caption fits above the dice tray (wider for a lone boss) | PR OPEN | KAN-087 | https://github.com/adonato87/Monster-s-Gambit/pull/128 |
-| KAN-115 | Milestone: rename the game to Cavaldo (logo, title, side panels, exports, icon, save migration) | PR OPEN | KAN-114 | https://github.com/adonato87/Monster-s-Gambit/pull/129 |
+| KAN-114 | Boss caption fits above the dice tray (wider for a lone boss) | COMPLETE | KAN-087 | https://github.com/adonato87/Monster-s-Gambit/pull/128 |
+| KAN-115 | Milestone: rename the game to Cavaldo (logo, title, side panels, exports, icon, save migration) | COMPLETE | KAN-114 | https://github.com/adonato87/Monster-s-Gambit/pull/129 |
+| KAN-116 | VFX: setup (autoload, toggles, own RNG) + button press squash | IN PROGRESS | KAN-115 | – |
+| KAN-117 | VFX: counter pop when Health/Gold/Points change | BACKLOG | KAN-116 | – |
+| KAN-118 | VFX: damage splatter particles at Health | BACKLOG | KAN-117 | – |
+| KAN-119 | VFX: foil shimmer on Boss cards | BACKLOG | KAN-118 | – |
+| KAN-120 | VFX: title logo letters bob | BACKLOG | KAN-119 | – |
+| KAN-121 | VFX: treasure open burst | BACKLOG | KAN-120 | – |
+| KAN-122 | VFX: reward card flip-in | BACKLOG | KAN-121 | – |
+| KAN-123 | VFX: Monster fly-in when entering the board | BACKLOG | KAN-122 | – |
+| KAN-124 | VFX: Boss intro focus (dim + zoom) | BACKLOG | KAN-123 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-- KAN-114 – Boss caption fits above the dice tray (wider for a lone boss): https://github.com/adonato87/Monster-s-Gambit/pull/128 (branch `feature/KAN-114-boss-caption-fit`)
-- KAN-115 – Milestone: rename the game to Cavaldo (logo, title, side panels, exports, icon, save migration): https://github.com/adonato87/Monster-s-Gambit/pull/129 (branch `feature/KAN-115-rename-cavaldo`)
+_none_
 <!-- PRS:END -->
 
 ## Session log
