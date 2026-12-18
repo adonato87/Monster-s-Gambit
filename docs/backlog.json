@@ -1432,7 +1432,7 @@
         "KAN-119"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-120-vfx-logo-bob",
       "pr": "",
       "blocker": ""

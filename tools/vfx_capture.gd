@@ -92,3 +92,8 @@ func _scene_boss_shimmer() -> void:
 	root.add_child(game)
 	length = 120
 	crop = Rect2i(420, 190, 460, 290)
+
+func _scene_logo_bob() -> void:
+	root.add_child(game)
+	length = 90
+	crop = Rect2i(330, 0, 620, 200)

@@ -9,6 +9,7 @@ const DEFAULTS := {
 	"counter_pop": true,
 	"damage_splatter": true,
 	"boss_shimmer": true,
+	"logo_bob": true,
 }
 
 static var path := "user://vfx.cfg"

@@ -219,3 +219,51 @@ func test_boss_shimmer_phase_is_stable_across_rebuilds() -> void:
 	var p := "res://Assets/Monsters/bosses/boss-joker.png"
 	assert_eq(bs.phase_for(p), bs.phase_for(p), "same Boss, same phase: no restart when combat rebuilds")
 	assert_ne(bs.phase_for(p), bs.phase_for("res://Assets/Monsters/bosses/boss-witch-queen.png"))
+
+# ---- KAN-120 logo bob ---------------------------------------------------------------------------
+
+func _title() -> Node:
+	var game = load("res://scenes/main.tscn").instantiate()
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	return game
+
+func test_logo_bob_letters_line_up_with_the_logo() -> void:
+	VFXSettings.set_all(true)
+	var game = _title()
+	var logo: LogoView = game.current.get_node("Logo")
+	var rect := logo.get_rect()
+	var lb = _vfx().get_node("logo_bob")
+	var box: Control = lb.attach(logo)
+	assert_true(box != null, "title logo gets per-letter copies")
+	var body: Control = box.get_child(2)  # layers: glow, shadow, body, top – drawn in that order
+	assert_eq(box.get_child_count(), 4, "drawn layer by layer, like the logo")
+	assert_eq(body.get_child_count(), logo.text.length())
+	for i in logo.text.length():  # each letter starts where it starts in the whole word (kerning included)
+		assert_eq(body.get_child(i).position.x, LogoView.text_width(logo.font_px, logo.text.substr(0, i)))
+	var last: Control = body.get_child(logo.text.length() - 1)
+	var end := last.position.x + LogoView.text_width(logo.font_px, logo.text.right(1))
+	assert_near(end, LogoView.text_width(logo.font_px), 4.0, "the last letter ends where the word ends")
+	assert_eq(logo.get_rect(), rect, "the logo's own rect is unchanged (layout untouched)")
+	lb._process(0.5)
+	var moved := false
+	for c in body.get_children():
+		moved = moved or c.position.y != 0.0 or c.rotation != 0.0
+	assert_true(moved, "letters bob")
+	for i in logo.text.length():
+		assert_eq(box.get_child(0).get_child(i).rotation, body.get_child(i).rotation, "a letter's glow moves with it")
+	game.free()
+
+func test_logo_bob_only_on_title_and_off_does_nothing() -> void:
+	var lb = _vfx().get_node("logo_bob")
+	var side := LogoView.fit(230, 84)
+	assert_false(lb.is_title_logo(side), "side-panel logos stay still")
+	side.free()
+	VFXSettings.set_all(false)
+	var game = _title()
+	var logo: LogoView = game.current.get_node("Logo")
+	assert_true(lb.attach(logo) == null)
+	assert_false(logo.has_node("VFXLetters"))
+	for c in logo.get_children():
+		assert_true((c as CanvasItem).visible, "logo drawn as usual")
+	game.free()
+	VFXSettings.set_all(true)
