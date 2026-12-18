@@ -383,3 +383,58 @@ func test_reward_flip_off_does_nothing() -> void:
 	assert_eq(cards[0].content().scale, Vector2.ONE)
 	game.free()
 	VFXSettings.set_all(true)
+
+# ---- KAN-123 monster fly-in ---------------------------------------------------------------------
+
+func _lineup_cards(game) -> Array:
+	return game.current.find_children("*", "CardView", true, false).filter(func(v): return v.payload is Monster and Modal._alive(v))
+
+func test_monster_fly_in_lands_and_restores() -> void:
+	VFXSettings.set_all(true)
+	var game = _combat_game()
+	var cards := _lineup_cards(game)
+	assert_true(cards.size() >= 1, "Monsters on the board")
+	var cv: CardView = cards[0]
+	var tw: Tween = _vfx().get_node("monster_fly_in").fly(cv)
+	assert_true(cv.content().position.y < 0.0, "starts above its slot")
+	assert_eq(cv.content().modulate.a, 0.0)
+	tw.custom_step(2.0)
+	assert_eq(cv.content().position.y, -18.0 if cv.selected else 0.0, "lands in its slot")
+	assert_eq(cv.content().scale, Vector2.ONE)
+	assert_eq(cv.content().modulate.a, 1.0)
+	game.free()
+
+func test_monster_fly_in_only_on_arrival() -> void:
+	VFXSettings.set_all(true)
+	var fi = _vfx().get_node("monster_fly_in")
+	var game = _combat_game()
+	var cards := _lineup_cards(game)
+	var cv: CardView = cards[0]
+	assert_true(fi.combat_screen_of(cv) != null)
+	var screen = fi.combat_screen_of(cv)
+	var seen := {}
+	seen[cv.payload.get_instance_id()] = [Engine.get_process_frames() - 3, 0]  # arrived a few frames ago
+	screen.set_meta("vfx_seen_monsters", seen)
+	cv.content().position.y = 0.0
+	fi._maybe_fly(cv)
+	assert_eq(cv.content().position.y, 0.0, "a Monster already on the board doesn't fly in again on a rebuild")
+	screen.set_meta("vfx_seen_monsters", {})
+	fi._maybe_fly(cv)
+	assert_true(cv.content().position.y < 0.0, "a new arrival flies in")
+	assert_true(screen.get_meta("vfx_seen_monsters").has(cv.payload.get_instance_id()))
+	cv.content().position.y = 0.0
+	fi._maybe_fly(cv)  # the screen rebuilt the lineup again in the same frame: still arriving
+	assert_true(cv.content().position.y < 0.0, "a rebuild in the arrival frame still flies in")
+	game.free()
+
+func test_monster_fly_in_off_does_nothing() -> void:
+	VFXSettings.set_all(false)
+	var game = _combat_game()
+	var cv: CardView = _lineup_cards(game)[0]
+	var screen = _vfx().get_node("monster_fly_in").combat_screen_of(cv)
+	screen.set_meta("vfx_seen_monsters", {})
+	_vfx().get_node("monster_fly_in")._maybe_fly(cv)
+	assert_eq(cv.content().position.y, 0.0)
+	assert_eq(cv.content().modulate.a, 1.0)
+	game.free()
+	VFXSettings.set_all(true)

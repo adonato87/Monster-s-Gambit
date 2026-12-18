@@ -1468,7 +1468,7 @@
         "KAN-122"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-123-vfx-monster-fly-in",
       "pr": "",
       "blocker": ""

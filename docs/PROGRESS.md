@@ -132,7 +132,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-120 | VFX: title logo letters bob | PR OPEN | KAN-119 | https://github.com/adonato87/Monster-s-Gambit/pull/135 |
 | KAN-121 | VFX: treasure open burst | PR OPEN | KAN-120 | https://github.com/adonato87/Monster-s-Gambit/pull/136 |
 | KAN-122 | VFX: reward card flip-in | PR OPEN | KAN-121 | https://github.com/adonato87/Monster-s-Gambit/pull/137 |
-| KAN-123 | VFX: Monster fly-in when entering the board | IN PROGRESS | KAN-122 | – |
+| KAN-123 | VFX: Monster fly-in when entering the board | TESTING | KAN-122 | – |
 | KAN-124 | VFX: Boss intro focus (dim + zoom) | BACKLOG | KAN-123 | – |
 <!-- TASKS:END -->
 
@@ -213,6 +213,9 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 
 ### 2026-12-18 – KAN-122 (VFX)
 - The reward card draft is dealt face-down (the game's card back) and the cards flip face-up one after another (toggle `reward_flip`). Only the first reveal flips; rebuilds after a click don't.
+
+### 2026-12-18 – KAN-123 (VFX)
+- Monsters arriving on the board (opening lineup, refills) drop in from above, fade and grow in, and settle with a small bounce, one after another (toggle `monster_fly_in`). Monsters already on the board never re-animate when the lineup rebuilds.
 
 ## Next available task
 See the TO DO column of `docs/KANBAN.md`.

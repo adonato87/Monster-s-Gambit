@@ -12,6 +12,7 @@ const DEFAULTS := {
 	"logo_bob": true,
 	"treasure_burst": true,
 	"reward_flip": true,
+	"monster_fly_in": true,
 }
 
 static var path := "user://vfx.cfg"

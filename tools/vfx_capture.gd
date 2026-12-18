@@ -115,3 +115,16 @@ func _scene_reward_flip() -> void:
 	crop = Rect2i(280, 60, 760, 420)
 	steps[-12] = func(): DebugJump.go(game, game.run, "reward")
 	steps[6] = func(): game.show_current()
+
+func _scene_monster_fly_in() -> void:
+	game.skip_title = true
+	root.add_child(game)
+	length = 80
+	crop = Rect2i(280, 0, 1000, 400)
+	steps[6] = _start_combat
+	# a Monster leaves the board and the next one comes in (as when a turn starts after a catch)
+	steps[44] = func():
+		var c = _combat().combat
+		c.lineup.pop_front()
+		_combat()._handle(c._refill_lineup())
+		_combat()._refresh()
