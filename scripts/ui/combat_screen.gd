@@ -14,6 +14,7 @@ const W := 1280
 const H := 720
 const PLAY_X := 280  # left edge of the play area (right of the stats panel)
 const CURSE_COLOR := Color("c7a4ff")  # KAN-109: the curse purple, as the "Cursed!" float text
+const OPTIONS_TOP := 548  # KAN-111: card options stay below the dice tray (372 + 168) and End Turn
 const RULE_W := 250  # KAN-107: rule-break box width (as wide as the seal panel)
 const LINEUP_RIGHT := 1128  # right edge of the lineup: the global ? / Settings buttons start at 1144
 
@@ -892,19 +893,56 @@ func _render_hand() -> void:
 		var b := _button(opt.label, func(): _choose_option(opt))
 		b.disabled = not opt.enabled
 		b.tooltip_text = opt.get("why", "")
-		if opts.size() > 4:  # a low ♠ on two dice can offer 7 plays: keep them on screen
-			b.add_theme_font_size_override("font_size", 16)
-			b.custom_minimum_size = Vector2(0, 36)
 		options_box.add_child(b)
 	_fit_options()
 
 ## Keeps the card options inside the screen: they grow upward from the bottom edge and shift left
 ## if they get wide (KAN-088; Shift and CATCH plays made the list long enough to run off the bottom).
+## KAN-111 (playtest): an A♠ with Whetstone offers up to 11 plays; in 2 columns they grew up over End
+## Turn and the dice. The options now always fit the strip right of the hand and below the dice tray
+## (options_area()): the first layout that fits wins – fewest columns, then the largest font.
+const OPTION_STYLES := [[0, 44], [18, 40], [16, 36], [14, 32]]  # [font size (0 = theme), height]
+
 func _fit_options() -> void:
-	options_box.add_theme_constant_override("v_separation", 6 if options_box.get_child_count() > 4 else 8)
+	var area := options_area()
+	var n := options_box.get_child_count()
+	for style in OPTION_STYLES:
+		for cols in range(1, 5):
+			if _try_option_layout(style, cols, n, area):
+				return
+	_try_option_layout(OPTION_STYLES[OPTION_STYLES.size() - 1], 4, n, area)  # never expected (tested)
+	options_box.position = area.position
+
+## Lays the options out with `style` in `cols` columns, bottom-aligned at the area's left edge.
+## True if that fits inside `area`.
+func _try_option_layout(style: Array, cols: int, n: int, area: Rect2) -> bool:
+	if cols > 1 and n <= cols - 1:
+		return false  # more columns than buttons
+	options_box.columns = cols
+	options_box.add_theme_constant_override("v_separation", 6)
+	options_box.add_theme_constant_override("h_separation", 6)
+	for b in options_box.get_children():
+		if int(style[0]) > 0:
+			b.add_theme_font_size_override("font_size", int(style[0]))
+		else:
+			b.remove_theme_font_size_override("font_size")
+		b.custom_minimum_size = Vector2(0, int(style[1]))
 	options_box.reset_size()
 	var sz := options_box.get_combined_minimum_size()
-	options_box.position = Vector2(minf(PLAY_X + 560, W - 6 - sz.x), minf(566, H - 6 - sz.y))
+	options_box.size = sz
+	options_box.position = Vector2(area.position.x, area.end.y - sz.y)
+	return sz.x <= area.size.x and sz.y <= area.size.y
+
+## Where card options may go: right of the hand cards, below the dice tray and the End Turn column,
+## inside the screen. The companion nudge and Loaded Die buttons there hide while options show.
+func options_area() -> Rect2:
+	var right := hand_box.position.x
+	var shown := hand_box.get_children().filter(func(v): return not v.is_queued_for_deletion())
+	for v in shown:
+		right += v.custom_minimum_size.x
+	right += maxf(0, shown.size() - 1) * hand_box.get_theme_constant("separation")
+	var top := OPTIONS_TOP
+	return Rect2(right + 12, top, W - 6 - (right + 12), H - 6 - top)
 
 func _render_controls() -> void:
 	var active := combat.phase == Combat.Phase.ACTION and not rolling

@@ -1312,7 +1312,7 @@
         "KAN-105"
       ],
       "spec": "§10",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-110-whetstone-text",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/122",
       "blocker": ""
@@ -1324,9 +1324,21 @@
         "KAN-092"
       ],
       "spec": "§-",
-      "status": "IN PROGRESS",
+      "status": "PR OPEN",
       "branch": "feature/KAN-111-card-options-fit",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/124",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-112",
+      "title": "Reward screen: companion swap animation; Your team shows the kept companion",
+      "depends_on": [
+        "KAN-096"
+      ],
+      "spec": "§13.8",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-112-companion-swap",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/125",
       "blocker": ""
     }
   ]

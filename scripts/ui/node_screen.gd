@@ -164,7 +164,7 @@ var growth_rows: Array = []
 
 func _team_growth(parent: Control, growth: Array) -> void:
 	growth_rows.clear()
-	if growth.is_empty():
+	if growth.is_empty() and team_swap.is_empty():
 		return
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 4)
@@ -222,6 +222,81 @@ func _team_growth(parent: Control, growth: Array) -> void:
 		tw.tween_callback(func(): show.call(last, final_note))
 		delay += 0.2
 	growth_played = true
+	_team_swap_rows(col)
+
+## KAN-112 (playtest): keeping a companion now shows in "Your team". The row of the one that left
+## slides out to the right and fades while the new one grows in where it was (or at the end of a
+## team that had room). Plays once; later rebuilds show the new team as it is.
+var team_swap := {}  # {slot, from ("" when the team had room), to, played}
+
+func _team_swap_rows(col: VBoxContainer) -> void:
+	if team_swap.is_empty():
+		return
+	var slot := int(team_swap.slot)
+	var rows := col.get_children().filter(func(ch): return ch.name.begins_with("Team_"))
+	var row: HBoxContainer
+	if slot < rows.size():
+		row = rows[slot]
+		for ch in row.get_children():
+			row.remove_child(ch)
+			ch.queue_free()
+	else:
+		row = HBoxContainer.new()
+		row.add_theme_constant_override("separation", 10)
+		row.name = "Team_%d" % slot
+		row.mouse_filter = Control.MOUSE_FILTER_STOP
+		col.add_child(row)
+	row.tooltip_text = Companions.tooltip(run.cfg, run.player, slot)
+	var art := TextureRect.new()
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	art.custom_minimum_size = Vector2(32, 44)
+	art.texture = Art.monster_card(Card.from_code(run.player.companions[slot]))
+	row.add_child(art)
+	_label(row, _companion_title(run.player.companions[slot]), 20, Color("8fd18f"))
+	_label(row, Companions.xp_pips(run.cfg, run.player, slot), 20, Color("ffd35a"))
+	_label(row, "Joined!", 18, UITheme.GOOD)
+	if bool(team_swap.played):
+		return
+	team_swap.played = true
+	row.modulate.a = 0.0
+	row.pivot_offset = Vector2(0, 22)
+	row.scale = Vector2(0.6, 0.6)
+	var from := str(team_swap.from)
+	var tw := create_tween()
+	growth_tweens.append(tw)
+	if from != "":
+		# The one leaving: a copy laid over the row's place, sliding off to the right.
+		var ghost := HBoxContainer.new()
+		ghost.name = "LeavingGhost"
+		ghost.add_theme_constant_override("separation", 10)
+		ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ghost.z_index = 3
+		add_child(ghost)
+		var gart := TextureRect.new()
+		gart.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		gart.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		gart.custom_minimum_size = Vector2(32, 44)
+		gart.texture = Art.monster_card(Card.from_code(from))
+		ghost.add_child(gart)
+		_label(ghost, _companion_title(from), 20, Color("8fd18f"))
+		_label(ghost, "left the team", 18, UITheme.TAN)
+		# Placed once the column has sorted (the row has its real position then).
+		tw.tween_callback(func():
+			if is_instance_valid(ghost) and is_instance_valid(row):
+				ghost.global_position = row.global_position)
+		tw.tween_interval(0.25)
+		tw.tween_property(ghost, "position:x", 140.0, 0.45).as_relative().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		tw.parallel().tween_property(ghost, "modulate:a", 0.0, 0.45)
+		tw.tween_callback(func():
+			if is_instance_valid(ghost):
+				ghost.queue_free())
+	else:
+		tw.tween_interval(0.15)
+	tw.tween_property(row, "modulate:a", 1.0, 0.3)
+	tw.parallel().tween_property(row, "scale", Vector2(1.08, 1.08), 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(row, "scale", Vector2.ONE, 0.12)
+	tw.tween_callback(func(): game.audio.play("coin"))
 
 func _growth_note(st: Dictionary) -> String:
 	match st.event:
@@ -281,7 +356,11 @@ func _companion_rating(code: String) -> Dictionary:
 
 func _keep(code: String) -> void:
 	if run.player.companions.size() < Companions.slots(run.cfg):
-		_act_keep(run.keep_companion(code))
+		var slot := run.player.companions.size()
+		var err := run.keep_companion(code)
+		if err == "":
+			team_swap = {"slot": slot, "from": "", "to": code, "played": false}
+		_act_keep(err)
 		return
 	# Full team: choose who leaves.
 	var shade := ColorRect.new()
@@ -299,7 +378,11 @@ func _keep(code: String) -> void:
 		var slot := i
 		_companion_row(v, run.player.companions[i], "Release", func():
 			shade.queue_free()
-			_act_keep(run.keep_companion(code, slot)), run.player.companion_stars[i])
+			var leaving: String = run.player.companions[slot]
+			var err := run.keep_companion(code, slot)
+			if err == "":
+				team_swap = {"slot": slot, "from": leaving, "to": code, "played": false}
+			_act_keep(err), run.player.companion_stars[i])
 	_button(v, "Cancel", shade.queue_free, 0)
 
 ## §13.5: a banner for this fight's level-ups that fades out by itself and never blocks clicks.

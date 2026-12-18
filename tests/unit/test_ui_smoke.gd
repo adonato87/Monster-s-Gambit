@@ -340,6 +340,91 @@ func test_cursed_and_sealed_cards_are_tagged_and_explained() -> void:
 		assert_eq(tags.call(views[x.uid]), [], "no tag on a playable card")
 	game.queue_free()
 
+## KAN-111 playtest: an A♠ with Whetstone offered 9+ plays; in two columns they grew up over End Turn
+## and the dice. Every card kind × every roll × targets × relic setups × hand sizes, with a nudging
+## companion and the Loaded Die: the options stay on screen, below the dice tray and the End Turn
+## column, right of the hand, and never over a visible nudge / Loaded Die button.
+func test_card_options_never_cover_dice_buttons_or_hand() -> void:
+	pending = true
+	var game = _game_with_team(["8S"], "combat")
+	var s = game.current
+	var c: Combat = game.run.combat
+	var cfg: GameConfig = game.run.cfg
+	s._handle(c.select_target(c.lineup[0].id))
+	c.roll(2)
+	s.rolling = false
+	await game.get_tree().process_frame
+	await game.get_tree().process_frame
+	var screen := Rect2(0, 0, 1280, 720)
+	var tray := Rect2(s.PLAY_X + 10, 372, 700, 168)
+	var column: Array = [s.btn_roll1, s.btn_roll2, s.btn_catch, s.btn_end].map(func(b): return b.get_global_rect())
+	var fillers := ["5D", "9H", "7C", "2D"]
+	var cards := ["AS", "2S", "3S", "5S", "KS", "9H", "4D", "7C"]
+	var checked := 0
+	var most := 0
+	for relic_set in [[], ["whetstone", "lucky_coin", "loaded_die"]]:
+		for r in relic_set:
+			Relics.acquire(cfg, game.run.player, r)
+		Relics.apply_to_combat(cfg, c)
+		c.relic_uses["loaded_die"] = 1 if relic_set.has("loaded_die") else 0
+		game.run.player.health = game.run.player.max_health  # longest label: "Mend +N HP (full health)"
+		for hand_n in [1, 4]:
+			for code in cards:
+				for need in [6, 2]:
+					c.target().value_override = need
+					for nd in [1, 2]:
+						for a in range(1, 7):
+							for b in range(1, 7):
+								if nd == 1 and b > 1:
+									continue
+								c.dice = [a] if nd == 1 else [a, b]
+								var card := Card.from_code(code)
+								c.piles.hand.clear()
+								for i in hand_n - 1:
+									c.piles.hand.append(Card.from_code(fillers[i]))
+								c.piles.hand.append(card)
+								s.selected_card_uid = card.uid
+								s.pending_play = {}
+								s._refresh()
+								var n: int = s.options_box.get_child_count()
+								most = maxi(most, n)
+								var box := Rect2(s.options_box.position, s.options_box.size)
+								var what := "%s dice %s need %d hand %d relics %s: %d options %s" % [code, str(c.dice), need, hand_n, str(relic_set), n, box]
+								assert_true(n > 0, what)
+								assert_true(screen.encloses(box), "on screen: " + what)
+								assert_false(box.intersects(tray), "over the dice tray: " + what)
+								for r in column:
+									assert_false(box.intersects(r), "over Roll/Catch/End Turn %s: %s" % [r, what])
+								var hand_right: float = s.hand_box.position.x + hand_n * 96.0 + (hand_n - 1) * float(s.hand_box.get_theme_constant("separation"))
+								assert_true(box.position.x >= hand_right, "over the hand (right edge %d): %s" % [hand_right, what])
+								for ctl in [s.nudge_box, s.btn_relic]:
+									if ctl.visible:
+										assert_false(box.intersects(Rect2(ctl.position, ctl.get_combined_minimum_size().max(ctl.size))), "over a visible %s: %s" % [ctl.name, what])
+								checked += 1
+	assert_eq(most, 11, "the worst case (A♠, Whetstone, two dice) was covered")
+	# Real layout once more for the worst case with a full hand: rects after the containers sort.
+	c.target().value_override = 6
+	c.dice = [1, 2]
+	var ace := Card.from_code("AS")
+	c.piles.hand.clear()
+	for i in 3:
+		c.piles.hand.append(Card.from_code(fillers[i]))
+	c.piles.hand.append(ace)
+	s.selected_card_uid = ace.uid
+	s._refresh()
+	await game.get_tree().process_frame
+	await game.get_tree().process_frame
+	var box: Rect2 = s.options_box.get_global_rect()
+	for v in s.hand_box.get_children():
+		if not v.is_queued_for_deletion():
+			assert_false(box.intersects(v.get_global_rect()), "over hand card %s vs %s" % [v.get_global_rect(), box])
+	for dv in s.dice_views:
+		if dv.visible:
+			assert_false(box.intersects(dv.get_global_rect()), "over a die")
+	assert_true(checked > 2000, "%d layouts" % checked)
+	game.queue_free()
+	done()
+
 func test_juice_effects_spawn_and_clean_up() -> void:
 	var game = _game_at("combat")
 	var s = game.current
@@ -1787,6 +1872,52 @@ func test_seal_shows_red_x() -> void:
 	assert_true(game.current.btn_relic.get_node_or_null("RedX") != null, "Loaded Die button crossed out")
 	r.cfg.data.bosses.seal.kinds = ["relic", "companion", "suit", "card"]
 	game.queue_free()
+
+## KAN-112 playtest: after a full team swapped a companion, "Your team" still showed the one that
+## left. The row now swaps: the leaver slides out (a ghost), the new one grows in, then the ghost goes.
+func test_reward_team_row_swaps_on_keep() -> void:
+	pending = true
+	var tree := Engine.get_main_loop() as SceneTree
+	for full in [true, false]:
+		var team: Array = ["7S", "9C"] if full else ["7S"]
+		var game = _game_with_team(team, "reward")
+		var run: Run = game.run
+		var slots := Companions.slots(run.cfg)
+		while full and run.player.companions.size() < slots:
+			run.player.companions.append("4H")
+		Companions.sync_bonds(run.player)
+		run.reward.companion_choices = ["KS"]
+		run.reward.companion_growth = []
+		for i in run.player.companions.size():
+			run.reward.companion_growth.append({"slot": i, "from": run.player.companions[i], "xp_from": 0, "stars_from": 0, "gain": 0,
+				"to": run.player.companions[i], "xp": 0, "stars": 0})
+		game.show_current()
+		var s = game.current
+		var leaving: String = run.player.companions[0]
+		if full:
+			s._keep("KS")
+			var release: Array = _live_buttons(s, "Release")
+			assert_true(release.size() >= 1, "asked who leaves")
+			release[0].pressed.emit()  # slot 0 leaves
+		else:
+			s._keep("KS")
+		var slot := 0 if full else 1
+		assert_eq(run.player.companions[slot], "KS")
+		s = game.current
+		var row = s.find_children("Team_%d" % slot, "", true, false).filter(func(x): return Modal._alive(x))
+		assert_eq(row.size(), 1, "a row for slot %d" % slot)
+		var texts: Array = row[0].find_children("*", "Label", true, false).map(func(l): return l.text)
+		assert_true(texts.any(func(t): return t.contains("Nightfang") or t.contains("K♠")), "the new one shows: %s" % str(texts))
+		assert_false(texts.any(func(t): return t.contains(s._companion_title(leaving))), "the leaver is gone from the row")
+		var ghost = s.find_children("LeavingGhost", "", true, false).filter(func(x): return Modal._alive(x))
+		assert_eq(ghost.size(), 1 if full else 0, "a leaving ghost only when someone left")
+		await tree.create_timer(1.3).timeout
+		assert_eq(s.find_children("LeavingGhost", "", true, false).filter(func(x): return Modal._alive(x)).size(), 0, "ghost gone")
+		assert_eq(row[0].modulate.a, 1.0, "new row fully shown")
+		assert_eq(row[0].scale, Vector2.ONE)
+		game.queue_free()
+		await tree.process_frame
+	done()
 
 ## KAN-107: a card can be chosen before or after the companion; Continue finishes the reward.
 func test_reward_card_then_companion_then_continue() -> void:

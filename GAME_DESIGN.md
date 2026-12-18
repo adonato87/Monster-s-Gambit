@@ -402,6 +402,8 @@ Screens show the form name ("9♠ Stalker"). The family name still identifies th
 ### §13.8 Seeing growth on every win (from P-04)
 After every won encounter, the reward screen shows **each companion's XP filling up**: the XP gained, the pips before and after, and any level-up, evolution (with the new form name) or new star. The LEVEL UP / EVOLVED banner (§13.5) still plays for level-ups. This is display only; the rules are §13.5–§13.7.
 
+Keeping a Monster on that screen updates the team list at once (KAN-112): when the team is full, the one released slides out ("left the team") and the new one grows into its row marked **Joined!**; with room, the new one grows in at the end.
+
 ---
 
 ## §14 Progression between runs (from P-03, P-05, P-06)
