@@ -1364,6 +1364,18 @@
       "branch": "feature/KAN-114-boss-caption-fit",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/128",
       "blocker": ""
+    },
+    {
+      "id": "KAN-115",
+      "title": "Milestone: rename the game to Cavaldo (logo, title, side panels, exports, icon, save migration)",
+      "depends_on": [
+        "KAN-114"
+      ],
+      "spec": "§1",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-115-rename-cavaldo",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }
