@@ -1873,6 +1873,52 @@ func test_seal_shows_red_x() -> void:
 	r.cfg.data.bosses.seal.kinds = ["relic", "companion", "suit", "card"]
 	game.queue_free()
 
+## KAN-112 playtest: after a full team swapped a companion, "Your team" still showed the one that
+## left. The row now swaps: the leaver slides out (a ghost), the new one grows in, then the ghost goes.
+func test_reward_team_row_swaps_on_keep() -> void:
+	pending = true
+	var tree := Engine.get_main_loop() as SceneTree
+	for full in [true, false]:
+		var team: Array = ["7S", "9C"] if full else ["7S"]
+		var game = _game_with_team(team, "reward")
+		var run: Run = game.run
+		var slots := Companions.slots(run.cfg)
+		while full and run.player.companions.size() < slots:
+			run.player.companions.append("4H")
+		Companions.sync_bonds(run.player)
+		run.reward.companion_choices = ["KS"]
+		run.reward.companion_growth = []
+		for i in run.player.companions.size():
+			run.reward.companion_growth.append({"slot": i, "from": run.player.companions[i], "xp_from": 0, "stars_from": 0, "gain": 0,
+				"to": run.player.companions[i], "xp": 0, "stars": 0})
+		game.show_current()
+		var s = game.current
+		var leaving: String = run.player.companions[0]
+		if full:
+			s._keep("KS")
+			var release: Array = _live_buttons(s, "Release")
+			assert_true(release.size() >= 1, "asked who leaves")
+			release[0].pressed.emit()  # slot 0 leaves
+		else:
+			s._keep("KS")
+		var slot := 0 if full else 1
+		assert_eq(run.player.companions[slot], "KS")
+		s = game.current
+		var row = s.find_children("Team_%d" % slot, "", true, false).filter(func(x): return Modal._alive(x))
+		assert_eq(row.size(), 1, "a row for slot %d" % slot)
+		var texts: Array = row[0].find_children("*", "Label", true, false).map(func(l): return l.text)
+		assert_true(texts.any(func(t): return t.contains("Nightfang") or t.contains("K♠")), "the new one shows: %s" % str(texts))
+		assert_false(texts.any(func(t): return t.contains(s._companion_title(leaving))), "the leaver is gone from the row")
+		var ghost = s.find_children("LeavingGhost", "", true, false).filter(func(x): return Modal._alive(x))
+		assert_eq(ghost.size(), 1 if full else 0, "a leaving ghost only when someone left")
+		await tree.create_timer(1.3).timeout
+		assert_eq(s.find_children("LeavingGhost", "", true, false).filter(func(x): return Modal._alive(x)).size(), 0, "ghost gone")
+		assert_eq(row[0].modulate.a, 1.0, "new row fully shown")
+		assert_eq(row[0].scale, Vector2.ONE)
+		game.queue_free()
+		await tree.process_frame
+	done()
+
 ## KAN-107: a card can be chosen before or after the companion; Continue finishes the reward.
 func test_reward_card_then_companion_then_continue() -> void:
 	var game = _game_at("reward")

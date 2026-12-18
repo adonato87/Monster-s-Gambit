@@ -1336,7 +1336,7 @@
         "KAN-096"
       ],
       "spec": "§13.8",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-112-companion-swap",
       "pr": "",
       "blocker": ""

@@ -121,7 +121,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-109 | Cursed and sealed hand cards: explaining tooltip and a CURSED / SEALED tag | COMPLETE | KAN-099 | https://github.com/adonato87/Monster-s-Gambit/pull/121 |
 | KAN-110 | Whetstone text: only ♠ card nudges move ±2 (companion nudges stay ±1) | COMPLETE | KAN-105 | https://github.com/adonato87/Monster-s-Gambit/pull/122 |
 | KAN-111 | Card options always fit right of the hand, below the dice and End Turn | PR OPEN | KAN-092 | https://github.com/adonato87/Monster-s-Gambit/pull/124 |
-| KAN-112 | Reward screen: companion swap animation; Your team shows the kept companion | IN PROGRESS | KAN-096 | – |
+| KAN-112 | Reward screen: companion swap animation; Your team shows the kept companion | TESTING | KAN-096 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
@@ -163,6 +163,9 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 
 ### 2026-12-18 – KAN-111
 - Card options pick their columns and font so they always fit right of the hand and below the dice tray / End Turn (an A♠ with Whetstone offers up to 11 plays). Tested over 2,688 layouts.
+
+### 2026-12-18 – KAN-112
+- Keeping a companion animates in "Your team": the one that leaves slides out, the new one grows in (it used to keep showing the one that left). GIF: `docs/media/KAN-112-companion-swap.gif`.
 
 ## Next available task
 See the TO DO column of `docs/KANBAN.md`.
