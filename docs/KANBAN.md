@@ -30,24 +30,25 @@ Depends on: KAN-075
 Status: TO DO · Spec: P-07  
 Depends on: KAN-075  
 
-## IN PROGRESS (1)
+## IN PROGRESS (2)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
+**KAN-108 – macOS export build (universal, ad-hoc signed)**  
+Status: IN PROGRESS · Spec: §-  
+Depends on: KAN-026  
+
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (1)
+## PR OPEN (0)
 
-**KAN-107 – Relic balance: 90%+ clear pairs held by ~20% of runs entering Act 3**  
-Status: PR OPEN · Spec: §10  
-Depends on: KAN-106  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/117  
+_empty_
 
-## COMPLETE (99)
+## COMPLETE (100)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -528,6 +529,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/115
 Status: COMPLETE · Spec: §10  
 Depends on: KAN-105  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/116  
+
+**KAN-107 – Relic balance: 90%+ clear pairs held by ~20% of runs entering Act 3**  
+Status: COMPLETE · Spec: §10  
+Depends on: KAN-106  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/117  
 
 ## BLOCKED (0)
 
