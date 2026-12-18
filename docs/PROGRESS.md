@@ -129,7 +129,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-117 | VFX: counter pop when Health/Gold/Points change | PR OPEN | KAN-116 | https://github.com/adonato87/Monster-s-Gambit/pull/132 |
 | KAN-118 | VFX: damage splatter particles at Health | PR OPEN | KAN-117 | https://github.com/adonato87/Monster-s-Gambit/pull/133 |
 | KAN-119 | VFX: foil shimmer on Boss cards | PR OPEN | KAN-118 | https://github.com/adonato87/Monster-s-Gambit/pull/134 |
-| KAN-120 | VFX: title logo letters bob | TO DO | KAN-119 | – |
+| KAN-120 | VFX: title logo letters bob | IN PROGRESS | KAN-119 | – |
 | KAN-121 | VFX: treasure open burst | BACKLOG | KAN-120 | – |
 | KAN-122 | VFX: reward card flip-in | BACKLOG | KAN-121 | – |
 | KAN-123 | VFX: Monster fly-in when entering the board | BACKLOG | KAN-122 | – |

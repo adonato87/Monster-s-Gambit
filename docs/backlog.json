@@ -1432,8 +1432,8 @@
         "KAN-119"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-120-vfx-logo-bob",
       "pr": "",
       "blocker": ""
     },
