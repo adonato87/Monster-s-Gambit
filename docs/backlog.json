@@ -1456,8 +1456,8 @@
         "KAN-121"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-122-vfx-reward-flip",
       "pr": "",
       "blocker": ""
     },
