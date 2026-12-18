@@ -1336,9 +1336,9 @@
         "KAN-096"
       ],
       "spec": "§13.8",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-112-companion-swap",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/125",
       "blocker": ""
     }
   ]

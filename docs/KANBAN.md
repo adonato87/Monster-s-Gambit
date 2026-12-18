@@ -36,18 +36,21 @@ Depends on: KAN-075
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-112 – Reward screen: companion swap animation; Your team shows the kept companion**  
-Status: TESTING · Spec: §13.8  
-Depends on: KAN-096  
+_empty_
 
-## PR OPEN (1)
+## PR OPEN (2)
 
 **KAN-111 – Card options always fit right of the hand, below the dice and End Turn**  
 Status: PR OPEN · Spec: §-  
 Depends on: KAN-092  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/124  
+
+**KAN-112 – Reward screen: companion swap animation; Your team shows the kept companion**  
+Status: PR OPEN · Spec: §13.8  
+Depends on: KAN-096  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/125  
 
 ## COMPLETE (103)
 
