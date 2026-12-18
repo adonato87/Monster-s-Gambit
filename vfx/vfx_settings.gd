@@ -8,6 +8,7 @@ const DEFAULTS := {
 	"button_squash": true,
 	"counter_pop": true,
 	"damage_splatter": true,
+	"boss_shimmer": true,
 }
 
 static var path := "user://vfx.cfg"

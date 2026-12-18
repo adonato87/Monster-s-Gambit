@@ -87,3 +87,8 @@ func _scene_damage_splatter() -> void:
 	steps[-10] = _start_combat
 	steps[8] = func(): _event({"type": "damage", "amount": 2, "taken": 2, "blocked": 0}, func(p): p.health -= 2)
 	steps[44] = func(): _event({"type": "damage", "amount": 7, "taken": 7, "blocked": 0}, func(p): p.health -= 7)
+
+func _scene_boss_shimmer() -> void:
+	root.add_child(game)
+	length = 120
+	crop = Rect2i(420, 190, 460, 290)

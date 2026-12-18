@@ -181,3 +181,41 @@ func test_damage_splatter_off_does_nothing() -> void:
 	assert_eq(layer.get_child_count(), before)
 	game.free()
 	VFXSettings.set_all(true)
+
+# ---- KAN-119 boss shimmer -----------------------------------------------------------------------
+
+func _card(path: String) -> CardView:
+	var cv := CardView.new().setup(Art.tex(path), 1.0, null)
+	(Engine.get_main_loop() as SceneTree).root.add_child(cv)
+	return cv
+
+func test_boss_shimmer_only_on_boss_cards_and_leaves_the_art_alone() -> void:
+	VFXSettings.set_all(true)
+	var bs = _vfx().get_node("boss_shimmer")
+	var boss := _card("res://Assets/Monsters/bosses/boss-joker.png")
+	var plain := _card("res://Assets/Monsters/cards/monster-spades-5.png")
+	var art_tex = boss.content().texture
+	var art_mat = boss.content().material
+	var o: TextureRect = bs.add_shimmer(boss)
+	assert_true(o != null and boss.content().has_node("VFXShimmer"), "boss card shimmers")
+	assert_eq(o.mouse_filter, Control.MOUSE_FILTER_IGNORE, "clicks and tooltips still reach the card")
+	assert_eq(boss.content().texture, art_tex, "card texture untouched")
+	assert_eq(boss.content().material, art_mat, "card material untouched")
+	assert_true(bs.add_shimmer(boss) == null, "only once per card")
+	assert_true(bs.add_shimmer(plain) == null, "ordinary Monsters don't shimmer")
+	boss.free()
+	plain.free()
+
+func test_boss_shimmer_off_does_nothing() -> void:
+	VFXSettings.set_all(false)
+	var boss := _card("res://Assets/Monsters/bosses/boss-king-of-beasts.png")
+	assert_true(_vfx().get_node("boss_shimmer").add_shimmer(boss) == null)
+	assert_false(boss.content().has_node("VFXShimmer"))
+	boss.free()
+	VFXSettings.set_all(true)
+
+func test_boss_shimmer_phase_is_stable_across_rebuilds() -> void:
+	var bs = _vfx().get_node("boss_shimmer")
+	var p := "res://Assets/Monsters/bosses/boss-joker.png"
+	assert_eq(bs.phase_for(p), bs.phase_for(p), "same Boss, same phase: no restart when combat rebuilds")
+	assert_ne(bs.phase_for(p), bs.phase_for("res://Assets/Monsters/bosses/boss-witch-queen.png"))

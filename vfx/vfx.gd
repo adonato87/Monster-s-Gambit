@@ -18,6 +18,7 @@ const EFFECTS := [
 	"res://vfx/effects/button_squash.gd",
 	"res://vfx/effects/counter_pop.gd",
 	"res://vfx/effects/damage_splatter.gd",
+	"res://vfx/effects/boss_shimmer.gd",
 ]
 
 func _ready() -> void:
