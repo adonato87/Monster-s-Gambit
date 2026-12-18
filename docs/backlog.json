@@ -1384,7 +1384,7 @@
         "KAN-115"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-116-vfx-button-squash",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/130",
       "blocker": ""
@@ -1396,9 +1396,9 @@
         "KAN-116"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-117-vfx-counter-pop",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/132",
       "blocker": ""
     },
     {
@@ -1408,7 +1408,7 @@
         "KAN-117"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""

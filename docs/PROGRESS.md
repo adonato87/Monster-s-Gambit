@@ -125,9 +125,9 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-113 | Board cleared with Monsters waiting: banner, empty-board note, End Turn glows | COMPLETE | KAN-090 | https://github.com/adonato87/Monster-s-Gambit/pull/126 |
 | KAN-114 | Boss caption fits above the dice tray (wider for a lone boss) | COMPLETE | KAN-087 | https://github.com/adonato87/Monster-s-Gambit/pull/128 |
 | KAN-115 | Milestone: rename the game to Cavaldo (logo, title, side panels, exports, icon, save migration) | COMPLETE | KAN-114 | https://github.com/adonato87/Monster-s-Gambit/pull/129 |
-| KAN-116 | VFX: setup (autoload, toggles, own RNG) + button press squash | PR OPEN | KAN-115 | https://github.com/adonato87/Monster-s-Gambit/pull/130 |
-| KAN-117 | VFX: counter pop when Health/Gold/Points change | TESTING | KAN-116 | – |
-| KAN-118 | VFX: damage splatter particles at Health | BACKLOG | KAN-117 | – |
+| KAN-116 | VFX: setup (autoload, toggles, own RNG) + button press squash | COMPLETE | KAN-115 | https://github.com/adonato87/Monster-s-Gambit/pull/130 |
+| KAN-117 | VFX: counter pop when Health/Gold/Points change | PR OPEN | KAN-116 | https://github.com/adonato87/Monster-s-Gambit/pull/132 |
+| KAN-118 | VFX: damage splatter particles at Health | TO DO | KAN-117 | – |
 | KAN-119 | VFX: foil shimmer on Boss cards | BACKLOG | KAN-118 | – |
 | KAN-120 | VFX: title logo letters bob | BACKLOG | KAN-119 | – |
 | KAN-121 | VFX: treasure open burst | BACKLOG | KAN-120 | – |
@@ -138,7 +138,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-- KAN-116 – VFX: setup (autoload, toggles, own RNG) + button press squash: https://github.com/adonato87/Monster-s-Gambit/pull/130 (branch `feature/KAN-116-vfx-button-squash`)
+- KAN-117 – VFX: counter pop when Health/Gold/Points change: https://github.com/adonato87/Monster-s-Gambit/pull/132 (branch `feature/KAN-117-vfx-counter-pop`)
 <!-- PRS:END -->
 
 ## Session log
