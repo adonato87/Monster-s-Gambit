@@ -36,13 +36,11 @@ Depends on: KAN-075
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-124 – VFX: Boss intro focus (dim + zoom)**  
-Status: TESTING · Spec: docs/vfx-plan.md  
-Depends on: KAN-123  
+_empty_
 
-## PR OPEN (7)
+## PR OPEN (8)
 
 **KAN-117 – VFX: counter pop when Health/Gold/Points change**  
 Status: PR OPEN · Spec: docs/vfx-plan.md  
@@ -78,6 +76,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/137
 Status: PR OPEN · Spec: docs/vfx-plan.md  
 Depends on: KAN-122  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/138  
+
+**KAN-124 – VFX: Boss intro focus (dim + zoom)**  
+Status: PR OPEN · Spec: docs/vfx-plan.md  
+Depends on: KAN-123  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/139  
 
 ## COMPLETE (109)
 

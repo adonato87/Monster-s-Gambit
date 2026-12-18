@@ -1480,9 +1480,9 @@
         "KAN-123"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-124-vfx-boss-intro",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/139",
       "blocker": ""
     }
   ]
