@@ -36,15 +36,16 @@ Depends on: KAN-075
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## TESTING (1)
-
-**KAN-108 – macOS export build (universal, ad-hoc signed)**  
-Status: TESTING · Spec: §-  
-Depends on: KAN-026  
-
-## PR OPEN (0)
+## TESTING (0)
 
 _empty_
+
+## PR OPEN (1)
+
+**KAN-108 – macOS export build (universal, ad-hoc signed)**  
+Status: PR OPEN · Spec: §-  
+Depends on: KAN-026  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/120  
 
 ## COMPLETE (100)
 
