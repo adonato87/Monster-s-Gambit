@@ -1420,9 +1420,9 @@
         "KAN-118"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-119-vfx-boss-shimmer",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/134",
       "blocker": ""
     },
     {
@@ -1432,7 +1432,7 @@
         "KAN-119"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
