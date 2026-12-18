@@ -1482,6 +1482,27 @@ func test_catching_nudge_glows() -> void:
 	assert_true(s.btn_nudge_up.get_node_or_null("Glow") == null, "no glow when the nudge would not catch")
 	game.queue_free()
 
+## KAN-107 playtest: the Loaded Die glows gold like a catching card (6 and 5 → 6 and 6).
+func test_catching_loaded_die_glows() -> void:
+	var game = _game_at("combat")
+	var s = game.current
+	var c: Combat = game.run.combat
+	Relics.acquire(game.run.cfg, game.run.player, "loaded_die")
+	c.relic_uses["loaded_die"] = 1
+	var m: Monster = c.lineup[0]
+	m.card = Card.from_code("5H")
+	s._handle(c.select_target(m.id))
+	c.roll(2)
+	c.dice = [6, 5]
+	s.rolling = false
+	s._refresh()
+	assert_true(s.btn_relic.get_node_or_null("Glow") != null, "Loaded Die glows")
+	assert_true(s.lbl_hint.text.contains("Loaded Die makes it a CATCH"), s.lbl_hint.text)
+	c.dice = [3, 1]
+	s._refresh()
+	assert_true(s.btn_relic.get_node_or_null("Glow") == null, "no glow when a 6 would not catch")
+	game.queue_free()
+
 ## KAN-098: the companion hover says what levelling up is for (the next evolution and its new ability).
 func test_companion_tooltip_explains_evolution() -> void:
 	var cfg := GameConfig.default_config()

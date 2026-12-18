@@ -804,6 +804,8 @@ func _render_dice() -> void:
 	elif combat.has_roll() and not rolling and combat.phase == Combat.Phase.ACTION and not Companions.catching_nudge(combat, combat.target()).is_empty():
 		var nudge := Companions.catching_nudge(combat, combat.target())
 		lbl_hint.text = "%s %s1 makes it a CATCH, for free!" % [_companion_name(int(nudge.slot)), "+" if int(nudge.delta) > 0 else "−"]
+	elif combat.has_roll() and not rolling and combat.phase == Combat.Phase.ACTION and player.has_relic("loaded_die") and combat.catching_relic_die("loaded_die") >= 0:
+		lbl_hint.text = "The Loaded Die makes it a CATCH!"
 	elif combat.has_roll() and not rolling and not combat.catching_plays().is_empty():
 		lbl_hint.text = "A glowing card makes it a CATCH!"
 	elif combat.has_roll():
@@ -893,6 +895,8 @@ func _render_controls() -> void:
 	btn_relic.visible = player.has_relic("loaded_die")
 	btn_relic.text = "Loaded Die → 6 (%d)" % uses
 	btn_relic.disabled = not (active and combat.has_roll() and uses > 0)
+	# KAN-107: like a glowing card, the Loaded Die glows gold when setting a die to 6 makes it a catch.
+	_set_glow(btn_relic, active and player.has_relic("loaded_die") and combat.catching_relic_die("loaded_die") >= 0)
 	if combat.relic_sealed("loaded_die"):  # KAN-099
 		btn_relic.text = "Loaded Die: SEALED"
 		btn_relic.tooltip_text = "Sealed by the boss: no Loaded Die this fight."

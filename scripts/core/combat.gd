@@ -364,6 +364,22 @@ func play_card(card_uid: int, play: Dictionary) -> Array:
 	piles.discard_from_hand(card)
 	return ev
 
+## KAN-107: the die an active "set_die" relic (Loaded Die) would turn into a catch on the current
+## roll, or -1 (not ready, sealed, no roll, or no die works).
+func catching_relic_die(id: String) -> int:
+	var t := target()
+	if t == null or phase != Phase.ACTION or not has_roll() or int(relic_uses.get(id, 0)) <= 0 or relic_sealed(id):
+		return -1
+	var active: Dictionary = Relics.get_def(cfg, id).get("active", {})
+	if active.get("type", "") != "set_die":
+		return -1
+	for i in dice.size():
+		var nd: Array = dice.duplicate()
+		nd[i] = int(active.face)
+		if nd[i] != int(dice[i]) and CatchRules.evaluate(nd, catch_context(t)).success:
+			return i
+	return -1
+
 ## Uses an active relic (e.g. Loaded Die: set one die to 6, once per encounter).
 func use_relic(id: String, die: int) -> Array:
 	_rec(["relic", id, die])
