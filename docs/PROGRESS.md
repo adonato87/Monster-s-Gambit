@@ -118,7 +118,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-106 | Relic balance pass: game-breaking combos in 20% of runs or fewer | COMPLETE | KAN-105 | https://github.com/adonato87/Monster-s-Gambit/pull/116 |
 | KAN-107 | Relic balance: 90%+ clear pairs held by ~20% of runs entering Act 3 | COMPLETE | KAN-106 | https://github.com/adonato87/Monster-s-Gambit/pull/117 |
 | KAN-108 | macOS export build (universal, ad-hoc signed) | COMPLETE | KAN-026 | https://github.com/adonato87/Monster-s-Gambit/pull/120 |
-| KAN-109 | Cursed and sealed hand cards: explaining tooltip and a CURSED / SEALED tag | IN PROGRESS | KAN-099 | – |
+| KAN-109 | Cursed and sealed hand cards: explaining tooltip and a CURSED / SEALED tag | TESTING | KAN-099 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
@@ -154,6 +154,9 @@ _none_
 
 ### 2026-12-18 – KAN-107 playtest: Bosses
 - Witch Queen 5 catches / strike 5; Joker 5 catches, strike 4 +2 a turn, seals the best card and a relic (two cards without relics). Strong bot: 24% die to the Witch Queen, 41% to the Joker, 41% win (BALANCE.md). Loaded Die glows when it makes a catch; the Joker's rule break has its own box; reward cards clear the Continue button.
+
+### 2026-12-18 – KAN-109
+- Cursed and sealed hand cards carry a CURSED / SEALED tag and a tooltip that explains them (playtest: the curse skull was not recognised).
 
 ## Next available task
 See the TO DO column of `docs/KANBAN.md`.

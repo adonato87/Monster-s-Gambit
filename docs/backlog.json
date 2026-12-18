@@ -1300,7 +1300,7 @@
         "KAN-099"
       ],
       "spec": "§9.3",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-109-cursed-sealed-tags",
       "pr": "",
       "blocker": ""

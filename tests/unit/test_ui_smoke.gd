@@ -300,6 +300,46 @@ func test_joker_seal_box_shows_both_seals() -> void:
 		await (Engine.get_main_loop() as SceneTree).process_frame
 	done()
 
+## KAN-109 playtest: a cursed card (skull overlay) didn't say what it was. Cursed and sealed hand
+## cards carry a CURSED / SEALED tag inside the card and a tooltip that explains it.
+func test_cursed_and_sealed_cards_are_tagged_and_explained() -> void:
+	var game = _game_at("combat")
+	var s = game.current
+	var c: Combat = game.run.combat
+	var hand: Array = c.piles.hand
+	assert_true(hand.size() >= 3, "three cards in hand")
+	hand[0].cursed = true
+	var seal := {"kind": "suit", "id": hand[1].suit, "label": "x"}
+	c.seals = [seal]
+	c.seal = seal
+	hand[2].cursed = true  # may also be of the sealed suit: both tags then
+	s._refresh()
+	var views := {}
+	for v in s.hand_box.get_children():
+		if not v.is_queued_for_deletion():
+			views[v.payload.uid] = v
+	var tags = func(v): return v.get_children().filter(func(ch): return ch.name.begins_with("Tag")).map(func(ch): return ch.get_child(0).text)
+	var v0 = views[hand[0].uid]
+	if not c.card_sealed(hand[0]):
+		assert_eq(tags.call(v0), ["CURSED"])
+	assert_true(v0.tooltip_text.begins_with("CURSED by") or v0.tooltip_text.contains("CURSED by"), v0.tooltip_text)
+	var v1 = views[hand[1].uid]
+	assert_true(tags.call(v1).has("SEALED"), str(tags.call(v1)))
+	assert_true(v1.tooltip_text.contains("SEALED by"), v1.tooltip_text)
+	var v2 = views[hand[2].uid]
+	assert_true(tags.call(v2).has("CURSED"))
+	assert_eq(tags.call(v2).has("SEALED"), c.card_sealed(hand[2]), "both tags when cursed and sealed")
+	for v in views.values():
+		var card_r := Rect2(Vector2.ZERO, v.custom_minimum_size)
+		for ch in v.get_children():
+			if ch.name.begins_with("Tag"):
+				assert_true(card_r.encloses(Rect2(ch.position, ch.size)), "tag inside the card: %s in %s" % [Rect2(ch.position, ch.size), card_r])
+				assert_eq(ch.mouse_filter, Control.MOUSE_FILTER_IGNORE, "tooltip still reachable")
+	var clean := hand.filter(func(x): return not x.cursed and not c.card_sealed(x))
+	for x in clean:
+		assert_eq(tags.call(views[x.uid]), [], "no tag on a playable card")
+	game.queue_free()
+
 func test_juice_effects_spawn_and_clean_up() -> void:
 	var game = _game_at("combat")
 	var s = game.current
