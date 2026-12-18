@@ -1432,9 +1432,9 @@
         "KAN-119"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-120-vfx-logo-bob",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/135",
       "blocker": ""
     },
     {
@@ -1444,7 +1444,7 @@
         "KAN-120"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
