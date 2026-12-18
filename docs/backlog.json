@@ -1348,7 +1348,7 @@
         "KAN-090"
       ],
       "spec": "§4",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-113-board-cleared-note",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/126",
       "blocker": ""
@@ -1360,8 +1360,20 @@
         "KAN-087"
       ],
       "spec": "§9",
-      "status": "IN PROGRESS",
+      "status": "PR OPEN",
       "branch": "feature/KAN-114-boss-caption-fit",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/128",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-115",
+      "title": "Milestone: rename the game to Cavaldo (logo, title, side panels, exports, icon, save migration)",
+      "depends_on": [
+        "KAN-114"
+      ],
+      "spec": "§1",
+      "status": "TESTING",
+      "branch": "feature/KAN-115-rename-cavaldo",
       "pr": "",
       "blocker": ""
     }

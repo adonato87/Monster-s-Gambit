@@ -1,6 +1,6 @@
 # Design log
 
-Ideas and proposals for Monster's Gambit that are **not rules yet**. `GAME_DESIGN.md` stays the source of truth: nothing here is implemented or binding until it is accepted, written into the spec with § numbers, and given board tasks.
+Ideas and proposals for Cavaldo that are **not rules yet**. `GAME_DESIGN.md` stays the source of truth: nothing here is implemented or binding until it is accepted, written into the spec with § numbers, and given board tasks.
 
 | ID | Proposal | Status | Logged |
 |---|---|---|---|

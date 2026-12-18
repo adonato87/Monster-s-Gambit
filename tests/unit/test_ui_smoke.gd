@@ -462,6 +462,68 @@ func test_board_cleared_with_monsters_waiting() -> void:
 	assert_eq(s.lineup_box.get_children().filter(is_note).size(), 0)
 	game.queue_free()
 
+## KAN-114 playtest: the Joker's caption wrapped to five lines and ran under the dice tray. Every
+## boss × relic setup (Lucky Coin lengthens it) × rule break × catches left × turn (the strike grows
+## to two digits): the lineup stays above the tray, on screen, clear of the rule and seal boxes.
+func test_boss_caption_above_tray_all_combinations() -> void:
+	pending = true
+	var cfg := GameConfig.default_config()
+	var checked := 0
+	for act in 3:
+		for relics in [[], ["lucky_coin", "loaded_die"]]:
+			var run := Run.start(cfg, 5)
+			for id in relics:
+				Relics.acquire(cfg, run.player, id)
+			run.act_index = act
+			run.current_node = run.map.rows[6][0]
+			run.encounter_def = Bosses.encounter_def(cfg, run.rng, act)
+			run._start_combat()
+			var g = load("res://scenes/main.tscn").instantiate()
+			g.skip_title = true
+			g.autosave = false
+			(Engine.get_main_loop() as SceneTree).root.add_child(g)
+			g.run = run
+			g.show_current()
+			var s = g.current
+			var c: Combat = run.combat
+			var boss: Monster = c.lineup.filter(func(m): return m.is_boss)[0]
+			var rules: Array = Bosses.get_def(cfg, boss.boss_id).get("rule_breaks", [{}])
+			for rb in rules:
+				for k in c.base_mods:
+					c.mods[k] = c.base_mods[k] if not (c.base_mods[k] is Array) else c.base_mods[k].duplicate()
+				if not rb.is_empty():
+					for k in rb.mods:
+						var v = rb.mods[k]
+						c.mods[k] = int(c.mods[k]) + int(v) if (v is int or v is float) and c.mods.has(k) and not (c.mods[k] is bool) else v
+					c.active_rule = rb
+				for left in [6, 3, 1]:
+					for turn in [1, 3, 5]:
+						boss.catches_needed = left
+						c.turn = turn
+						s._refresh()
+						await g.get_tree().process_frame
+						await g.get_tree().process_frame
+						var what := "%s %s rule %s, %d left, turn %d" % [boss.boss_id, str(relics), str(rb.get("id", "-")), left, turn]
+						var others: Array = [s.rule_panel.get_global_rect() if s.rule_panel.visible else Rect2()]
+						var seal = s.get_node_or_null("SealPanel")
+						if seal:
+							others.append(seal.get_global_rect())
+						for ctl in s.lineup_box.find_children("*", "Control", true, false):
+							if not Modal._alive(ctl) or not ctl.is_visible_in_tree():
+								continue
+							var r: Rect2 = ctl.get_global_rect()
+							if not r.has_area():
+								continue
+							assert_true(r.end.y <= 370.0, "%s: %s %s reaches y %d (tray at 372)" % [what, ctl.get_class(), (ctl.text if ctl is Label else ""), r.end.y])
+							assert_true(Rect2(0, 0, 1280, 720).encloses(r), "%s: off screen %s" % [what, r])
+							for o in others:
+								assert_false(o.has_area() and o.intersects(r), "%s: %s overlaps a side box" % [what, (ctl.text if ctl is Label else ctl.get_class())])
+						checked += 1
+			g.queue_free()
+			await (Engine.get_main_loop() as SceneTree).process_frame
+	assert_true(checked >= 2 * (1 + 1 + 6) * 9, "%d layouts" % checked)
+	done()
+
 func test_juice_effects_spawn_and_clean_up() -> void:
 	var game = _game_at("combat")
 	var s = game.current

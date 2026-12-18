@@ -14,22 +14,18 @@ var seed_edit: LineEdit
 var continue_button: Button
 var record_label: Label  # lifetime record (KAN-036); null until a run has finished
 var cards: Array[Control] = []
+const LOGO_PX := 190
+const LOGO_Y := -20.0  # the glow may run off the top edge; the letters start ~34 px down
 var _t := 0.0
 
 func setup(game_in: Node, _run = null) -> void:
 	game = game_in
 
 func _ready() -> void:
-	var logo := Label.new()
-	logo.text = "MONSTER'S GAMBIT"
-	logo.add_theme_font_size_override("font_size", 104)
-	logo.add_theme_color_override("font_color", Color("ffd35a"))
-	logo.add_theme_color_override("font_shadow_color", UITheme.DARK)
-	logo.add_theme_constant_override("shadow_offset_x", 6)
-	logo.add_theme_constant_override("shadow_offset_y", 6)
-	logo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	logo.size = Vector2(1280, 120)
-	logo.position = Vector2(0, 26)
+	# KAN-115: the CAVALDO wordmark, as large as fits above the tagline
+	var logo := LogoView.make(LOGO_PX)
+	logo.name = "Logo"
+	logo.position = Vector2((1280 - logo.size.x) / 2.0, LOGO_Y)
 	add_child(logo)
 	var sub := Label.new()
 	sub.text = "Roll the dice. Bend the odds. Catch the Monsters."
@@ -37,7 +33,7 @@ func _ready() -> void:
 	sub.add_theme_color_override("font_color", UITheme.TAN)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.size = Vector2(1280, 40)
-	sub.position = Vector2(0, 138)
+	sub.position = Vector2(0, logo.position.y + logo.size.y)  # just under the letters and shadow, above the card fan
 	add_child(sub)
 	for i in FAN.size():
 		var t := Art.tex(FAN[i])
