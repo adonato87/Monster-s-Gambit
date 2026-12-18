@@ -1444,8 +1444,8 @@
         "KAN-120"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-121-vfx-treasure-burst",
       "pr": "",
       "blocker": ""
     },
