@@ -6,6 +6,7 @@ extends RefCounted
 
 const DEFAULTS := {
 	"button_squash": true,
+	"counter_pop": true,
 }
 
 static var path := "user://vfx.cfg"

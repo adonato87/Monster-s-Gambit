@@ -54,3 +54,27 @@ func _find_button(n: Node, text: String) -> BaseButton:
 		if r:
 			return r
 	return null
+
+## Combat with real number changes: the capture changes the player's numbers itself (this is a
+## recording tool, not game code), then lets the screen handle the matching events as usual.
+func _combat() -> Control:
+	return game.current
+
+func _start_combat() -> void:
+	game.run.enter_node(game.run.available_nodes()[0])
+	game.show_current()
+
+func _event(e: Dictionary, change: Callable) -> void:
+	change.call(game.run.player)
+	_combat()._handle([e])
+	_combat()._refresh()
+
+func _scene_counter_pop() -> void:
+	game.skip_title = true
+	root.add_child(game)
+	length = 96
+	crop = Rect2i(0, 0, 290, 360)
+	steps[-10] = _start_combat
+	steps[10] = func(): _event({"type": "gold", "amount": 3, "source": "Midas"}, func(p): p.gold += 3)
+	steps[36] = func(): _event({"type": "damage", "amount": 4, "taken": 4, "blocked": 0}, func(p): p.health -= 4)
+	steps[64] = func(): _event({"type": "heal", "amount": 2}, func(p): p.health += 2)

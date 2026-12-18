@@ -16,6 +16,7 @@ var layer: CanvasLayer
 
 const EFFECTS := [
 	"res://vfx/effects/button_squash.gd",
+	"res://vfx/effects/counter_pop.gd",
 ]
 
 func _ready() -> void:

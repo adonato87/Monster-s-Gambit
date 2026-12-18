@@ -83,3 +83,70 @@ func _files(dir: String) -> Array:
 	for d in DirAccess.get_directories_at(dir):
 		out.append_array(_files(dir.path_join(d)))
 	return out
+
+# ---- KAN-117 counter pop ------------------------------------------------------------------------
+
+func _combat_game() -> Node:
+	var game = load("res://scenes/main.tscn").instantiate()
+	game.skip_title = true
+	(Engine.get_main_loop() as SceneTree).root.add_child(game)
+	game.run.enter_node(game.run.available_nodes()[0])
+	game.show_current()
+	return game
+
+func test_counter_pop_maps_events_to_the_right_number() -> void:
+	var cp = _vfx().get_node("counter_pop")
+	assert_eq(cp.label_for({"type": "damage", "taken": 3, "blocked": 0}), "lbl_hp")
+	assert_eq(cp.label_for({"type": "damage", "taken": 0, "blocked": 2}), "lbl_block", "all blocked: Block changes")
+	assert_eq(cp.label_for({"type": "damage", "taken": 0, "blocked": 0}), "")
+	assert_eq(cp.label_for({"type": "heal", "amount": 0}), "", "no heal, no pop")
+	assert_eq(cp.label_for({"type": "heal", "amount": 2}), "lbl_hp")
+	assert_eq(cp.label_for({"type": "gold", "amount": 3}), "lbl_gold")
+	assert_eq(cp.label_for({"type": "block", "amount": 3}), "lbl_block")
+	assert_eq(cp.label_for({"type": "caught", "points": 5}), "", "Points already pulses in the game: no double pop")
+
+func test_counter_pop_hook_and_restore() -> void:
+	VFXSettings.set_all(true)
+	var game = _combat_game()
+	var screen = game.current
+	var seen := []
+	var spy := func(_s, evs): seen.append_array(evs)
+	_vfx().combat_events.connect(spy)
+	var gold_before: int = game.run.player.gold
+	var fp: String = str(screen.combat.fingerprint()) if screen.combat.has_method("fingerprint") else ""
+	screen._handle([{"type": "gold", "amount": 3, "source": "test"}])
+	_vfx().combat_events.disconnect(spy)
+	assert_eq(seen.size(), 1, "the combat screen reports each event it handles")
+	assert_eq(game.run.player.gold, gold_before, "reporting an event changes no state")
+	if fp != "":
+		assert_eq(str(screen.combat.fingerprint()), fp)
+	var l: Label = screen.lbl_gold
+	_vfx().get_node("counter_pop").pop(l)
+	assert_true(l.scale.x > 1.0, "the number pops")
+	(l.get_meta("vfx_tween") as Tween).custom_step(1.0)
+	assert_eq(l.scale, Vector2.ONE, "scale back to exactly 1")
+	assert_false(l.has_meta("vfx_pivot"), "pivot restored")
+	game.free()
+
+func test_counter_pop_off_does_nothing() -> void:
+	VFXSettings.set_all(false)
+	var game = _combat_game()
+	var screen = game.current
+	_vfx().get_node("counter_pop")._on_events(screen, [{"type": "gold", "amount": 3}])
+	assert_false(screen.lbl_gold.has_meta("vfx_tween"))
+	assert_eq(screen.lbl_gold.scale, Vector2.ONE)
+	game.free()
+	VFXSettings.set_all(true)
+
+func test_counter_pop_survives_the_container_resorting() -> void:
+	VFXSettings.set_all(true)
+	var game = _combat_game()
+	var l: Label = game.current.lbl_gold
+	_vfx().get_node("counter_pop").pop(l)
+	l.get_parent().notification(Container.NOTIFICATION_SORT_CHILDREN)  # what a new number triggers
+	assert_eq(l.scale, Vector2.ONE, "the container resets scale (why the tween needs an explicit start)")
+	(l.get_meta("vfx_tween") as Tween).custom_step(0.03)
+	assert_true(l.scale.x > 1.1, "the pop still plays after the reset (%.2f)" % l.scale.x)
+	(l.get_meta("vfx_tween") as Tween).custom_step(1.0)
+	assert_eq(l.scale, Vector2.ONE)
+	game.free()
