@@ -266,6 +266,40 @@ func test_rule_break_box_clear_of_boss_caption_and_seal() -> void:
 	assert_eq(checked, 4 * 6 * 6)
 	done()
 
+## KAN-107: the Joker seals a card and a relic (two cards without relics): the seal box shows both,
+## on screen, left of the ? / Menu buttons and above the dice tray.
+func test_joker_seal_box_shows_both_seals() -> void:
+	pending = true
+	var cfg := GameConfig.default_config()
+	for relics in [["loaded_die", "hourglass"], []]:
+		var run := Run.start(cfg, 5)
+		for id in relics:
+			Relics.acquire(cfg, run.player, id)
+		run.act_index = 2
+		run.current_node = run.map.rows[6][0]
+		run.encounter_def = Bosses.encounter_def(cfg, run.rng, 2)
+		run._start_combat()
+		var g = load("res://scenes/main.tscn").instantiate()
+		g.skip_title = true
+		g.autosave = false
+		(Engine.get_main_loop() as SceneTree).root.add_child(g)
+		g.run = run
+		g.show_current()
+		await g.get_tree().process_frame
+		await g.get_tree().process_frame
+		var s = g.current
+		assert_eq(run.combat.seals.size(), 2, str(relics))
+		var panel: Control = s.get_node("SealPanel")
+		var labels: Array = panel.find_children("*", "Label", true, false).map(func(l): return l.text)
+		for seal in run.combat.seals:
+			assert_true(labels.has(str(seal.label)), "%s shown in %s" % [seal.label, labels])
+		assert_eq(panel.find_children("RedX", "", true, false).size(), 2, "both crossed out")
+		var r: Rect2 = panel.get_global_rect()
+		assert_true(r.end.x <= 1128.0 and r.end.y <= 372.0 and r.position.y >= 0.0, "on screen, clear of the tray: %s" % r)
+		g.queue_free()
+		await (Engine.get_main_loop() as SceneTree).process_frame
+	done()
+
 func test_juice_effects_spawn_and_clean_up() -> void:
 	var game = _game_at("combat")
 	var s = game.current

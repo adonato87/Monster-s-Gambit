@@ -1276,9 +1276,21 @@
         "KAN-106"
       ],
       "spec": "§10",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-107-relic-pair-frequency",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/117",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-108",
+      "title": "macOS export build (universal, ad-hoc signed)",
+      "depends_on": [
+        "KAN-026"
+      ],
+      "spec": "§-",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-108-macos-export",
+      "pr": "",
       "blocker": ""
     }
   ]

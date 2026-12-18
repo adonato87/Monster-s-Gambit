@@ -231,7 +231,7 @@ Bosses are data-driven Monsters with **catch health** (number of successful catc
 
 ### §9.1 Shared rules
 - **One on one (KAN-087):** a boss fights alone: no minions, and the King no longer summons [T `minions`, `rules`].
-- **Strikes back (KAN-087):** every catch attempt at the boss, miss or hit, costs **4** health [T `strike`]; Block absorbs it. The attempt that catches the boss for good is not punished. A strike can end the run.
+- **Strikes back (KAN-087):** every catch attempt at the boss, miss or hit, costs health [T `strike`]: King 4, Witch Queen 5, Joker 4 **+2 every turn after the first** (4, 6, 8 …) [T `strike_growth`, KAN-107]; Block absorbs it. The attempt that catches the boss for good is not punished. A strike can end the run.
 - A boss sits in the lineup with minions. The boss's damage is shown as an intent like any other Monster.
 - The encounter is won when the boss is caught. Remaining minions are discarded.
 
@@ -240,11 +240,12 @@ Bosses are data-driven Monsters with **catch health** (number of successful catc
 - (Summoning 2-rank minions is off since KAN-087; the rule stays available in data.)
 
 ### §9.3 Act 2 – The Witch Queen (Q♥)
-- Catch health 3.
+- Catch health 5 (KAN-107; was 3), strike 5.
 - At the start of each turn, curses one random card in the player's draw pile. A cursed card cannot be played until the encounter ends.
 
 ### §9.4 Act 3 – The Joker
-- Catch health 4. Caught only with a Critical.
+- Catch health 5 (KAN-107; was 4). Caught only with a Critical. Escalating strike: 4, then +2 each turn.
+- Seals **two** things (§9.5): the best card and a relic, or the two best cards when the player has no in-fight relic [T `seal_set`, `seal_fallback`].
 - At the start of each turn, a random **Rule break** from a configurable list is active and shown to the player:
   - Doubles do not count as a Critical this turn.
   - One-die Criticals need a 6 rolled twice in a row (two separate rolls).
@@ -259,6 +260,8 @@ At the start of every boss fight the boss **seals** one of the player's features
 - **Companion**: the highest rank (then most stars). It sits the fight out.
 - **Suit**: the suit with the most cards in the deck. Its cards can't be played this fight.
 - **Card**: the highest-rank card. It is left out of this fight, but stays in the deck.
+
+A boss with a `seal_set` (the Joker, KAN-107) seals each kind listed instead of one random kind, falling back to `seal_fallback` when a kind is missing. The panel shows one column per seal.
 
 The sealed feature is shown crossed out with a red X: in a panel beside the boss, and on the Loaded Die button, the nudge buttons and sealed hand cards.
 

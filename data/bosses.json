@@ -1,5 +1,5 @@
 {
-  "_doc": "Bosses (§9). card: playing card code or null (Joker). catch_health: successful catches needed. traits: boss traits (none by default, A-09). strike (KAN-087): damage after every catch attempt while the boss stands (Block absorbs it). minions: number of minion cards in the encounter deck. Rule hooks are implemented in scripts/core/bosses.gd and selected by 'rules'.",
+  "_doc": "Bosses (§9). card: playing card code or null (Joker). catch_health: successful catches needed. traits: boss traits (none by default, A-09). strike (KAN-087): damage after every catch attempt while the boss stands (Block absorbs it). strike_growth (KAN-107): added to the strike on every turn after the first. seal_set / seal_fallback (KAN-107): seal each kind listed instead of one random kind; the fallback is used when a listed kind is missing (no relic). minions: number of minion cards in the encounter deck. Rule hooks are implemented in scripts/core/bosses.gd and selected by 'rules'.",
   "seal": {
     "_doc": "KAN-099: at the start of every boss fight the boss seals one of the player's features for that fight. A kind is picked at random among those the player has, then the best item of it: relic = the first owned in relic_priority (in-fight relics only); companion = the highest rank (then most stars); suit = the suit with the most cards in the deck (its cards cannot be played); card = the highest-rank card (left out of the fight). Simulated (1,000 runs x 3 seeds): win rate 34.4% -> 31.7% (simple bot), 89.8% -> 88.8% (strong bot).",
     "enabled": true,
@@ -11,12 +11,12 @@
     {"id": "king_of_beasts", "name": "The King of Beasts", "act": 0, "card": "KS", "catch_health": 3, "strike": 4,
      "traits": [], "minions": 0, "rules": [], "summon_rank": "2",
      "text": "Caught only by an exact 10 or a Critical. Strikes back for 4 every time you try to catch it."},
-    {"id": "witch_queen", "name": "The Witch Queen", "act": 1, "card": "QH", "catch_health": 3, "strike": 4,
+    {"id": "witch_queen", "name": "The Witch Queen", "act": 1, "card": "QH", "catch_health": 5, "strike": 5,
      "traits": [], "minions": 0, "rules": ["curse_card"],
-     "text": "Each turn, curses a random card in your draw pile. Cursed cards can't be played this encounter. Strikes back for 4 every time you try to catch it."},
-    {"id": "joker", "name": "The Joker", "act": 2, "card": null, "catch_health": 4, "damage": 4, "strike": 4,
+     "text": "Each turn, curses a random card in your draw pile. Cursed cards can't be played this encounter. Strikes back for 5 every time you try to catch it."},
+    {"id": "joker", "name": "The Joker", "act": 2, "card": null, "catch_health": 5, "damage": 4, "strike": 4, "strike_growth": 2, "seal_set": ["card", "relic"], "seal_fallback": ["card", "card"],
      "critical_only": true, "traits": [], "minions": 0, "rules": ["rule_break"],
-     "text": "Caught only with a Critical. Each turn, a random Rule Break is active. Strikes back for 4 every time you try to catch it.",
+     "text": "Caught only with a Critical. Each turn, a random Rule Break is active. Strikes back every time you try to catch it: 4 on the first turn, 2 more each turn after. Seals your best card and a relic (two cards if you have no relics).",
      "rule_breaks": [
        {"id": "no_doubles", "text": "Doubles do not count as a Critical this turn.", "mods": {"doubles_critical": false}},
        {"id": "double_six", "text": "One-die Criticals need a 6 rolled twice in a row.", "mods": {"one_die_crit_needs_confirm": true}},

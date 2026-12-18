@@ -116,12 +116,13 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-104 | Boss reward: pick 1 of 3 relics | COMPLETE | KAN-103 | https://github.com/adonato87/Monster-s-Gambit/pull/114 |
 | KAN-105 | More relics: new trade-off relics so each run sees a different set | COMPLETE | KAN-104 | https://github.com/adonato87/Monster-s-Gambit/pull/115 |
 | KAN-106 | Relic balance pass: game-breaking combos in 20% of runs or fewer | COMPLETE | KAN-105 | https://github.com/adonato87/Monster-s-Gambit/pull/116 |
-| KAN-107 | Relic balance: 90%+ clear pairs held by ~20% of runs entering Act 3 | PR OPEN | KAN-106 | https://github.com/adonato87/Monster-s-Gambit/pull/117 |
+| KAN-107 | Relic balance: 90%+ clear pairs held by ~20% of runs entering Act 3 | COMPLETE | KAN-106 | https://github.com/adonato87/Monster-s-Gambit/pull/117 |
+| KAN-108 | macOS export build (universal, ad-hoc signed) | IN PROGRESS | KAN-026 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-- KAN-107 – Relic balance: 90%+ clear pairs held by ~20% of runs entering Act 3: https://github.com/adonato87/Monster-s-Gambit/pull/117 (branch `feature/KAN-107-relic-pair-frequency`)
+_none_
 <!-- PRS:END -->
 
 ## Session log
@@ -149,6 +150,9 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 
 ### 2026-12-17 – KAN-107 playtest fixes
 - Tried max health 36 for rarer strong relic pairs; the owner's playtests (three Act 2 losses) showed it too hard, so it stays 44 (see BALANCE.md). Relics are coloured by rarity; the reward screen has a Continue button; the Lucky Coin catch button reads FLIP COIN!.
+
+### 2026-12-18 – KAN-107 playtest: Bosses
+- Witch Queen 5 catches / strike 5; Joker 5 catches, strike 4 +2 a turn, seals the best card and a relic (two cards without relics). Strong bot: 24% die to the Witch Queen, 41% to the Joker, 41% win (BALANCE.md). Loaded Die glows when it makes a catch; the Joker's rule break has its own box; reward cards clear the Continue button.
 
 ## Next available task
 See the TO DO column of `docs/KANBAN.md`.
