@@ -36,15 +36,16 @@ Depends on: KAN-075
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## TESTING (1)
-
-**KAN-113 – Board cleared with Monsters waiting: banner, empty-board note, End Turn glows**  
-Status: TESTING · Spec: §4  
-Depends on: KAN-090  
-
-## PR OPEN (0)
+## TESTING (0)
 
 _empty_
+
+## PR OPEN (1)
+
+**KAN-113 – Board cleared with Monsters waiting: banner, empty-board note, End Turn glows**  
+Status: PR OPEN · Spec: §4  
+Depends on: KAN-090  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/126  
 
 ## COMPLETE (105)
 

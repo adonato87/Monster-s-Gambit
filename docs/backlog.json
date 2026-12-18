@@ -1348,9 +1348,9 @@
         "KAN-090"
       ],
       "spec": "§4",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-113-board-cleared-note",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/126",
       "blocker": ""
     }
   ]
