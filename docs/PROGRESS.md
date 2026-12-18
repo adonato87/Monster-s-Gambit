@@ -120,7 +120,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-108 | macOS export build (universal, ad-hoc signed) | COMPLETE | KAN-026 | https://github.com/adonato87/Monster-s-Gambit/pull/120 |
 | KAN-109 | Cursed and sealed hand cards: explaining tooltip and a CURSED / SEALED tag | COMPLETE | KAN-099 | https://github.com/adonato87/Monster-s-Gambit/pull/121 |
 | KAN-110 | Whetstone text: only ♠ card nudges move ±2 (companion nudges stay ±1) | PR OPEN | KAN-105 | https://github.com/adonato87/Monster-s-Gambit/pull/122 |
-| KAN-111 | Card options always fit right of the hand, below the dice and End Turn | IN PROGRESS | KAN-092 | – |
+| KAN-111 | Card options always fit right of the hand, below the dice and End Turn | TESTING | KAN-092 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
@@ -159,6 +159,9 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 
 ### 2026-12-18 – KAN-109
 - Cursed and sealed hand cards carry a CURSED / SEALED tag and a tooltip that explains them (playtest: the curse skull was not recognised).
+
+### 2026-12-18 – KAN-111
+- Card options pick their columns and font so they always fit right of the hand and below the dice tray / End Turn (an A♠ with Whetstone offers up to 11 plays). Tested over 2,688 layouts.
 
 ## Next available task
 See the TO DO column of `docs/KANBAN.md`.

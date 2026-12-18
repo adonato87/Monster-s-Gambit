@@ -1324,7 +1324,7 @@
         "KAN-092"
       ],
       "spec": "§-",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-111-card-options-fit",
       "pr": "",
       "blocker": ""
