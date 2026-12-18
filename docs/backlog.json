@@ -1312,7 +1312,7 @@
         "KAN-105"
       ],
       "spec": "§10",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-110-whetstone-text",
       "pr": "",
       "blocker": ""

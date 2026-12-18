@@ -119,7 +119,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-107 | Relic balance: 90%+ clear pairs held by ~20% of runs entering Act 3 | COMPLETE | KAN-106 | https://github.com/adonato87/Monster-s-Gambit/pull/117 |
 | KAN-108 | macOS export build (universal, ad-hoc signed) | COMPLETE | KAN-026 | https://github.com/adonato87/Monster-s-Gambit/pull/120 |
 | KAN-109 | Cursed and sealed hand cards: explaining tooltip and a CURSED / SEALED tag | COMPLETE | KAN-099 | https://github.com/adonato87/Monster-s-Gambit/pull/121 |
-| KAN-110 | Whetstone text: only ♠ card nudges move ±2 (companion nudges stay ±1) | IN PROGRESS | KAN-105 | – |
+| KAN-110 | Whetstone text: only ♠ card nudges move ±2 (companion nudges stay ±1) | TESTING | KAN-105 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
