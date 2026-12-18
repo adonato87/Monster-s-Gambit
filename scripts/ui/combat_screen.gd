@@ -13,6 +13,7 @@ const TRAIT_TEXT := {
 const W := 1280
 const H := 720
 const PLAY_X := 280  # left edge of the play area (right of the stats panel)
+const CURSE_COLOR := Color("c7a4ff")  # KAN-109: the curse purple, as the "Cursed!" float text
 const RULE_W := 250  # KAN-107: rule-break box width (as wide as the seal panel)
 const LINEUP_RIGHT := 1128  # right edge of the lineup: the global ? / Settings buttons start at 1144
 
@@ -859,7 +860,11 @@ func _render_hand() -> void:
 		if combat.card_sealed(c):  # KAN-099
 			v.glow = false
 			RedX.cover(v)
-			v.tooltip_text = "SEALED by the boss: %s can't be played this fight.\n\n%s" % [combat.seal.label, v.tooltip_text]
+			v.add_tag("SEALED", RedX.COLOR)  # KAN-109
+			v.tooltip_text = "SEALED by %s: %s can't be played this fight.\n\n%s" % [_boss_name(), Card.SUIT_SYMBOLS[c.suit] + " cards", v.tooltip_text]
+		if c.cursed:  # KAN-109: the skull overlay alone did not say what it meant
+			v.add_tag("CURSED", CURSE_COLOR)
+			v.tooltip_text = "CURSED by %s: can't be played this fight (it is back to normal next fight).\n\n%s" % [_boss_name(), v.tooltip_text]
 		v.clicked.connect(_on_hand_card_clicked)
 		hand_box.add_child(v)
 		if not _seen_hand.has(c.uid):

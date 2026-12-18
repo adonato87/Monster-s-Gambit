@@ -55,6 +55,27 @@ func setup(tex: Texture2D, factor: float, data = null) -> CardView:
 	mouse_exited.connect(func(): _hover = false; _update_lift())
 	return self
 
+## KAN-109: a small word tag across the card (CURSED / SEALED), drawn over any red X. Tags stack
+## upward from just below the middle. Ignores the mouse, so the card keeps its tooltip.
+func add_tag(text: String, color: Color) -> PanelContainer:
+	var n := get_children().filter(func(c): return c.name.begins_with("Tag")).size()
+	var p := PanelContainer.new()
+	p.name = "Tag%d" % n
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.z_index = 2
+	p.add_theme_stylebox_override("panel", UITheme.box(Color(0.08, 0.04, 0.06, 0.92), color, 2, 6))
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_size_override("font_size", int(16 * scale_factor))
+	l.add_theme_color_override("font_color", color)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	p.add_child(l)
+	add_child(p)
+	var sz := p.get_combined_minimum_size()
+	p.size = sz
+	p.position = Vector2((custom_minimum_size.x - sz.x) / 2.0, custom_minimum_size.y * 0.58 - n * (sz.y + 4.0))
+	return p
+
 func add_layer(tex: Texture2D) -> TextureRect:
 	var r := TextureRect.new()
 	r.texture = tex

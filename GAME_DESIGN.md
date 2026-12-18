@@ -241,7 +241,7 @@ Bosses are data-driven Monsters with **catch health** (number of successful catc
 
 ### §9.3 Act 2 – The Witch Queen (Q♥)
 - Catch health 5 (KAN-107; was 3), strike 5.
-- At the start of each turn, curses one random card in the player's draw pile. A cursed card cannot be played until the encounter ends.
+- At the start of each turn, curses one random card in the player's draw pile. A cursed card cannot be played until the encounter ends. In the hand it shows a skull overlay, a purple **CURSED** tag and a tooltip saying why (KAN-109); a card of a sealed suit shows a red X and a **SEALED** tag.
 
 ### §9.4 Act 3 – The Joker
 - Catch health 5 (KAN-107; was 4). Caught only with a Critical. Escalating strike: 4, then +2 each turn.

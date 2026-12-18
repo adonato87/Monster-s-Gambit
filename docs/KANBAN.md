@@ -42,12 +42,12 @@ _empty_
 
 ## PR OPEN (1)
 
-**KAN-108 – macOS export build (universal, ad-hoc signed)**  
-Status: PR OPEN · Spec: §-  
-Depends on: KAN-026  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/120  
+**KAN-109 – Cursed and sealed hand cards: explaining tooltip and a CURSED / SEALED tag**  
+Status: PR OPEN · Spec: §9.3  
+Depends on: KAN-099  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/121  
 
-## COMPLETE (100)
+## COMPLETE (101)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -533,6 +533,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/116
 Status: COMPLETE · Spec: §10  
 Depends on: KAN-106  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/117  
+
+**KAN-108 – macOS export build (universal, ad-hoc signed)**  
+Status: COMPLETE · Spec: §-  
+Depends on: KAN-026  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/120  
 
 ## BLOCKED (0)
 
