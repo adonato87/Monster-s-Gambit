@@ -38,6 +38,7 @@ var _last_action := ""
 var _shots := 0
 var _run_files := {}   # file -> true when it shows a finding (this run)
 var _sampled := {}     # screen -> unflagged files kept
+var keep_all := false  # --qa-keep=all: no pruning (before/after evidence)
 
 func _ready() -> void:
 	if not OS.get_cmdline_user_args().has("--qa"):
@@ -48,6 +49,7 @@ func _ready() -> void:
 	tag = a.get("qa-tag", "p0")
 	vfx_mode = a.get("qa-vfx", "on")
 	max_steps = int(a.get("qa-steps", "300"))
+	keep_all = a.get("qa-keep", "") == "all"
 	out = a.get("qa-out", "qa_out/run")
 	if not out.is_absolute_path():
 		out = ProjectSettings.globalize_path("res://").path_join(out)
@@ -116,6 +118,8 @@ func _play(s: int) -> void:
 	var stress := mode.ends_with("+stress")
 	_log("runs", {"seed": s, "res": res, "mode": mode, "vfx": vfx, "event": "start"})
 	game.autosave = true
+	_close_all()
+	game.run = null  # the title shows no run: the previous run in this process must not leak in
 	game.show_title()
 	await _settle()
 	await _capture("start")
@@ -170,6 +174,9 @@ func _play(s: int) -> void:
 ## Disk: a run's screenshots are kept only if they show a finding, or as one of the first SAMPLE
 ## unflagged unique states of their screen; the rest are deleted when the run ends.
 func _prune() -> void:
+	if keep_all:
+		_run_files.clear()
+		return
 	for file in _run_files:
 		if _run_files[file]:
 			continue
@@ -436,6 +443,8 @@ func _capture(action: String) -> void:
 	var dup: String = _sigs.get(sig, "")
 	if dup == "":
 		dup = _dup_of(scr, h)
+	if keep_all:
+		dup = ""  # evidence runs: every step is saved
 	if dup == "" or new_finding:
 		file = "run%d_step%d_%s.png" % [run_seed, step, scr.replace("+", "__")]
 		img.save_png(out.path_join("shots").path_join(file))

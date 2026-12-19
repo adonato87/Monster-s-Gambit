@@ -134,6 +134,11 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-122 | VFX: reward card flip-in | PR OPEN | KAN-121 | https://github.com/adonato87/Monster-s-Gambit/pull/137 |
 | KAN-123 | VFX: Monster fly-in when entering the board | PR OPEN | KAN-122 | https://github.com/adonato87/Monster-s-Gambit/pull/138 |
 | KAN-124 | VFX: Boss intro focus (dim + zoom) | PR OPEN | KAN-123 | https://github.com/adonato87/Monster-s-Gambit/pull/139 |
+| KAN-125 | Visual QA harness + report (1,000 seeded runs) | TESTING | KAN-124 | – |
+| KAN-126 | QA-001: node-screen message under the ? / Menu buttons | PR OPEN | KAN-125 | https://github.com/adonato87/Monster-s-Gambit/pull/140 |
+| KAN-127 | QA-002: reward team LEVEL UP note runs off screen | PR OPEN | KAN-125 | https://github.com/adonato87/Monster-s-Gambit/pull/141 |
+| KAN-128 | QA-003: crowded Elite/Boss reward taller than the screen (needs design decision) | BACKLOG | KAN-125 | – |
+| KAN-129 | QA-004: rules book preview line spacing overflows (needs decision) | BACKLOG | KAN-125 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
@@ -146,6 +151,8 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 - KAN-122 – VFX: reward card flip-in: https://github.com/adonato87/Monster-s-Gambit/pull/137 (branch `feature/KAN-122-vfx-reward-flip`)
 - KAN-123 – VFX: Monster fly-in when entering the board: https://github.com/adonato87/Monster-s-Gambit/pull/138 (branch `feature/KAN-123-vfx-monster-fly-in`)
 - KAN-124 – VFX: Boss intro focus (dim + zoom): https://github.com/adonato87/Monster-s-Gambit/pull/139 (branch `feature/KAN-124-vfx-boss-intro`)
+- KAN-126 – QA-001: node-screen message under the ? / Menu buttons: https://github.com/adonato87/Monster-s-Gambit/pull/140 (branch `fix/ui-shop-message`)
+- KAN-127 – QA-002: reward team LEVEL UP note runs off screen: https://github.com/adonato87/Monster-s-Gambit/pull/141 (branch `fix/ui-reward-team-note`)
 <!-- PRS:END -->
 
 ## Session log

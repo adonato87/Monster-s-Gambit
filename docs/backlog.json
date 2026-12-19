@@ -1484,6 +1484,66 @@
       "branch": "feature/KAN-124-vfx-boss-intro",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/139",
       "blocker": ""
+    },
+    {
+      "id": "KAN-125",
+      "title": "Visual QA harness + report (1,000 seeded runs)",
+      "depends_on": [
+        "KAN-124"
+      ],
+      "spec": "docs/qa/report.md",
+      "status": "TESTING",
+      "branch": "qa/visual-harness",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-126",
+      "title": "QA-001: node-screen message under the ? / Menu buttons",
+      "depends_on": [
+        "KAN-125"
+      ],
+      "spec": "docs/qa/report.md",
+      "status": "PR OPEN",
+      "branch": "fix/ui-shop-message",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/140",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-127",
+      "title": "QA-002: reward team LEVEL UP note runs off screen",
+      "depends_on": [
+        "KAN-125"
+      ],
+      "spec": "docs/qa/report.md",
+      "status": "PR OPEN",
+      "branch": "fix/ui-reward-team-note",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/141",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-128",
+      "title": "QA-003: crowded Elite/Boss reward taller than the screen (needs design decision)",
+      "depends_on": [
+        "KAN-125"
+      ],
+      "spec": "docs/qa/report.md",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-129",
+      "title": "QA-004: rules book preview line spacing overflows (needs decision)",
+      "depends_on": [
+        "KAN-125"
+      ],
+      "spec": "docs/qa/report.md",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }
