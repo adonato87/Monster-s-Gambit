@@ -2,7 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (6)
+## BACKLOG (4)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: BACKLOG · Spec: §13 §14  
@@ -20,15 +20,7 @@ Depends on: KAN-076, KAN-077
 Status: BACKLOG · Spec: P-07  
 Depends on: KAN-078, KAN-079  
 
-**KAN-128 – QA-003: crowded Elite/Boss reward taller than the screen (needs design decision)**  
-Status: BACKLOG · Spec: docs/qa/report.md  
-Depends on: KAN-125  
-
-**KAN-129 – QA-004: rules book preview line spacing overflows (needs decision)**  
-Status: BACKLOG · Spec: docs/qa/report.md  
-Depends on: KAN-125  
-
-## TO DO (2)
+## TO DO (4)
 
 **KAN-076 – Core: Essence pool, earn on catch, companion actives, end-of-fight gold conversion, logged actions**  
 Status: TO DO · Spec: P-07 §3 §13.4  
@@ -38,19 +30,25 @@ Depends on: KAN-075
 Status: TO DO · Spec: P-07  
 Depends on: KAN-075  
 
+**KAN-128 – QA-003: crowded Elite/Boss reward taller than the screen (needs design decision)**  
+Status: TO DO · Spec: docs/qa/report.md  
+Depends on: KAN-125  
+
+**KAN-129 – QA-004: rules book preview line spacing overflows (needs decision)**  
+Status: TO DO · Spec: docs/qa/report.md  
+Depends on: KAN-125  
+
 ## IN PROGRESS (1)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-125 – Visual QA harness + report (1,000 seeded runs)**  
-Status: TESTING · Spec: docs/qa/report.md  
-Depends on: KAN-124  
+_empty_
 
-## PR OPEN (10)
+## PR OPEN (11)
 
 **KAN-117 – VFX: counter pop when Health/Gold/Points change**  
 Status: PR OPEN · Spec: docs/vfx-plan.md  
@@ -91,6 +89,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/138
 Status: PR OPEN · Spec: docs/vfx-plan.md  
 Depends on: KAN-123  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/139  
+
+**KAN-125 – Visual QA harness + report (1,000 seeded runs)**  
+Status: PR OPEN · Spec: docs/qa/report.md  
+Depends on: KAN-124  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/142  
 
 **KAN-126 – QA-001: node-screen message under the ? / Menu buttons**  
 Status: PR OPEN · Spec: docs/qa/report.md  

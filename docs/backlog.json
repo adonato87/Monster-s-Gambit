@@ -1492,9 +1492,9 @@
         "KAN-124"
       ],
       "spec": "docs/qa/report.md",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "qa/visual-harness",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/142",
       "blocker": ""
     },
     {
@@ -1528,7 +1528,7 @@
         "KAN-125"
       ],
       "spec": "docs/qa/report.md",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
@@ -1540,7 +1540,7 @@
         "KAN-125"
       ],
       "spec": "docs/qa/report.md",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
