@@ -19,6 +19,7 @@ config/icon="res://Assets/icon/icon.png"
 [autoload]
 
 VFX="*res://vfx/vfx.gd"
+QA="*res://qa/qa.gd"
 
 [display]
 
