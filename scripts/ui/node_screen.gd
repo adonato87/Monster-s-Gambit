@@ -169,6 +169,7 @@ func _team_growth(parent: Control, growth: Array) -> void:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 4)
 	col.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL  # the room right of the gold lines, no wider
 	parent.add_child(col)
 	_label(col, "Your team", 20, UITheme.TAN)
 	var delay := 0.3
@@ -189,6 +190,8 @@ func _team_growth(parent: Control, growth: Array) -> void:
 		var name_l := _label(row, "", 20, Color("8fd18f"))
 		var pips_l := _label(row, "", 20, Color("ffd35a"))
 		var note := _label(row, "", 18, UITheme.CREAM)
+		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # a long LEVEL UP note wraps instead of running off screen
+		note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		growth_rows.append({"name": name_l, "pips": pips_l, "note": note, "art": art})
 		var show := func(st: Dictionary, text: String) -> void:
 			if not is_instance_valid(name_l):
