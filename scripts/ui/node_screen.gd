@@ -89,9 +89,15 @@ func _reward() -> void:
 		lines.append("Relics  +%d health" % int(r.relic_heal))
 	# §13.8: the gold lines with the team's XP fill beside them.
 	var top := _row(body, 30)
-	var gold := _label(top, "\n".join(lines), 28, Color("ffd35a"))
+	# More than 3 lines go in two columns, so a crowded Elite/Boss reward still fits the screen.
+	var gold := _row(top, 24)
 	gold.custom_minimum_size = Vector2(500, 0)
 	gold.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	var half := lines.size() if lines.size() <= 3 else ceili(lines.size() / 2.0)
+	_label(gold, "\n".join(lines.slice(0, half)), 28, Color("ffd35a"))
+	if half < lines.size():
+		var more := _label(gold, "\n".join(lines.slice(half)), 28, Color("ffd35a"))
+		more.size_flags_vertical = Control.SIZE_SHRINK_BEGIN  # rows line up with the first column
 	_team_growth(top, r.get("companion_growth", []))
 	if r.relic != "":
 		_relic_panel(body, r.relic, "New Relic!")
