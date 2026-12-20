@@ -143,7 +143,7 @@ func _card(page: Dictionary, k: float) -> Control:
 	body.size = TEXT_BOX.size * k
 	body.add_theme_font_size_override("normal_font_size", int(7.4 * k))
 	body.add_theme_color_override("default_color", Color(INK))
-	body.add_theme_constant_override("line_separation", int(-0.6 * k))
+	body.add_theme_constant_override("line_separation", roundi(-0.6 * k))  # int() made the 1.5x previews 0, so their text overran the box
 	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var icon := int(9 * k)
 	body.text = str(page.text).replace("{icon}", str(icon))
