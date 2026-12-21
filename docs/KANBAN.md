@@ -12,23 +12,25 @@ Depends on: KAN-069, KAN-072, KAN-073
 
 _empty_
 
-## IN PROGRESS (1)
+## IN PROGRESS (2)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
+**KAN-131 – Trophy combo test fights: ./play.sh combo <hand> [auto]**  
+Status: IN PROGRESS · Spec: §15  
+Depends on: KAN-130  
+
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (1)
+## PR OPEN (0)
 
-**KAN-130 – Trophy row: three-card hands (spec, core, sim, row UI, rules drawer, combo VFX)**  
-Status: PR OPEN · Spec: §15  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/145  
+_empty_
 
-## COMPLETE (122)
+## COMPLETE (123)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -624,6 +626,10 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/143
 Status: COMPLETE · Spec: docs/qa/report.md  
 Depends on: KAN-125  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/144  
+
+**KAN-130 – Trophy row: three-card hands (spec, core, sim, row UI, rules drawer, combo VFX)**  
+Status: COMPLETE · Spec: §15  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/145  
 
 ## BLOCKED (5)
 

@@ -139,12 +139,13 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-127 | QA-002: reward team LEVEL UP note runs off screen | COMPLETE | KAN-125 | https://github.com/adonato87/Monster-s-Gambit/pull/141 |
 | KAN-128 | QA-003: crowded Elite/Boss reward taller than the screen (needs design decision) | COMPLETE | KAN-125 | https://github.com/adonato87/Monster-s-Gambit/pull/143 |
 | KAN-129 | QA-004: rules book preview line spacing overflows (needs decision) | COMPLETE | KAN-125 | https://github.com/adonato87/Monster-s-Gambit/pull/144 |
-| KAN-130 | Trophy row: three-card hands (spec, core, sim, row UI, rules drawer, combo VFX) | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/145 |
+| KAN-130 | Trophy row: three-card hands (spec, core, sim, row UI, rules drawer, combo VFX) | COMPLETE | – | https://github.com/adonato87/Monster-s-Gambit/pull/145 |
+| KAN-131 | Trophy combo test fights: ./play.sh combo <hand> [auto] | IN PROGRESS | KAN-130 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-- KAN-130 – Trophy row: three-card hands (spec, core, sim, row UI, rules drawer, combo VFX): https://github.com/adonato87/Monster-s-Gambit/pull/145 (branch `feature/KAN-130-trophy-row`)
+_none_
 <!-- PRS:END -->
 
 ## Session log
