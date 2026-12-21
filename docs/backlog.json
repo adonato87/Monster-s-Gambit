@@ -1694,8 +1694,8 @@
         "KAN-137"
       ],
       "spec": "§17",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-142-achievements-core",
       "pr": "",
       "blocker": ""
     },

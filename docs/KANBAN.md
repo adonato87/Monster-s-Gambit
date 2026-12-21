@@ -80,15 +80,11 @@ Depends on: KAN-146, KAN-148, KAN-149, KAN-164, KAN-165
 Status: BACKLOG · Spec: §18  
 Depends on: KAN-169, KAN-168  
 
-## TO DO (11)
+## TO DO (10)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: TO DO · Spec: §13 §14  
 Depends on: KAN-069, KAN-072, KAN-073  
-
-**KAN-142 – Core: achievement tracking from run log + rewards into the Vault (earn-only cosmetics), tests**  
-Status: TO DO · Spec: §17  
-Depends on: KAN-141, KAN-137  
 
 **KAN-147 – Release: asset license audit – fonts (Jersey10 OFL), every music track incl. build/music_preview, SFX, art, shaders**  
 Status: TO DO · Spec: §18  
@@ -118,9 +114,11 @@ Status: TO DO · Spec: §18
 **KAN-166 – Release: crash/error log capture and a 'report a bug' path**  
 Status: TO DO · Spec: §18  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-142 – Core: achievement tracking from run log + rewards into the Vault (earn-only cosmetics), tests**  
+Status: IN PROGRESS · Spec: §17  
+Depends on: KAN-141, KAN-137  
 
 ## TESTING (0)
 
