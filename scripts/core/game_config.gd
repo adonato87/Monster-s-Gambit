@@ -5,7 +5,7 @@ class_name GameConfig
 extends RefCounted
 
 const DATA_DIR := "res://data"
-const FILES := ["balance", "relics", "bosses", "encounters", "companions", "meta", "essence", "trophies"]
+const FILES := ["balance", "relics", "bosses", "encounters", "companions", "meta", "trophies"]
 
 ## Merged data keyed by file name: data["balance"], data["relics"], ...
 var data: Dictionary = {}

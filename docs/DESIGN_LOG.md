@@ -201,3 +201,6 @@ At the end of the Action step, the Monsters caught **this turn** are read as a p
 - **No row in Act 1's warm-up**, where the decks hold only 6–8 and every row would make a hand.
 - **Tuning (owner, 2026-12-21):** Flush cut from +5 to +3 Block (it added the most for how often it comes), and the Straight Flush relic now works in the fight that won it, so the rarest hand pays off at once. The drawer's "how often" labels show planned play (the player sees the lineup). Win rate with the row: ~47.5% for the strong bot against 40% without; the owner playtested it and kept it (`docs/BALANCE.md`).
 - **Playtesting later Acts:** `./play.sh act2` / `act3` starts a fresh, unsaved run at that Act.
+
+### Update (2026-12-21, owner): Essence dropped
+The owner decided to skip Essence for good. KAN-076/078/079/080 are dropped (KAN-077 was replaced by the Trophy row, KAN-130). `data/essence.json` and the companion `active` entries in `data/companions.json` (Pounce, Brace and the others) were removed; the game never read them. The reasons above still stand; P-07 Part A is history.

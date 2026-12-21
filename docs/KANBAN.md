@@ -22,14 +22,11 @@ Depends on: KAN-070
 
 _empty_
 
-## PR OPEN (1)
+## PR OPEN (0)
 
-**KAN-131 – Trophy combo test fights: ./play.sh combo <hand> [auto]**  
-Status: PR OPEN · Spec: §15  
-Depends on: KAN-130  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/146  
+_empty_
 
-## COMPLETE (123)
+## COMPLETE (124)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -630,29 +627,34 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/144
 Status: COMPLETE · Spec: §15  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/145  
 
+**KAN-131 – Trophy combo test fights: ./play.sh combo <hand> [auto]**  
+Status: COMPLETE · Spec: §15  
+Depends on: KAN-130  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/146  
+
 ## BLOCKED (5)
 
 **KAN-076 – Core: Essence pool, earn on catch, companion actives, end-of-fight gold conversion, logged actions**  
 Status: BLOCKED · Spec: P-07 §3 §13.4  
 Depends on: KAN-075  
-⚠ Blocker: On hold (owner, 2026-12-21): Essence paused; Trophy hands redesigned as the Trophy row in KAN-130  
+⚠ Blocker: Dropped (owner, 2026-12-21): Essence will not be built  
 
 **KAN-077 – Core: Trophy hand detection + payouts (exhaustive tests)**  
 Status: BLOCKED · Spec: P-07  
 Depends on: KAN-075  
-⚠ Blocker: On hold (owner, 2026-12-21): Essence paused; Trophy hands redesigned as the Trophy row in KAN-130  
+⚠ Blocker: Dropped (owner, 2026-12-21): replaced by the Trophy row (KAN-130)  
 
 **KAN-078 – Bots/simulator: Essence spending + hand-aware targeting; balance pass**  
 Status: BLOCKED · Spec: P-07 §12.5  
 Depends on: KAN-073, KAN-076, KAN-077  
-⚠ Blocker: On hold (owner, 2026-12-21): Essence paused; Trophy hands redesigned as the Trophy row in KAN-130  
+⚠ Blocker: Dropped (owner, 2026-12-21): Essence will not be built  
 
 **KAN-079 – UI: Essence counters, active buttons with preview, Trophy hand banner, rules book**  
 Status: BLOCKED · Spec: P-07  
 Depends on: KAN-076, KAN-077  
-⚠ Blocker: On hold (owner, 2026-12-21): Essence paused; Trophy hands redesigned as the Trophy row in KAN-130  
+⚠ Blocker: Dropped (owner, 2026-12-21): Essence will not be built  
 
 **KAN-080 – Playtest round 6: Essence and Trophy hands (bugs → own tasks)**  
 Status: BLOCKED · Spec: P-07  
 Depends on: KAN-078, KAN-079  
-⚠ Blocker: On hold (owner, 2026-12-21): Essence paused; Trophy hands redesigned as the Trophy row in KAN-130
+⚠ Blocker: Dropped (owner, 2026-12-21): Essence will not be built
