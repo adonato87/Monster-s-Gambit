@@ -143,17 +143,17 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-131 | Trophy combo test fights: ./play.sh combo <hand> [auto] | COMPLETE | KAN-130 | https://github.com/adonato87/Monster-s-Gambit/pull/146 |
 | KAN-132 | Spec: Card Vault (§16) – 3 cosmetic decks, leftover gold → Vault, per-card prices, equip rules | COMPLETE | – | https://github.com/adonato87/Monster-s-Gambit/pull/149 |
 | KAN-133 | Tool: deck variant generator (palette swap, border, overlay, shader) from the base card + Monster art | COMPLETE | KAN-132 | https://github.com/adonato87/Monster-s-Gambit/pull/149 |
-| KAN-134 | Art: Frostbite deck – 52 cards + card back (starter tier) | PR OPEN | KAN-133 | https://github.com/adonato87/Monster-s-Gambit/pull/151 |
-| KAN-135 | Art: Ember deck – 52 cards + card back (middle tier) | PR OPEN | KAN-133 | https://github.com/adonato87/Monster-s-Gambit/pull/152 |
-| KAN-136 | Art: Spectral deck – 52 cards + card back (prestige tier) | PR OPEN | KAN-133 | https://github.com/adonato87/Monster-s-Gambit/pull/153 |
-| KAN-137 | Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests | PR OPEN | KAN-132 | https://github.com/adonato87/Monster-s-Gambit/pull/150 |
-| KAN-138 | Sim: leftover-gold distribution per bot/Challenge level → price table (no deck in one run; runs-to-complete per deck) | PR OPEN | KAN-137 | https://github.com/adonato87/Monster-s-Gambit/pull/154 |
-| KAN-139 | UI: Collection screen – browse decks, preview, buy, equip per card or whole deck; end-of-run 'banked' line | PR OPEN | KAN-137, KAN-134 | https://github.com/adonato87/Monster-s-Gambit/pull/155 |
-| KAN-140 | UI: render equipped variants everywhere a card shows (lineup, row, Bestiary, rules book) | PR OPEN | KAN-139 | https://github.com/adonato87/Monster-s-Gambit/pull/156 |
-| KAN-141 | Spec: Achievements (§17) – full list generated from combo scripts (relics, Trophy hands, bosses, Challenge, Bestiary) with Vault rewards | PR OPEN | KAN-132 | https://github.com/adonato87/Monster-s-Gambit/pull/157 |
-| KAN-142 | Core: achievement tracking from run log + rewards into the Vault (earn-only cosmetics), tests | PR OPEN | KAN-141, KAN-137 | https://github.com/adonato87/Monster-s-Gambit/pull/158 |
-| KAN-143 | Sim: achievement reachability and rarity – every one reachable, none trivial; tune list | PR OPEN | KAN-142 | https://github.com/adonato87/Monster-s-Gambit/pull/159 |
-| KAN-144 | UI: Achievements page + unlock toast + reward preview | PR OPEN | KAN-142, KAN-139 | https://github.com/adonato87/Monster-s-Gambit/pull/160 |
+| KAN-134 | Art: Frostbite deck – 52 cards + card back (starter tier) | COMPLETE | KAN-133 | https://github.com/adonato87/Monster-s-Gambit/pull/151 |
+| KAN-135 | Art: Ember deck – 52 cards + card back (middle tier) | COMPLETE | KAN-133 | https://github.com/adonato87/Monster-s-Gambit/pull/152 |
+| KAN-136 | Art: Spectral deck – 52 cards + card back (prestige tier) | COMPLETE | KAN-133 | https://github.com/adonato87/Monster-s-Gambit/pull/153 |
+| KAN-137 | Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests | COMPLETE | KAN-132 | https://github.com/adonato87/Monster-s-Gambit/pull/150 |
+| KAN-138 | Sim: leftover-gold distribution per bot/Challenge level → price table (no deck in one run; runs-to-complete per deck) | COMPLETE | KAN-137 | https://github.com/adonato87/Monster-s-Gambit/pull/154 |
+| KAN-139 | UI: Collection screen – browse decks, preview, buy, equip per card or whole deck; end-of-run 'banked' line | COMPLETE | KAN-137, KAN-134 | https://github.com/adonato87/Monster-s-Gambit/pull/155 |
+| KAN-140 | UI: render equipped variants everywhere a card shows (lineup, row, Bestiary, rules book) | COMPLETE | KAN-139 | https://github.com/adonato87/Monster-s-Gambit/pull/156 |
+| KAN-141 | Spec: Achievements (§17) – full list generated from combo scripts (relics, Trophy hands, bosses, Challenge, Bestiary) with Vault rewards | COMPLETE | KAN-132 | https://github.com/adonato87/Monster-s-Gambit/pull/157 |
+| KAN-142 | Core: achievement tracking from run log + rewards into the Vault (earn-only cosmetics), tests | COMPLETE | KAN-141, KAN-137 | https://github.com/adonato87/Monster-s-Gambit/pull/158 |
+| KAN-143 | Sim: achievement reachability and rarity – every one reachable, none trivial; tune list | COMPLETE | KAN-142 | https://github.com/adonato87/Monster-s-Gambit/pull/159 |
+| KAN-144 | UI: Achievements page + unlock toast + reward preview | COMPLETE | KAN-142, KAN-139 | https://github.com/adonato87/Monster-s-Gambit/pull/160 |
 | KAN-145 | Playtest round 7: Vault prices and achievements (bugs → own tasks) | TO DO | KAN-138, KAN-140, KAN-143, KAN-144 | – |
 | KAN-146 | Outside playtest: 5–10 new players, 20-run content check (is there still new stuff?), findings → tasks | BACKLOG | KAN-145, KAN-073 | – |
 | KAN-147 | Release: asset license audit – fonts (Jersey10 OFL), every music track incl. build/music_preview, SFX, art, shaders | TO DO | – | – |
@@ -180,22 +180,12 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-168 | Release: price, release date and launch discount plan | BACKLOG | KAN-146 | – |
 | KAN-169 | Release: release candidate QA – full QA bot + manual run on every platform | BACKLOG | KAN-146, KAN-148, KAN-149, KAN-164, KAN-165 | – |
 | KAN-170 | Release: launch checklist and day-one patch plan | BACKLOG | KAN-169, KAN-168 | – |
-| KAN-171 | Playtest 7 fixes: Trophy row stuck after a hand; Vault confirm says 'Keep my run' | TO DO | KAN-144 | – |
+| KAN-171 | Playtest 7 fixes: Trophy row stuck after a hand; Vault confirm says 'Keep my run' | IN PROGRESS | KAN-144 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-- KAN-134 – Art: Frostbite deck – 52 cards + card back (starter tier): https://github.com/adonato87/Monster-s-Gambit/pull/151 (branch `feature/KAN-134-frostbite-deck`)
-- KAN-135 – Art: Ember deck – 52 cards + card back (middle tier): https://github.com/adonato87/Monster-s-Gambit/pull/152 (branch `feature/KAN-135-ember-deck`)
-- KAN-136 – Art: Spectral deck – 52 cards + card back (prestige tier): https://github.com/adonato87/Monster-s-Gambit/pull/153 (branch `feature/KAN-136-spectral-deck`)
-- KAN-137 – Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests: https://github.com/adonato87/Monster-s-Gambit/pull/150 (branch `feature/KAN-137-vault-core`)
-- KAN-138 – Sim: leftover-gold distribution per bot/Challenge level → price table (no deck in one run; runs-to-complete per deck): https://github.com/adonato87/Monster-s-Gambit/pull/154 (branch `feature/KAN-138-vault-pricing`)
-- KAN-139 – UI: Collection screen – browse decks, preview, buy, equip per card or whole deck; end-of-run 'banked' line: https://github.com/adonato87/Monster-s-Gambit/pull/155 (branch `feature/KAN-139-collection-screen`)
-- KAN-140 – UI: render equipped variants everywhere a card shows (lineup, row, Bestiary, rules book): https://github.com/adonato87/Monster-s-Gambit/pull/156 (branch `feature/KAN-140-vault-looks`)
-- KAN-141 – Spec: Achievements (§17) – full list generated from combo scripts (relics, Trophy hands, bosses, Challenge, Bestiary) with Vault rewards: https://github.com/adonato87/Monster-s-Gambit/pull/157 (branch `feature/KAN-141-achievements-spec`)
-- KAN-142 – Core: achievement tracking from run log + rewards into the Vault (earn-only cosmetics), tests: https://github.com/adonato87/Monster-s-Gambit/pull/158 (branch `feature/KAN-142-achievements-core`)
-- KAN-143 – Sim: achievement reachability and rarity – every one reachable, none trivial; tune list: https://github.com/adonato87/Monster-s-Gambit/pull/159 (branch `feature/KAN-143-achievement-rarity`)
-- KAN-144 – UI: Achievements page + unlock toast + reward preview: https://github.com/adonato87/Monster-s-Gambit/pull/160 (branch `feature/KAN-144-achievements-ui`)
+_none_
 <!-- PRS:END -->
 
 ## Session log
