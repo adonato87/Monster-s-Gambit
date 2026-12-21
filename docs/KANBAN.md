@@ -150,15 +150,15 @@ Status: TO DO · Spec: §18
 **KAN-166 – Release: crash/error log capture and a 'report a bug' path**  
 Status: TO DO · Spec: §18  
 
-## IN PROGRESS (1)
-
-**KAN-137 – Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests**  
-Status: IN PROGRESS · Spec: §16 §14.1  
-Depends on: KAN-132  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-137 – Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests**  
+Status: TESTING · Spec: §16 §14.1  
+Depends on: KAN-132  
 
 ## PR OPEN (0)
 

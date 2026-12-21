@@ -1632,7 +1632,7 @@
         "KAN-132"
       ],
       "spec": "§16 §14.1",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-137-vault-core",
       "pr": "",
       "blocker": ""

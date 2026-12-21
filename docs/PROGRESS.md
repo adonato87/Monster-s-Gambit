@@ -146,7 +146,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-134 | Art: Frostbite deck – 52 cards + card back (starter tier) | BACKLOG | KAN-133 | – |
 | KAN-135 | Art: Ember deck – 52 cards + card back (middle tier) | BACKLOG | KAN-133 | – |
 | KAN-136 | Art: Spectral deck – 52 cards + card back (prestige tier) | BACKLOG | KAN-133 | – |
-| KAN-137 | Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests | IN PROGRESS | KAN-132 | – |
+| KAN-137 | Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests | TESTING | KAN-132 | – |
 | KAN-138 | Sim: leftover-gold distribution per bot/Challenge level → price table (no deck in one run; runs-to-complete per deck) | BACKLOG | KAN-137 | – |
 | KAN-139 | UI: Collection screen – browse decks, preview, buy, equip per card or whole deck; end-of-run 'banked' line | BACKLOG | KAN-137, KAN-134 | – |
 | KAN-140 | UI: render equipped variants everywhere a card shows (lineup, row, Bestiary, rules book) | BACKLOG | KAN-139 | – |

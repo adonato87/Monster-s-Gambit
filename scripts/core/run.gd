@@ -366,6 +366,7 @@ func summary() -> Dictionary:
 		"kept_codes": stats.kept_codes.duplicate(),
 		"bosses_beaten": stats.bosses_beaten.duplicate(),
 		"family_best": stats.family_best.duplicate(true),
+		"gold_left": player.gold,  # §16.1: banked into the Vault
 	}
 	if screen == "victory":
 		s["total_gold_earned"] = stats.gold_earned
