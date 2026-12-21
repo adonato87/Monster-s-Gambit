@@ -31,7 +31,7 @@ var lbl_next: Label
 var note: Button
 ## Cards just scored: shown for a moment (the hand's celebration) before the row empties.
 var _held: Array = []
-var _held_until := 0.0
+var _hold_id := 0
 
 func setup(cfg_in: GameConfig, combat_in: Combat) -> TrophyRowView:
 	cfg = cfg_in
@@ -112,12 +112,16 @@ func _label(text: String, fs: int, color: Color) -> Label:
 	return l
 
 ## Keeps just-scored cards in the slots for `seconds` (the celebration), then the row shows empty.
+## KAN-171: each hold is numbered and its own timer releases it, unless a newer hold replaced it. (It
+## used to compare the wall clock with the game clock; when they drifted by over 10 ms the release
+## was skipped and the scored cards stayed in the row while new catches filled the real one.)
 func hold(codes: Array, seconds: float) -> void:
 	_held = codes.duplicate()
-	_held_until = Time.get_ticks_msec() / 1000.0 + seconds
+	_hold_id += 1
+	var id := _hold_id
 	refresh()
 	get_tree().create_timer(seconds).timeout.connect(func():
-		if is_instance_valid(self) and Time.get_ticks_msec() / 1000.0 >= _held_until - 0.01:
+		if is_instance_valid(self) and id == _hold_id:
 			_held = []
 			refresh())
 
@@ -145,6 +149,7 @@ func refresh() -> void:
 			continue
 		for ch in s.get_children():
 			ch.queue_free()
+		s.remove_meta("landing")
 		s.set_meta("code", want)
 		s.queue_redraw()
 		if want == "":
@@ -160,7 +165,9 @@ func refresh() -> void:
 		var delay := float(s.get_meta("arrive_delay", 0.0))
 		s.remove_meta("arrive_delay")
 		if delay > 0.0:
+			# Still flying in: hidden, and the slot keeps its dashed outline until the card lands.
 			tr.modulate.a = 0.0
+			s.set_meta("landing", true)
 			var tw := tr.create_tween()
 			tw.tween_interval(delay)
 			tw.tween_property(tr, "modulate:a", 1.0, 0.01)
@@ -170,6 +177,9 @@ func refresh() -> void:
 		get_node("Dashes").queue_redraw()
 
 func _land(s: Control) -> void:
+	s.remove_meta("landing")
+	if has_node("Dashes"):
+		get_node("Dashes").queue_redraw()
 	s.scale = Vector2(1.22, 1.22)
 	s.create_tween().tween_property(s, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
@@ -208,7 +218,7 @@ func _render_next(_codes: Array) -> void:
 ## Empty slots: a dashed outline.
 func _draw_dashes(on: Control) -> void:
 	for s in slots:
-		if s.get_child_count() > 0 and str(s.get_meta("code", "")) != "":
+		if s.get_child_count() > 0 and str(s.get_meta("code", "")) != "" and not s.get_meta("landing", false):
 			continue
 		var r := Rect2(s.position, SLOT)
 		var c := Color(UITheme.TAN, 0.35)

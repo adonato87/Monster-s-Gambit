@@ -62,6 +62,7 @@ In the game, press **?** (top right) or **How to Play** on the title screen for 
 - **Choosing looks:** click a card to buy it or switch it on and off, or use **Use whole deck**. Looks never change the rules.
 - **Achievements:** the title screen's **Achievements** page lists all 26 with their conditions. They give the Aces and card backs, which can't be bought, plus Vault gold. New ones pop up on the run summary.
 - **Balance tools:** `tools/vault_sim.gd` (prices) and `tools/achievement_sim.gd` (rarity). See `docs/BALANCE.md`.
+- **Trophy row playtest:** `tools/trophy_playtest.gd` plays full runs through the real combat screen and checks the row after every action. It screenshots every catch and moves each failing run, with a re-run command, to `qa_out/trophy_playtest/bugs/`. Usage is in the file's header.
 
 ## Building
 

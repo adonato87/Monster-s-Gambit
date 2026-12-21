@@ -2041,8 +2041,18 @@
         "KAN-144"
       ],
       "spec": "§15 §16",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-171-playtest7-fixes",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-172",
+      "title": "Clean up stray playtest output (qa_out: full, verify_base, pilot, kan130b/c, trophy_playtest) and keep it tidy",
+      "depends_on": [],
+      "spec": "-",
+      "status": "TO DO",
+      "branch": "",
       "pr": "",
       "blocker": ""
     }

@@ -141,7 +141,7 @@ func default_setup() -> Dictionary:
 func confirm_new_run(seed_value: int, setup = null) -> Control:
 	if autosave and SaveGame.exists():
 		return ConfirmBox.open(self, "Start a new run?\nYour saved run will be lost.", "Start new run",
-			func(): new_run(seed_value, setup))
+			func(): new_run(seed_value, setup), "Keep my run")
 	new_run(seed_value, setup)
 	return null
 
