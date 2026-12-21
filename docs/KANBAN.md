@@ -84,15 +84,11 @@ Depends on: KAN-146, KAN-148, KAN-149, KAN-164, KAN-165
 Status: BACKLOG · Spec: §18  
 Depends on: KAN-169, KAN-168  
 
-## TO DO (11)
+## TO DO (10)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: TO DO · Spec: §13 §14  
 Depends on: KAN-069, KAN-072, KAN-073  
-
-**KAN-141 – Spec: Achievements (§17) – full list generated from combo scripts (relics, Trophy hands, bosses, Challenge, Bestiary) with Vault rewards**  
-Status: TO DO · Spec: §17  
-Depends on: KAN-132  
 
 **KAN-147 – Release: asset license audit – fonts (Jersey10 OFL), every music track incl. build/music_preview, SFX, art, shaders**  
 Status: TO DO · Spec: §18  
@@ -122,9 +118,11 @@ Status: TO DO · Spec: §18
 **KAN-166 – Release: crash/error log capture and a 'report a bug' path**  
 Status: TO DO · Spec: §18  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-141 – Spec: Achievements (§17) – full list generated from combo scripts (relics, Trophy hands, bosses, Challenge, Bestiary) with Vault rewards**  
+Status: IN PROGRESS · Spec: §17  
+Depends on: KAN-132  
 
 ## TESTING (0)
 
