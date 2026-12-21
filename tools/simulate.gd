@@ -33,6 +33,7 @@ func _initialize() -> void:
 	var hand_runs := {}
 	var rows_full := 0
 	var hand_runs_won := {}
+	var end_gold := {"win": [], "loss": []}  # §16 / KAN-132: gold left at run end (the Vault's income)
 	for i in n:
 		var r := Run.start(cfg, int(args.seed) * 100000 + i)
 		_play_tracked(r, String(args.bot), act1_normal, act1_boss, by_row)
@@ -41,6 +42,7 @@ func _initialize() -> void:
 			acts[3] += 1
 		else:
 			acts[int(r.stats.highest_act) - 1] += 1
+		end_gold["win" if r.screen == "victory" else "loss"].append(int(r.player.gold))
 		rows_full += int(r.stats.trophy_rows)
 		for h in r.stats.trophy_hands:
 			hands[h] = int(hands.get(h, 0)) + int(r.stats.trophy_hands[h])
@@ -89,6 +91,14 @@ func _initialize() -> void:
 		scored += int(hands.get(h, 0))
 		print("  %-16s %6d  %5.1f%%  %5.2f  %5.1f%%  %5.1f%%" % [h, int(hands.get(h, 0)), 100.0 * int(hands.get(h, 0)) / maxi(rows_full, 1), float(hands.get(h, 0)) / n, 100.0 * hr / n, 100.0 * int(hand_runs_won.get(h, 0)) / maxi(hr, 1)])
 	print("  %-16s %6d  %5.1f%%" % ["no hand", rows_full - scored, 100.0 * (rows_full - scored) / maxi(rows_full, 1)])
+	for k in ["win", "loss"]:
+		var g: Array = end_gold[k]
+		g.sort()
+		if not g.is_empty():
+			var tot := 0
+			for v in g:
+				tot += int(v)
+			print("leftover gold (%s, %d runs): avg %.1f  median %d  p10 %d  p90 %d" % [k, g.size(), float(tot) / g.size(), g[g.size() / 2], g[g.size() / 10], g[g.size() * 9 / 10]])
 	print("TROPHY_JSON " + JSON.stringify({"runs": n, "wins": wins, "rows": rows_full, "hands": hands, "hand_runs": hand_runs}))
 	quit()
 

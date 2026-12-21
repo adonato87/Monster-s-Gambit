@@ -100,6 +100,26 @@ func test_meta_data() -> void:
 		for o in c.ops:
 			assert_true(str(o.op) in ["add", "mul", "set"], str(o))
 
+## §16 / KAN-132: Vault prices rise with the deck's difficulty, face cards cost more than number
+## cards, and each deck's gate names an earlier deck.
+func test_vault_data() -> void:
+	var cfg := GameConfig.default_config()
+	assert_true(float(cfg.get_value("vault.bank_rate")) > 0.0)
+	var decks: Array = cfg.get_value("vault.decks")
+	assert_eq(decks.size(), 3)
+	var last := 0
+	for i in decks.size():
+		var pr: Dictionary = cfg.get_value("vault.prices." + str(decks[i]))
+		assert_true(int(pr.number) > last, "%s costs more than the deck before" % decks[i])
+		assert_true(int(pr.face) > int(pr.number), "%s faces cost more" % decks[i])
+		last = int(pr.number)
+		var gate = cfg.get_value("vault.gates." + str(decks[i]))
+		if i == 0:
+			assert_true(gate == null, "first deck is open")
+		else:
+			assert_eq(str(gate.deck), str(decks[i - 1]))
+			assert_true(int(gate.count) > 0)
+
 ## §15 / KAN-130: the Trophy row data: every hand in the order has a name, a chart line and a payout,
 ## and a Straight Flush's `also` names real hands.
 func test_trophy_row_data() -> void:
