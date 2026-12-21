@@ -84,15 +84,11 @@ Depends on: KAN-146, KAN-148, KAN-149, KAN-164, KAN-165
 Status: BACKLOG · Spec: §18  
 Depends on: KAN-169, KAN-168  
 
-## TO DO (12)
+## TO DO (11)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: TO DO · Spec: §13 §14  
 Depends on: KAN-069, KAN-072, KAN-073  
-
-**KAN-140 – UI: render equipped variants everywhere a card shows (lineup, row, Bestiary, rules book)**  
-Status: TO DO · Spec: §16  
-Depends on: KAN-139  
 
 **KAN-141 – Spec: Achievements (§17) – full list generated from combo scripts (relics, Trophy hands, bosses, Challenge, Bestiary) with Vault rewards**  
 Status: TO DO · Spec: §17  
@@ -126,9 +122,11 @@ Status: TO DO · Spec: §18
 **KAN-166 – Release: crash/error log capture and a 'report a bug' path**  
 Status: TO DO · Spec: §18  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-140 – UI: render equipped variants everywhere a card shows (lineup, row, Bestiary, rules book)**  
+Status: IN PROGRESS · Spec: §16  
+Depends on: KAN-139  
 
 ## TESTING (0)
 
