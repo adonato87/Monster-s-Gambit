@@ -18,15 +18,16 @@ _empty_
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
-## TESTING (1)
-
-**KAN-131 – Trophy combo test fights: ./play.sh combo <hand> [auto]**  
-Status: TESTING · Spec: §15  
-Depends on: KAN-130  
-
-## PR OPEN (0)
+## TESTING (0)
 
 _empty_
+
+## PR OPEN (1)
+
+**KAN-131 – Trophy combo test fights: ./play.sh combo <hand> [auto]**  
+Status: PR OPEN · Spec: §15  
+Depends on: KAN-130  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/146  
 
 ## COMPLETE (123)
 

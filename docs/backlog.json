@@ -1562,9 +1562,9 @@
         "KAN-130"
       ],
       "spec": "§15",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-131-combo-test-fights",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/146",
       "blocker": ""
     }
   ]
