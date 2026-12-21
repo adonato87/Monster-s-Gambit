@@ -500,7 +500,7 @@ Every Monster you catch goes into a **row of 3 slots**. When the row is full, th
 Gold left at the end of a run goes into the **Vault**, where it buys new looks for the 52 cards. Looks are cosmetic only: rank, suit and every rule stay the same. Numbers marked [T] are in `data/vault.json`.
 
 ### §16.1 Banking
-- When a run ends, won or lost, its leftover gold is added to the Vault **1:1** [T `bank_rate`]. The run summary shows a "+N banked" line.
+- When a run ends, won or lost, its leftover gold is added to the Vault **1:1** [T `bank_rate`], **+15% per Challenge level** of that run [T `challenge_bonus`], rounded down. At Challenge 5 that's +75%. It makes up for the gold that harder runs and Price Hike cost (KAN-138). The run summary shows a "+N banked" line.
 - Gold spent during a run is gone as before, so every shop asks the player to choose between spending now and banking for later.
 - Debug starts, test fights (`./play.sh combo`, `act2`, `act3`) and tests never bank. The Vault lives in the profile (§14.1), and **Reset progress** clears it.
 
@@ -519,15 +519,15 @@ There are three decks. Each one is a full set of the 52 cards (the card face and
 ### §16.3 Buying
 - Cards are bought **one at a time**, so the price depends on the card [T `prices`]:
 
-| Deck | 2–10 | J, Q, K | Whole deck (48 buyable) | Runs to finish (approx.) |
+| Deck | 2–10 | J, Q, K | Whole deck (48 buyable) | Runs to finish it (Challenge 0 and climbing, with the §16.1 bonus) |
 |---|---|---|---|---|
-| Frostbite | 80 | 160 | 4,800 | 8–12 |
-| Ember | 140 | 280 | 8,400 | 15–20 |
-| Spectral | 220 | 440 | 13,200 | 25+ |
+| Frostbite | 80 | 160 | 4,800 | 9 |
+| Ember | 160 | 320 | 9,600 | 13–16 more |
+| Spectral | 260 | 520 | 15,600 | 23–26 more |
 
 - **Aces and the card back of each deck can't be bought.** They are achievement rewards (§17).
 - **Deck gates** [T `gates`]: Ember opens once the player owns 12 Frostbite cards, and Spectral once they own 12 Ember cards. Until then the deck shows as locked, with the requirement on it.
-- **Price check:** a run banks about 400–700 gold (simulator, both bots), and even a great run stays under ~860. So one run buys at most about 10 Frostbite number cards, and no deck can be finished in one run. KAN-138 sets the final prices from the simulator; the numbers above are the starting point.
+- **Price check (KAN-138):** `tools/vault_sim.gd` plays whole careers, buying one deck at a time. At Challenge 0 a run banks about 600–700 gold (median), and the best run in about 2,800 was 1,167. The whole collection takes about 45–50 runs at Challenge 0. Players who climb Challenge levels bank less per run (median ~370–500), but the §16.1 bonus brings them level (46–49 runs). No run bought more than 15 cards, so no deck can be finished in one run.
 - The Vault total can't go below 0, and there are no refunds.
 
 ### §16.4 Showing a look
@@ -535,6 +535,53 @@ There are three decks. Each one is a full set of the 52 cards (the card face and
 - The player chooses the look **per card**, or uses "Use whole deck" to pick that deck for every card they own in it. Card backs are chosen separately. A card the player doesn't own in the chosen deck uses the base art.
 - The chosen look shows wherever that card appears: the lineup, Trophy row, rewards, Bestiary and rules-book pictures. It never changes during a run. Bosses and Jokers keep their art unless an achievement gives them a look (§17).
 - Seeds and replays don't depend on looks, so the same seed plays the same either way (§12.2).
+
+---
+
+## §17 Achievements (KAN-141, from P-08)
+
+Achievements reward feats across runs. Each unlocks **once per profile**, and a few rewards can only be earned this way. The conditions and rewards are in `data/achievements.json` [T].
+
+### §17.1 Unlocking
+- Achievements are checked when a finished run is recorded (§14.1), using that run's facts and the updated profile. So profile-wide goals (Trainer Level, Bestiary) unlock at the end of the run that reaches them, and they unlock for older profiles too.
+- Debug starts, test fights and tests never unlock achievements. Their summary shows "test run".
+- **Rewards:** a Vault item (each deck's four Aces and card back can only be earned, §16.3) is added to the Vault and put in use at once. Gold is added to the Vault but doesn't count as banked. Nothing is lost if a reward is already owned.
+- The run summary lists new achievements with their reward. A title-screen page lists them all: name, condition, reward, and unlocked or not. Locked ones show their condition, so players know what to aim for.
+
+### §17.2 The list
+Tiers are the target rarity, checked by simulation in KAN-143 (`tools/achievement_sim.gd`, `docs/BALANCE.md`): **starter** = most new players within ~10 runs, **middle** = most skilled players within ~40 runs (but not most new players within 10), **prestige** = few new players within 40, though skilled players can reach it. The cosmetic rewards follow the decks: Frostbite pieces from starter feats, Ember from middle, Spectral from prestige.
+
+| Achievement | Condition | Reward | Tier |
+|---|---|---|---|
+| First Victory | Win a run. | Frostbite card back | starter |
+| Suited Up | Score a Flush in the Trophy row. | Frostbite A♥ | starter |
+| In a Row | Score a Straight in the Trophy row. | Frostbite A♦ | starter |
+| Dead Eye | Make 50 exact catches in one run. | Frostbite A♠ | starter |
+| Top of the Class | Finish a run with an Ace companion. | Frostbite A♣ | starter |
+| Hard Times | Win a run at Challenge 3 or higher. | Ember card back | middle |
+| Unflinching | Win a run taking 16 damage or less in the final boss fight. | Ember A♥ | middle |
+| Dragon's Hoard | Win a run with 700 gold or more left over. | Ember A♦ | middle |
+| Triplets | Score Three of a Kind in the Trophy row. | Ember A♣ | middle |
+| Relic Hunter | Hold 9 Relics at the end of a run. | Ember A♠ | middle |
+| Into the Wilds | Win a run at Challenge 5. | Spectral card back | prestige |
+| Royal Flush | Score 2 Straight Flushes in one run. | Spectral A♥ | prestige |
+| Clean Sweep | Win a run taking 110 damage or less in total. | Spectral A♦ | prestige |
+| Ace Trainer | Raise a companion to Ace with 3 stars. | Spectral A♣ | prestige |
+| Glass Cannon | Win holding both Glass Charm and Heavy Satchel. | Spectral A♠ | prestige |
+| Gold Rush | Win holding Trophy Case, Copper Tooth and Merchant's Token. | 300 Vault gold | middle |
+| Dice Whisperer | Win holding Loaded Die, Lucky Coin and Whetstone. | 300 Vault gold | middle |
+| Fortress | Win holding both Thick Shell and Iron Hide. | 400 Vault gold | prestige |
+| Close Call | Win a run after dropping to 2 health or less. | 200 Vault gold | middle |
+| Window Shopper | Win a run without buying anything in a shop. | 250 Vault gold | middle |
+| Lucky Streak | Make 80 Critical catches in one run. | 150 Vault gold | starter |
+| Trophy Hunter | Score 15 Trophy hands in one run. | 150 Vault gold | middle |
+| Monster Master | Reach Trainer Level 10. | 150 Vault gold | starter |
+| Gotta Log 'Em All | Catch every Monster at least 3 times (Bestiary). | 250 Vault gold | middle |
+| Four Families | Keep a companion of every suit (across runs). | 200 Vault gold | middle |
+| Veteran | Finish 25 runs. | 250 Vault gold | middle |
+
+- Relic combos use only relics that can be held together (no shared tag, §10).
+- The numbers in the conditions are [T]. KAN-143 tuned them against the simulator's per-run distributions: bosses always deal at least 8 damage, and a win takes at least ~100 damage in total.
 
 ---
 

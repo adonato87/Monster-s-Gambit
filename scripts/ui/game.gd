@@ -61,6 +61,7 @@ func _ready() -> void:
 	add_child(bg)
 	LegacyData.migrate()  # KAN-115: bring saves over from the "Monster's Gambit" data folder
 	Settings.load_settings()
+	Art.use_vault(Profile.load_profile().vault)  # §16.4: chosen Card Vault looks
 	audio = GameAudio.new()
 	add_child(audio)
 	apply_window_mode()

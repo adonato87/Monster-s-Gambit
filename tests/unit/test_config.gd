@@ -120,6 +120,43 @@ func test_vault_data() -> void:
 			assert_eq(str(gate.deck), str(decks[i - 1]))
 			assert_true(int(gate.count) > 0)
 
+## §17 / KAN-141: achievements have unique ids, known tiers and facts, legal relic combos, and every
+## earn-only Vault item (each deck's Aces and back) is the reward of exactly one achievement.
+func test_achievements_data() -> void:
+	var cfg := GameConfig.default_config()
+	var facts := ["win", "challenge", "hands", "exact_catches", "critical_catches", "companion_rank", "boss_damage", "final_boss_damage", "caught_times",
+		"gold_left", "relic_count", "lowest_health", "shop_buys", "damage_taken", "trainer_level", "caught",
+		"families_kept", "mastered", "runs", "relics"]
+	for h in cfg.get_value("trophies.order", []):
+		facts.append("hand_" + str(h))
+	var ids := {}
+	var earned := {}
+	for a in cfg.get_value("achievements.list", []):
+		assert_false(ids.has(a.id), "unique " + str(a.id))
+		ids[a.id] = true
+		assert_true(str(a.tier) in ["starter", "middle", "prestige"], str(a.id))
+		assert_true(str(a.name) != "" and str(a.text) != "", str(a.id))
+		for k in a.when:
+			assert_true(k in facts, "%s: known fact %s" % [a.id, k])
+		if a.when.has("relics"):
+			var tags := {}
+			for rid in a.when.relics:
+				var d := Relics.get_def(cfg, str(rid))
+				assert_false(d.is_empty(), "%s: relic %s" % [a.id, rid])
+				for t in ([d.tag] if d.has("tag") else []) + Array(d.get("tags", [])):
+					assert_false(tags.has(t), "%s: relics share tag %s" % [a.id, t])
+					tags[t] = true
+		if a.reward.has("gold"):
+			assert_true(int(a.reward.gold) > 0, str(a.id))
+		else:
+			var key := "%s:%s" % [a.reward.deck, a.reward.item]
+			assert_false(earned.has(key), "one achievement per item " + key)
+			earned[key] = true
+			assert_eq(Vault.price(cfg, str(a.reward.deck), str(a.reward.item)), -1, key + " is earn-only")
+	for d in Vault.deck_ids(cfg):
+		for item in ["AS", "AC", "AH", "AD", "back"]:
+			assert_true(earned.has("%s:%s" % [d, item]), "%s %s can be earned" % [d, item])
+
 ## §15 / KAN-130: the Trophy row data: every hand in the order has a name, a chart line and a payout,
 ## and a Straight Flush's `also` names real hands.
 func test_trophy_row_data() -> void:

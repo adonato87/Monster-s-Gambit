@@ -356,3 +356,44 @@ Planning the order is worth about 4 points, so the row rewards reading the lineu
 400 runs per setup is about ±3 points, so this is a ranking, not exact values; Straight Flush comes once every ~3 runs, too rarely to show at this size. No hand comes near "nearly guarantees a win". The owner treats the ~40% figure from KAN-107 as a general guide and playtested the row before any further trim (kept as is).
 
 How often each hand comes with a planning bot (7,671 rows): Straight Flush 1.9%, Three of a Kind 1.9%, Flush 10.0%, Straight 15.5%, Pair 27.9%, no hand 42.7%. The rules drawer shows these as "about 1 row in N".
+
+## Card Vault prices (KAN-138)
+
+Measured with `godot4 --headless --path . --script res://tools/vault_sim.gd -- careers=12 max_runs=110 bot=<simple|strong> challenge=<0|top> [buy=focus|cheapest] [vault.prices.ember={"number":160,"face":320} ...]`.
+Each career plays runs one after another with a real profile: Trainer perks grow, Challenge unlocks, and leftover gold is banked through `Meta.record_run`. `challenge=top` always plays the highest unlocked level. `buy=focus` finishes one deck before starting the next.
+
+**Leftover gold per run (median / p90 / max):** simple bot at Challenge 0: 697 / 887 / 1,167. Strong bot at Challenge 0: 598 / 843 / 1,052. Climbing Challenge: 369–476 / 658–744 / ~1,060.
+
+| Prices (Frostbite / Ember / Spectral, number–face) | Player | Frostbite done by run | Ember done by | Spectral done by |
+|---|---|---|---|---|
+| 80–160 / 140–280 / 220–440 (KAN-132 start) | simple, Ch 0 | 9 | 20 | 39 |
+| | strong, Ch 0 | 9 | 23 | 45 |
+| | simple, climbing | 9 | 24 | 52 |
+| | strong, climbing | 10 | 33 | 70 |
+| **80–160 / 160–320 / 260–520 (chosen)** | simple, Ch 0 | 9 | 22 | 45 |
+| | strong, Ch 0 | 9 | 25 | 51 |
+| | simple, climbing | 9 | 27 | 60 |
+| | strong, climbing | 10 | 38 | 79 |
+
+- The starting prices made Ember (11–14 runs) and Spectral (19–22) too quick for Challenge-0 players. With the chosen prices they take 13–16 and 23–26 runs.
+- No run bought more than 13 cards of 48 (that includes gold saved from earlier runs), so no deck can be finished in one run.
+- With `buy=cheapest`, a player spreads purchases across decks. Frostbite then finishes later (run 15–23), but the whole collection takes about the same number of runs, because the total cost is what matters.
+- **Challenge bank bonus (owner approved):** players who climb Challenge levels banked 30–45% less gold, because runs are harder and Price Hike raises shop prices. They now get +15% banked per Challenge level (`vault.challenge_bonus`). With it, climbing careers finish Frostbite / Ember / Spectral by run 9 / 22–24 / 46–49 (simple / strong bot), level with Challenge-0 players (45–51). The most cards after one run is now 15 of 48.
+- Bots shop freely. A human who skips shops to bank more gold would finish sooner but lose more runs. The playtest (KAN-145) should check this.
+
+## Achievement rarity (KAN-143)
+
+Measured with `godot4 --headless --path . --script res://tools/achievement_sim.gd -- careers=12 max_runs=100 bot=<simple|strong> [challenge=top|0]`. It plays careers like `vault_sim.gd` and prints, for each achievement, how many careers unlocked it by run 10 / 40 / 100, the median run, and how often one run's own facts meet it. It also prints the per-run distribution of each fact, which is what the thresholds were set from.
+
+Tiers are judged per player: **starter** = most simple-bot careers (new players) by run 10. **Middle** = most strong-bot careers (skilled players) by run 40, but not most simple-bot careers by run 10. **Prestige** = not most simple-bot careers by run 40, yet reached by the strong bot.
+
+**What the first pass found (spec §17 starting values):**
+- Too easy: 10 exact catches, a rank-7 companion and 5 criticals happen in nearly every run (per-run p50: 37 exact, 45–53 criticals, best companion rank 12–13).
+- Trainer Level 10 and all 52 in the Bestiary come within about 5–9 runs, so they can't be prestige.
+- Never reached: a boss fight with no damage (bosses always deal at least 8; p50 12), and a win with ≤15 damage (no win took under ~100).
+
+**Changes:** exact catches 50, an Ace companion, 80 criticals, 15 Trophy hands, 9 Relics, 700 gold left in a win, ≤2 health in a win, 2 Straight Flushes in one run, ≤110 damage in a win, and ≤16 damage in the final boss fight (about the best 10% of winning finales). Trainer Level 10 moved to starter for gold. The Bestiary achievement now needs every Monster caught 3 times. Fortress became Thick Shell + Iron Hide, in prestige. The cosmetic rewards were moved so each deck's tier matches.
+
+**Final result:** every achievement is in its tier with both bots, with three known exceptions that come from bot behaviour:
+- **Dragon's Hoard and Window Shopper** look "too easy" for the simple bot, because it never shops. For a human, hoarding or skipping shops costs runs.
+- **Four Families** is never reached by bots, which keep companions from only 2 families. A human can choose families on purpose. Playtest round 7 (KAN-145) should check it.

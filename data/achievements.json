@@ -1,0 +1,365 @@
+{
+  "_doc": "§17 Achievements (KAN-141). Each unlocks once per profile, checked when a finished run is recorded. 'when' lists facts that must all hold: a number means 'at least', {\"max\": n} means 'at most', true/false must match; 'relics' (list) must all be held at the run's end. Facts: win, challenge, hand_<id> (times scored this run), hands (all Trophy hands this run), exact_catches, critical_catches, companion_rank (best companion rank at the end, Ace = 14), boss_damage (least damage taken in a boss fight won this run; 9999 if none), gold_left, relic_count, lowest_health, shop_buys, damage_taken; profile facts: trainer_level, caught (Bestiary, of 52), caught_times (every Monster caught at least this many times), final_boss_damage (damage taken in the won final boss fight; 9999 if not won), families_kept (suits kept at least once), mastered (families with an Ace companion at 3 stars), runs. 'reward' is a Vault item {deck, item} (earn-only, §16.3) or {gold: n} added to the Vault. 'tier' is the target rarity checked by tools/achievement_sim.gd (KAN-143): starter = most players within ~10 runs, middle = within ~40, prestige = rare.",
+  "list": [
+    {
+      "id": "first_win",
+      "name": "First Victory",
+      "text": "Win a run.",
+      "tier": "starter",
+      "when": {
+        "win": true
+      },
+      "reward": {
+        "deck": "frostbite",
+        "item": "back"
+      }
+    },
+    {
+      "id": "flush",
+      "name": "Suited Up",
+      "text": "Score a Flush in the Trophy row.",
+      "tier": "starter",
+      "when": {
+        "hand_flush": 1
+      },
+      "reward": {
+        "deck": "frostbite",
+        "item": "AH"
+      }
+    },
+    {
+      "id": "straight",
+      "name": "In a Row",
+      "text": "Score a Straight in the Trophy row.",
+      "tier": "starter",
+      "when": {
+        "hand_straight": 1
+      },
+      "reward": {
+        "deck": "frostbite",
+        "item": "AD"
+      }
+    },
+    {
+      "id": "dead_eye",
+      "name": "Dead Eye",
+      "text": "Make 50 exact catches in one run.",
+      "tier": "starter",
+      "when": {
+        "exact_catches": 50
+      },
+      "reward": {
+        "deck": "frostbite",
+        "item": "AS"
+      }
+    },
+    {
+      "id": "growing_up",
+      "name": "Top of the Class",
+      "text": "Finish a run with an Ace companion.",
+      "tier": "starter",
+      "when": {
+        "companion_rank": 14
+      },
+      "reward": {
+        "deck": "frostbite",
+        "item": "AC"
+      }
+    },
+    {
+      "id": "hard_times",
+      "name": "Hard Times",
+      "text": "Win a run at Challenge 3 or higher.",
+      "tier": "middle",
+      "when": {
+        "win": true,
+        "challenge": 3
+      },
+      "reward": {
+        "deck": "ember",
+        "item": "back"
+      }
+    },
+    {
+      "id": "untouchable",
+      "name": "Unflinching",
+      "text": "Win a run taking 16 damage or less in the final boss fight.",
+      "tier": "middle",
+      "when": {
+        "win": true,
+        "final_boss_damage": {
+          "max": 16
+        }
+      },
+      "reward": {
+        "deck": "ember",
+        "item": "AH"
+      }
+    },
+    {
+      "id": "dragons_hoard",
+      "name": "Dragon's Hoard",
+      "text": "Win a run with 700 gold or more left over.",
+      "tier": "middle",
+      "when": {
+        "win": true,
+        "gold_left": 700
+      },
+      "reward": {
+        "deck": "ember",
+        "item": "AD"
+      }
+    },
+    {
+      "id": "three_kind",
+      "name": "Triplets",
+      "text": "Score Three of a Kind in the Trophy row.",
+      "tier": "middle",
+      "when": {
+        "hand_three_of_a_kind": 1
+      },
+      "reward": {
+        "deck": "ember",
+        "item": "AC"
+      }
+    },
+    {
+      "id": "relic_hunter",
+      "name": "Relic Hunter",
+      "text": "Hold 9 Relics at the end of a run.",
+      "tier": "middle",
+      "when": {
+        "relic_count": 9
+      },
+      "reward": {
+        "deck": "ember",
+        "item": "AS"
+      }
+    },
+    {
+      "id": "crowded_wilds",
+      "name": "Into the Wilds",
+      "text": "Win a run at Challenge 5.",
+      "tier": "prestige",
+      "when": {
+        "win": true,
+        "challenge": 5
+      },
+      "reward": {
+        "deck": "spectral",
+        "item": "back"
+      }
+    },
+    {
+      "id": "straight_flush",
+      "name": "Royal Flush",
+      "text": "Score 2 Straight Flushes in one run.",
+      "tier": "prestige",
+      "when": {
+        "hand_straight_flush": 2
+      },
+      "reward": {
+        "deck": "spectral",
+        "item": "AH"
+      }
+    },
+    {
+      "id": "clean_sweep",
+      "name": "Clean Sweep",
+      "text": "Win a run taking 110 damage or less in total.",
+      "tier": "prestige",
+      "when": {
+        "win": true,
+        "damage_taken": {
+          "max": 110
+        }
+      },
+      "reward": {
+        "deck": "spectral",
+        "item": "AD"
+      }
+    },
+    {
+      "id": "ace_trainer",
+      "name": "Ace Trainer",
+      "text": "Raise a companion to Ace with 3 stars.",
+      "tier": "prestige",
+      "when": {
+        "mastered": 1
+      },
+      "reward": {
+        "deck": "spectral",
+        "item": "AC"
+      }
+    },
+    {
+      "id": "glass_cannon",
+      "name": "Glass Cannon",
+      "text": "Win holding both Glass Charm and Heavy Satchel.",
+      "tier": "prestige",
+      "when": {
+        "win": true,
+        "relics": [
+          "glass_charm",
+          "heavy_satchel"
+        ]
+      },
+      "reward": {
+        "deck": "spectral",
+        "item": "AS"
+      }
+    },
+    {
+      "id": "gold_rush",
+      "name": "Gold Rush",
+      "text": "Win holding Trophy Case, Copper Tooth and Merchant's Token.",
+      "tier": "middle",
+      "when": {
+        "win": true,
+        "relics": [
+          "trophy_case",
+          "copper_tooth",
+          "merchants_token"
+        ]
+      },
+      "reward": {
+        "gold": 300
+      }
+    },
+    {
+      "id": "dice_whisperer",
+      "name": "Dice Whisperer",
+      "text": "Win holding Loaded Die, Lucky Coin and Whetstone.",
+      "tier": "middle",
+      "when": {
+        "win": true,
+        "relics": [
+          "loaded_die",
+          "lucky_coin",
+          "whetstone"
+        ]
+      },
+      "reward": {
+        "gold": 300
+      }
+    },
+    {
+      "id": "fortress",
+      "name": "Fortress",
+      "text": "Win holding both Thick Shell and Iron Hide.",
+      "tier": "prestige",
+      "when": {
+        "win": true,
+        "relics": [
+          "thick_shell",
+          "iron_hide"
+        ]
+      },
+      "reward": {
+        "gold": 400
+      }
+    },
+    {
+      "id": "close_call",
+      "name": "Close Call",
+      "text": "Win a run after dropping to 2 health or less.",
+      "tier": "middle",
+      "when": {
+        "win": true,
+        "lowest_health": {
+          "max": 2
+        }
+      },
+      "reward": {
+        "gold": 200
+      }
+    },
+    {
+      "id": "window_shopper",
+      "name": "Window Shopper",
+      "text": "Win a run without buying anything in a shop.",
+      "tier": "middle",
+      "when": {
+        "win": true,
+        "shop_buys": {
+          "max": 0
+        }
+      },
+      "reward": {
+        "gold": 250
+      }
+    },
+    {
+      "id": "lucky_streak",
+      "name": "Lucky Streak",
+      "text": "Make 80 Critical catches in one run.",
+      "tier": "starter",
+      "when": {
+        "critical_catches": 80
+      },
+      "reward": {
+        "gold": 150
+      }
+    },
+    {
+      "id": "trophy_hunter",
+      "name": "Trophy Hunter",
+      "text": "Score 15 Trophy hands in one run.",
+      "tier": "middle",
+      "when": {
+        "hands": 15
+      },
+      "reward": {
+        "gold": 150
+      }
+    },
+    {
+      "id": "monster_master",
+      "name": "Monster Master",
+      "text": "Reach Trainer Level 10.",
+      "tier": "starter",
+      "when": {
+        "trainer_level": 10
+      },
+      "reward": {
+        "gold": 150
+      }
+    },
+    {
+      "id": "full_bestiary",
+      "name": "Gotta Log 'Em All",
+      "text": "Catch every Monster at least 3 times (Bestiary).",
+      "tier": "middle",
+      "when": {
+        "caught_times": 3
+      },
+      "reward": {
+        "gold": 250
+      }
+    },
+    {
+      "id": "four_families",
+      "name": "Four Families",
+      "text": "Keep a companion of every suit (across runs).",
+      "tier": "middle",
+      "when": {
+        "families_kept": 4
+      },
+      "reward": {
+        "gold": 200
+      }
+    },
+    {
+      "id": "veteran",
+      "name": "Veteran",
+      "text": "Finish 25 runs.",
+      "tier": "middle",
+      "when": {
+        "runs": 25
+      },
+      "reward": {
+        "gold": 250
+      }
+    }
+  ]
+}

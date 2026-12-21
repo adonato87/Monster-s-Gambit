@@ -18,6 +18,8 @@ var companion_stars: Array[int] = []
 var removals := 0
 ## Block only exists during combat; reset at Cleanup (§7).
 var block := 0
+## Lowest health reached this run (§17 Close Call). -1 = not hurt yet.
+var lowest_health := -1
 
 static func new_run(cfg: GameConfig) -> PlayerState:
 	var p := PlayerState.new()
@@ -38,6 +40,8 @@ func take_damage(amount: int) -> Dictionary:
 	block -= blocked
 	var taken := amount - blocked
 	health = maxi(0, health - taken)  # KAN-047: health bottoms out at 0 (§7); `taken` is the full hit
+	if taken > 0:
+		lowest_health = health if lowest_health < 0 else mini(lowest_health, health)
 	return {"blocked": blocked, "taken": taken}
 
 func is_dead() -> bool:

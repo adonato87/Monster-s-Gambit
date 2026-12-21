@@ -37,6 +37,9 @@ func _ready() -> void:
 	add_child(sub)
 	for i in FAN.size():
 		var t := Art.tex(FAN[i])
+		if FAN[i].contains("/cards/monster-"):  # §16.4: the fan shows the player's chosen looks
+			var f: PackedStringArray = FAN[i].get_file().get_basename().split("-")
+			t = Art.monster_card(Card.new(int(f[2]) if f[2] != "1" else Card.A, Art.SUIT_FILE.find(f[1])))
 		if t == null:
 			continue
 		var cv := CardView.new().setup(t, 1.7, null)
@@ -110,7 +113,7 @@ func _build_trainer() -> void:
 	var lv := Meta.level_for(cfg, xp)
 	var box := VBoxContainer.new()
 	box.name = "Trainer"
-	box.position = Vector2(1030, 596)
+	box.position = Vector2(1030, 560)
 	box.custom_minimum_size = Vector2(226, 0)
 	box.add_theme_constant_override("separation", 2)
 	add_child(box)
@@ -125,11 +128,25 @@ func _build_trainer() -> void:
 	bar.tooltip_text = ("%d / %d Trainer XP" % [xp, hi]) if hi > 0 else "%d Trainer XP · %s" % [xp, Meta.perks(cfg, lv).title]
 	bar.mouse_filter = Control.MOUSE_FILTER_STOP
 	box.add_child(bar)
-	var best := _button(box, "Bestiary  %d/52" % Meta.caught_count(p), func(): BestiaryPanel.open(game))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	box.add_child(row)
+	var best := _button(row, "Bestiary  %d/52" % Meta.caught_count(p), func(): BestiaryPanel.open(game))
 	best.name = "BestiaryButton"
 	best.add_theme_font_size_override("font_size", 18)
-	best.custom_minimum_size = Vector2(160, 34)
-	best.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	best.custom_minimum_size = Vector2(130, 34)
+	# §16: the Card Vault, with the banked gold
+	var vault := _button(row, "Vault %d" % int(p.vault.gold), func(): CollectionPanel.open(game))
+	vault.name = "VaultButton"
+	vault.add_theme_font_size_override("font_size", 18)
+	vault.custom_minimum_size = Vector2(90, 34)
+	vault.tooltip_text = "Card Vault: buy new looks for your cards with banked gold"
+	# §17: achievements page
+	var ach := _button(box, "Achievements  %d/%d" % [(p.get("achievements", []) as Array).size(), Achievements.list(cfg).size()],
+		func(): AchievementsPanel.open(game))
+	ach.name = "AchievementsButton"
+	ach.add_theme_font_size_override("font_size", 18)
+	ach.custom_minimum_size = Vector2(226, 34)
 
 func _label_in(parent: Control, text: String, font_px: int, color: Color) -> Label:
 	var l := Label.new()
