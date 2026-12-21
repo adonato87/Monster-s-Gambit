@@ -134,3 +134,38 @@ func test_old_save_with_rounded_seed_is_refused() -> void:
 	assert_true(Run.from_save(cfg, d) == null, "not trusted: it would replay another run")
 	d.seed = "5"
 	assert_true(Run.from_save(cfg, d) == null, "a seed must be a number")
+
+## KAN-130: the Trophy row (cards in it, hands scored, and a Straight Flush relic that joins the
+## fight at once) comes back the same after Save and Continue, at any point of a run.
+func test_trophy_row_survives_save_and_continue() -> void:
+	var a: Run = null
+	for seed in range(1, 80):
+		var r := Run.start(cfg, seed)
+		Bots.play_run(r, "strong")
+		if int(r.stats.trophy_hands.get("straight_flush", 0)) > 0 and r.stats.trophy_hands.size() >= 4:
+			a = r
+			break
+	assert_true(a != null, "some seed scores a Straight Flush")
+	if a == null:
+		return
+	var n := a.actions.size()
+	var checked := 0
+	for k in range(1, n, 5):
+		var p := _prefix(a, k)
+		if p.combat == null:
+			continue
+		var restored := Run.from_save(cfg, _json(p.to_save()))
+		assert_true(restored != null, "restores at %d" % k)
+		if restored == null:
+			continue
+		checked += 1
+		assert_eq(restored.fingerprint(), p.fingerprint(), "same state at %d" % k)
+		assert_eq(restored.combat.trophy_row.map(func(m): return m.card.code()), p.combat.trophy_row.map(func(m): return m.card.code()), "same row at %d" % k)
+		assert_eq(restored.combat.trophy_hands, p.combat.trophy_hands, "same hands at %d" % k)
+		assert_eq(restored.combat.mods, p.combat.mods, "same relic mods at %d" % k)
+		assert_eq(restored.combat.relic_uses, p.combat.relic_uses, "same relic uses at %d" % k)
+		assert_eq(restored.player.relics, p.player.relics, "same relics at %d" % k)
+	assert_true(checked > 20, "checked mid-fight saves (%d)" % checked)
+	var b := Run.from_save(cfg, _json(a.to_save()))
+	assert_eq(b.stats.trophy_hands, a.stats.trophy_hands)
+	assert_eq(b.summary(), a.summary())

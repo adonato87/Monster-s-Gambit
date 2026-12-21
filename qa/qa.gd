@@ -2,6 +2,7 @@
 ##
 ##   godot4 --path . --resolution 1280x720 --fixed-fps 60 --audio-driver Dummy -- --qa \
 ##       --qa-seeds=1-50 --qa-out=qa_out/pilot --qa-tag=p0 [--qa-vfx=on|off|mixed] [--qa-steps=300]
+##       [--qa-mode=monkey|assist|jump:act2|...]   (every run in that mode; default: a random mix)
 ##
 ## Plays seeded runs with seeded random-but-legal input (real mouse/key events on visible, enabled
 ## controls), waits for each animation to settle, screenshots every new state and runs the layout
@@ -26,6 +27,7 @@ var tag := "p0"
 var seeds: Array = []
 var vfx_mode := "on"
 var max_steps := 300
+var forced_mode := ""  # --qa-mode: every run uses this mode instead of the random mix
 var run_seed := 0
 var step := 0
 var mode := ""
@@ -50,6 +52,7 @@ func _ready() -> void:
 	vfx_mode = a.get("qa-vfx", "on")
 	max_steps = int(a.get("qa-steps", "300"))
 	keep_all = a.get("qa-keep", "") == "all"
+	forced_mode = a.get("qa-mode", "")
 	out = a.get("qa-out", "qa_out/run")
 	if not out.is_absolute_path():
 		out = ProjectSettings.globalize_path("res://").path_join(out)
@@ -189,7 +192,9 @@ func _prune() -> void:
 	_run_files.clear()
 
 func _pick_mode() -> String:
-	var r := rng.randf()
+	var r := rng.randf()  # drawn even when forced, so a seed's later input stays the same
+	if forced_mode != "":
+		return forced_mode
 	if r < 0.4:
 		return "monkey"
 	if r < 0.7:

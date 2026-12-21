@@ -2,41 +2,15 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (4)
+## BACKLOG (1)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: BACKLOG · Spec: §13 §14  
 Depends on: KAN-069, KAN-072, KAN-073  
 
-**KAN-078 – Bots/simulator: Essence spending + hand-aware targeting; balance pass**  
-Status: BACKLOG · Spec: P-07 §12.5  
-Depends on: KAN-073, KAN-076, KAN-077  
+## TO DO (0)
 
-**KAN-079 – UI: Essence counters, active buttons with preview, Trophy hand banner, rules book**  
-Status: BACKLOG · Spec: P-07  
-Depends on: KAN-076, KAN-077  
-
-**KAN-080 – Playtest round 6: Essence and Trophy hands (bugs → own tasks)**  
-Status: BACKLOG · Spec: P-07  
-Depends on: KAN-078, KAN-079  
-
-## TO DO (4)
-
-**KAN-076 – Core: Essence pool, earn on catch, companion actives, end-of-fight gold conversion, logged actions**  
-Status: TO DO · Spec: P-07 §3 §13.4  
-Depends on: KAN-075  
-
-**KAN-077 – Core: Trophy hand detection + payouts (exhaustive tests)**  
-Status: TO DO · Spec: P-07  
-Depends on: KAN-075  
-
-**KAN-128 – QA-003: crowded Elite/Boss reward taller than the screen (needs design decision)**  
-Status: TO DO · Spec: docs/qa/report.md  
-Depends on: KAN-125  
-
-**KAN-129 – QA-004: rules book preview line spacing overflows (needs decision)**  
-Status: TO DO · Spec: docs/qa/report.md  
-Depends on: KAN-125  
+_empty_
 
 ## IN PROGRESS (1)
 
@@ -48,64 +22,13 @@ Depends on: KAN-070
 
 _empty_
 
-## PR OPEN (11)
+## PR OPEN (1)
 
-**KAN-117 – VFX: counter pop when Health/Gold/Points change**  
-Status: PR OPEN · Spec: docs/vfx-plan.md  
-Depends on: KAN-116  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/132  
+**KAN-130 – Trophy row: three-card hands (spec, core, sim, row UI, rules drawer, combo VFX)**  
+Status: PR OPEN · Spec: §15  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/145  
 
-**KAN-118 – VFX: damage splatter particles at Health**  
-Status: PR OPEN · Spec: docs/vfx-plan.md  
-Depends on: KAN-117  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/133  
-
-**KAN-119 – VFX: foil shimmer on Boss cards**  
-Status: PR OPEN · Spec: docs/vfx-plan.md  
-Depends on: KAN-118  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/134  
-
-**KAN-120 – VFX: title logo letters bob**  
-Status: PR OPEN · Spec: docs/vfx-plan.md  
-Depends on: KAN-119  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/135  
-
-**KAN-121 – VFX: treasure open burst**  
-Status: PR OPEN · Spec: docs/vfx-plan.md  
-Depends on: KAN-120  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/136  
-
-**KAN-122 – VFX: reward card flip-in**  
-Status: PR OPEN · Spec: docs/vfx-plan.md  
-Depends on: KAN-121  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/137  
-
-**KAN-123 – VFX: Monster fly-in when entering the board**  
-Status: PR OPEN · Spec: docs/vfx-plan.md  
-Depends on: KAN-122  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/138  
-
-**KAN-124 – VFX: Boss intro focus (dim + zoom)**  
-Status: PR OPEN · Spec: docs/vfx-plan.md  
-Depends on: KAN-123  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/139  
-
-**KAN-125 – Visual QA harness + report (1,000 seeded runs)**  
-Status: PR OPEN · Spec: docs/qa/report.md  
-Depends on: KAN-124  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/142  
-
-**KAN-126 – QA-001: node-screen message under the ? / Menu buttons**  
-Status: PR OPEN · Spec: docs/qa/report.md  
-Depends on: KAN-125  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/140  
-
-**KAN-127 – QA-002: reward team LEVEL UP note runs off screen**  
-Status: PR OPEN · Spec: docs/qa/report.md  
-Depends on: KAN-125  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/141  
-
-## COMPLETE (109)
+## COMPLETE (122)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -637,6 +560,94 @@ Status: COMPLETE · Spec: docs/vfx-plan.md
 Depends on: KAN-115  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/130  
 
-## BLOCKED (0)
+**KAN-117 – VFX: counter pop when Health/Gold/Points change**  
+Status: COMPLETE · Spec: docs/vfx-plan.md  
+Depends on: KAN-116  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/132  
 
-_none_
+**KAN-118 – VFX: damage splatter particles at Health**  
+Status: COMPLETE · Spec: docs/vfx-plan.md  
+Depends on: KAN-117  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/133  
+
+**KAN-119 – VFX: foil shimmer on Boss cards**  
+Status: COMPLETE · Spec: docs/vfx-plan.md  
+Depends on: KAN-118  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/134  
+
+**KAN-120 – VFX: title logo letters bob**  
+Status: COMPLETE · Spec: docs/vfx-plan.md  
+Depends on: KAN-119  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/135  
+
+**KAN-121 – VFX: treasure open burst**  
+Status: COMPLETE · Spec: docs/vfx-plan.md  
+Depends on: KAN-120  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/136  
+
+**KAN-122 – VFX: reward card flip-in**  
+Status: COMPLETE · Spec: docs/vfx-plan.md  
+Depends on: KAN-121  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/137  
+
+**KAN-123 – VFX: Monster fly-in when entering the board**  
+Status: COMPLETE · Spec: docs/vfx-plan.md  
+Depends on: KAN-122  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/138  
+
+**KAN-124 – VFX: Boss intro focus (dim + zoom)**  
+Status: COMPLETE · Spec: docs/vfx-plan.md  
+Depends on: KAN-123  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/139  
+
+**KAN-125 – Visual QA harness + report (1,000 seeded runs)**  
+Status: COMPLETE · Spec: docs/qa/report.md  
+Depends on: KAN-124  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/142  
+
+**KAN-126 – QA-001: node-screen message under the ? / Menu buttons**  
+Status: COMPLETE · Spec: docs/qa/report.md  
+Depends on: KAN-125  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/140  
+
+**KAN-127 – QA-002: reward team LEVEL UP note runs off screen**  
+Status: COMPLETE · Spec: docs/qa/report.md  
+Depends on: KAN-125  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/141  
+
+**KAN-128 – QA-003: crowded Elite/Boss reward taller than the screen (needs design decision)**  
+Status: COMPLETE · Spec: docs/qa/report.md  
+Depends on: KAN-125  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/143  
+
+**KAN-129 – QA-004: rules book preview line spacing overflows (needs decision)**  
+Status: COMPLETE · Spec: docs/qa/report.md  
+Depends on: KAN-125  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/144  
+
+## BLOCKED (5)
+
+**KAN-076 – Core: Essence pool, earn on catch, companion actives, end-of-fight gold conversion, logged actions**  
+Status: BLOCKED · Spec: P-07 §3 §13.4  
+Depends on: KAN-075  
+⚠ Blocker: On hold (owner, 2026-12-21): Essence paused; Trophy hands redesigned as the Trophy row in KAN-130  
+
+**KAN-077 – Core: Trophy hand detection + payouts (exhaustive tests)**  
+Status: BLOCKED · Spec: P-07  
+Depends on: KAN-075  
+⚠ Blocker: On hold (owner, 2026-12-21): Essence paused; Trophy hands redesigned as the Trophy row in KAN-130  
+
+**KAN-078 – Bots/simulator: Essence spending + hand-aware targeting; balance pass**  
+Status: BLOCKED · Spec: P-07 §12.5  
+Depends on: KAN-073, KAN-076, KAN-077  
+⚠ Blocker: On hold (owner, 2026-12-21): Essence paused; Trophy hands redesigned as the Trophy row in KAN-130  
+
+**KAN-079 – UI: Essence counters, active buttons with preview, Trophy hand banner, rules book**  
+Status: BLOCKED · Spec: P-07  
+Depends on: KAN-076, KAN-077  
+⚠ Blocker: On hold (owner, 2026-12-21): Essence paused; Trophy hands redesigned as the Trophy row in KAN-130  
+
+**KAN-080 – Playtest round 6: Essence and Trophy hands (bugs → own tasks)**  
+Status: BLOCKED · Spec: P-07  
+Depends on: KAN-078, KAN-079  
+⚠ Blocker: On hold (owner, 2026-12-21): Essence paused; Trophy hands redesigned as the Trophy row in KAN-130

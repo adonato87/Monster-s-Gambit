@@ -77,26 +77,31 @@ static func random_ids(cfg: GameConfig, rng: Rng, player: PlayerState, n: int, a
 ## Applies every owned relic's mods to a combat (call before combat.start()).
 static func apply_to_combat(cfg: GameConfig, combat: Combat) -> void:
 	for id in combat.player.relics:
-		if combat.relic_sealed(id):
-			continue  # KAN-099: sealed by the boss for this fight
-		var mods: Dictionary = get_def(cfg, id).get("mods", {})
-		for k in mods:
-			var v = mods[k]
-			if v is Array:
-				var merged: Array = combat.mods.get(k, []).duplicate()
-				for x in v:
-					if not merged.has(x):
-						merged.append(x)
-				combat.mods[k] = merged
-			elif k == "nudge_amount":
-				combat.mods[k] = maxi(int(combat.mods[k]), int(v))
-			elif (v is int or v is float) and not (combat.mods.get(k) is bool):
-				combat.mods[k] = int(combat.mods.get(k, 0)) + int(v)
-			else:
-				combat.mods[k] = v
-		var active: Dictionary = get_def(cfg, id).get("active", {})
-		if not active.is_empty():
-			combat.relic_uses[id] = int(active.get("uses_per_encounter", 1))
+		apply_one(cfg, combat, id)
+
+## One relic's mods and active uses joining a fight: at its start, or mid-fight for a relic won from a
+## Straight Flush (§15; start-of-fight effects such as starting Block then wait for the next fight).
+static func apply_one(cfg: GameConfig, combat: Combat, id: String) -> void:
+	if combat.relic_sealed(id):
+		return  # KAN-099: sealed by the boss for this fight
+	var mods: Dictionary = get_def(cfg, id).get("mods", {})
+	for k in mods:
+		var v = mods[k]
+		if v is Array:
+			var merged: Array = combat.mods.get(k, []).duplicate()
+			for x in v:
+				if not merged.has(x):
+					merged.append(x)
+			combat.mods[k] = merged
+		elif k == "nudge_amount":
+			combat.mods[k] = maxi(int(combat.mods[k]), int(v))
+		elif (v is int or v is float) and not (combat.mods.get(k) is bool):
+			combat.mods[k] = int(combat.mods.get(k, 0)) + int(v)
+		else:
+			combat.mods[k] = v
+	var active: Dictionary = get_def(cfg, id).get("active", {})
+	if not active.is_empty():
+		combat.relic_uses[id] = int(active.get("uses_per_encounter", 1))
 
 ## Extra gold at the end of a won encounter (Trophy Case, Copper Tooth).
 static func encounter_end_gold(cfg: GameConfig, player: PlayerState, points: int) -> int:

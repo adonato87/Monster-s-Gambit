@@ -1,0 +1,51 @@
+{
+  "_doc": "§15 Trophy row (KAN-130). Every non-boss Monster caught goes into a row of row_size slots; when it fills, the best hand in 'order' (best first) pays at once and the row empties. Payout keys: gold, block, heal, max_health, attempts (this turn), relic (random, works at once; fallback_gold if none is left), also (other hands' payouts added). Stages with \"trophy_row\": false (Act 1 warm-up) have no row.",
+  "enabled": true,
+  "row_size": 3,
+  "order": [
+    "straight_flush",
+    "three_of_a_kind",
+    "flush",
+    "straight",
+    "pair"
+  ],
+  "hands": {
+    "straight_flush": {
+      "name": "Straight Flush",
+      "needs": "3 ranks in a row, all one suit",
+      "relic": 1,
+      "fallback_gold": 25,
+      "heal": 99,
+      "also": [
+        "straight",
+        "flush"
+      ],
+      "text": "A random relic and heal to full, plus the Straight and Flush payouts."
+    },
+    "three_of_a_kind": {
+      "name": "Three of a Kind",
+      "needs": "3 of one rank",
+      "max_health": 3,
+      "heal": 3,
+      "text": "+3 max Health for the run, and heal 3."
+    },
+    "flush": {
+      "name": "Flush",
+      "needs": "3 of one suit",
+      "block": 3,
+      "text": "+3 Block."
+    },
+    "straight": {
+      "name": "Straight",
+      "needs": "3 ranks in a row (A-2-3 and Q-K-A count)",
+      "attempts": 1,
+      "text": "+1 catch attempt this turn."
+    },
+    "pair": {
+      "name": "Pair",
+      "needs": "2 of one rank",
+      "gold": 2,
+      "text": "+2 gold."
+    }
+  }
+}

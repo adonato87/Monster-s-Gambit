@@ -14,6 +14,7 @@ const DEFAULTS := {
 	"reward_flip": true,
 	"monster_fly_in": true,
 	"boss_intro": true,
+	"trophy_combo": true,
 }
 
 static var path := "user://vfx.cfg"

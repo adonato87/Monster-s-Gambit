@@ -17,6 +17,7 @@ func _initialize() -> void:
 		else:
 			args[kv[0]] = kv[1]
 	var n := int(args.runs)
+	Bots.hand_aware = str(args.get("hands", "1")) != "0"  # KAN-130: hands=0 ignores the Trophy row
 	var wins := 0
 	var acts := [0, 0, 0, 0]
 	var fights := 0
@@ -28,6 +29,10 @@ func _initialize() -> void:
 	var kept := {}  # §13: companion name → runs that ended with one
 	var ranks_gained := 0  # §13.5 Bonds: ranks gained by companions still on the team at the end
 	var evolved := 0
+	var hands := {}  # §15: hand id → times scored; runs with at least one
+	var hand_runs := {}
+	var rows_full := 0
+	var hand_runs_won := {}
 	for i in n:
 		var r := Run.start(cfg, int(args.seed) * 100000 + i)
 		_play_tracked(r, String(args.bot), act1_normal, act1_boss, by_row)
@@ -36,6 +41,12 @@ func _initialize() -> void:
 			acts[3] += 1
 		else:
 			acts[int(r.stats.highest_act) - 1] += 1
+		rows_full += int(r.stats.trophy_rows)
+		for h in r.stats.trophy_hands:
+			hands[h] = int(hands.get(h, 0)) + int(r.stats.trophy_hands[h])
+			hand_runs[h] = int(hand_runs.get(h, 0)) + 1
+			if r.screen == "victory":
+				hand_runs_won[h] = int(hand_runs_won.get(h, 0)) + 1
 		fights += int(r.stats.encounters_completed) + (0 if r.screen == "victory" else 1)
 		dmg += int(r.stats.damage_taken)
 		turns += int(r.stats.turns)
@@ -70,6 +81,15 @@ func _initialize() -> void:
 		print("  %-16s %5d  died %5.1f%%  dmg %5.1f  turns %4.1f  regen %4.1f" % [k, int(ft.fights), 100.0 * ft.lost / f, float(ft.dmg) / f, float(ft.turns) / f, float(ft.regen) / f])
 	print("companions at run end: %s" % (str(kept) if not kept.is_empty() else "none"))
 	print("bonds: %.2f ranks gained per run, %d companions evolved" % [float(ranks_gained) / n, evolved])
+	# KAN-130: per hand – total scored, per run, share of runs with one, and the win rate of those runs.
+	print("trophy hands (planning %s, %d full rows): hand / total / %% of rows / per run / runs with one / win%% when one" % ["on" if Bots.hand_aware else "off", rows_full])
+	var scored := 0
+	for h in Trophies.order(cfg):
+		var hr := int(hand_runs.get(h, 0))
+		scored += int(hands.get(h, 0))
+		print("  %-16s %6d  %5.1f%%  %5.2f  %5.1f%%  %5.1f%%" % [h, int(hands.get(h, 0)), 100.0 * int(hands.get(h, 0)) / maxi(rows_full, 1), float(hands.get(h, 0)) / n, 100.0 * hr / n, 100.0 * int(hand_runs_won.get(h, 0)) / maxi(hr, 1)])
+	print("  %-16s %6d  %5.1f%%" % ["no hand", rows_full - scored, 100.0 * (rows_full - scored) / maxi(rows_full, 1)])
+	print("TROPHY_JSON " + JSON.stringify({"runs": n, "wins": wins, "rows": rows_full, "hands": hands, "hand_runs": hand_runs}))
 	quit()
 
 ## Same as Bots.play_run, but records per-fight numbers for Act 1.

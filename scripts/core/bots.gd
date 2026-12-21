@@ -77,10 +77,34 @@ static func _choose_target(c: Combat, cfg: GameConfig, kind: String) -> Monster:
 		var score := odds * (float(c.monster_damage(m)) + m.points(cfg) * 0.5 + (6.0 if m.is_boss else 0.0)) / float(m.catches_needed)
 		if _fixable(c, cfg, m):
 			score += 2.0
+		if hand_aware and c.trophy_enabled and not m.is_boss:
+			score += odds * _row_value(c, cfg, m)
 		if score > best_score:
 			best_score = score
 			best = m
 	return best
+
+## KAN-130: the strong bot plans Trophy hands (off = ignores the row, to measure what planning is worth).
+static var hand_aware := true
+
+## §15: what catching `m` next is worth to the Trophy row: a hand it completes (Trophies.BOT_VALUE),
+## or a little for keeping a straight, flush or pair possible on the second card.
+static func _row_value(c: Combat, cfg: GameConfig, m: Monster) -> float:
+	var row := c.trophy_row.map(func(t): return t.card)
+	var done := Trophies.completes(cfg, row, m.card)
+	if done != "":
+		return float(Trophies.BOT_VALUE.get(done, 0.0))
+	if row.size() != 1 or Trophies.row_size(cfg) != 3:
+		return 0.0
+	var a: Card = row[0]
+	var v := 0.0
+	if a.suit == m.card.suit:
+		v += 0.6
+	if a.rank == m.card.rank:
+		v += 0.8
+	elif absi(a.rank - m.card.rank) <= 2:
+		v += 0.5
+	return v
 
 ## Whether some hand card could make an exact/critical catch from a typical roll.
 static func _fixable(c: Combat, cfg: GameConfig, m: Monster) -> bool:

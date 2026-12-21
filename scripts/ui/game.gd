@@ -101,6 +101,10 @@ func _ready() -> void:
 		show_title()
 	if _arg("shot") != "":
 		_screenshot_mode(_arg("shot"))
+	elif _arg("goto") in ["act2", "act3"]:
+		# Playtesting a later Act (`./play.sh act2`): a fresh run starts there; autosave is off (above).
+		DebugJump.go(self, run, _arg("goto"))
+		show_current()
 
 static func _no_button_focus(n: Node) -> void:
 	if n is BaseButton:

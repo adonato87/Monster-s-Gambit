@@ -35,6 +35,8 @@ static func generate(cfg: GameConfig, rng: Rng, act_index: int, type: String, id
 		def["lineupSize"] = maxi(1, int(act.lineup_size) + int(st.lineup_delta))
 	if st.has("catch_attempts"):
 		def["catchAttempts"] = int(st.catch_attempts)
+	if st.has("trophy_row"):
+		def["trophyRow"] = bool(st.trophy_row)  # §15: no Trophy row in Act 1's warm-up
 	for g in st.get("guaranteed", []):
 		for n in int(g.count):
 			if codes.size() < size:
@@ -131,6 +133,8 @@ static func make_combat(cfg: GameConfig, rng: Rng, player: PlayerState, def: Dic
 	var ms := build_monsters(cfg, def)
 	var c := Combat.new(cfg, rng, player, ms, lineup_size(cfg, def))
 	c.enabled_traits = cfg.act(int(def.act)).traits_enabled
+	c.act_index = int(def.act)
+	c.trophy_enabled = Trophies.enabled(cfg) and bool(def.get("trophyRow", true))
 	# Optional per-Act override of §3 catch attempts (KAN-023 tuning hook; absent = player value).
 	c.base_attempts = int(def.get("catchAttempts", cfg.act(int(def.act)).get("catch_attempts", -1)))
 	for m in ms:

@@ -28,7 +28,8 @@ var setup := {}
 ## 4: Mastery stars (KAN-068) change the fingerprint. 5: run setup (KAN-070, §14.5).
 ## 6: stage ladder (KAN-082) changes generated encounter decks.
 ## 7: no back-to-back Rests/Shops (KAN-086) changes generated maps.
-const SAVE_VERSION := 7
+## 8: the Trophy row (KAN-130) pays out during fights.
+const SAVE_VERSION := 8
 ## Largest whole number a JSON (double) value holds exactly (KAN-054).
 const MAX_EXACT_SEED := 9007199254740992.0
 
@@ -41,6 +42,8 @@ var stats := {
 	"family_best": {},
 	# KAN-101 run highlights
 	"relic_uses": {}, "cards_played": {}, "exact_catches": 0, "critical_catches": 0,
+	# §15 Trophy row (KAN-130): hand id → times scored
+	"trophy_hands": {}, "trophy_rows": 0,
 }
 
 ## A seed from typed text (title screen, --seed): whole numbers as they are, anything else (words,
@@ -132,6 +135,8 @@ func finish_combat() -> void:
 	stats.gold_earned += combat.gold_gained
 	_add_counts(stats.relic_uses, combat.relic_triggers)
 	_add_counts(stats.cards_played, combat.cards_played)
+	_add_counts(stats.trophy_hands, combat.trophy_hands)
+	stats.trophy_rows += combat.trophy_rows_full
 	stats.exact_catches += combat.exact_catches
 	stats.critical_catches += combat.critical_catches
 	if combat.phase == Combat.Phase.LOST:
