@@ -1694,9 +1694,9 @@
         "KAN-137"
       ],
       "spec": "§17",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-142-achievements-core",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/158",
       "blocker": ""
     },
     {
@@ -1706,7 +1706,7 @@
         "KAN-142"
       ],
       "spec": "§17 §12.5",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
@@ -1719,7 +1719,7 @@
         "KAN-139"
       ],
       "spec": "§17",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
@@ -1914,7 +1914,7 @@
         "KAN-142"
       ],
       "spec": "§18 §17",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""

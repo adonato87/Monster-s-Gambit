@@ -2,15 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (19)
-
-**KAN-143 – Sim: achievement reachability and rarity – every one reachable, none trivial; tune list**  
-Status: BACKLOG · Spec: §17 §12.5  
-Depends on: KAN-142  
-
-**KAN-144 – UI: Achievements page + unlock toast + reward preview**  
-Status: BACKLOG · Spec: §17  
-Depends on: KAN-142, KAN-139  
+## BACKLOG (16)
 
 **KAN-145 – Playtest round 7: Vault prices and achievements (bugs → own tasks)**  
 Status: BACKLOG · Spec: §16 §17  
@@ -60,10 +52,6 @@ Depends on: KAN-151, KAN-155, KAN-156
 Status: BACKLOG · Spec: §18  
 Depends on: KAN-154, KAN-155  
 
-**KAN-160 – Release: Steam achievements hookup (mirror §17)**  
-Status: BACKLOG · Spec: §18 §17  
-Depends on: KAN-142  
-
 **KAN-167 – Release: demo build (Act 1 only) for Next Fest / itch**  
 Status: BACKLOG · Spec: §18  
 Depends on: KAN-157  
@@ -80,11 +68,19 @@ Depends on: KAN-146, KAN-148, KAN-149, KAN-164, KAN-165
 Status: BACKLOG · Spec: §18  
 Depends on: KAN-169, KAN-168  
 
-## TO DO (10)
+## TO DO (13)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: TO DO · Spec: §13 §14  
 Depends on: KAN-069, KAN-072, KAN-073  
+
+**KAN-143 – Sim: achievement reachability and rarity – every one reachable, none trivial; tune list**  
+Status: TO DO · Spec: §17 §12.5  
+Depends on: KAN-142  
+
+**KAN-144 – UI: Achievements page + unlock toast + reward preview**  
+Status: TO DO · Spec: §17  
+Depends on: KAN-142, KAN-139  
 
 **KAN-147 – Release: asset license audit – fonts (Jersey10 OFL), every music track incl. build/music_preview, SFX, art, shaders**  
 Status: TO DO · Spec: §18  
@@ -94,6 +90,10 @@ Status: TO DO · Spec: §18
 
 **KAN-159 – Release: gamepad support and Steam Deck verification pass**  
 Status: TO DO · Spec: §18  
+
+**KAN-160 – Release: Steam achievements hookup (mirror §17)**  
+Status: TO DO · Spec: §18 §17  
+Depends on: KAN-142  
 
 **KAN-161 – Release: cloud saves (profile, Vault, run save) + save-version migration tests**  
 Status: TO DO · Spec: §18  
@@ -118,13 +118,11 @@ Status: TO DO · Spec: §18
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-142 – Core: achievement tracking from run log + rewards into the Vault (earn-only cosmetics), tests**  
-Status: TESTING · Spec: §17  
-Depends on: KAN-141, KAN-137  
+_empty_
 
-## PR OPEN (8)
+## PR OPEN (9)
 
 **KAN-134 – Art: Frostbite deck – 52 cards + card back (starter tier)**  
 Status: PR OPEN · Spec: §16  
@@ -165,6 +163,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/156
 Status: PR OPEN · Spec: §17  
 Depends on: KAN-132  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/157  
+
+**KAN-142 – Core: achievement tracking from run log + rewards into the Vault (earn-only cosmetics), tests**  
+Status: PR OPEN · Spec: §17  
+Depends on: KAN-141, KAN-137  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/158  
 
 ## COMPLETE (127)
 
