@@ -1572,7 +1572,7 @@
       "title": "Spec: Card Vault (§16) – 3 cosmetic decks, leftover gold → Vault, per-card prices, equip rules",
       "depends_on": [],
       "spec": "§14 P-08",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-132-card-vault-spec",
       "pr": "",
       "blocker": ""

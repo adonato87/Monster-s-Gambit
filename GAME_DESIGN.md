@@ -495,4 +495,47 @@ Every Monster you catch goes into a **row of 3 slots**. When the row is full, th
 
 ---
 
+## §16 Card Vault (KAN-132, from P-08)
+
+Gold left at the end of a run goes into the **Vault**, where it buys new looks for the 52 cards. Looks are cosmetic only: rank, suit and every rule stay the same. Numbers marked [T] are in `data/vault.json`.
+
+### §16.1 Banking
+- When a run ends, won or lost, its leftover gold is added to the Vault **1:1** [T `bank_rate`]. The run summary shows a "+N banked" line.
+- Gold spent during a run is gone as before, so every shop asks the player to choose between spending now and banking for later.
+- Debug starts, test fights (`./play.sh combo`, `act2`, `act3`) and tests never bank. The Vault lives in the profile (§14.1), and **Reset progress** clears it.
+
+### §16.2 Decks
+There are three decks. Each one is a full set of the 52 cards (the card face and the Monster card) plus its own card back:
+
+| Deck | Look | Difficulty |
+|---|---|---|
+| **Frostbite** | Ice-pale paper, frosted Monsters, crimson and navy suits, blue rim with icicles; snowflake-lattice back. | Starter |
+| **Ember** | Charcoal cards, Monsters glowing orange, orange and ash-white suits, amber edge with lava cracks; molten-crack back. | Middle |
+| **Spectral** | Midnight cards, pale ghost Monsters with a teal glow, lilac and teal suits, teal edge with wisps; spiral back. | Prestige |
+
+- Every deck keeps red suits and dark suits clearly different.
+- The art is generated from the base cards by `tools/deck_variants.py`. The owner approved all three decks on 2026-12-21.
+
+### §16.3 Buying
+- Cards are bought **one at a time**, so the price depends on the card [T `prices`]:
+
+| Deck | 2–10 | J, Q, K | Whole deck (48 buyable) | Runs to finish (approx.) |
+|---|---|---|---|---|
+| Frostbite | 80 | 160 | 4,800 | 8–12 |
+| Ember | 140 | 280 | 8,400 | 15–20 |
+| Spectral | 220 | 440 | 13,200 | 25+ |
+
+- **Aces and the card back of each deck can't be bought.** They are achievement rewards (§17).
+- **Deck gates** [T `gates`]: Ember opens once the player owns 12 Frostbite cards, and Spectral once they own 12 Ember cards. Until then the deck shows as locked, with the requirement on it.
+- **Price check:** a run banks about 400–700 gold (simulator, both bots), and even a great run stays under ~860. So one run buys at most about 10 Frostbite number cards, and no deck can be finished in one run. KAN-138 sets the final prices from the simulator; the numbers above are the starting point.
+- The Vault total can't go below 0, and there are no refunds.
+
+### §16.4 Showing a look
+- The Collection screen (title → Collection) shows each deck as a 4×13 grid. Owned cards are shown in full; unowned ones are dimmed and show their price, or "Achievement" for the earn-only cards.
+- The player chooses the look **per card**, or uses "Use whole deck" to pick that deck for every card they own in it. Card backs are chosen separately. A card the player doesn't own in the chosen deck uses the base art.
+- The chosen look shows wherever that card appears: the lineup, Trophy row, rewards, Bestiary and rules-book pictures. It never changes during a run. Bosses and Jokers keep their art unless an achievement gives them a look (§17).
+- Seeds and replays don't depend on looks, so the same seed plays the same either way (§12.2).
+
+---
+
 *Not part of the rules:* ideas and proposals that are not yet rules are kept in `docs/DESIGN_LOG.md`. They take effect only once written into this spec.
