@@ -153,8 +153,8 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-141 | Spec: Achievements (§17) – full list generated from combo scripts (relics, Trophy hands, bosses, Challenge, Bestiary) with Vault rewards | PR OPEN | KAN-132 | https://github.com/adonato87/Monster-s-Gambit/pull/157 |
 | KAN-142 | Core: achievement tracking from run log + rewards into the Vault (earn-only cosmetics), tests | PR OPEN | KAN-141, KAN-137 | https://github.com/adonato87/Monster-s-Gambit/pull/158 |
 | KAN-143 | Sim: achievement reachability and rarity – every one reachable, none trivial; tune list | PR OPEN | KAN-142 | https://github.com/adonato87/Monster-s-Gambit/pull/159 |
-| KAN-144 | UI: Achievements page + unlock toast + reward preview | TESTING | KAN-142, KAN-139 | – |
-| KAN-145 | Playtest round 7: Vault prices and achievements (bugs → own tasks) | BACKLOG | KAN-138, KAN-140, KAN-143, KAN-144 | – |
+| KAN-144 | UI: Achievements page + unlock toast + reward preview | PR OPEN | KAN-142, KAN-139 | https://github.com/adonato87/Monster-s-Gambit/pull/160 |
+| KAN-145 | Playtest round 7: Vault prices and achievements (bugs → own tasks) | TO DO | KAN-138, KAN-140, KAN-143, KAN-144 | – |
 | KAN-146 | Outside playtest: 5–10 new players, 20-run content check (is there still new stuff?), findings → tasks | BACKLOG | KAN-145, KAN-073 | – |
 | KAN-147 | Release: asset license audit – fonts (Jersey10 OFL), every music track incl. build/music_preview, SFX, art, shaders | TO DO | – | – |
 | KAN-148 | Release: replace any asset without a clear license | BACKLOG | KAN-147 | – |
@@ -194,6 +194,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 - KAN-141 – Spec: Achievements (§17) – full list generated from combo scripts (relics, Trophy hands, bosses, Challenge, Bestiary) with Vault rewards: https://github.com/adonato87/Monster-s-Gambit/pull/157 (branch `feature/KAN-141-achievements-spec`)
 - KAN-142 – Core: achievement tracking from run log + rewards into the Vault (earn-only cosmetics), tests: https://github.com/adonato87/Monster-s-Gambit/pull/158 (branch `feature/KAN-142-achievements-core`)
 - KAN-143 – Sim: achievement reachability and rarity – every one reachable, none trivial; tune list: https://github.com/adonato87/Monster-s-Gambit/pull/159 (branch `feature/KAN-143-achievement-rarity`)
+- KAN-144 – UI: Achievements page + unlock toast + reward preview: https://github.com/adonato87/Monster-s-Gambit/pull/160 (branch `feature/KAN-144-achievements-ui`)
 <!-- PRS:END -->
 
 ## Session log

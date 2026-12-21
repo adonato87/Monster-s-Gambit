@@ -2,11 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (16)
-
-**KAN-145 – Playtest round 7: Vault prices and achievements (bugs → own tasks)**  
-Status: BACKLOG · Spec: §16 §17  
-Depends on: KAN-138, KAN-140, KAN-143, KAN-144  
+## BACKLOG (15)
 
 **KAN-146 – Outside playtest: 5–10 new players, 20-run content check (is there still new stuff?), findings → tasks**  
 Status: BACKLOG · Spec: §12.5  
@@ -68,11 +64,15 @@ Depends on: KAN-146, KAN-148, KAN-149, KAN-164, KAN-165
 Status: BACKLOG · Spec: §18  
 Depends on: KAN-169, KAN-168  
 
-## TO DO (11)
+## TO DO (12)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: TO DO · Spec: §13 §14  
 Depends on: KAN-069, KAN-072, KAN-073  
+
+**KAN-145 – Playtest round 7: Vault prices and achievements (bugs → own tasks)**  
+Status: TO DO · Spec: §16 §17  
+Depends on: KAN-138, KAN-140, KAN-143, KAN-144  
 
 **KAN-147 – Release: asset license audit – fonts (Jersey10 OFL), every music track incl. build/music_preview, SFX, art, shaders**  
 Status: TO DO · Spec: §18  
@@ -110,13 +110,11 @@ Status: TO DO · Spec: §18
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-144 – UI: Achievements page + unlock toast + reward preview**  
-Status: TESTING · Spec: §17  
-Depends on: KAN-142, KAN-139  
+_empty_
 
-## PR OPEN (10)
+## PR OPEN (11)
 
 **KAN-134 – Art: Frostbite deck – 52 cards + card back (starter tier)**  
 Status: PR OPEN · Spec: §16  
@@ -167,6 +165,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/158
 Status: PR OPEN · Spec: §17 §12.5  
 Depends on: KAN-142  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/159  
+
+**KAN-144 – UI: Achievements page + unlock toast + reward preview**  
+Status: PR OPEN · Spec: §17  
+Depends on: KAN-142, KAN-139  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/160  
 
 ## COMPLETE (127)
 
