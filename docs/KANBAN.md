@@ -2,19 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (25)
-
-**KAN-134 – Art: Frostbite deck – 52 cards + card back (starter tier)**  
-Status: BACKLOG · Spec: §16  
-Depends on: KAN-133  
-
-**KAN-135 – Art: Ember deck – 52 cards + card back (middle tier)**  
-Status: BACKLOG · Spec: §16  
-Depends on: KAN-133  
-
-**KAN-136 – Art: Spectral deck – 52 cards + card back (prestige tier)**  
-Status: BACKLOG · Spec: §16  
-Depends on: KAN-133  
+## BACKLOG (22)
 
 **KAN-139 – UI: Collection screen – browse decks, preview, buy, equip per card or whole deck; end-of-run 'banked' line**  
 Status: BACKLOG · Spec: §16  
@@ -104,15 +92,23 @@ Depends on: KAN-146, KAN-148, KAN-149, KAN-164, KAN-165
 Status: BACKLOG · Spec: §18  
 Depends on: KAN-169, KAN-168  
 
-## TO DO (13)
+## TO DO (15)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: TO DO · Spec: §13 §14  
 Depends on: KAN-069, KAN-072, KAN-073  
 
-**KAN-133 – Tool: deck variant generator (palette swap, border, overlay, shader) from the base card + Monster art**  
+**KAN-134 – Art: Frostbite deck – 52 cards + card back (starter tier)**  
 Status: TO DO · Spec: §16  
-Depends on: KAN-132  
+Depends on: KAN-133  
+
+**KAN-135 – Art: Ember deck – 52 cards + card back (middle tier)**  
+Status: TO DO · Spec: §16  
+Depends on: KAN-133  
+
+**KAN-136 – Art: Spectral deck – 52 cards + card back (prestige tier)**  
+Status: TO DO · Spec: §16  
+Depends on: KAN-133  
 
 **KAN-138 – Sim: leftover-gold distribution per bot/Challenge level → price table (no deck in one run; runs-to-complete per deck)**  
 Status: TO DO · Spec: §16 §12.5  
@@ -165,7 +161,7 @@ Status: PR OPEN · Spec: §16 §14.1
 Depends on: KAN-132  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/150  
 
-## COMPLETE (126)
+## COMPLETE (127)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -777,6 +773,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/146
 
 **KAN-132 – Spec: Card Vault (§16) – 3 cosmetic decks, leftover gold → Vault, per-card prices, equip rules**  
 Status: COMPLETE · Spec: §14 P-08  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/149  
+
+**KAN-133 – Tool: deck variant generator (palette swap, border, overlay, shader) from the base card + Monster art**  
+Status: COMPLETE · Spec: §16  
+Depends on: KAN-132  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/149  
 
 ## BLOCKED (5)

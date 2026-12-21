@@ -1584,9 +1584,9 @@
         "KAN-132"
       ],
       "spec": "§16",
-      "status": "TO DO",
+      "status": "COMPLETE",
       "branch": "",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/149",
       "blocker": ""
     },
     {
@@ -1596,7 +1596,7 @@
         "KAN-133"
       ],
       "spec": "§16",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
@@ -1608,7 +1608,7 @@
         "KAN-133"
       ],
       "spec": "§16",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
@@ -1620,7 +1620,7 @@
         "KAN-133"
       ],
       "spec": "§16",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""

@@ -142,10 +142,10 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-130 | Trophy row: three-card hands (spec, core, sim, row UI, rules drawer, combo VFX) | COMPLETE | – | https://github.com/adonato87/Monster-s-Gambit/pull/145 |
 | KAN-131 | Trophy combo test fights: ./play.sh combo <hand> [auto] | COMPLETE | KAN-130 | https://github.com/adonato87/Monster-s-Gambit/pull/146 |
 | KAN-132 | Spec: Card Vault (§16) – 3 cosmetic decks, leftover gold → Vault, per-card prices, equip rules | COMPLETE | – | https://github.com/adonato87/Monster-s-Gambit/pull/149 |
-| KAN-133 | Tool: deck variant generator (palette swap, border, overlay, shader) from the base card + Monster art | TO DO | KAN-132 | – |
-| KAN-134 | Art: Frostbite deck – 52 cards + card back (starter tier) | BACKLOG | KAN-133 | – |
-| KAN-135 | Art: Ember deck – 52 cards + card back (middle tier) | BACKLOG | KAN-133 | – |
-| KAN-136 | Art: Spectral deck – 52 cards + card back (prestige tier) | BACKLOG | KAN-133 | – |
+| KAN-133 | Tool: deck variant generator (palette swap, border, overlay, shader) from the base card + Monster art | COMPLETE | KAN-132 | https://github.com/adonato87/Monster-s-Gambit/pull/149 |
+| KAN-134 | Art: Frostbite deck – 52 cards + card back (starter tier) | TO DO | KAN-133 | – |
+| KAN-135 | Art: Ember deck – 52 cards + card back (middle tier) | TO DO | KAN-133 | – |
+| KAN-136 | Art: Spectral deck – 52 cards + card back (prestige tier) | TO DO | KAN-133 | – |
 | KAN-137 | Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests | PR OPEN | KAN-132 | https://github.com/adonato87/Monster-s-Gambit/pull/150 |
 | KAN-138 | Sim: leftover-gold distribution per bot/Challenge level → price table (no deck in one run; runs-to-complete per deck) | TO DO | KAN-137 | – |
 | KAN-139 | UI: Collection screen – browse decks, preview, buy, equip per card or whole deck; end-of-run 'banked' line | BACKLOG | KAN-137, KAN-134 | – |
