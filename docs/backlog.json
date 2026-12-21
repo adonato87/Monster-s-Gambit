@@ -1596,7 +1596,7 @@
         "KAN-133"
       ],
       "spec": "§16",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-134-frostbite-deck",
       "pr": "",
       "blocker": ""

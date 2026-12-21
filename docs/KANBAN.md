@@ -142,15 +142,15 @@ Status: TO DO · Spec: §18
 **KAN-166 – Release: crash/error log capture and a 'report a bug' path**  
 Status: TO DO · Spec: §18  
 
-## IN PROGRESS (1)
-
-**KAN-134 – Art: Frostbite deck – 52 cards + card back (starter tier)**  
-Status: IN PROGRESS · Spec: §16  
-Depends on: KAN-133  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-134 – Art: Frostbite deck – 52 cards + card back (starter tier)**  
+Status: TESTING · Spec: §16  
+Depends on: KAN-133  
 
 ## PR OPEN (1)
 
