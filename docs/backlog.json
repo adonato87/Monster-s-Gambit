@@ -2041,9 +2041,9 @@
         "KAN-144"
       ],
       "spec": "§15 §16",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-171-playtest7-fixes",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/161",
       "blocker": ""
     },
     {

@@ -113,15 +113,16 @@ Status: TO DO · Spec: -
 
 _empty_
 
-## TESTING (1)
-
-**KAN-171 – Playtest 7 fixes: Trophy row stuck after a hand; Vault confirm says 'Keep my run'**  
-Status: TESTING · Spec: §15 §16  
-Depends on: KAN-144  
-
-## PR OPEN (0)
+## TESTING (0)
 
 _empty_
+
+## PR OPEN (1)
+
+**KAN-171 – Playtest 7 fixes: Trophy row stuck after a hand; Vault confirm says 'Keep my run'**  
+Status: PR OPEN · Spec: §15 §16  
+Depends on: KAN-144  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/161  
 
 ## COMPLETE (138)
 
