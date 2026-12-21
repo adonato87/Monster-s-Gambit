@@ -113,7 +113,7 @@ func _build_trainer() -> void:
 	var lv := Meta.level_for(cfg, xp)
 	var box := VBoxContainer.new()
 	box.name = "Trainer"
-	box.position = Vector2(1030, 596)
+	box.position = Vector2(1030, 560)
 	box.custom_minimum_size = Vector2(226, 0)
 	box.add_theme_constant_override("separation", 2)
 	add_child(box)
@@ -141,6 +141,12 @@ func _build_trainer() -> void:
 	vault.add_theme_font_size_override("font_size", 18)
 	vault.custom_minimum_size = Vector2(90, 34)
 	vault.tooltip_text = "Card Vault: buy new looks for your cards with banked gold"
+	# §17: achievements page
+	var ach := _button(box, "Achievements  %d/%d" % [(p.get("achievements", []) as Array).size(), Achievements.list(cfg).size()],
+		func(): AchievementsPanel.open(game))
+	ach.name = "AchievementsButton"
+	ach.add_theme_font_size_override("font_size", 18)
+	ach.custom_minimum_size = Vector2(226, 34)
 
 func _label_in(parent: Control, text: String, font_px: int, color: Color) -> Label:
 	var l := Label.new()

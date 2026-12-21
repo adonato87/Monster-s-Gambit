@@ -187,6 +187,13 @@ func _trainer() -> void:
 	if rep.has("banked"):  # §16.1
 		lines.append([("Vault: +%d gold banked (%d)" % [int(rep.banked), int(rep.vault_gold)]) if game.autosave
 			else "Vault: test run, nothing banked", Color("ffd35a")])
+	var achs: Array = rep.get("achievements", [])  # §17: new achievements and their rewards
+	for i in mini(achs.size(), 3):
+		lines.append(["⭑ %s: %s" % [achs[i].name, Achievements.reward_text(achs[i].reward)], Color("ffd35a")])
+	if achs.size() > 3:
+		lines.append(["⭑ …and %d more achievements" % (achs.size() - 3), Color("ffd35a")])
+	if not achs.is_empty():
+		_achievement_toasts(achs)
 	if int(rep.challenge_unlocked) > 0:
 		var ch: Dictionary = Meta.challenge_levels(cfg)[int(rep.challenge_unlocked) - 1]
 		lines.append(["Challenge %d unlocked: %s" % [int(rep.challenge_unlocked), ch.name], UITheme.RED])
@@ -206,6 +213,39 @@ func _trainer() -> void:
 	var tw := create_tween()
 	tw.tween_interval(0.4)
 	tw.tween_method(func(x: float): show.call(int(x)), float(rep.xp_before), float(rep.xp_after), clampf(gained / 40.0, 0.4, 2.0))
+
+## §17: a pop-up per new achievement, top right, sliding in one after another and fading out.
+var toasts: Array[Control] = []
+func _achievement_toasts(achs: Array) -> void:
+	for i in mini(achs.size(), 4):
+		var a: Dictionary = achs[i]
+		var box := PanelContainer.new()
+		box.name = "Toast_" + str(a.id)
+		box.add_theme_stylebox_override("panel", UITheme.box(Color("3a2a10"), Color("ffd35a"), 3, 8))
+		box.position = Vector2(1280, 215 + i * 82)
+		box.custom_minimum_size = Vector2(370, 72)
+		box.z_index = 40
+		add_child(box)
+		toasts.append(box)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 10)
+		box.add_child(row)
+		var pic := TextureRect.new()
+		pic.texture = AchievementsPanel.preview(a.reward)
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		pic.custom_minimum_size = Vector2(40, 60)
+		row.add_child(pic)
+		var t := VBoxContainer.new()
+		t.add_theme_constant_override("separation", 0)
+		row.add_child(t)
+		_small(t, "ACHIEVEMENT: " + str(a.name), 20, Color("ffd35a"))
+		_small(t, "Reward: " + Achievements.reward_text(a.reward) + ("" if game.autosave else " (test run)"), 16, UITheme.CREAM)
+		var tw := create_tween()
+		tw.tween_interval(0.6 + i * 0.5)
+		tw.tween_property(box, "position:x", 1280 - 392.0, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.tween_interval(4.0)
+		tw.tween_property(box, "modulate:a", 0.0, 0.6)
 
 func _caught_total(rep: Dictionary) -> int:
 	var p: Dictionary = Profile.load_profile() if game.autosave else {}

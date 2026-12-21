@@ -106,15 +106,15 @@ Status: TO DO · Spec: §18
 **KAN-166 – Release: crash/error log capture and a 'report a bug' path**  
 Status: TO DO · Spec: §18  
 
-## IN PROGRESS (1)
-
-**KAN-144 – UI: Achievements page + unlock toast + reward preview**  
-Status: IN PROGRESS · Spec: §17  
-Depends on: KAN-142, KAN-139  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-144 – UI: Achievements page + unlock toast + reward preview**  
+Status: TESTING · Spec: §17  
+Depends on: KAN-142, KAN-139  
 
 ## PR OPEN (10)
 

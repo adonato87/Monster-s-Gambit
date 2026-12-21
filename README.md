@@ -53,6 +53,16 @@ In the game, press **?** (top right) or **How to Play** on the title screen for 
 ![Past runs](docs/images/past_runs.png)
 ![Combat](docs/images/first_playable.png)
 
+## Card Vault and achievements
+
+- **Card Vault:** gold you haven't spent when a run ends, won or lost, goes into the Vault, with +15% per Challenge level. On the title screen, **Vault** opens the Collection screen. There you buy new looks for your cards from three decks:
+  - **Frostbite**
+  - **Ember** (opens at 12 Frostbite cards)
+  - **Spectral** (opens at 12 Ember cards)
+- **Choosing looks:** click a card to buy it or switch it on and off, or use **Use whole deck**. Looks never change the rules.
+- **Achievements:** the title screen's **Achievements** page lists all 26 with their conditions. They give the Aces and card backs, which can't be bought, plus Vault gold. New ones pop up on the run summary.
+- **Balance tools:** `tools/vault_sim.gd` (prices) and `tools/achievement_sim.gd` (rarity). See `docs/BALANCE.md`.
+
 ## Building
 
 `./export.sh` exports every preset in `export_presets.cfg` whose Godot export templates are installed. Output goes to `build/`, which is gitignored.

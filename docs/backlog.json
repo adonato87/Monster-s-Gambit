@@ -1719,7 +1719,7 @@
         "KAN-139"
       ],
       "spec": "§17",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-144-achievements-ui",
       "pr": "",
       "blocker": ""
