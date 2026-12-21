@@ -1681,7 +1681,7 @@
         "KAN-132"
       ],
       "spec": "§17",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-141-achievements-spec",
       "pr": "",
       "blocker": ""

@@ -538,4 +538,51 @@ There are three decks. Each one is a full set of the 52 cards (the card face and
 
 ---
 
+## §17 Achievements (KAN-141, from P-08)
+
+Achievements reward feats across runs. Each unlocks **once per profile**, and a few rewards can only be earned this way. The conditions and rewards are in `data/achievements.json` [T].
+
+### §17.1 Unlocking
+- Achievements are checked when a finished run is recorded (§14.1), using that run's facts and the updated profile. So profile-wide goals (Trainer Level, Bestiary) unlock at the end of the run that reaches them, and they unlock for older profiles too.
+- Debug starts, test fights and tests never unlock achievements. Their summary shows "test run".
+- **Rewards:** a Vault item (each deck's four Aces and card back can only be earned, §16.3) is added to the Vault and put in use at once. Gold is added to the Vault but doesn't count as banked. Nothing is lost if a reward is already owned.
+- The run summary lists new achievements with their reward. A title-screen page lists them all: name, condition, reward, and unlocked or not. Locked ones show their condition, so players know what to aim for.
+
+### §17.2 The list
+Tiers are the target rarity, checked by simulation in KAN-143: **starter** = most players within ~10 runs, **middle** = within ~40, **prestige** = rare. The cosmetic rewards follow the decks: Frostbite pieces from starter feats, Ember from middle, Spectral from prestige.
+
+| Achievement | Condition | Reward | Tier |
+|---|---|---|---|
+| First Victory | Win a run. | Frostbite card back | starter |
+| Suited Up | Score a Flush in the Trophy row. | Frostbite A♥ | starter |
+| In a Row | Score a Straight in the Trophy row. | Frostbite A♦ | starter |
+| Dead Eye | Make 10 exact catches in one run. | Frostbite A♠ | starter |
+| Growing Up | Finish a run with a companion of rank 7 or higher. | Frostbite A♣ | starter |
+| Hard Times | Win a run at Challenge 3 or higher. | Ember card back | middle |
+| Untouchable | Beat a boss without taking any damage in that fight. | Ember A♥ | middle |
+| Dragon's Hoard | Win a run with 500 gold or more left over. | Ember A♦ | middle |
+| Triplets | Score Three of a Kind in the Trophy row. | Ember A♣ | middle |
+| Relic Hunter | Hold 6 Relics at the end of a run. | Ember A♠ | middle |
+| Into the Wilds | Win a run at Challenge 5. | Spectral card back | prestige |
+| Royal Catch | Score a Straight Flush in the Trophy row. | Spectral A♥ | prestige |
+| Monster Master | Reach Trainer Level 10. | Spectral A♦ | prestige |
+| Gotta Log 'Em All | Catch all 52 Monsters (Bestiary). | Spectral A♣ | prestige |
+| Ace Trainer | Raise a companion to Ace with 3 stars. | Spectral A♠ | prestige |
+| Gold Rush | Win holding Trophy Case, Copper Tooth and Merchant's Token. | 300 Vault gold | middle |
+| Dice Whisperer | Win holding Loaded Die, Lucky Coin and Whetstone. | 300 Vault gold | middle |
+| Fortress | Win holding Thick Shell, Iron Hide and Bandage Roll. | 300 Vault gold | middle |
+| Glass Cannon | Win holding both Glass Charm and Heavy Satchel. | 400 Vault gold | prestige |
+| Close Call | Win a run after dropping to 5 health or less. | 200 Vault gold | middle |
+| Window Shopper | Win a run without buying anything in a shop. | 250 Vault gold | middle |
+| Lucky Streak | Make 5 Critical catches in one run. | 150 Vault gold | starter |
+| Trophy Hunter | Score 6 Trophy hands in one run. | 150 Vault gold | middle |
+| Clean Sweep | Win a run taking 15 damage or less in total. | 400 Vault gold | prestige |
+| Four Families | Keep a companion of every suit (across runs). | 200 Vault gold | starter |
+| Veteran | Finish 25 runs. | 250 Vault gold | middle |
+
+- Relic combos use only relics that can be held together (no shared tag, §10).
+- Numbers in the conditions (10 exact catches, 500 gold, 6 Relics…) are [T], and KAN-143 tunes them toward the tiers.
+
+---
+
 *Not part of the rules:* ideas and proposals that are not yet rules are kept in `docs/DESIGN_LOG.md`. They take effect only once written into this spec.
