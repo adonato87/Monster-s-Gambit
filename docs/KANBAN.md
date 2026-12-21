@@ -88,15 +88,11 @@ Depends on: KAN-146, KAN-148, KAN-149, KAN-164, KAN-165
 Status: BACKLOG · Spec: §18  
 Depends on: KAN-169, KAN-168  
 
-## TO DO (15)
+## TO DO (14)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: TO DO · Spec: §13 §14  
 Depends on: KAN-069, KAN-072, KAN-073  
-
-**KAN-135 – Art: Ember deck – 52 cards + card back (middle tier)**  
-Status: TO DO · Spec: §16  
-Depends on: KAN-133  
 
 **KAN-136 – Art: Spectral deck – 52 cards + card back (prestige tier)**  
 Status: TO DO · Spec: §16  
@@ -142,9 +138,11 @@ Status: TO DO · Spec: §18
 **KAN-166 – Release: crash/error log capture and a 'report a bug' path**  
 Status: TO DO · Spec: §18  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-135 – Art: Ember deck – 52 cards + card back (middle tier)**  
+Status: IN PROGRESS · Spec: §16  
+Depends on: KAN-133  
 
 ## TESTING (0)
 

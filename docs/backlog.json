@@ -1608,8 +1608,8 @@
         "KAN-133"
       ],
       "spec": "§16",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-135-ember-deck",
       "pr": "",
       "blocker": ""
     },
