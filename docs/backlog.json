@@ -1669,9 +1669,9 @@
         "KAN-139"
       ],
       "spec": "§16",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-140-vault-looks",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/156",
       "blocker": ""
     },
     {

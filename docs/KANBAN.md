@@ -126,13 +126,11 @@ Status: TO DO · Spec: §18
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-140 – UI: render equipped variants everywhere a card shows (lineup, row, Bestiary, rules book)**  
-Status: TESTING · Spec: §16  
-Depends on: KAN-139  
+_empty_
 
-## PR OPEN (6)
+## PR OPEN (7)
 
 **KAN-134 – Art: Frostbite deck – 52 cards + card back (starter tier)**  
 Status: PR OPEN · Spec: §16  
@@ -163,6 +161,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/154
 Status: PR OPEN · Spec: §16  
 Depends on: KAN-137, KAN-134  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/155  
+
+**KAN-140 – UI: render equipped variants everywhere a card shows (lineup, row, Bestiary, rules book)**  
+Status: PR OPEN · Spec: §16  
+Depends on: KAN-139  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/156  
 
 ## COMPLETE (127)
 
