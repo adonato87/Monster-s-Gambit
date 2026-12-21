@@ -2,11 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (22)
-
-**KAN-139 – UI: Collection screen – browse decks, preview, buy, equip per card or whole deck; end-of-run 'banked' line**  
-Status: BACKLOG · Spec: §16  
-Depends on: KAN-137, KAN-134  
+## BACKLOG (21)
 
 **KAN-140 – UI: render equipped variants everywhere a card shows (lineup, row, Bestiary, rules book)**  
 Status: BACKLOG · Spec: §16  
@@ -92,7 +88,7 @@ Depends on: KAN-146, KAN-148, KAN-149, KAN-164, KAN-165
 Status: BACKLOG · Spec: §18  
 Depends on: KAN-169, KAN-168  
 
-## TO DO (14)
+## TO DO (15)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: TO DO · Spec: §13 §14  
@@ -109,6 +105,10 @@ Depends on: KAN-133
 **KAN-138 – Sim: leftover-gold distribution per bot/Challenge level → price table (no deck in one run; runs-to-complete per deck)**  
 Status: TO DO · Spec: §16 §12.5  
 Depends on: KAN-137  
+
+**KAN-139 – UI: Collection screen – browse decks, preview, buy, equip per card or whole deck; end-of-run 'banked' line**  
+Status: TO DO · Spec: §16  
+Depends on: KAN-137, KAN-134  
 
 **KAN-141 – Spec: Achievements (§17) – full list generated from combo scripts (relics, Trophy hands, bosses, Challenge, Bestiary) with Vault rewards**  
 Status: TO DO · Spec: §17  
@@ -146,13 +146,16 @@ Status: TO DO · Spec: §18
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
+
+_empty_
+
+## PR OPEN (2)
 
 **KAN-134 – Art: Frostbite deck – 52 cards + card back (starter tier)**  
-Status: TESTING · Spec: §16  
+Status: PR OPEN · Spec: §16  
 Depends on: KAN-133  
-
-## PR OPEN (1)
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/151  
 
 **KAN-137 – Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests**  
 Status: PR OPEN · Spec: §16 §14.1  

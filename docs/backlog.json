@@ -1596,9 +1596,9 @@
         "KAN-133"
       ],
       "spec": "§16",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-134-frostbite-deck",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/151",
       "blocker": ""
     },
     {
@@ -1657,7 +1657,7 @@
         "KAN-134"
       ],
       "spec": "§16",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
