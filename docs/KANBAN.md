@@ -68,15 +68,11 @@ Depends on: KAN-146, KAN-148, KAN-149, KAN-164, KAN-165
 Status: BACKLOG · Spec: §18  
 Depends on: KAN-169, KAN-168  
 
-## TO DO (13)
+## TO DO (12)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: TO DO · Spec: §13 §14  
 Depends on: KAN-069, KAN-072, KAN-073  
-
-**KAN-143 – Sim: achievement reachability and rarity – every one reachable, none trivial; tune list**  
-Status: TO DO · Spec: §17 §12.5  
-Depends on: KAN-142  
 
 **KAN-144 – UI: Achievements page + unlock toast + reward preview**  
 Status: TO DO · Spec: §17  
@@ -114,9 +110,11 @@ Status: TO DO · Spec: §18
 **KAN-166 – Release: crash/error log capture and a 'report a bug' path**  
 Status: TO DO · Spec: §18  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-143 – Sim: achievement reachability and rarity – every one reachable, none trivial; tune list**  
+Status: IN PROGRESS · Spec: §17 §12.5  
+Depends on: KAN-142  
 
 ## TESTING (0)
 
