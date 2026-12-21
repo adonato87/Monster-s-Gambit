@@ -147,7 +147,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-135 | Art: Ember deck – 52 cards + card back (middle tier) | PR OPEN | KAN-133 | https://github.com/adonato87/Monster-s-Gambit/pull/152 |
 | KAN-136 | Art: Spectral deck – 52 cards + card back (prestige tier) | PR OPEN | KAN-133 | https://github.com/adonato87/Monster-s-Gambit/pull/153 |
 | KAN-137 | Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests | PR OPEN | KAN-132 | https://github.com/adonato87/Monster-s-Gambit/pull/150 |
-| KAN-138 | Sim: leftover-gold distribution per bot/Challenge level → price table (no deck in one run; runs-to-complete per deck) | TO DO | KAN-137 | – |
+| KAN-138 | Sim: leftover-gold distribution per bot/Challenge level → price table (no deck in one run; runs-to-complete per deck) | IN PROGRESS | KAN-137 | – |
 | KAN-139 | UI: Collection screen – browse decks, preview, buy, equip per card or whole deck; end-of-run 'banked' line | TO DO | KAN-137, KAN-134 | – |
 | KAN-140 | UI: render equipped variants everywhere a card shows (lineup, row, Bestiary, rules book) | BACKLOG | KAN-139 | – |
 | KAN-141 | Spec: Achievements (§17) – full list generated from combo scripts (relics, Trophy hands, bosses, Challenge, Bestiary) with Vault rewards | TO DO | KAN-132 | – |
