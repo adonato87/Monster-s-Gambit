@@ -12,19 +12,17 @@ Depends on: KAN-069, KAN-072, KAN-073
 
 _empty_
 
-## IN PROGRESS (2)
+## IN PROGRESS (1)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
+## TESTING (1)
+
 **KAN-131 – Trophy combo test fights: ./play.sh combo <hand> [auto]**  
-Status: IN PROGRESS · Spec: §15  
+Status: TESTING · Spec: §15  
 Depends on: KAN-130  
-
-## TESTING (0)
-
-_empty_
 
 ## PR OPEN (0)
 

@@ -1562,7 +1562,7 @@
         "KAN-130"
       ],
       "spec": "§15",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-131-combo-test-fights",
       "pr": "",
       "blocker": ""
