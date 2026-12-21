@@ -204,3 +204,17 @@ At the end of the Action step, the Monsters caught **this turn** are read as a p
 
 ### Update (2026-12-21, owner): Essence dropped
 The owner decided to skip Essence for good. KAN-076/078/079/080 are dropped (KAN-077 was replaced by the Trophy row, KAN-130). `data/essence.json` and the companion `active` entries in `data/companions.json` (Pounce, Brace and the others) were removed; the game never read them. The reasons above still stand; P-07 Part A is history.
+
+## P-08 – Card Vault: unlockable cosmetic decks (owner request, 2026-12-21)
+Goal: give players new things to find after 20 runs without changing the rules.
+
+- **What unlocks:** cosmetic versions of the existing 52 cards (face plus Monster art). Each version is the same card with simple visual changes (palette, border, overlay, foil shader). Rank, suit and rules never change. The player chooses which version each card shows, or a whole deck at once.
+- **Three decks, three themes** (working names):
+  1. **Frostbite:** icy blues and white, a frost-rimmed border, breath-fog overlay on the Monster art. *Easiest*, the starter deck.
+  2. **Ember:** charcoal and orange, cracked-lava border, a slow glowing shader on the suit pips. *Middle.*
+  3. **Spectral:** a pale negative palette, ghostly translucent Monsters, a faint shimmer. *Hardest*, the prestige deck.
+  - Each deck also has its own card back.
+- **Currency:** gold left over at the end of a run (won or lost) goes into the **Vault** between runs. Spending in a run stays as it is now, so the trade-off is "spend now or bank it".
+- **Prices:** per card, tiered by rank (2–10, face cards, Aces), with higher prices for harder decks. They must be set from simulation (leftover gold per run for weak and strong bots at each Challenge level), so that no deck can be finished in one run. Target, to be confirmed by sim: Frostbite in roughly 8–12 runs, Ember 15–20, Spectral 25+.
+- **Achievements** add to the Vault. Some cosmetics can only be earned (each deck's Aces and card back, plus Joker and boss variants), never bought. The full list will be generated from the combo scripts (relic combos, Trophy hands, bosses, Challenge levels, Bestiary) and checked by simulation, so every achievement is reachable and none comes for free.
+- Tasks: KAN-132–KAN-146 (Vault and achievements), KAN-147–KAN-170 (release).
