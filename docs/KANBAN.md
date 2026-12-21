@@ -130,15 +130,15 @@ Status: TO DO · Spec: §18
 **KAN-166 – Release: crash/error log capture and a 'report a bug' path**  
 Status: TO DO · Spec: §18  
 
-## IN PROGRESS (1)
-
-**KAN-138 – Sim: leftover-gold distribution per bot/Challenge level → price table (no deck in one run; runs-to-complete per deck)**  
-Status: IN PROGRESS · Spec: §16 §12.5  
-Depends on: KAN-137  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-138 – Sim: leftover-gold distribution per bot/Challenge level → price table (no deck in one run; runs-to-complete per deck)**  
+Status: TESTING · Spec: §16 §12.5  
+Depends on: KAN-137  
 
 ## PR OPEN (4)
 

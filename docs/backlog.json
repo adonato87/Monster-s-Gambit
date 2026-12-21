@@ -1644,7 +1644,7 @@
         "KAN-137"
       ],
       "spec": "§16 §12.5",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-138-vault-pricing",
       "pr": "",
       "blocker": ""

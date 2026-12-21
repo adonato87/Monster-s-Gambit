@@ -1,11 +1,11 @@
 {
-  "_doc": "§16 Card Vault (KAN-132). Leftover gold at run end is banked × bank_rate. Prices per card by deck and tier (number = 2–10, face = J/Q/K); Aces and backs are earn-only (§17). gates: a deck opens once the player owns `count` cards of `deck`. Prices are the KAN-132 starting point; KAN-138 tunes them from the simulator.",
+  "_doc": "§16 Card Vault (KAN-132). Leftover gold at run end is banked × bank_rate. Prices per card by deck and tier (number = 2–10, face = J/Q/K); Aces and backs are earn-only (§17). gates: a deck opens once the player owns `count` cards of `deck`. Prices tuned in KAN-138 with tools/vault_sim.gd (docs/BALANCE.md).",
   "bank_rate": 1.0,
   "decks": ["frostbite", "ember", "spectral"],
   "prices": {
     "frostbite": {"number": 80, "face": 160},
-    "ember": {"number": 140, "face": 280},
-    "spectral": {"number": 220, "face": 440}
+    "ember": {"number": 160, "face": 320},
+    "spectral": {"number": 260, "face": 520}
   },
   "earn_only": ["ace", "back"],
   "gates": {

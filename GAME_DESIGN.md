@@ -519,15 +519,15 @@ There are three decks. Each one is a full set of the 52 cards (the card face and
 ### §16.3 Buying
 - Cards are bought **one at a time**, so the price depends on the card [T `prices`]:
 
-| Deck | 2–10 | J, Q, K | Whole deck (48 buyable) | Runs to finish (approx.) |
+| Deck | 2–10 | J, Q, K | Whole deck (48 buyable) | Runs to finish it (Challenge 0 / climbing) |
 |---|---|---|---|---|
-| Frostbite | 80 | 160 | 4,800 | 8–12 |
-| Ember | 140 | 280 | 8,400 | 15–20 |
-| Spectral | 220 | 440 | 13,200 | 25+ |
+| Frostbite | 80 | 160 | 4,800 | 9 / 9–10 |
+| Ember | 160 | 320 | 9,600 | 13–16 / 18–28 more |
+| Spectral | 260 | 520 | 15,600 | 23–26 / 33–41 more |
 
 - **Aces and the card back of each deck can't be bought.** They are achievement rewards (§17).
 - **Deck gates** [T `gates`]: Ember opens once the player owns 12 Frostbite cards, and Spectral once they own 12 Ember cards. Until then the deck shows as locked, with the requirement on it.
-- **Price check:** a run banks about 400–700 gold (simulator, both bots), and even a great run stays under ~860. So one run buys at most about 10 Frostbite number cards, and no deck can be finished in one run. KAN-138 sets the final prices from the simulator; the numbers above are the starting point.
+- **Price check (KAN-138):** `tools/vault_sim.gd` plays whole careers, buying one deck at a time. At Challenge 0 a run banks about 600–700 gold (median), and the best run in about 2,800 was 1,167. The whole collection takes about 45–50 runs at Challenge 0. No run bought more than 13 cards, so no deck can be finished in one run. Players who climb Challenge levels bank less (median ~370–480) and take longer.
 - The Vault total can't go below 0, and there are no refunds.
 
 ### §16.4 Showing a look

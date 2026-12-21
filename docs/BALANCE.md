@@ -356,3 +356,27 @@ Planning the order is worth about 4 points, so the row rewards reading the lineu
 400 runs per setup is about ±3 points, so this is a ranking, not exact values; Straight Flush comes once every ~3 runs, too rarely to show at this size. No hand comes near "nearly guarantees a win". The owner treats the ~40% figure from KAN-107 as a general guide and playtested the row before any further trim (kept as is).
 
 How often each hand comes with a planning bot (7,671 rows): Straight Flush 1.9%, Three of a Kind 1.9%, Flush 10.0%, Straight 15.5%, Pair 27.9%, no hand 42.7%. The rules drawer shows these as "about 1 row in N".
+
+## Card Vault prices (KAN-138)
+
+Measured with `godot4 --headless --path . --script res://tools/vault_sim.gd -- careers=12 max_runs=110 bot=<simple|strong> challenge=<0|top> [buy=focus|cheapest] [vault.prices.ember={"number":160,"face":320} ...]`.
+Each career plays runs one after another with a real profile: Trainer perks grow, Challenge unlocks, and leftover gold is banked through `Meta.record_run`. `challenge=top` always plays the highest unlocked level. `buy=focus` finishes one deck before starting the next.
+
+**Leftover gold per run (median / p90 / max):** simple bot at Challenge 0: 697 / 887 / 1,167. Strong bot at Challenge 0: 598 / 843 / 1,052. Climbing Challenge: 369–476 / 658–744 / ~1,060.
+
+| Prices (Frostbite / Ember / Spectral, number–face) | Player | Frostbite done by run | Ember done by | Spectral done by |
+|---|---|---|---|---|
+| 80–160 / 140–280 / 220–440 (KAN-132 start) | simple, Ch 0 | 9 | 20 | 39 |
+| | strong, Ch 0 | 9 | 23 | 45 |
+| | simple, climbing | 9 | 24 | 52 |
+| | strong, climbing | 10 | 33 | 70 |
+| **80–160 / 160–320 / 260–520 (chosen)** | simple, Ch 0 | 9 | 22 | 45 |
+| | strong, Ch 0 | 9 | 25 | 51 |
+| | simple, climbing | 9 | 27 | 60 |
+| | strong, climbing | 10 | 38 | 79 |
+
+- The starting prices made Ember (11–14 runs) and Spectral (19–22) too quick for Challenge-0 players. With the chosen prices they take 13–16 and 23–26 runs.
+- No run bought more than 13 cards of 48 (that includes gold saved from earlier runs), so no deck can be finished in one run.
+- With `buy=cheapest`, a player spreads purchases across decks. Frostbite then finishes later (run 15–23), but the whole collection takes about the same number of runs, because the total cost is what matters.
+- **Open question for the owner:** players who climb Challenge levels bank 30–45% less gold, because runs are harder and Price Hike raises shop prices. That makes the Vault slowest for the most dedicated players. A bank bonus per Challenge level, like the Trainer XP bonus in §14.2, would fix it. Not applied.
+- Bots shop freely. A human who skips shops to bank more gold would finish sooner but lose more runs. The playtest (KAN-145) should check this.
