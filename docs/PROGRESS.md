@@ -141,16 +141,16 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-129 | QA-004: rules book preview line spacing overflows (needs decision) | COMPLETE | KAN-125 | https://github.com/adonato87/Monster-s-Gambit/pull/144 |
 | KAN-130 | Trophy row: three-card hands (spec, core, sim, row UI, rules drawer, combo VFX) | COMPLETE | – | https://github.com/adonato87/Monster-s-Gambit/pull/145 |
 | KAN-131 | Trophy combo test fights: ./play.sh combo <hand> [auto] | COMPLETE | KAN-130 | https://github.com/adonato87/Monster-s-Gambit/pull/146 |
-| KAN-132 | Spec: Card Vault (§16) – 3 cosmetic decks, leftover gold → Vault, per-card prices, equip rules | TESTING | – | – |
-| KAN-133 | Tool: deck variant generator (palette swap, border, overlay, shader) from the base card + Monster art | BACKLOG | KAN-132 | – |
+| KAN-132 | Spec: Card Vault (§16) – 3 cosmetic decks, leftover gold → Vault, per-card prices, equip rules | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/149 |
+| KAN-133 | Tool: deck variant generator (palette swap, border, overlay, shader) from the base card + Monster art | TO DO | KAN-132 | – |
 | KAN-134 | Art: Frostbite deck – 52 cards + card back (starter tier) | BACKLOG | KAN-133 | – |
 | KAN-135 | Art: Ember deck – 52 cards + card back (middle tier) | BACKLOG | KAN-133 | – |
 | KAN-136 | Art: Spectral deck – 52 cards + card back (prestige tier) | BACKLOG | KAN-133 | – |
-| KAN-137 | Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests | BACKLOG | KAN-132 | – |
+| KAN-137 | Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests | TO DO | KAN-132 | – |
 | KAN-138 | Sim: leftover-gold distribution per bot/Challenge level → price table (no deck in one run; runs-to-complete per deck) | BACKLOG | KAN-137 | – |
 | KAN-139 | UI: Collection screen – browse decks, preview, buy, equip per card or whole deck; end-of-run 'banked' line | BACKLOG | KAN-137, KAN-134 | – |
 | KAN-140 | UI: render equipped variants everywhere a card shows (lineup, row, Bestiary, rules book) | BACKLOG | KAN-139 | – |
-| KAN-141 | Spec: Achievements (§17) – full list generated from combo scripts (relics, Trophy hands, bosses, Challenge, Bestiary) with Vault rewards | BACKLOG | KAN-132 | – |
+| KAN-141 | Spec: Achievements (§17) – full list generated from combo scripts (relics, Trophy hands, bosses, Challenge, Bestiary) with Vault rewards | TO DO | KAN-132 | – |
 | KAN-142 | Core: achievement tracking from run log + rewards into the Vault (earn-only cosmetics), tests | BACKLOG | KAN-141, KAN-137 | – |
 | KAN-143 | Sim: achievement reachability and rarity – every one reachable, none trivial; tune list | BACKLOG | KAN-142 | – |
 | KAN-144 | UI: Achievements page + unlock toast + reward preview | BACKLOG | KAN-142, KAN-139 | – |
@@ -184,7 +184,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-_none_
+- KAN-132 – Spec: Card Vault (§16) – 3 cosmetic decks, leftover gold → Vault, per-card prices, equip rules: https://github.com/adonato87/Monster-s-Gambit/pull/149 (branch `feature/KAN-132-card-vault-spec`)
 <!-- PRS:END -->
 
 ## Session log

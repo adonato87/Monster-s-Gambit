@@ -2,11 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (30)
-
-**KAN-133 – Tool: deck variant generator (palette swap, border, overlay, shader) from the base card + Monster art**  
-Status: BACKLOG · Spec: §16  
-Depends on: KAN-132  
+## BACKLOG (27)
 
 **KAN-134 – Art: Frostbite deck – 52 cards + card back (starter tier)**  
 Status: BACKLOG · Spec: §16  
@@ -20,10 +16,6 @@ Depends on: KAN-133
 Status: BACKLOG · Spec: §16  
 Depends on: KAN-133  
 
-**KAN-137 – Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests**  
-Status: BACKLOG · Spec: §16 §14.1  
-Depends on: KAN-132  
-
 **KAN-138 – Sim: leftover-gold distribution per bot/Challenge level → price table (no deck in one run; runs-to-complete per deck)**  
 Status: BACKLOG · Spec: §16 §12.5  
 Depends on: KAN-137  
@@ -35,10 +27,6 @@ Depends on: KAN-137, KAN-134
 **KAN-140 – UI: render equipped variants everywhere a card shows (lineup, row, Bestiary, rules book)**  
 Status: BACKLOG · Spec: §16  
 Depends on: KAN-139  
-
-**KAN-141 – Spec: Achievements (§17) – full list generated from combo scripts (relics, Trophy hands, bosses, Challenge, Bestiary) with Vault rewards**  
-Status: BACKLOG · Spec: §17  
-Depends on: KAN-132  
 
 **KAN-142 – Core: achievement tracking from run log + rewards into the Vault (earn-only cosmetics), tests**  
 Status: BACKLOG · Spec: §17  
@@ -124,11 +112,23 @@ Depends on: KAN-146, KAN-148, KAN-149, KAN-164, KAN-165
 Status: BACKLOG · Spec: §18  
 Depends on: KAN-169, KAN-168  
 
-## TO DO (9)
+## TO DO (12)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: TO DO · Spec: §13 §14  
 Depends on: KAN-069, KAN-072, KAN-073  
+
+**KAN-133 – Tool: deck variant generator (palette swap, border, overlay, shader) from the base card + Monster art**  
+Status: TO DO · Spec: §16  
+Depends on: KAN-132  
+
+**KAN-137 – Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests**  
+Status: TO DO · Spec: §16 §14.1  
+Depends on: KAN-132  
+
+**KAN-141 – Spec: Achievements (§17) – full list generated from combo scripts (relics, Trophy hands, bosses, Challenge, Bestiary) with Vault rewards**  
+Status: TO DO · Spec: §17  
+Depends on: KAN-132  
 
 **KAN-147 – Release: asset license audit – fonts (Jersey10 OFL), every music track incl. build/music_preview, SFX, art, shaders**  
 Status: TO DO · Spec: §18  
@@ -158,14 +158,15 @@ Status: TO DO · Spec: §18
 
 _empty_
 
-## TESTING (1)
-
-**KAN-132 – Spec: Card Vault (§16) – 3 cosmetic decks, leftover gold → Vault, per-card prices, equip rules**  
-Status: TESTING · Spec: §14 P-08  
-
-## PR OPEN (0)
+## TESTING (0)
 
 _empty_
+
+## PR OPEN (1)
+
+**KAN-132 – Spec: Card Vault (§16) – 3 cosmetic decks, leftover gold → Vault, per-card prices, equip rules**  
+Status: PR OPEN · Spec: §14 P-08  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/149  
 
 ## COMPLETE (125)
 

@@ -1572,9 +1572,9 @@
       "title": "Spec: Card Vault (§16) – 3 cosmetic decks, leftover gold → Vault, per-card prices, equip rules",
       "depends_on": [],
       "spec": "§14 P-08",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-132-card-vault-spec",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/149",
       "blocker": ""
     },
     {
@@ -1584,7 +1584,7 @@
         "KAN-132"
       ],
       "spec": "§16",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
@@ -1632,7 +1632,7 @@
         "KAN-132"
       ],
       "spec": "§16 §14.1",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
@@ -1681,7 +1681,7 @@
         "KAN-132"
       ],
       "spec": "§17",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
