@@ -44,6 +44,8 @@ var stats := {
 	"relic_uses": {}, "cards_played": {}, "exact_catches": 0, "critical_catches": 0,
 	# §15 Trophy row (KAN-130): hand id → times scored
 	"trophy_hands": {}, "trophy_rows": 0,
+	# §17 achievement facts (KAN-142)
+	"flawless_bosses": 0, "shop_buys": 0,
 }
 
 ## A seed from typed text (title screen, --seed): whole numbers as they are, anything else (words,
@@ -151,6 +153,8 @@ func finish_combat() -> void:
 	if type == Encounter.BOSS:
 		stats.bosses_defeated += 1
 		stats.bosses_beaten.append(act_index)
+		if combat.damage_taken == 0:
+			stats.flawless_bosses += 1
 	elif type == Encounter.ELITE:
 		stats.elites_defeated += 1
 	for m in combat.caught:
@@ -277,6 +281,8 @@ func shop_buy(kind: String, index_or_uid: int, mode := "", suit := -1) -> String
 		_: err = "unknown item"
 	if err == "" and kind == "card":
 		stats.cards_acquired += player.deck.size() - cards_before
+	if err == "":
+		stats.shop_buys += 1  # §17 Window Shopper
 	return err
 
 ## Rest: "heal", "upgrade" a card, or "train" a companion (uid = its slot, §13.5). One choice, then leave.
@@ -367,12 +373,28 @@ func summary() -> Dictionary:
 		"bosses_beaten": stats.bosses_beaten.duplicate(),
 		"family_best": stats.family_best.duplicate(true),
 		"gold_left": player.gold,  # §16.1: banked into the Vault
+		# §17 achievement facts
+		"trophy_hands": stats.trophy_hands.duplicate(),
+		"exact_catches": stats.exact_catches,
+		"critical_catches": stats.critical_catches,
+		"flawless_bosses": stats.flawless_bosses,
+		"shop_buys": stats.shop_buys,
+		"damage_taken": stats.damage_taken,
+		"relics": Array(player.relics),
+		"lowest_health": player.lowest_health if player.lowest_health >= 0 else player.health,
+		"companion_rank": _best_companion_rank(),
 	}
 	if screen == "victory":
 		s["total_gold_earned"] = stats.gold_earned
 	else:
 		s["highest_act"] = stats.highest_act
 	return s
+
+func _best_companion_rank() -> int:
+	var best := 0
+	for code in player.companions:
+		best = maxi(best, Card.from_code(code).rank)
+	return best
 
 # ---- save / continue (KAN-034) ------------------------------------------------------------------
 

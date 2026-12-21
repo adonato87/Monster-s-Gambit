@@ -114,15 +114,15 @@ Status: TO DO · Spec: §18
 **KAN-166 – Release: crash/error log capture and a 'report a bug' path**  
 Status: TO DO · Spec: §18  
 
-## IN PROGRESS (1)
-
-**KAN-142 – Core: achievement tracking from run log + rewards into the Vault (earn-only cosmetics), tests**  
-Status: IN PROGRESS · Spec: §17  
-Depends on: KAN-141, KAN-137  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-142 – Core: achievement tracking from run log + rewards into the Vault (earn-only cosmetics), tests**  
+Status: TESTING · Spec: §17  
+Depends on: KAN-141, KAN-137  
 
 ## PR OPEN (8)
 

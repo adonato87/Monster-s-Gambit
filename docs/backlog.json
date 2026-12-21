@@ -1694,7 +1694,7 @@
         "KAN-137"
       ],
       "spec": "§17",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-142-achievements-core",
       "pr": "",
       "blocker": ""

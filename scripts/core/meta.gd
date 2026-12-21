@@ -15,7 +15,7 @@ static func empty_profile() -> Dictionary:
 		best[s] = {"rank": 0, "stars": 0}
 	return {"trainer_xp": 0, "challenge_unlocked": 0, "runs": 0,
 		"bestiary": {"caught": {}, "kept": {}, "best": best, "bosses": {}},
-		"milestones": [], "last_setup": {}, "vault": Vault.empty()}
+		"milestones": [], "last_setup": {}, "vault": Vault.empty(), "achievements": []}
 
 ## A loaded profile with any missing or broken field repaired (old or hand-edited files).
 static func normalize(p) -> Dictionary:
@@ -39,6 +39,8 @@ static func normalize(p) -> Dictionary:
 	if p.get("milestones") is Array:
 		out.milestones = p.milestones.map(func(x): return str(x))
 	out.vault = Vault.normalize(null, p.get("vault"))  # §16; profiles from before KAN-137 start empty
+	if p.get("achievements") is Array:  # §17
+		out.achievements = p.achievements.map(func(x): return str(x))
 	if p.get("last_setup") is Dictionary:  # JSON numbers come back as floats
 		out.last_setup = {"challenge": int(p.last_setup.get("challenge", 0)), "starter": str(p.last_setup.get("starter", ""))}
 	return out
@@ -199,7 +201,8 @@ static func apply_setup(cfg: GameConfig, rng: Rng, player: PlayerState, setup: D
 
 ## Records a finished run into the profile (mutates it) and returns what changed, for the summary:
 ## {xp_before, xp_after, level_before, level_after, run_xp, milestones: [{id, text, xp}], new_caught: [codes],
-##  challenge_unlocked: n or -1, new_perks: [texts], banked: gold added to the Vault (§16.1), vault_gold}.
+##  challenge_unlocked: n or -1, new_perks: [texts], banked: gold added to the Vault (§16.1), vault_gold,
+##  achievements: newly unlocked (§17)}.
 static func record_run(cfg: GameConfig, profile: Dictionary, summary: Dictionary) -> Dictionary:
 	var b: Dictionary = profile.bestiary
 	var xp_before := int(profile.trainer_xp)
@@ -244,6 +247,7 @@ static func record_run(cfg: GameConfig, profile: Dictionary, summary: Dictionary
 	if not profile.has("vault"):
 		profile.vault = Vault.empty()
 	var banked := Vault.bank(cfg, profile.vault, int(summary.get("gold_left", 0)), ch)
+	var new_achievements := Achievements.check(cfg, profile, summary)  # §17: after the profile is updated
 	var level_after := level_for(cfg, int(profile.trainer_xp))
 	var new_perks := []
 	for i in range(level_before, level_after):
@@ -251,7 +255,7 @@ static func record_run(cfg: GameConfig, profile: Dictionary, summary: Dictionary
 	return {"xp_before": xp_before, "xp_after": int(profile.trainer_xp), "level_before": level_before,
 		"level_after": level_after, "run_xp": rx, "milestones": reached, "new_caught": new_caught,
 		"challenge_unlocked": unlocked, "new_perks": new_perks, "banked": banked,
-		"vault_gold": int(profile.vault.gold)}
+		"vault_gold": int(profile.vault.gold), "achievements": new_achievements}
 
 static func _milestone_met(m: Dictionary, b: Dictionary) -> bool:
 	match str(m.kind):
