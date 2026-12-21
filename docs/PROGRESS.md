@@ -148,8 +148,8 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-136 | Art: Spectral deck – 52 cards + card back (prestige tier) | PR OPEN | KAN-133 | https://github.com/adonato87/Monster-s-Gambit/pull/153 |
 | KAN-137 | Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests | PR OPEN | KAN-132 | https://github.com/adonato87/Monster-s-Gambit/pull/150 |
 | KAN-138 | Sim: leftover-gold distribution per bot/Challenge level → price table (no deck in one run; runs-to-complete per deck) | PR OPEN | KAN-137 | https://github.com/adonato87/Monster-s-Gambit/pull/154 |
-| KAN-139 | UI: Collection screen – browse decks, preview, buy, equip per card or whole deck; end-of-run 'banked' line | TESTING | KAN-137, KAN-134 | – |
-| KAN-140 | UI: render equipped variants everywhere a card shows (lineup, row, Bestiary, rules book) | BACKLOG | KAN-139 | – |
+| KAN-139 | UI: Collection screen – browse decks, preview, buy, equip per card or whole deck; end-of-run 'banked' line | PR OPEN | KAN-137, KAN-134 | https://github.com/adonato87/Monster-s-Gambit/pull/155 |
+| KAN-140 | UI: render equipped variants everywhere a card shows (lineup, row, Bestiary, rules book) | TO DO | KAN-139 | – |
 | KAN-141 | Spec: Achievements (§17) – full list generated from combo scripts (relics, Trophy hands, bosses, Challenge, Bestiary) with Vault rewards | TO DO | KAN-132 | – |
 | KAN-142 | Core: achievement tracking from run log + rewards into the Vault (earn-only cosmetics), tests | BACKLOG | KAN-141, KAN-137 | – |
 | KAN-143 | Sim: achievement reachability and rarity – every one reachable, none trivial; tune list | BACKLOG | KAN-142 | – |
@@ -189,6 +189,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 - KAN-136 – Art: Spectral deck – 52 cards + card back (prestige tier): https://github.com/adonato87/Monster-s-Gambit/pull/153 (branch `feature/KAN-136-spectral-deck`)
 - KAN-137 – Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests: https://github.com/adonato87/Monster-s-Gambit/pull/150 (branch `feature/KAN-137-vault-core`)
 - KAN-138 – Sim: leftover-gold distribution per bot/Challenge level → price table (no deck in one run; runs-to-complete per deck): https://github.com/adonato87/Monster-s-Gambit/pull/154 (branch `feature/KAN-138-vault-pricing`)
+- KAN-139 – UI: Collection screen – browse decks, preview, buy, equip per card or whole deck; end-of-run 'banked' line: https://github.com/adonato87/Monster-s-Gambit/pull/155 (branch `feature/KAN-139-collection-screen`)
 <!-- PRS:END -->
 
 ## Session log

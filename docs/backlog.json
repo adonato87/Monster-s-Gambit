@@ -1657,9 +1657,9 @@
         "KAN-134"
       ],
       "spec": "§16",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-139-collection-screen",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/155",
       "blocker": ""
     },
     {
@@ -1669,7 +1669,7 @@
         "KAN-139"
       ],
       "spec": "§16",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
