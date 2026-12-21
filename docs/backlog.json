@@ -2033,6 +2033,18 @@
       "branch": "",
       "pr": "",
       "blocker": ""
+    },
+    {
+      "id": "KAN-171",
+      "title": "Playtest 7 fixes: Trophy row stuck after a hand; Vault confirm says 'Keep my run'",
+      "depends_on": [
+        "KAN-144"
+      ],
+      "spec": "§15 §16",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }

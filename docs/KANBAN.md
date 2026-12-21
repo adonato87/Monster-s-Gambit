@@ -64,7 +64,7 @@ Depends on: KAN-146, KAN-148, KAN-149, KAN-164, KAN-165
 Status: BACKLOG · Spec: §18  
 Depends on: KAN-169, KAN-168  
 
-## TO DO (12)
+## TO DO (13)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: TO DO · Spec: §13 §14  
@@ -105,6 +105,10 @@ Status: TO DO · Spec: §18
 
 **KAN-166 – Release: crash/error log capture and a 'report a bug' path**  
 Status: TO DO · Spec: §18  
+
+**KAN-171 – Playtest 7 fixes: Trophy row stuck after a hand; Vault confirm says 'Keep my run'**  
+Status: TO DO · Spec: §15 §16  
+Depends on: KAN-144  
 
 ## IN PROGRESS (0)
 
