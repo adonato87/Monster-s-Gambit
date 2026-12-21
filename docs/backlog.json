@@ -904,10 +904,10 @@
         "KAN-075"
       ],
       "spec": "P-07 §3 §13.4",
-      "status": "TO DO",
+      "status": "BLOCKED",
       "branch": "",
       "pr": "",
-      "blocker": ""
+      "blocker": "On hold (owner, 2026-12-21): Essence paused; Trophy hands redesigned as the Trophy row in KAN-130"
     },
     {
       "id": "KAN-077",
@@ -916,10 +916,10 @@
         "KAN-075"
       ],
       "spec": "P-07",
-      "status": "TO DO",
+      "status": "BLOCKED",
       "branch": "",
       "pr": "",
-      "blocker": ""
+      "blocker": "On hold (owner, 2026-12-21): Essence paused; Trophy hands redesigned as the Trophy row in KAN-130"
     },
     {
       "id": "KAN-078",
@@ -930,10 +930,10 @@
         "KAN-077"
       ],
       "spec": "P-07 §12.5",
-      "status": "BACKLOG",
+      "status": "BLOCKED",
       "branch": "",
       "pr": "",
-      "blocker": ""
+      "blocker": "On hold (owner, 2026-12-21): Essence paused; Trophy hands redesigned as the Trophy row in KAN-130"
     },
     {
       "id": "KAN-079",
@@ -943,10 +943,10 @@
         "KAN-077"
       ],
       "spec": "P-07",
-      "status": "BACKLOG",
+      "status": "BLOCKED",
       "branch": "",
       "pr": "",
-      "blocker": ""
+      "blocker": "On hold (owner, 2026-12-21): Essence paused; Trophy hands redesigned as the Trophy row in KAN-130"
     },
     {
       "id": "KAN-080",
@@ -956,10 +956,10 @@
         "KAN-079"
       ],
       "spec": "P-07",
-      "status": "BACKLOG",
+      "status": "BLOCKED",
       "branch": "",
       "pr": "",
-      "blocker": ""
+      "blocker": "On hold (owner, 2026-12-21): Essence paused; Trophy hands redesigned as the Trophy row in KAN-130"
     },
     {
       "id": "KAN-081",
@@ -1396,7 +1396,7 @@
         "KAN-116"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-117-vfx-counter-pop",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/132",
       "blocker": ""
@@ -1408,7 +1408,7 @@
         "KAN-117"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-118-vfx-damage-splatter",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/133",
       "blocker": ""
@@ -1420,7 +1420,7 @@
         "KAN-118"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-119-vfx-boss-shimmer",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/134",
       "blocker": ""
@@ -1432,7 +1432,7 @@
         "KAN-119"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-120-vfx-logo-bob",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/135",
       "blocker": ""
@@ -1444,7 +1444,7 @@
         "KAN-120"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-121-vfx-treasure-burst",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/136",
       "blocker": ""
@@ -1456,7 +1456,7 @@
         "KAN-121"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-122-vfx-reward-flip",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/137",
       "blocker": ""
@@ -1468,7 +1468,7 @@
         "KAN-122"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-123-vfx-monster-fly-in",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/138",
       "blocker": ""
@@ -1480,7 +1480,7 @@
         "KAN-123"
       ],
       "spec": "docs/vfx-plan.md",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-124-vfx-boss-intro",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/139",
       "blocker": ""
@@ -1492,7 +1492,7 @@
         "KAN-124"
       ],
       "spec": "docs/qa/report.md",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "qa/visual-harness",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/142",
       "blocker": ""
@@ -1504,7 +1504,7 @@
         "KAN-125"
       ],
       "spec": "docs/qa/report.md",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "fix/ui-shop-message",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/140",
       "blocker": ""
@@ -1516,7 +1516,7 @@
         "KAN-125"
       ],
       "spec": "docs/qa/report.md",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "fix/ui-reward-team-note",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/141",
       "blocker": ""
@@ -1542,6 +1542,16 @@
       "spec": "docs/qa/report.md",
       "status": "TO DO",
       "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-130",
+      "title": "Trophy row: three-card hands (spec, core, sim, row UI, rules drawer, combo VFX)",
+      "depends_on": [],
+      "spec": "§15",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-130-trophy-row",
       "pr": "",
       "blocker": ""
     }
