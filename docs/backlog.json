@@ -1566,6 +1566,473 @@
       "branch": "feature/KAN-131-combo-test-fights",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/146",
       "blocker": ""
+    },
+    {
+      "id": "KAN-132",
+      "title": "Spec: Card Vault (§16) – 3 cosmetic decks, leftover gold → Vault, per-card prices, equip rules",
+      "depends_on": [],
+      "spec": "§14 P-08",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-133",
+      "title": "Tool: deck variant generator (palette swap, border, overlay, shader) from the base card + Monster art",
+      "depends_on": [
+        "KAN-132"
+      ],
+      "spec": "§16",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-134",
+      "title": "Art: Frostbite deck – 52 cards + card back (starter tier)",
+      "depends_on": [
+        "KAN-133"
+      ],
+      "spec": "§16",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-135",
+      "title": "Art: Ember deck – 52 cards + card back (middle tier)",
+      "depends_on": [
+        "KAN-133"
+      ],
+      "spec": "§16",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-136",
+      "title": "Art: Spectral deck – 52 cards + card back (prestige tier)",
+      "depends_on": [
+        "KAN-133"
+      ],
+      "spec": "§16",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-137",
+      "title": "Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests",
+      "depends_on": [
+        "KAN-132"
+      ],
+      "spec": "§16 §14.1",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-138",
+      "title": "Sim: leftover-gold distribution per bot/Challenge level → price table (no deck in one run; runs-to-complete per deck)",
+      "depends_on": [
+        "KAN-137"
+      ],
+      "spec": "§16 §12.5",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-139",
+      "title": "UI: Collection screen – browse decks, preview, buy, equip per card or whole deck; end-of-run 'banked' line",
+      "depends_on": [
+        "KAN-137",
+        "KAN-134"
+      ],
+      "spec": "§16",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-140",
+      "title": "UI: render equipped variants everywhere a card shows (lineup, row, Bestiary, rules book)",
+      "depends_on": [
+        "KAN-139"
+      ],
+      "spec": "§16",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-141",
+      "title": "Spec: Achievements (§17) – full list generated from combo scripts (relics, Trophy hands, bosses, Challenge, Bestiary) with Vault rewards",
+      "depends_on": [
+        "KAN-132"
+      ],
+      "spec": "§17",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-142",
+      "title": "Core: achievement tracking from run log + rewards into the Vault (earn-only cosmetics), tests",
+      "depends_on": [
+        "KAN-141",
+        "KAN-137"
+      ],
+      "spec": "§17",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-143",
+      "title": "Sim: achievement reachability and rarity – every one reachable, none trivial; tune list",
+      "depends_on": [
+        "KAN-142"
+      ],
+      "spec": "§17 §12.5",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-144",
+      "title": "UI: Achievements page + unlock toast + reward preview",
+      "depends_on": [
+        "KAN-142",
+        "KAN-139"
+      ],
+      "spec": "§17",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-145",
+      "title": "Playtest round 7: Vault prices and achievements (bugs → own tasks)",
+      "depends_on": [
+        "KAN-138",
+        "KAN-140",
+        "KAN-143",
+        "KAN-144"
+      ],
+      "spec": "§16 §17",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-146",
+      "title": "Outside playtest: 5–10 new players, 20-run content check (is there still new stuff?), findings → tasks",
+      "depends_on": [
+        "KAN-145",
+        "KAN-073"
+      ],
+      "spec": "§12.5",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-147",
+      "title": "Release: asset license audit – fonts (Jersey10 OFL), every music track incl. build/music_preview, SFX, art, shaders",
+      "depends_on": [],
+      "spec": "§18",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-148",
+      "title": "Release: replace any asset without a clear license",
+      "depends_on": [
+        "KAN-147"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-149",
+      "title": "Release: credits screen + third-party licenses file shipped in every build",
+      "depends_on": [
+        "KAN-147"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-150",
+      "title": "Release: name vetting for 'Cavaldo' (stores, trademarks, domains, sound-alikes) → final title",
+      "depends_on": [],
+      "spec": "§18",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-151",
+      "title": "Release: logo, key art and store capsule images (all Steam/itch sizes)",
+      "depends_on": [
+        "KAN-150"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-152",
+      "title": "Release: trailer – script and storyboard (hook, Trophy row, bosses, Vault)",
+      "depends_on": [
+        "KAN-150"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-153",
+      "title": "Release: trailer capture tooling – scripted seeds/replays recorded at 1080p/4K",
+      "depends_on": [
+        "KAN-152"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-154",
+      "title": "Release: trailer edit, music, end card",
+      "depends_on": [
+        "KAN-153",
+        "KAN-148"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-155",
+      "title": "Release: store screenshots and GIFs from scripted scenes",
+      "depends_on": [
+        "KAN-140",
+        "KAN-151"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-156",
+      "title": "Release: store page copy – short/long description, tags, feature list",
+      "depends_on": [
+        "KAN-150"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-157",
+      "title": "Release: Steam page + itch page setup (coming soon)",
+      "depends_on": [
+        "KAN-151",
+        "KAN-155",
+        "KAN-156"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-158",
+      "title": "Release: press kit (fact sheet, logos, screenshots, trailer link)",
+      "depends_on": [
+        "KAN-154",
+        "KAN-155"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-159",
+      "title": "Release: gamepad support and Steam Deck verification pass",
+      "depends_on": [],
+      "spec": "§18",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-160",
+      "title": "Release: Steam achievements hookup (mirror §17)",
+      "depends_on": [
+        "KAN-142"
+      ],
+      "spec": "§18 §17",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-161",
+      "title": "Release: cloud saves (profile, Vault, run save) + save-version migration tests",
+      "depends_on": [
+        "KAN-137"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-162",
+      "title": "Release: accessibility pass – colorblind suit marks, text size, reduced motion, rebindable keys",
+      "depends_on": [],
+      "spec": "§18",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-163",
+      "title": "Release: localization decision (English only vs. strings table)",
+      "depends_on": [],
+      "spec": "§18",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-164",
+      "title": "Release: performance and compatibility – min-spec PC, web, Mac, Linux, high-DPI/ultrawide",
+      "depends_on": [],
+      "spec": "§18",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-165",
+      "title": "Release: Windows code signing + macOS notarization in export.sh",
+      "depends_on": [],
+      "spec": "§18",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-166",
+      "title": "Release: crash/error log capture and a 'report a bug' path",
+      "depends_on": [],
+      "spec": "§18",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-167",
+      "title": "Release: demo build (Act 1 only) for Next Fest / itch",
+      "depends_on": [
+        "KAN-157"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-168",
+      "title": "Release: price, release date and launch discount plan",
+      "depends_on": [
+        "KAN-146"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-169",
+      "title": "Release: release candidate QA – full QA bot + manual run on every platform",
+      "depends_on": [
+        "KAN-146",
+        "KAN-148",
+        "KAN-149",
+        "KAN-164",
+        "KAN-165"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-170",
+      "title": "Release: launch checklist and day-one patch plan",
+      "depends_on": [
+        "KAN-169",
+        "KAN-168"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }

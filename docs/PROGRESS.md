@@ -141,6 +141,45 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-129 | QA-004: rules book preview line spacing overflows (needs decision) | COMPLETE | KAN-125 | https://github.com/adonato87/Monster-s-Gambit/pull/144 |
 | KAN-130 | Trophy row: three-card hands (spec, core, sim, row UI, rules drawer, combo VFX) | COMPLETE | – | https://github.com/adonato87/Monster-s-Gambit/pull/145 |
 | KAN-131 | Trophy combo test fights: ./play.sh combo <hand> [auto] | COMPLETE | KAN-130 | https://github.com/adonato87/Monster-s-Gambit/pull/146 |
+| KAN-132 | Spec: Card Vault (§16) – 3 cosmetic decks, leftover gold → Vault, per-card prices, equip rules | TO DO | – | – |
+| KAN-133 | Tool: deck variant generator (palette swap, border, overlay, shader) from the base card + Monster art | BACKLOG | KAN-132 | – |
+| KAN-134 | Art: Frostbite deck – 52 cards + card back (starter tier) | BACKLOG | KAN-133 | – |
+| KAN-135 | Art: Ember deck – 52 cards + card back (middle tier) | BACKLOG | KAN-133 | – |
+| KAN-136 | Art: Spectral deck – 52 cards + card back (prestige tier) | BACKLOG | KAN-133 | – |
+| KAN-137 | Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests | BACKLOG | KAN-132 | – |
+| KAN-138 | Sim: leftover-gold distribution per bot/Challenge level → price table (no deck in one run; runs-to-complete per deck) | BACKLOG | KAN-137 | – |
+| KAN-139 | UI: Collection screen – browse decks, preview, buy, equip per card or whole deck; end-of-run 'banked' line | BACKLOG | KAN-137, KAN-134 | – |
+| KAN-140 | UI: render equipped variants everywhere a card shows (lineup, row, Bestiary, rules book) | BACKLOG | KAN-139 | – |
+| KAN-141 | Spec: Achievements (§17) – full list generated from combo scripts (relics, Trophy hands, bosses, Challenge, Bestiary) with Vault rewards | BACKLOG | KAN-132 | – |
+| KAN-142 | Core: achievement tracking from run log + rewards into the Vault (earn-only cosmetics), tests | BACKLOG | KAN-141, KAN-137 | – |
+| KAN-143 | Sim: achievement reachability and rarity – every one reachable, none trivial; tune list | BACKLOG | KAN-142 | – |
+| KAN-144 | UI: Achievements page + unlock toast + reward preview | BACKLOG | KAN-142, KAN-139 | – |
+| KAN-145 | Playtest round 7: Vault prices and achievements (bugs → own tasks) | BACKLOG | KAN-138, KAN-140, KAN-143, KAN-144 | – |
+| KAN-146 | Outside playtest: 5–10 new players, 20-run content check (is there still new stuff?), findings → tasks | BACKLOG | KAN-145, KAN-073 | – |
+| KAN-147 | Release: asset license audit – fonts (Jersey10 OFL), every music track incl. build/music_preview, SFX, art, shaders | TO DO | – | – |
+| KAN-148 | Release: replace any asset without a clear license | BACKLOG | KAN-147 | – |
+| KAN-149 | Release: credits screen + third-party licenses file shipped in every build | BACKLOG | KAN-147 | – |
+| KAN-150 | Release: name vetting for 'Cavaldo' (stores, trademarks, domains, sound-alikes) → final title | TO DO | – | – |
+| KAN-151 | Release: logo, key art and store capsule images (all Steam/itch sizes) | BACKLOG | KAN-150 | – |
+| KAN-152 | Release: trailer – script and storyboard (hook, Trophy row, bosses, Vault) | BACKLOG | KAN-150 | – |
+| KAN-153 | Release: trailer capture tooling – scripted seeds/replays recorded at 1080p/4K | BACKLOG | KAN-152 | – |
+| KAN-154 | Release: trailer edit, music, end card | BACKLOG | KAN-153, KAN-148 | – |
+| KAN-155 | Release: store screenshots and GIFs from scripted scenes | BACKLOG | KAN-140, KAN-151 | – |
+| KAN-156 | Release: store page copy – short/long description, tags, feature list | BACKLOG | KAN-150 | – |
+| KAN-157 | Release: Steam page + itch page setup (coming soon) | BACKLOG | KAN-151, KAN-155, KAN-156 | – |
+| KAN-158 | Release: press kit (fact sheet, logos, screenshots, trailer link) | BACKLOG | KAN-154, KAN-155 | – |
+| KAN-159 | Release: gamepad support and Steam Deck verification pass | TO DO | – | – |
+| KAN-160 | Release: Steam achievements hookup (mirror §17) | BACKLOG | KAN-142 | – |
+| KAN-161 | Release: cloud saves (profile, Vault, run save) + save-version migration tests | BACKLOG | KAN-137 | – |
+| KAN-162 | Release: accessibility pass – colorblind suit marks, text size, reduced motion, rebindable keys | TO DO | – | – |
+| KAN-163 | Release: localization decision (English only vs. strings table) | TO DO | – | – |
+| KAN-164 | Release: performance and compatibility – min-spec PC, web, Mac, Linux, high-DPI/ultrawide | TO DO | – | – |
+| KAN-165 | Release: Windows code signing + macOS notarization in export.sh | TO DO | – | – |
+| KAN-166 | Release: crash/error log capture and a 'report a bug' path | TO DO | – | – |
+| KAN-167 | Release: demo build (Act 1 only) for Next Fest / itch | BACKLOG | KAN-157 | – |
+| KAN-168 | Release: price, release date and launch discount plan | BACKLOG | KAN-146 | – |
+| KAN-169 | Release: release candidate QA – full QA bot + manual run on every platform | BACKLOG | KAN-146, KAN-148, KAN-149, KAN-164, KAN-165 | – |
+| KAN-170 | Release: launch checklist and day-one patch plan | BACKLOG | KAN-169, KAN-168 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests

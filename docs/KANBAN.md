@@ -2,15 +2,160 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (1)
+## BACKLOG (31)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: BACKLOG · Spec: §13 §14  
 Depends on: KAN-069, KAN-072, KAN-073  
 
-## TO DO (0)
+**KAN-133 – Tool: deck variant generator (palette swap, border, overlay, shader) from the base card + Monster art**  
+Status: BACKLOG · Spec: §16  
+Depends on: KAN-132  
 
-_empty_
+**KAN-134 – Art: Frostbite deck – 52 cards + card back (starter tier)**  
+Status: BACKLOG · Spec: §16  
+Depends on: KAN-133  
+
+**KAN-135 – Art: Ember deck – 52 cards + card back (middle tier)**  
+Status: BACKLOG · Spec: §16  
+Depends on: KAN-133  
+
+**KAN-136 – Art: Spectral deck – 52 cards + card back (prestige tier)**  
+Status: BACKLOG · Spec: §16  
+Depends on: KAN-133  
+
+**KAN-137 – Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests**  
+Status: BACKLOG · Spec: §16 §14.1  
+Depends on: KAN-132  
+
+**KAN-138 – Sim: leftover-gold distribution per bot/Challenge level → price table (no deck in one run; runs-to-complete per deck)**  
+Status: BACKLOG · Spec: §16 §12.5  
+Depends on: KAN-137  
+
+**KAN-139 – UI: Collection screen – browse decks, preview, buy, equip per card or whole deck; end-of-run 'banked' line**  
+Status: BACKLOG · Spec: §16  
+Depends on: KAN-137, KAN-134  
+
+**KAN-140 – UI: render equipped variants everywhere a card shows (lineup, row, Bestiary, rules book)**  
+Status: BACKLOG · Spec: §16  
+Depends on: KAN-139  
+
+**KAN-141 – Spec: Achievements (§17) – full list generated from combo scripts (relics, Trophy hands, bosses, Challenge, Bestiary) with Vault rewards**  
+Status: BACKLOG · Spec: §17  
+Depends on: KAN-132  
+
+**KAN-142 – Core: achievement tracking from run log + rewards into the Vault (earn-only cosmetics), tests**  
+Status: BACKLOG · Spec: §17  
+Depends on: KAN-141, KAN-137  
+
+**KAN-143 – Sim: achievement reachability and rarity – every one reachable, none trivial; tune list**  
+Status: BACKLOG · Spec: §17 §12.5  
+Depends on: KAN-142  
+
+**KAN-144 – UI: Achievements page + unlock toast + reward preview**  
+Status: BACKLOG · Spec: §17  
+Depends on: KAN-142, KAN-139  
+
+**KAN-145 – Playtest round 7: Vault prices and achievements (bugs → own tasks)**  
+Status: BACKLOG · Spec: §16 §17  
+Depends on: KAN-138, KAN-140, KAN-143, KAN-144  
+
+**KAN-146 – Outside playtest: 5–10 new players, 20-run content check (is there still new stuff?), findings → tasks**  
+Status: BACKLOG · Spec: §12.5  
+Depends on: KAN-145, KAN-073  
+
+**KAN-148 – Release: replace any asset without a clear license**  
+Status: BACKLOG · Spec: §18  
+Depends on: KAN-147  
+
+**KAN-149 – Release: credits screen + third-party licenses file shipped in every build**  
+Status: BACKLOG · Spec: §18  
+Depends on: KAN-147  
+
+**KAN-151 – Release: logo, key art and store capsule images (all Steam/itch sizes)**  
+Status: BACKLOG · Spec: §18  
+Depends on: KAN-150  
+
+**KAN-152 – Release: trailer – script and storyboard (hook, Trophy row, bosses, Vault)**  
+Status: BACKLOG · Spec: §18  
+Depends on: KAN-150  
+
+**KAN-153 – Release: trailer capture tooling – scripted seeds/replays recorded at 1080p/4K**  
+Status: BACKLOG · Spec: §18  
+Depends on: KAN-152  
+
+**KAN-154 – Release: trailer edit, music, end card**  
+Status: BACKLOG · Spec: §18  
+Depends on: KAN-153, KAN-148  
+
+**KAN-155 – Release: store screenshots and GIFs from scripted scenes**  
+Status: BACKLOG · Spec: §18  
+Depends on: KAN-140, KAN-151  
+
+**KAN-156 – Release: store page copy – short/long description, tags, feature list**  
+Status: BACKLOG · Spec: §18  
+Depends on: KAN-150  
+
+**KAN-157 – Release: Steam page + itch page setup (coming soon)**  
+Status: BACKLOG · Spec: §18  
+Depends on: KAN-151, KAN-155, KAN-156  
+
+**KAN-158 – Release: press kit (fact sheet, logos, screenshots, trailer link)**  
+Status: BACKLOG · Spec: §18  
+Depends on: KAN-154, KAN-155  
+
+**KAN-160 – Release: Steam achievements hookup (mirror §17)**  
+Status: BACKLOG · Spec: §18 §17  
+Depends on: KAN-142  
+
+**KAN-161 – Release: cloud saves (profile, Vault, run save) + save-version migration tests**  
+Status: BACKLOG · Spec: §18  
+Depends on: KAN-137  
+
+**KAN-167 – Release: demo build (Act 1 only) for Next Fest / itch**  
+Status: BACKLOG · Spec: §18  
+Depends on: KAN-157  
+
+**KAN-168 – Release: price, release date and launch discount plan**  
+Status: BACKLOG · Spec: §18  
+Depends on: KAN-146  
+
+**KAN-169 – Release: release candidate QA – full QA bot + manual run on every platform**  
+Status: BACKLOG · Spec: §18  
+Depends on: KAN-146, KAN-148, KAN-149, KAN-164, KAN-165  
+
+**KAN-170 – Release: launch checklist and day-one patch plan**  
+Status: BACKLOG · Spec: §18  
+Depends on: KAN-169, KAN-168  
+
+## TO DO (9)
+
+**KAN-132 – Spec: Card Vault (§16) – 3 cosmetic decks, leftover gold → Vault, per-card prices, equip rules**  
+Status: TO DO · Spec: §14 P-08  
+
+**KAN-147 – Release: asset license audit – fonts (Jersey10 OFL), every music track incl. build/music_preview, SFX, art, shaders**  
+Status: TO DO · Spec: §18  
+
+**KAN-150 – Release: name vetting for 'Cavaldo' (stores, trademarks, domains, sound-alikes) → final title**  
+Status: TO DO · Spec: §18  
+
+**KAN-159 – Release: gamepad support and Steam Deck verification pass**  
+Status: TO DO · Spec: §18  
+
+**KAN-162 – Release: accessibility pass – colorblind suit marks, text size, reduced motion, rebindable keys**  
+Status: TO DO · Spec: §18  
+
+**KAN-163 – Release: localization decision (English only vs. strings table)**  
+Status: TO DO · Spec: §18  
+
+**KAN-164 – Release: performance and compatibility – min-spec PC, web, Mac, Linux, high-DPI/ultrawide**  
+Status: TO DO · Spec: §18  
+
+**KAN-165 – Release: Windows code signing + macOS notarization in export.sh**  
+Status: TO DO · Spec: §18  
+
+**KAN-166 – Release: crash/error log capture and a 'report a bug' path**  
+Status: TO DO · Spec: §18  
 
 ## IN PROGRESS (1)
 
