@@ -866,7 +866,7 @@
         "KAN-070"
       ],
       "spec": "§14.4 §12.5",
-      "status": "IN PROGRESS",
+      "status": "COMPLETE",
       "branch": "feature/KAN-073-challenge-balance",
       "pr": "",
       "blocker": ""
@@ -880,7 +880,7 @@
         "KAN-073"
       ],
       "spec": "§13 §14",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""
@@ -1572,8 +1572,8 @@
       "title": "Spec: Card Vault (§16) – 3 cosmetic decks, leftover gold → Vault, per-card prices, equip rules",
       "depends_on": [],
       "spec": "§14 P-08",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-132-card-vault-spec",
       "pr": "",
       "blocker": ""
     },

@@ -82,8 +82,8 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-070 | Core meta: Trainer XP/levels/perks, Bestiary + milestones, Challenge levels, run setup in saves | COMPLETE | KAN-068 | https://github.com/adonato87/Monster-s-Gambit/pull/83 |
 | KAN-071 | Profile persistence + end-of-run progress report (Trainer XP, unlocks, Bestiary news) | COMPLETE | KAN-070 | https://github.com/adonato87/Monster-s-Gambit/pull/84 |
 | KAN-072 | Title: Trainer level, New Run setup (starter companion, Challenge), Bestiary page, rules page | COMPLETE | KAN-071 | https://github.com/adonato87/Monster-s-Gambit/pull/85 |
-| KAN-073 | Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers | IN PROGRESS | KAN-070 | – |
-| KAN-074 | Playtest round 5: progression systems (bugs → own tasks) | BACKLOG | KAN-069, KAN-072, KAN-073 | – |
+| KAN-073 | Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers | COMPLETE | KAN-070 | – |
+| KAN-074 | Playtest round 5: progression systems (bugs → own tasks) | TO DO | KAN-069, KAN-072, KAN-073 | – |
 | KAN-075 | P-07 spec + data: Essence, companion actives, Trophy hands (settle open questions) | COMPLETE | KAN-072 | https://github.com/adonato87/Monster-s-Gambit/pull/86 |
 | KAN-076 | Core: Essence pool, earn on catch, companion actives, end-of-fight gold conversion, logged actions | BLOCKED | KAN-075 | – |
 | KAN-077 | Core: Trophy hand detection + payouts (exhaustive tests) | BLOCKED | KAN-075 | – |
@@ -141,7 +141,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-129 | QA-004: rules book preview line spacing overflows (needs decision) | COMPLETE | KAN-125 | https://github.com/adonato87/Monster-s-Gambit/pull/144 |
 | KAN-130 | Trophy row: three-card hands (spec, core, sim, row UI, rules drawer, combo VFX) | COMPLETE | – | https://github.com/adonato87/Monster-s-Gambit/pull/145 |
 | KAN-131 | Trophy combo test fights: ./play.sh combo <hand> [auto] | COMPLETE | KAN-130 | https://github.com/adonato87/Monster-s-Gambit/pull/146 |
-| KAN-132 | Spec: Card Vault (§16) – 3 cosmetic decks, leftover gold → Vault, per-card prices, equip rules | TO DO | – | – |
+| KAN-132 | Spec: Card Vault (§16) – 3 cosmetic decks, leftover gold → Vault, per-card prices, equip rules | IN PROGRESS | – | – |
 | KAN-133 | Tool: deck variant generator (palette swap, border, overlay, shader) from the base card + Monster art | BACKLOG | KAN-132 | – |
 | KAN-134 | Art: Frostbite deck – 52 cards + card back (starter tier) | BACKLOG | KAN-133 | – |
 | KAN-135 | Art: Ember deck – 52 cards + card back (middle tier) | BACKLOG | KAN-133 | – |

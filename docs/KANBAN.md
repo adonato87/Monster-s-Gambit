@@ -2,11 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (31)
-
-**KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
-Status: BACKLOG · Spec: §13 §14  
-Depends on: KAN-069, KAN-072, KAN-073  
+## BACKLOG (30)
 
 **KAN-133 – Tool: deck variant generator (palette swap, border, overlay, shader) from the base card + Monster art**  
 Status: BACKLOG · Spec: §16  
@@ -130,8 +126,9 @@ Depends on: KAN-169, KAN-168
 
 ## TO DO (9)
 
-**KAN-132 – Spec: Card Vault (§16) – 3 cosmetic decks, leftover gold → Vault, per-card prices, equip rules**  
-Status: TO DO · Spec: §14 P-08  
+**KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
+Status: TO DO · Spec: §13 §14  
+Depends on: KAN-069, KAN-072, KAN-073  
 
 **KAN-147 – Release: asset license audit – fonts (Jersey10 OFL), every music track incl. build/music_preview, SFX, art, shaders**  
 Status: TO DO · Spec: §18  
@@ -159,9 +156,8 @@ Status: TO DO · Spec: §18
 
 ## IN PROGRESS (1)
 
-**KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
-Status: IN PROGRESS · Spec: §14.4 §12.5  
-Depends on: KAN-070  
+**KAN-132 – Spec: Card Vault (§16) – 3 cosmetic decks, leftover gold → Vault, per-card prices, equip rules**  
+Status: IN PROGRESS · Spec: §14 P-08  
 
 ## TESTING (0)
 
@@ -171,7 +167,7 @@ _empty_
 
 _empty_
 
-## COMPLETE (124)
+## COMPLETE (125)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -519,6 +515,10 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/84
 Status: COMPLETE · Spec: §14.4 §14.5  
 Depends on: KAN-071  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/85  
+
+**KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
+Status: COMPLETE · Spec: §14.4 §12.5  
+Depends on: KAN-070  
 
 **KAN-075 – P-07 spec + data: Essence, companion actives, Trophy hands (settle open questions)**  
 Status: COMPLETE · Spec: P-07 §6.2 §13.3  
