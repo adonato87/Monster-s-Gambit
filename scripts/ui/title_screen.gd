@@ -125,11 +125,19 @@ func _build_trainer() -> void:
 	bar.tooltip_text = ("%d / %d Trainer XP" % [xp, hi]) if hi > 0 else "%d Trainer XP · %s" % [xp, Meta.perks(cfg, lv).title]
 	bar.mouse_filter = Control.MOUSE_FILTER_STOP
 	box.add_child(bar)
-	var best := _button(box, "Bestiary  %d/52" % Meta.caught_count(p), func(): BestiaryPanel.open(game))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	box.add_child(row)
+	var best := _button(row, "Bestiary  %d/52" % Meta.caught_count(p), func(): BestiaryPanel.open(game))
 	best.name = "BestiaryButton"
 	best.add_theme_font_size_override("font_size", 18)
-	best.custom_minimum_size = Vector2(160, 34)
-	best.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	best.custom_minimum_size = Vector2(130, 34)
+	# §16: the Card Vault, with the banked gold
+	var vault := _button(row, "Vault %d" % int(p.vault.gold), func(): CollectionPanel.open(game))
+	vault.name = "VaultButton"
+	vault.add_theme_font_size_override("font_size", 18)
+	vault.custom_minimum_size = Vector2(90, 34)
+	vault.tooltip_text = "Card Vault: buy new looks for your cards with banked gold"
 
 func _label_in(parent: Control, text: String, font_px: int, color: Color) -> Label:
 	var l := Label.new()

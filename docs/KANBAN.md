@@ -126,15 +126,15 @@ Status: TO DO · Spec: §18
 **KAN-166 – Release: crash/error log capture and a 'report a bug' path**  
 Status: TO DO · Spec: §18  
 
-## IN PROGRESS (1)
-
-**KAN-139 – UI: Collection screen – browse decks, preview, buy, equip per card or whole deck; end-of-run 'banked' line**  
-Status: IN PROGRESS · Spec: §16  
-Depends on: KAN-137, KAN-134  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-139 – UI: Collection screen – browse decks, preview, buy, equip per card or whole deck; end-of-run 'banked' line**  
+Status: TESTING · Spec: §16  
+Depends on: KAN-137, KAN-134  
 
 ## PR OPEN (5)
 

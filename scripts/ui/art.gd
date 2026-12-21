@@ -32,6 +32,13 @@ static func monster_card(c: Card) -> Texture2D:
 	var t := tex("res://Assets/Monsters/cards/monster-%s-%d.png" % [SUIT_FILE[c.suit], _rank_num(c)])
 	return t if t else card(c)
 
+## §16 Card Vault art for one deck: the card face, or its Monster card with monster = true.
+static func vault_card(deck: String, c: Card, monster := false) -> Texture2D:
+	return tex("res://Assets/Vault/%s/%s-%s-%d.png" % [deck, "monster" if monster else "card", SUIT_FILE[c.suit], _rank_num(c)])
+
+static func vault_back(deck: String) -> Texture2D:
+	return tex("res://Assets/Vault/%s/card-back.png" % deck)
+
 static func die(value: int, color := DICE_COLOR) -> Texture2D:
 	return tex("res://Assets/dice/faces_128px/%s_%d.png" % [color, clampi(value, 1, 6)])
 

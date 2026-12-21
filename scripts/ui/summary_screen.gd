@@ -184,6 +184,9 @@ func _trainer() -> void:
 		lines.append(["⭑ …and %d more milestones" % (ms.size() - 2), Color("8fd18f")])
 	if not rep.new_caught.is_empty():
 		lines.append(["Bestiary: %d new (%d/52)" % [rep.new_caught.size(), _caught_total(rep)], UITheme.CREAM])
+	if rep.has("banked"):  # §16.1
+		lines.append([("Vault: +%d gold banked (%d)" % [int(rep.banked), int(rep.vault_gold)]) if game.autosave
+			else "Vault: test run, nothing banked", Color("ffd35a")])
 	if int(rep.challenge_unlocked) > 0:
 		var ch: Dictionary = Meta.challenge_levels(cfg)[int(rep.challenge_unlocked) - 1]
 		lines.append(["Challenge %d unlocked: %s" % [int(rep.challenge_unlocked), ch.name], UITheme.RED])

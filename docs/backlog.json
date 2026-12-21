@@ -1657,7 +1657,7 @@
         "KAN-134"
       ],
       "spec": "§16",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-139-collection-screen",
       "pr": "",
       "blocker": ""
