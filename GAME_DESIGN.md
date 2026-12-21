@@ -461,7 +461,7 @@ Runs leave something behind. Three systems share one **profile** on the player's
 
 ## §15 Trophy row (KAN-130)
 
-Every Monster you catch goes into a **row of 3 slots**. When the row is full, the three cards are read as a poker hand: the best hand pays at once, then the row empties. The order of catches doesn't matter within a row, but which Monster you catch next does: you can see the lineup and plan the card that finishes a hand. Numbers marked [T] are in `data/trophies.json`. (This replaces P-07's Trophy hands; Essence is on hold, see `docs/DESIGN_LOG.md`.)
+Every Monster you catch goes into a **row of 3 slots**. When the row is full, the three cards are read as a poker hand: the best hand pays at once, then the row empties. The order of catches doesn't matter within a row, but which Monster you catch next does: you can see the lineup and plan the card that finishes a hand. Numbers marked [T] are in `data/trophies.json`. (This replaces P-07's Trophy hands; Essence was dropped, see `docs/DESIGN_LOG.md`.)
 
 ### §15.1 The row
 - A Monster joins the row when it is **caught** (the §13.3 meaning: moved to the Trophy Collection, so an Armored Monster joins on its second hit). **Bosses never join.**

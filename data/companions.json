@@ -1,5 +1,5 @@
 {
-  "_doc": "Companions (§13). A kept Monster's suit picks its ability; its rank picks the band (strength). Text templates fill {amount}, {uses} ('once', 'twice', 'N times') and {per} ('turn' or 'encounter'). No 'uses' = unlimited. 'trigger_suit' limits a catch trigger to Monsters of that suit. 'forms' name the companion per band (§13.6): the suit's 'name' is its family. 'active' (§15.2) is the family's Essence-paid active: cost per band in its own suit's Essence.",
+  "_doc": "Companions (§13). A kept Monster's suit picks its ability; its rank picks the band (strength). Text templates fill {amount}, {uses} ('once', 'twice', 'N times') and {per} ('turn' or 'encounter'). No 'uses' = unlimited. 'trigger_suit' limits a catch trigger to Monsters of that suit. 'forms' name the companion per band (§13.6): the suit's 'name' is its family.",
   "slots": 2,
   "offer_count": 3,
   "bonds": {
@@ -65,16 +65,6 @@
         "uses": 1
       },
       "star_text": "+1 nudge per encounter",
-      "active": {
-        "name": "Pounce",
-        "effect": "set_die",
-        "text": "Spend {cost}♠: set one rolled die to any face.",
-        "cost": {
-          "low": 3,
-          "mid": 3,
-          "high": 2
-        }
-      },
       "rating": {
         "low": "good_value",
         "mid": "good_value",
@@ -106,21 +96,6 @@
         "amount": 1
       },
       "star_text": "+1 Block",
-      "active": {
-        "name": "Brace",
-        "effect": "block",
-        "text": "Spend {cost}♣: gain {amount} Block.",
-        "cost": {
-          "low": 2,
-          "mid": 2,
-          "high": 2
-        },
-        "amount": {
-          "low": 4,
-          "mid": 5,
-          "high": 6
-        }
-      },
       "rating": {
         "low": "common",
         "mid": "good_value",
@@ -157,17 +132,6 @@
         "uses": 1
       },
       "star_text": "+1 heal per turn",
-      "active": {
-        "name": "Second Wind",
-        "effect": "extra_attempt",
-        "requires_miss": true,
-        "text": "Spend {cost}♥ after a miss: gain 1 catch attempt this turn.",
-        "cost": {
-          "low": 3,
-          "mid": 3,
-          "high": 2
-        }
-      },
       "rating": {
         "low": "common",
         "mid": "common",
@@ -198,17 +162,6 @@
         "amount": 1
       },
       "star_text": "+1 gold",
-      "active": {
-        "name": "Appraise",
-        "effect": "double_points",
-        "text": "Spend {cost}♦: the next Monster you catch gives double points.",
-        "cost": {
-          "low": 3,
-          "mid": 2,
-          "high": 2
-        },
-        "multiplier": 2
-      },
       "rating": {
         "low": "common",
         "mid": "common",

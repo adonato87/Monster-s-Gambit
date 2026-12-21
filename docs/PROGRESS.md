@@ -140,12 +140,12 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-128 | QA-003: crowded Elite/Boss reward taller than the screen (needs design decision) | COMPLETE | KAN-125 | https://github.com/adonato87/Monster-s-Gambit/pull/143 |
 | KAN-129 | QA-004: rules book preview line spacing overflows (needs decision) | COMPLETE | KAN-125 | https://github.com/adonato87/Monster-s-Gambit/pull/144 |
 | KAN-130 | Trophy row: three-card hands (spec, core, sim, row UI, rules drawer, combo VFX) | COMPLETE | – | https://github.com/adonato87/Monster-s-Gambit/pull/145 |
-| KAN-131 | Trophy combo test fights: ./play.sh combo <hand> [auto] | PR OPEN | KAN-130 | https://github.com/adonato87/Monster-s-Gambit/pull/146 |
+| KAN-131 | Trophy combo test fights: ./play.sh combo <hand> [auto] | COMPLETE | KAN-130 | https://github.com/adonato87/Monster-s-Gambit/pull/146 |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-- KAN-131 – Trophy combo test fights: ./play.sh combo <hand> [auto]: https://github.com/adonato87/Monster-s-Gambit/pull/146 (branch `feature/KAN-131-combo-test-fights`)
+_none_
 <!-- PRS:END -->
 
 ## Session log

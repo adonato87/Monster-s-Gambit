@@ -907,7 +907,7 @@
       "status": "BLOCKED",
       "branch": "",
       "pr": "",
-      "blocker": "On hold (owner, 2026-12-21): Essence paused; Trophy hands redesigned as the Trophy row in KAN-130"
+      "blocker": "Dropped (owner, 2026-12-21): Essence will not be built"
     },
     {
       "id": "KAN-077",
@@ -919,7 +919,7 @@
       "status": "BLOCKED",
       "branch": "",
       "pr": "",
-      "blocker": "On hold (owner, 2026-12-21): Essence paused; Trophy hands redesigned as the Trophy row in KAN-130"
+      "blocker": "Dropped (owner, 2026-12-21): replaced by the Trophy row (KAN-130)"
     },
     {
       "id": "KAN-078",
@@ -933,7 +933,7 @@
       "status": "BLOCKED",
       "branch": "",
       "pr": "",
-      "blocker": "On hold (owner, 2026-12-21): Essence paused; Trophy hands redesigned as the Trophy row in KAN-130"
+      "blocker": "Dropped (owner, 2026-12-21): Essence will not be built"
     },
     {
       "id": "KAN-079",
@@ -946,7 +946,7 @@
       "status": "BLOCKED",
       "branch": "",
       "pr": "",
-      "blocker": "On hold (owner, 2026-12-21): Essence paused; Trophy hands redesigned as the Trophy row in KAN-130"
+      "blocker": "Dropped (owner, 2026-12-21): Essence will not be built"
     },
     {
       "id": "KAN-080",
@@ -959,7 +959,7 @@
       "status": "BLOCKED",
       "branch": "",
       "pr": "",
-      "blocker": "On hold (owner, 2026-12-21): Essence paused; Trophy hands redesigned as the Trophy row in KAN-130"
+      "blocker": "Dropped (owner, 2026-12-21): Essence will not be built"
     },
     {
       "id": "KAN-081",
@@ -1562,7 +1562,7 @@
         "KAN-130"
       ],
       "spec": "§15",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-131-combo-test-fights",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/146",
       "blocker": ""
