@@ -142,18 +142,21 @@ Status: TO DO · Spec: §18
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-135 – Art: Ember deck – 52 cards + card back (middle tier)**  
-Status: TESTING · Spec: §16  
-Depends on: KAN-133  
+_empty_
 
-## PR OPEN (2)
+## PR OPEN (3)
 
 **KAN-134 – Art: Frostbite deck – 52 cards + card back (starter tier)**  
 Status: PR OPEN · Spec: §16  
 Depends on: KAN-133  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/151  
+
+**KAN-135 – Art: Ember deck – 52 cards + card back (middle tier)**  
+Status: PR OPEN · Spec: §16  
+Depends on: KAN-133  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/152  
 
 **KAN-137 – Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests**  
 Status: PR OPEN · Spec: §16 §14.1  

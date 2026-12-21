@@ -1608,9 +1608,9 @@
         "KAN-133"
       ],
       "spec": "§16",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-135-ember-deck",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/152",
       "blocker": ""
     },
     {
