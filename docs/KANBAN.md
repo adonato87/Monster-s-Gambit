@@ -112,7 +112,7 @@ Depends on: KAN-146, KAN-148, KAN-149, KAN-164, KAN-165
 Status: BACKLOG · Spec: §18  
 Depends on: KAN-169, KAN-168  
 
-## TO DO (12)
+## TO DO (11)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: TO DO · Spec: §13 §14  
@@ -120,10 +120,6 @@ Depends on: KAN-069, KAN-072, KAN-073
 
 **KAN-133 – Tool: deck variant generator (palette swap, border, overlay, shader) from the base card + Monster art**  
 Status: TO DO · Spec: §16  
-Depends on: KAN-132  
-
-**KAN-137 – Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests**  
-Status: TO DO · Spec: §16 §14.1  
 Depends on: KAN-132  
 
 **KAN-141 – Spec: Achievements (§17) – full list generated from combo scripts (relics, Trophy hands, bosses, Challenge, Bestiary) with Vault rewards**  
@@ -154,21 +150,21 @@ Status: TO DO · Spec: §18
 **KAN-166 – Release: crash/error log capture and a 'report a bug' path**  
 Status: TO DO · Spec: §18  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-137 – Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests**  
+Status: IN PROGRESS · Spec: §16 §14.1  
+Depends on: KAN-132  
 
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (1)
+## PR OPEN (0)
 
-**KAN-132 – Spec: Card Vault (§16) – 3 cosmetic decks, leftover gold → Vault, per-card prices, equip rules**  
-Status: PR OPEN · Spec: §14 P-08  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/149  
+_empty_
 
-## COMPLETE (125)
+## COMPLETE (126)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -777,6 +773,10 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/145
 Status: COMPLETE · Spec: §15  
 Depends on: KAN-130  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/146  
+
+**KAN-132 – Spec: Card Vault (§16) – 3 cosmetic decks, leftover gold → Vault, per-card prices, equip rules**  
+Status: COMPLETE · Spec: §14 P-08  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/149  
 
 ## BLOCKED (5)
 
