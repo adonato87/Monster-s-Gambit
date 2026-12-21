@@ -37,6 +37,9 @@ func _ready() -> void:
 	add_child(sub)
 	for i in FAN.size():
 		var t := Art.tex(FAN[i])
+		if FAN[i].contains("/cards/monster-"):  # §16.4: the fan shows the player's chosen looks
+			var f: PackedStringArray = FAN[i].get_file().get_basename().split("-")
+			t = Art.monster_card(Card.new(int(f[2]) if f[2] != "1" else Card.A, Art.SUIT_FILE.find(f[1])))
 		if t == null:
 			continue
 		var cv := CardView.new().setup(t, 1.7, null)

@@ -193,6 +193,7 @@ func _toggle_back() -> void:
 
 func _changed() -> void:
 	Profile.save_profile(profile)
+	Art.use_vault(profile.vault)
 	_refresh()
 
 func _button(parent: Control, text: String, action: Callable) -> Button:

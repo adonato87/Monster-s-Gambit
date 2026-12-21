@@ -122,15 +122,15 @@ Status: TO DO · Spec: §18
 **KAN-166 – Release: crash/error log capture and a 'report a bug' path**  
 Status: TO DO · Spec: §18  
 
-## IN PROGRESS (1)
-
-**KAN-140 – UI: render equipped variants everywhere a card shows (lineup, row, Bestiary, rules book)**  
-Status: IN PROGRESS · Spec: §16  
-Depends on: KAN-139  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-140 – UI: render equipped variants everywhere a card shows (lineup, row, Bestiary, rules book)**  
+Status: TESTING · Spec: §16  
+Depends on: KAN-139  
 
 ## PR OPEN (6)
 

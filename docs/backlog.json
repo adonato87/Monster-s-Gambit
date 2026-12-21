@@ -1669,7 +1669,7 @@
         "KAN-139"
       ],
       "spec": "§16",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-140-vault-looks",
       "pr": "",
       "blocker": ""

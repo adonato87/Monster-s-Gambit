@@ -49,6 +49,7 @@ func _run_all() -> void:
 			if not name.begins_with("test_"):
 				continue
 			Profile.reset()  # each test starts with no progress, so Trainer perks never leak between tests
+			Art.use_vault({})  # §16.4: chosen Vault looks never leak between tests
 			var inst: TestCase = script.new()
 			inst.before_each()
 			inst.call(name)
