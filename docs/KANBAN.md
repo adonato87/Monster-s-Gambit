@@ -2,7 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (27)
+## BACKLOG (25)
 
 **KAN-134 – Art: Frostbite deck – 52 cards + card back (starter tier)**  
 Status: BACKLOG · Spec: §16  
@@ -15,10 +15,6 @@ Depends on: KAN-133
 **KAN-136 – Art: Spectral deck – 52 cards + card back (prestige tier)**  
 Status: BACKLOG · Spec: §16  
 Depends on: KAN-133  
-
-**KAN-138 – Sim: leftover-gold distribution per bot/Challenge level → price table (no deck in one run; runs-to-complete per deck)**  
-Status: BACKLOG · Spec: §16 §12.5  
-Depends on: KAN-137  
 
 **KAN-139 – UI: Collection screen – browse decks, preview, buy, equip per card or whole deck; end-of-run 'banked' line**  
 Status: BACKLOG · Spec: §16  
@@ -92,10 +88,6 @@ Depends on: KAN-154, KAN-155
 Status: BACKLOG · Spec: §18 §17  
 Depends on: KAN-142  
 
-**KAN-161 – Release: cloud saves (profile, Vault, run save) + save-version migration tests**  
-Status: BACKLOG · Spec: §18  
-Depends on: KAN-137  
-
 **KAN-167 – Release: demo build (Act 1 only) for Next Fest / itch**  
 Status: BACKLOG · Spec: §18  
 Depends on: KAN-157  
@@ -112,7 +104,7 @@ Depends on: KAN-146, KAN-148, KAN-149, KAN-164, KAN-165
 Status: BACKLOG · Spec: §18  
 Depends on: KAN-169, KAN-168  
 
-## TO DO (11)
+## TO DO (13)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: TO DO · Spec: §13 §14  
@@ -121,6 +113,10 @@ Depends on: KAN-069, KAN-072, KAN-073
 **KAN-133 – Tool: deck variant generator (palette swap, border, overlay, shader) from the base card + Monster art**  
 Status: TO DO · Spec: §16  
 Depends on: KAN-132  
+
+**KAN-138 – Sim: leftover-gold distribution per bot/Challenge level → price table (no deck in one run; runs-to-complete per deck)**  
+Status: TO DO · Spec: §16 §12.5  
+Depends on: KAN-137  
 
 **KAN-141 – Spec: Achievements (§17) – full list generated from combo scripts (relics, Trophy hands, bosses, Challenge, Bestiary) with Vault rewards**  
 Status: TO DO · Spec: §17  
@@ -134,6 +130,10 @@ Status: TO DO · Spec: §18
 
 **KAN-159 – Release: gamepad support and Steam Deck verification pass**  
 Status: TO DO · Spec: §18  
+
+**KAN-161 – Release: cloud saves (profile, Vault, run save) + save-version migration tests**  
+Status: TO DO · Spec: §18  
+Depends on: KAN-137  
 
 **KAN-162 – Release: accessibility pass – colorblind suit marks, text size, reduced motion, rebindable keys**  
 Status: TO DO · Spec: §18  
@@ -154,15 +154,16 @@ Status: TO DO · Spec: §18
 
 _empty_
 
-## TESTING (1)
-
-**KAN-137 – Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests**  
-Status: TESTING · Spec: §16 §14.1  
-Depends on: KAN-132  
-
-## PR OPEN (0)
+## TESTING (0)
 
 _empty_
+
+## PR OPEN (1)
+
+**KAN-137 – Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests**  
+Status: PR OPEN · Spec: §16 §14.1  
+Depends on: KAN-132  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/150  
 
 ## COMPLETE (126)
 

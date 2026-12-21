@@ -146,8 +146,8 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-134 | Art: Frostbite deck – 52 cards + card back (starter tier) | BACKLOG | KAN-133 | – |
 | KAN-135 | Art: Ember deck – 52 cards + card back (middle tier) | BACKLOG | KAN-133 | – |
 | KAN-136 | Art: Spectral deck – 52 cards + card back (prestige tier) | BACKLOG | KAN-133 | – |
-| KAN-137 | Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests | TESTING | KAN-132 | – |
-| KAN-138 | Sim: leftover-gold distribution per bot/Challenge level → price table (no deck in one run; runs-to-complete per deck) | BACKLOG | KAN-137 | – |
+| KAN-137 | Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests | PR OPEN | KAN-132 | https://github.com/adonato87/Monster-s-Gambit/pull/150 |
+| KAN-138 | Sim: leftover-gold distribution per bot/Challenge level → price table (no deck in one run; runs-to-complete per deck) | TO DO | KAN-137 | – |
 | KAN-139 | UI: Collection screen – browse decks, preview, buy, equip per card or whole deck; end-of-run 'banked' line | BACKLOG | KAN-137, KAN-134 | – |
 | KAN-140 | UI: render equipped variants everywhere a card shows (lineup, row, Bestiary, rules book) | BACKLOG | KAN-139 | – |
 | KAN-141 | Spec: Achievements (§17) – full list generated from combo scripts (relics, Trophy hands, bosses, Challenge, Bestiary) with Vault rewards | TO DO | KAN-132 | – |
@@ -170,7 +170,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-158 | Release: press kit (fact sheet, logos, screenshots, trailer link) | BACKLOG | KAN-154, KAN-155 | – |
 | KAN-159 | Release: gamepad support and Steam Deck verification pass | TO DO | – | – |
 | KAN-160 | Release: Steam achievements hookup (mirror §17) | BACKLOG | KAN-142 | – |
-| KAN-161 | Release: cloud saves (profile, Vault, run save) + save-version migration tests | BACKLOG | KAN-137 | – |
+| KAN-161 | Release: cloud saves (profile, Vault, run save) + save-version migration tests | TO DO | KAN-137 | – |
 | KAN-162 | Release: accessibility pass – colorblind suit marks, text size, reduced motion, rebindable keys | TO DO | – | – |
 | KAN-163 | Release: localization decision (English only vs. strings table) | TO DO | – | – |
 | KAN-164 | Release: performance and compatibility – min-spec PC, web, Mac, Linux, high-DPI/ultrawide | TO DO | – | – |
@@ -184,7 +184,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-_none_
+- KAN-137 – Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests: https://github.com/adonato87/Monster-s-Gambit/pull/150 (branch `feature/KAN-137-vault-core`)
 <!-- PRS:END -->
 
 ## Session log
