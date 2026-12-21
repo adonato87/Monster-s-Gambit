@@ -138,13 +138,11 @@ Status: TO DO · Spec: §18
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-136 – Art: Spectral deck – 52 cards + card back (prestige tier)**  
-Status: TESTING · Spec: §16  
-Depends on: KAN-133  
+_empty_
 
-## PR OPEN (3)
+## PR OPEN (4)
 
 **KAN-134 – Art: Frostbite deck – 52 cards + card back (starter tier)**  
 Status: PR OPEN · Spec: §16  
@@ -155,6 +153,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/151
 Status: PR OPEN · Spec: §16  
 Depends on: KAN-133  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/152  
+
+**KAN-136 – Art: Spectral deck – 52 cards + card back (prestige tier)**  
+Status: PR OPEN · Spec: §16  
+Depends on: KAN-133  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/153  
 
 **KAN-137 – Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests**  
 Status: PR OPEN · Spec: §16 §14.1  
