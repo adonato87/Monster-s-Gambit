@@ -152,7 +152,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-140 | UI: render equipped variants everywhere a card shows (lineup, row, Bestiary, rules book) | PR OPEN | KAN-139 | https://github.com/adonato87/Monster-s-Gambit/pull/156 |
 | KAN-141 | Spec: Achievements (§17) – full list generated from combo scripts (relics, Trophy hands, bosses, Challenge, Bestiary) with Vault rewards | PR OPEN | KAN-132 | https://github.com/adonato87/Monster-s-Gambit/pull/157 |
 | KAN-142 | Core: achievement tracking from run log + rewards into the Vault (earn-only cosmetics), tests | PR OPEN | KAN-141, KAN-137 | https://github.com/adonato87/Monster-s-Gambit/pull/158 |
-| KAN-143 | Sim: achievement reachability and rarity – every one reachable, none trivial; tune list | IN PROGRESS | KAN-142 | – |
+| KAN-143 | Sim: achievement reachability and rarity – every one reachable, none trivial; tune list | TESTING | KAN-142 | – |
 | KAN-144 | UI: Achievements page + unlock toast + reward preview | TO DO | KAN-142, KAN-139 | – |
 | KAN-145 | Playtest round 7: Vault prices and achievements (bugs → own tasks) | BACKLOG | KAN-138, KAN-140, KAN-143, KAN-144 | – |
 | KAN-146 | Outside playtest: 5–10 new players, 20-run content check (is there still new stuff?), findings → tasks | BACKLOG | KAN-145, KAN-073 | – |

@@ -124,7 +124,7 @@ func test_vault_data() -> void:
 ## earn-only Vault item (each deck's Aces and back) is the reward of exactly one achievement.
 func test_achievements_data() -> void:
 	var cfg := GameConfig.default_config()
-	var facts := ["win", "challenge", "hands", "exact_catches", "critical_catches", "companion_rank", "flawless_bosses",
+	var facts := ["win", "challenge", "hands", "exact_catches", "critical_catches", "companion_rank", "boss_damage", "final_boss_damage", "caught_times",
 		"gold_left", "relic_count", "lowest_health", "shop_buys", "damage_taken", "trainer_level", "caught",
 		"families_kept", "mastered", "runs", "relics"]
 	for h in cfg.get_value("trophies.order", []):

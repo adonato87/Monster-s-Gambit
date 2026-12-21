@@ -20,7 +20,8 @@ static func facts(cfg: GameConfig, summary: Dictionary, profile: Dictionary) -> 
 		"exact_catches": int(summary.get("exact_catches", 0)),
 		"critical_catches": int(summary.get("critical_catches", 0)),
 		"companion_rank": int(summary.get("companion_rank", 0)),
-		"flawless_bosses": int(summary.get("flawless_bosses", 0)),
+		"boss_damage": int(summary.get("boss_damage_min", -1)) if int(summary.get("boss_damage_min", -1)) >= 0 else 9999,
+		"final_boss_damage": int(summary.get("final_boss_damage", -1)) if int(summary.get("final_boss_damage", -1)) >= 0 else 9999,
 		"gold_left": int(summary.get("gold_left", 0)),
 		"relic_count": (summary.get("relics", []) as Array).size(),
 		"relics": (summary.get("relics", []) as Array).map(func(x): return str(x)),
@@ -37,6 +38,11 @@ static func facts(cfg: GameConfig, summary: Dictionary, profile: Dictionary) -> 
 	var b: Dictionary = profile.get("bestiary", {})
 	f.trainer_level = Meta.level_for(cfg, int(profile.get("trainer_xp", 0)))
 	f.caught = Meta.caught_count(profile)
+	var times := 1 << 30  # every Monster caught at least this many times (0 if one is missing)
+	for si in 4:
+		for rk in range(2, 15):
+			times = mini(times, int(b.get("caught", {}).get(Card.new(rk, si).code(), 0)))
+	f.caught_times = times
 	var kept := {}
 	for code in b.get("kept", {}):
 		kept[str(code).right(1)] = true

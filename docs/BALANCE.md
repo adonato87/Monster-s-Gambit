@@ -380,3 +380,20 @@ Each career plays runs one after another with a real profile: Trainer perks grow
 - With `buy=cheapest`, a player spreads purchases across decks. Frostbite then finishes later (run 15–23), but the whole collection takes about the same number of runs, because the total cost is what matters.
 - **Challenge bank bonus (owner approved):** players who climb Challenge levels banked 30–45% less gold, because runs are harder and Price Hike raises shop prices. They now get +15% banked per Challenge level (`vault.challenge_bonus`). With it, climbing careers finish Frostbite / Ember / Spectral by run 9 / 22–24 / 46–49 (simple / strong bot), level with Challenge-0 players (45–51). The most cards after one run is now 15 of 48.
 - Bots shop freely. A human who skips shops to bank more gold would finish sooner but lose more runs. The playtest (KAN-145) should check this.
+
+## Achievement rarity (KAN-143)
+
+Measured with `godot4 --headless --path . --script res://tools/achievement_sim.gd -- careers=12 max_runs=100 bot=<simple|strong> [challenge=top|0]`. It plays careers like `vault_sim.gd` and prints, for each achievement, how many careers unlocked it by run 10 / 40 / 100, the median run, and how often one run's own facts meet it. It also prints the per-run distribution of each fact, which is what the thresholds were set from.
+
+Tiers are judged per player: **starter** = most simple-bot careers (new players) by run 10. **Middle** = most strong-bot careers (skilled players) by run 40, but not most simple-bot careers by run 10. **Prestige** = not most simple-bot careers by run 40, yet reached by the strong bot.
+
+**What the first pass found (spec §17 starting values):**
+- Too easy: 10 exact catches, a rank-7 companion and 5 criticals happen in nearly every run (per-run p50: 37 exact, 45–53 criticals, best companion rank 12–13).
+- Trainer Level 10 and all 52 in the Bestiary come within about 5–9 runs, so they can't be prestige.
+- Never reached: a boss fight with no damage (bosses always deal at least 8; p50 12), and a win with ≤15 damage (no win took under ~100).
+
+**Changes:** exact catches 50, an Ace companion, 80 criticals, 15 Trophy hands, 9 Relics, 700 gold left in a win, ≤2 health in a win, 2 Straight Flushes in one run, ≤110 damage in a win, and ≤16 damage in the final boss fight (about the best 10% of winning finales). Trainer Level 10 moved to starter for gold. The Bestiary achievement now needs every Monster caught 3 times. Fortress became Thick Shell + Iron Hide, in prestige. The cosmetic rewards were moved so each deck's tier matches.
+
+**Final result:** every achievement is in its tier with both bots, with three known exceptions that come from bot behaviour:
+- **Dragon's Hoard and Window Shopper** look "too easy" for the simple bot, because it never shops. For a human, hoarding or skipping shops costs runs.
+- **Four Families** is never reached by bots, which keep companions from only 2 families. A human can choose families on purpose. Playtest round 7 (KAN-145) should check it.

@@ -549,39 +549,39 @@ Achievements reward feats across runs. Each unlocks **once per profile**, and a 
 - The run summary lists new achievements with their reward. A title-screen page lists them all: name, condition, reward, and unlocked or not. Locked ones show their condition, so players know what to aim for.
 
 ### §17.2 The list
-Tiers are the target rarity, checked by simulation in KAN-143: **starter** = most players within ~10 runs, **middle** = within ~40, **prestige** = rare. The cosmetic rewards follow the decks: Frostbite pieces from starter feats, Ember from middle, Spectral from prestige.
+Tiers are the target rarity, checked by simulation in KAN-143 (`tools/achievement_sim.gd`, `docs/BALANCE.md`): **starter** = most new players within ~10 runs, **middle** = most skilled players within ~40 runs (but not most new players within 10), **prestige** = few new players within 40, though skilled players can reach it. The cosmetic rewards follow the decks: Frostbite pieces from starter feats, Ember from middle, Spectral from prestige.
 
 | Achievement | Condition | Reward | Tier |
 |---|---|---|---|
 | First Victory | Win a run. | Frostbite card back | starter |
 | Suited Up | Score a Flush in the Trophy row. | Frostbite A♥ | starter |
 | In a Row | Score a Straight in the Trophy row. | Frostbite A♦ | starter |
-| Dead Eye | Make 10 exact catches in one run. | Frostbite A♠ | starter |
-| Growing Up | Finish a run with a companion of rank 7 or higher. | Frostbite A♣ | starter |
+| Dead Eye | Make 50 exact catches in one run. | Frostbite A♠ | starter |
+| Top of the Class | Finish a run with an Ace companion. | Frostbite A♣ | starter |
 | Hard Times | Win a run at Challenge 3 or higher. | Ember card back | middle |
-| Untouchable | Beat a boss without taking any damage in that fight. | Ember A♥ | middle |
-| Dragon's Hoard | Win a run with 500 gold or more left over. | Ember A♦ | middle |
+| Unflinching | Win a run taking 16 damage or less in the final boss fight. | Ember A♥ | middle |
+| Dragon's Hoard | Win a run with 700 gold or more left over. | Ember A♦ | middle |
 | Triplets | Score Three of a Kind in the Trophy row. | Ember A♣ | middle |
-| Relic Hunter | Hold 6 Relics at the end of a run. | Ember A♠ | middle |
+| Relic Hunter | Hold 9 Relics at the end of a run. | Ember A♠ | middle |
 | Into the Wilds | Win a run at Challenge 5. | Spectral card back | prestige |
-| Royal Catch | Score a Straight Flush in the Trophy row. | Spectral A♥ | prestige |
-| Monster Master | Reach Trainer Level 10. | Spectral A♦ | prestige |
-| Gotta Log 'Em All | Catch all 52 Monsters (Bestiary). | Spectral A♣ | prestige |
-| Ace Trainer | Raise a companion to Ace with 3 stars. | Spectral A♠ | prestige |
+| Royal Flush | Score 2 Straight Flushes in one run. | Spectral A♥ | prestige |
+| Clean Sweep | Win a run taking 110 damage or less in total. | Spectral A♦ | prestige |
+| Ace Trainer | Raise a companion to Ace with 3 stars. | Spectral A♣ | prestige |
+| Glass Cannon | Win holding both Glass Charm and Heavy Satchel. | Spectral A♠ | prestige |
 | Gold Rush | Win holding Trophy Case, Copper Tooth and Merchant's Token. | 300 Vault gold | middle |
 | Dice Whisperer | Win holding Loaded Die, Lucky Coin and Whetstone. | 300 Vault gold | middle |
-| Fortress | Win holding Thick Shell, Iron Hide and Bandage Roll. | 300 Vault gold | middle |
-| Glass Cannon | Win holding both Glass Charm and Heavy Satchel. | 400 Vault gold | prestige |
-| Close Call | Win a run after dropping to 5 health or less. | 200 Vault gold | middle |
+| Fortress | Win holding both Thick Shell and Iron Hide. | 400 Vault gold | prestige |
+| Close Call | Win a run after dropping to 2 health or less. | 200 Vault gold | middle |
 | Window Shopper | Win a run without buying anything in a shop. | 250 Vault gold | middle |
-| Lucky Streak | Make 5 Critical catches in one run. | 150 Vault gold | starter |
-| Trophy Hunter | Score 6 Trophy hands in one run. | 150 Vault gold | middle |
-| Clean Sweep | Win a run taking 15 damage or less in total. | 400 Vault gold | prestige |
-| Four Families | Keep a companion of every suit (across runs). | 200 Vault gold | starter |
+| Lucky Streak | Make 80 Critical catches in one run. | 150 Vault gold | starter |
+| Trophy Hunter | Score 15 Trophy hands in one run. | 150 Vault gold | middle |
+| Monster Master | Reach Trainer Level 10. | 150 Vault gold | starter |
+| Gotta Log 'Em All | Catch every Monster at least 3 times (Bestiary). | 250 Vault gold | middle |
+| Four Families | Keep a companion of every suit (across runs). | 200 Vault gold | middle |
 | Veteran | Finish 25 runs. | 250 Vault gold | middle |
 
 - Relic combos use only relics that can be held together (no shared tag, §10).
-- Numbers in the conditions (10 exact catches, 500 gold, 6 Relics…) are [T], and KAN-143 tunes them toward the tiers.
+- The numbers in the conditions are [T]. KAN-143 tuned them against the simulator's per-run distributions: bosses always deal at least 8 damage, and a win takes at least ~100 damage in total.
 
 ---
 

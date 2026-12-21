@@ -35,7 +35,9 @@ func test_first_win_unlocks_once_and_puts_the_back_in_use() -> void:
 
 func test_trophy_hand_aces_and_gold_rewards() -> void:
 	var p := Meta.empty_profile()
-	var rep := Meta.record_run(cfg, p, _summary({"trophy_hands": {"flush": 1, "straight": 2, "pair": 3}, "critical_catches": 5}))
+	var crit := int(Achievements.get_def(cfg, "lucky_streak").when.critical_catches)
+	var hands := int(Achievements.get_def(cfg, "trophy_hunter").when.hands)
+	var rep := Meta.record_run(cfg, p, _summary({"trophy_hands": {"flush": 1, "straight": 2, "pair": hands - 3}, "critical_catches": crit}))
 	var ids := _ids(rep.achievements)
 	assert_true(ids.has("flush") and ids.has("straight") and ids.has("trophy_hunter") and ids.has("lucky_streak"), str(ids))
 	assert_eq(Vault.look(p.vault, "AH"), "frostbite", "earned Ace goes in use")
@@ -73,6 +75,19 @@ func test_old_profiles_load_with_no_achievements() -> void:
 	p.achievements = ["first_win"]
 	assert_eq(Meta.normalize(JSON.parse_string(JSON.stringify(p))).achievements, ["first_win"])
 
+func test_catch_times_and_final_boss_facts() -> void:
+	var p := Meta.empty_profile()
+	var f := Achievements.facts(cfg, _summary(), p)
+	assert_eq(f.caught_times, 0)
+	assert_eq(f.final_boss_damage, 9999, "final boss not beaten")
+	for si in 4:
+		for rk in range(2, 15):
+			p.bestiary.caught[Card.new(rk, si).code()] = 3
+	p.bestiary.caught["7H"] = 5
+	f = Achievements.facts(cfg, _summary({"final_boss_damage": 12}), p)
+	assert_eq(f.caught_times, 3)
+	assert_eq(f.final_boss_damage, 12)
+
 func test_reward_texts() -> void:
 	assert_eq(Achievements.reward_text({"deck": "ember", "item": "AS"}), "Ember A♠")
 	assert_eq(Achievements.reward_text({"deck": "spectral", "item": "back"}), "Spectral card back")
@@ -90,14 +105,15 @@ func test_run_tracks_lowest_health_shop_buys_and_flawless_bosses() -> void:
 	r.player.take_damage(2)
 	assert_eq(r.player.lowest_health, r.player.max_health - 10, "a fully blocked hit is no damage")
 	assert_eq(r.summary().shop_buys, 0)
-	assert_true(r.summary().has("flawless_bosses"))
+	assert_eq(r.summary().boss_damage_min, -1, "no boss beaten yet")
+	assert_eq(Achievements.facts(cfg, r.summary(), Meta.empty_profile()).boss_damage, 9999, "no boss: never meets a max")
 	assert_eq(r.summary().relics, [])
 
 func test_a_bot_run_reports_every_fact() -> void:
 	var r := Run.start(cfg, 21)
 	Bots.play_run(r, "strong")
 	var f := Achievements.facts(cfg, r.summary(), Meta.empty_profile())
-	for k in ["win", "challenge", "hands", "exact_catches", "critical_catches", "companion_rank", "flawless_bosses",
+	for k in ["win", "challenge", "hands", "exact_catches", "critical_catches", "companion_rank", "boss_damage",
 			"gold_left", "relic_count", "lowest_health", "shop_buys", "damage_taken"]:
 		assert_true(f.has(k), k)
 	assert_true(int(f.damage_taken) == int(r.stats.damage_taken))

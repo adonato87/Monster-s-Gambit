@@ -110,15 +110,15 @@ Status: TO DO · Spec: §18
 **KAN-166 – Release: crash/error log capture and a 'report a bug' path**  
 Status: TO DO · Spec: §18  
 
-## IN PROGRESS (1)
-
-**KAN-143 – Sim: achievement reachability and rarity – every one reachable, none trivial; tune list**  
-Status: IN PROGRESS · Spec: §17 §12.5  
-Depends on: KAN-142  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-143 – Sim: achievement reachability and rarity – every one reachable, none trivial; tune list**  
+Status: TESTING · Spec: §17 §12.5  
+Depends on: KAN-142  
 
 ## PR OPEN (9)
 

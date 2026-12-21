@@ -1706,7 +1706,7 @@
         "KAN-142"
       ],
       "spec": "§17 §12.5",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-143-achievement-rarity",
       "pr": "",
       "blocker": ""

@@ -45,7 +45,7 @@ var stats := {
 	# §15 Trophy row (KAN-130): hand id → times scored
 	"trophy_hands": {}, "trophy_rows": 0,
 	# §17 achievement facts (KAN-142)
-	"flawless_bosses": 0, "shop_buys": 0,
+	"shop_buys": 0, "boss_damage_min": -1, "final_boss_damage": -1,
 }
 
 ## A seed from typed text (title screen, --seed): whole numbers as they are, anything else (words,
@@ -153,8 +153,10 @@ func finish_combat() -> void:
 	if type == Encounter.BOSS:
 		stats.bosses_defeated += 1
 		stats.bosses_beaten.append(act_index)
-		if combat.damage_taken == 0:
-			stats.flawless_bosses += 1
+		var bd := int(stats.boss_damage_min)
+		stats.boss_damage_min = combat.damage_taken if bd < 0 else mini(bd, combat.damage_taken)
+		if act_index == cfg.act_count() - 1:
+			stats.final_boss_damage = combat.damage_taken
 	elif type == Encounter.ELITE:
 		stats.elites_defeated += 1
 	for m in combat.caught:
@@ -377,7 +379,8 @@ func summary() -> Dictionary:
 		"trophy_hands": stats.trophy_hands.duplicate(),
 		"exact_catches": stats.exact_catches,
 		"critical_catches": stats.critical_catches,
-		"flawless_bosses": stats.flawless_bosses,
+		"boss_damage_min": stats.boss_damage_min,  # least damage in a won boss fight, -1 = none
+		"final_boss_damage": stats.final_boss_damage,  # damage in the won final boss fight, -1 = not won
 		"shop_buys": stats.shop_buys,
 		"damage_taken": stats.damage_taken,
 		"relics": Array(player.relics),
