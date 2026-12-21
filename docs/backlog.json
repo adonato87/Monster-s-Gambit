@@ -1550,9 +1550,21 @@
       "title": "Trophy row: three-card hands (spec, core, sim, row UI, rules drawer, combo VFX)",
       "depends_on": [],
       "spec": "§15",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-130-trophy-row",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/145",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-131",
+      "title": "Trophy combo test fights: ./play.sh combo <hand> [auto]",
+      "depends_on": [
+        "KAN-130"
+      ],
+      "spec": "§15",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-131-combo-test-fights",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/146",
       "blocker": ""
     }
   ]

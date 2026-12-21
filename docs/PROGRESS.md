@@ -139,12 +139,13 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-127 | QA-002: reward team LEVEL UP note runs off screen | COMPLETE | KAN-125 | https://github.com/adonato87/Monster-s-Gambit/pull/141 |
 | KAN-128 | QA-003: crowded Elite/Boss reward taller than the screen (needs design decision) | COMPLETE | KAN-125 | https://github.com/adonato87/Monster-s-Gambit/pull/143 |
 | KAN-129 | QA-004: rules book preview line spacing overflows (needs decision) | COMPLETE | KAN-125 | https://github.com/adonato87/Monster-s-Gambit/pull/144 |
-| KAN-130 | Trophy row: three-card hands (spec, core, sim, row UI, rules drawer, combo VFX) | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/145 |
+| KAN-130 | Trophy row: three-card hands (spec, core, sim, row UI, rules drawer, combo VFX) | COMPLETE | – | https://github.com/adonato87/Monster-s-Gambit/pull/145 |
+| KAN-131 | Trophy combo test fights: ./play.sh combo <hand> [auto] | PR OPEN | KAN-130 | https://github.com/adonato87/Monster-s-Gambit/pull/146 |
 <!-- TASKS:END -->
 
 ## Open pull requests
 <!-- PRS:BEGIN -->
-- KAN-130 – Trophy row: three-card hands (spec, core, sim, row UI, rules drawer, combo VFX): https://github.com/adonato87/Monster-s-Gambit/pull/145 (branch `feature/KAN-130-trophy-row`)
+- KAN-131 – Trophy combo test fights: ./play.sh combo <hand> [auto]: https://github.com/adonato87/Monster-s-Gambit/pull/146 (branch `feature/KAN-131-combo-test-fights`)
 <!-- PRS:END -->
 
 ## Session log
@@ -226,6 +227,9 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 - Every non-boss catch fills a row of 3 (from Act 1 floor 4); a full row pays its best 3-card hand: Straight Flush, Three of a Kind, Flush, Straight, Pair (§15). The row empties each fight. Essence (P-07 Part A) is on hold; KAN-076/078/079/080 are BLOCKED and KAN-077 is replaced by this task.
 - UI: the TROPHY ROW panel (top right) with a "next card makes…" hint, the HANDS chart drawer, and the combo VFX (toggle `trophy_combo`). Simulator: per-hand counts and share of rows, `hands=0`. QA: `--qa-mode`. `./play.sh act2|act3` for playtesting later Acts.
 - Balance: 40% → ~47.5% wins for the strong bot; Flush trimmed to +3 Block, Straight Flush relic works at once (`docs/BALANCE.md`).
+
+### 2026-12-21 – KAN-131 (Trophy combo test fights)
+- `./play.sh combo <hand> [auto]` opens an unsaved Act 2 fight with two of the hand's cards in the Trophy row and the third in the lineup (10 catch attempts a turn); `./play.sh combo all` scores every hand in turn and prints PASS/FAIL. Owner request: a way to see each combination work.
 
 ## Next available task
 See the TO DO column of `docs/KANBAN.md`.

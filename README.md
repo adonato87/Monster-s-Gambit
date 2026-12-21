@@ -9,13 +9,29 @@ A single-player roguelike deck-builder built in Godot 4: roll dice, bend them wi
 
 ## Running
 - `./play.sh` opens the title screen; `./play.sh 1234` jumps straight into a run with seed 1234. A run is three Acts: map, fights, rewards, shops, rests, treasure and bosses.
-- Runs save automatically after every action (`user://run_save.json`); **Continue** on the title screen picks up exactly where you left off, even mid-roll. `./play.sh continue` resumes straight away. For playtesting, `./play.sh act2` (or `act3`, optionally followed by a seed) starts a fresh, unsaved run at that Act. During a run, **Esc** (or the top-right **Menu** button) pauses: Resume, How to Play, Settings, Main Menu (the run stays saved) or Quit. A save is the seed plus the action log, replayed through the deterministic core.
+- Runs save automatically after every action (`user://run_save.json`); **Continue** on the title screen picks up exactly where you left off, even mid-roll. `./play.sh continue` resumes straight away. For playtesting, `./play.sh act2` (or `act3`, optionally followed by a seed) starts a fresh, unsaved run at that Act. To try each Trophy hand, see [Trophy hand test fights](#trophy-hand-test-fights). During a run, **Esc** (or the top-right **Menu** button) pauses: Resume, How to Play, Settings, Main Menu (the run stays saved) or Quit. A save is the seed plus the action log, replayed through the deterministic core.
 - Finished runs are kept in `user://history.json`: the title screen shows your record (runs, wins, best points, furthest Act) and **Past runs** lists recent results with a button to play any run's seed again.
 - `./simulate.sh [runs] [simple|strong]` runs headless bot runs and prints balance stats (see `docs/BALANCE.md`).
 - Open the folder in Godot 4.8+ and press Play.
 - Tests: `./run_tests.sh` (needs `godot4` on PATH, or set `GODOT=/path/to/godot`). Besides the rule tests, `test_ui_playthrough` has a bot play whole runs by pressing the real buttons and cards on every screen (title → map → fights → rewards/shops/rests/treasure → bosses → summary). Tests use their own save, settings and history files.
 
 Font: Jersey 10 (SIL OFL, see `Assets/fonts/Jersey10-OFL.txt`).
+
+## Trophy hand test fights
+
+Each command opens an unsaved Act 2 fight with two of the hand's cards already in the **Trophy row** (top right) and the third in the lineup. Catch that card and the hand scores. You get 10 catch attempts a turn, and your saved run is not touched.
+
+| Command | In the row | Catch | Result |
+|---|---|---|---|
+| `./play.sh combo straight_flush` (or `sf`) | 6♥ 7♥ | 8♥ | Straight Flush: random relic, heal to full, +1 catch attempt, +3 Block |
+| `./play.sh combo three` | 7♠ 7♥ | 7♦ | Three of a Kind: +3 max Health, heal 3 |
+| `./play.sh combo flush` | 4♦ 8♦ | Q♦ | Flush: +3 Block |
+| `./play.sh combo straight` | 6♣ 7♦ | 8♠ | Straight: +1 catch attempt this turn |
+| `./play.sh combo pair` | 7♠ 7♥ | 9♣ | Pair: +2 gold |
+| `./play.sh combo none` | 4♣ 8♦ | Q♠ | a full row with no hand: pays nothing |
+
+- Add `auto` (e.g. `./play.sh combo flush auto`) and the game catches the third card for you.
+- `./play.sh combo all` plays every hand in turn, one fight each, and prints a PASS/FAIL line per hand in the terminal, ending with `COMBO TEST: 6/6 passed`.
 
 ## How to play
 

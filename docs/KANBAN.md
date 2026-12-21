@@ -24,11 +24,12 @@ _empty_
 
 ## PR OPEN (1)
 
-**KAN-130 – Trophy row: three-card hands (spec, core, sim, row UI, rules drawer, combo VFX)**  
+**KAN-131 – Trophy combo test fights: ./play.sh combo <hand> [auto]**  
 Status: PR OPEN · Spec: §15  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/145  
+Depends on: KAN-130  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/146  
 
-## COMPLETE (122)
+## COMPLETE (123)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -624,6 +625,10 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/143
 Status: COMPLETE · Spec: docs/qa/report.md  
 Depends on: KAN-125  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/144  
+
+**KAN-130 – Trophy row: three-card hands (spec, core, sim, row UI, rules drawer, combo VFX)**  
+Status: COMPLETE · Spec: §15  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/145  
 
 ## BLOCKED (5)
 

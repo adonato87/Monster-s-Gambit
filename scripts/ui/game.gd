@@ -91,14 +91,16 @@ func _ready() -> void:
 	help_button.position = Vector2(W - 136, 6)
 	help_button.pressed.connect(open_rules)
 	add_child(help_button)
-	if _arg("goto") not in ["", "title", "rules", "history", "settings"] or _arg("relics") != "":
+	if _arg("goto") not in ["", "title", "rules", "history", "settings"] or _arg("relics") != "" or _arg("combo") != "":
 		autosave = false
 	if _arg("continue") != "" and continue_run():
 		pass
-	elif skip_title or (_arg("seed") != "" and _arg("goto") != "title") or (_arg("goto") not in ["", "title", "rules", "history", "settings"]):
+	elif skip_title or _arg("combo") != "" or (_arg("seed") != "" and _arg("goto") != "title") or (_arg("goto") not in ["", "title", "rules", "history", "settings"]):
 		new_run(_seed_from_args())
 	else:
 		show_title()
+	if _arg("combo") != "":
+		_combo_test(_arg("combo"), _arg("combo-auto") != "")
 	if _arg("shot") != "":
 		_screenshot_mode(_arg("shot"))
 	elif _arg("goto") in ["act2", "act3"]:
@@ -318,6 +320,45 @@ func _seed_from_args() -> int:
 		return Run.seed_from_text(s)
 	randomize()
 	return randi() % 1000000
+
+## KAN-131: `--combo=<hand>|all [--combo-auto]` (`./play.sh combo <hand> [auto]`) opens an unsaved Act 2
+## fight with two of the hand's cards already in the Trophy row (DebugJump.COMBOS) and the third in the
+## lineup. You catch it yourself (10 attempts a turn), or with --combo-auto the game catches it and
+## prints PASS/FAIL per hand ("all" runs every hand that way, one fight each).
+func _combo_test(name: String, auto: bool) -> void:
+	var hands: Array = DebugJump.COMBOS.keys() if name == "all" else [DebugJump.combo_hand(name)]
+	if hands.has(""):
+		print("Unknown hand '%s'. Use one of: %s, all" % [name, ", ".join(DebugJump.COMBOS.keys())])
+		get_tree().quit(1)
+		return
+	if name == "all":
+		auto = true  # one fight per hand, one after another
+	var passed := 0
+	for hand in hands:
+		var cards: Array = DebugJump.COMBOS[hand]
+		var shown := "%s %s in the row; catch %s" % [Card.from_code(cards[0]).label(), Card.from_code(cards[1]).label(), Card.from_code(cards[2]).label()]
+		DebugJump.combo_fight(run, hand)
+		show_current()
+		var want := "no hand" if hand == "none" else Trophies.hand_name(cfg, hand)
+		current._log("COMBO TEST: %s → %s" % [shown, want])
+		if not auto:
+			return
+		await get_tree().create_timer(1.5).timeout
+		var got := ""
+		var paid := {}
+		for code in [cards[2]]:
+			var ev: Array = DebugJump.combo_catch(run, code)
+			for e in ev:
+				if e.get("type", "") == "trophy_hand":
+					got = str(e.hand)
+					paid = e.get("paid", {})
+			current._handle(ev)
+			await get_tree().create_timer(1.0).timeout
+		var ok: bool = got == ("" if hand == "none" else str(hand))
+		passed += 1 if ok else 0
+		print("COMBO %-16s %s  cards %s  scored %s  paid %s" % [hand, "PASS" if ok else "FAIL", " ".join(cards), got if got != "" else "nothing", paid])
+		await get_tree().create_timer(TrophyCombo.duration(hand) + 1.0).timeout
+	print("COMBO TEST: %d/%d passed" % [passed, hands.size()])
 
 ## `--shot=path` saves a screenshot and quits. `--goto=map|combat|boss|shop|rest|treasure|reward`
 ## moves the run to that screen first; `--demo` also targets/rolls in combat.
