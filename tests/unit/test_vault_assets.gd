@@ -3,7 +3,7 @@
 extends TestCase
 
 ## Decks whose art is in Assets/Vault/<deck>/. Grows as KAN-134..136 land.
-const BUILT := ["frostbite"]
+const BUILT := ["frostbite", "ember"]
 const SUITS := ["hearts", "diamonds", "clubs", "spades"]
 
 func test_built_decks_are_complete() -> void:
