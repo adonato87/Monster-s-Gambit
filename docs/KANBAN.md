@@ -114,13 +114,11 @@ Status: TO DO · Spec: §18
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-143 – Sim: achievement reachability and rarity – every one reachable, none trivial; tune list**  
-Status: TESTING · Spec: §17 §12.5  
-Depends on: KAN-142  
+_empty_
 
-## PR OPEN (9)
+## PR OPEN (10)
 
 **KAN-134 – Art: Frostbite deck – 52 cards + card back (starter tier)**  
 Status: PR OPEN · Spec: §16  
@@ -166,6 +164,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/157
 Status: PR OPEN · Spec: §17  
 Depends on: KAN-141, KAN-137  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/158  
+
+**KAN-143 – Sim: achievement reachability and rarity – every one reachable, none trivial; tune list**  
+Status: PR OPEN · Spec: §17 §12.5  
+Depends on: KAN-142  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/159  
 
 ## COMPLETE (127)
 

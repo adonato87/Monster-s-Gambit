@@ -1706,9 +1706,9 @@
         "KAN-142"
       ],
       "spec": "§17 §12.5",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-143-achievement-rarity",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/159",
       "blocker": ""
     },
     {
