@@ -134,13 +134,11 @@ Status: TO DO · Spec: §18
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-138 – Sim: leftover-gold distribution per bot/Challenge level → price table (no deck in one run; runs-to-complete per deck)**  
-Status: TESTING · Spec: §16 §12.5  
-Depends on: KAN-137  
+_empty_
 
-## PR OPEN (4)
+## PR OPEN (5)
 
 **KAN-134 – Art: Frostbite deck – 52 cards + card back (starter tier)**  
 Status: PR OPEN · Spec: §16  
@@ -161,6 +159,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/153
 Status: PR OPEN · Spec: §16 §14.1  
 Depends on: KAN-132  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/150  
+
+**KAN-138 – Sim: leftover-gold distribution per bot/Challenge level → price table (no deck in one run; runs-to-complete per deck)**  
+Status: PR OPEN · Spec: §16 §12.5  
+Depends on: KAN-137  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/154  
 
 ## COMPLETE (127)
 
