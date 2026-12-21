@@ -68,15 +68,11 @@ Depends on: KAN-146, KAN-148, KAN-149, KAN-164, KAN-165
 Status: BACKLOG · Spec: §18  
 Depends on: KAN-169, KAN-168  
 
-## TO DO (12)
+## TO DO (11)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: TO DO · Spec: §13 §14  
 Depends on: KAN-069, KAN-072, KAN-073  
-
-**KAN-144 – UI: Achievements page + unlock toast + reward preview**  
-Status: TO DO · Spec: §17  
-Depends on: KAN-142, KAN-139  
 
 **KAN-147 – Release: asset license audit – fonts (Jersey10 OFL), every music track incl. build/music_preview, SFX, art, shaders**  
 Status: TO DO · Spec: §18  
@@ -110,9 +106,11 @@ Status: TO DO · Spec: §18
 **KAN-166 – Release: crash/error log capture and a 'report a bug' path**  
 Status: TO DO · Spec: §18  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-144 – UI: Achievements page + unlock toast + reward preview**  
+Status: IN PROGRESS · Spec: §17  
+Depends on: KAN-142, KAN-139  
 
 ## TESTING (0)
 

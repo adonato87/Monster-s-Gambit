@@ -1719,8 +1719,8 @@
         "KAN-139"
       ],
       "spec": "§17",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-144-achievements-ui",
       "pr": "",
       "blocker": ""
     },
