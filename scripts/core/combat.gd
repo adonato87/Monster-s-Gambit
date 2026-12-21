@@ -43,6 +43,16 @@ var relic_triggers := {}
 var cards_played := {}
 var exact_catches := 0
 var critical_catches := 0
+## §15 Trophy row (KAN-130): Monsters caught since the row last emptied, in catch order. Bosses never
+## enter it. When it fills, the best hand pays at once and it empties. Off when trophy_enabled is false.
+var trophy_enabled := false
+var trophy_row: Array[Monster] = []
+## Hands scored this encounter: hand id → count (run highlights, simulator).
+var trophy_hands := {}
+## Full rows this encounter, hand or not (simulator: share of rows per hand).
+var trophy_rows_full := 0
+## The Act this fight is in (Straight Flush relics use the Act's rarity weights).
+var act_index := 0
 
 ## Rule modifiers set by relics / bosses (KAN-011, KAN-012). Read every turn.
 var mods := {
@@ -493,10 +503,57 @@ func _hit(m: Monster, result: Dictionary) -> Array:
 		ev.append({"type": "gold", "amount": g, "source": "treasure"})
 	for h in catch_hooks:
 		ev.append_array(h.call(self, m, result))
+	if trophy_enabled and not m.is_boss and m.card != null:
+		ev.append_array(_add_to_row(m))
 	if m.is_boss:
 		ev.append_array(_win("boss_caught"))
 	elif lineup.is_empty() and encounter_deck.is_empty():
 		ev.append_array(_win("cleared"))
+	return ev
+
+## §15: a caught Monster joins the Trophy row; a full row pays its best hand and empties.
+func _add_to_row(m: Monster) -> Array:
+	trophy_row.append(m)
+	var ev := [{"type": "trophy_row", "monster": m.id, "code": m.card.code(), "row": trophy_row.map(func(t): return t.card.code())}]
+	if trophy_row.size() < Trophies.row_size(cfg):
+		return ev
+	var cards := trophy_row.map(func(t): return t.card)
+	var hand := Trophies.best_hand(cfg, cards)
+	var codes := cards.map(func(c): return c.code())
+	trophy_row.clear()
+	trophy_rows_full += 1
+	if hand == "":
+		ev.append({"type": "trophy_hand", "hand": "", "cards": codes})
+		return ev
+	trophy_hands[hand] = int(trophy_hands.get(hand, 0)) + 1
+	var pay := Trophies.payout(cfg, hand)
+	var got := {"gold": 0, "block": 0, "heal": 0, "max_health": 0, "attempts": 0, "relic": ""}
+	if int(pay.max_health) > 0:
+		player.max_health += int(pay.max_health)
+		got.max_health = int(pay.max_health)
+	if int(pay.heal) > 0:
+		got.heal = player.heal(int(pay.heal))
+	if int(pay.block) > 0:
+		player.block += int(pay.block)
+		got.block = int(pay.block)
+	if int(pay.attempts) > 0:
+		attempts_left += int(pay.attempts)
+		got.attempts = int(pay.attempts)
+	var gold := int(pay.gold)
+	if int(pay.relic) > 0:
+		# The run's RNG (§12.2), drawn only on a Straight Flush; the relic works at once (start-of-fight
+		# effects such as starting Block wait for the next fight).
+		var ids := Relics.random_ids(cfg, rng, player, 1, act_index)
+		if not ids.is_empty() and Relics.acquire(cfg, player, ids[0]):
+			Relics.apply_one(cfg, self, ids[0])
+			got.relic = ids[0]
+		else:
+			gold += int(pay.fallback_gold)
+	if gold > 0:
+		player.gold += gold
+		gold_gained += gold
+		got.gold = gold
+	ev.append({"type": "trophy_hand", "hand": hand, "cards": codes, "paid": got})
 	return ev
 
 ## Damage outside the Enemy response (boss strikes, KAN-087). Block absorbs it; may end the run.
@@ -572,6 +629,9 @@ func _regenerate() -> Array:
 			continue
 		var back: Monster = caught[idx]
 		caught.remove_at(idx)
+		if trophy_row.has(back):  # §15: it leaves the unfinished Trophy row too
+			trophy_row.erase(back)
+			ev.append({"type": "trophy_row", "monster": back.id, "removed": true, "row": trophy_row.map(func(t): return t.card.code())})
 		_reset_monster(back)
 		encounter_deck.append(back)
 		done += 1

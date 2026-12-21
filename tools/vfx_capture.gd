@@ -136,3 +136,68 @@ func _scene_boss_intro() -> void:
 	crop = Rect2i(270, 0, 1010, 400)
 	steps[-12] = func(): DebugJump.go(game, game.run, "boss")
 	steps[6] = func(): game.show_current()
+
+## ---- §15 Trophy row (KAN-130) -----------------------------------------------------------------
+## An Act 2 fight with a hand-picked lineup; each step catches one Monster through the real combat
+## API (dice set to an exact total, as the tests do) and lets the screen handle the events.
+
+## Starts an Act 2 fight whose lineup and deck are the given card codes (in order).
+func _trophy_fight(codes: Array) -> void:
+	game.run._begin_act(1)
+	game.run.enter_node(game.run.available_nodes()[0])
+	var ms: Array[Monster] = []
+	for code in codes:
+		ms.append(Monster.from_code(code, game.run.cfg, ["fierce"]))
+	game.run.combat.encounter_deck = ms
+	game.run.combat.trophy_enabled = true
+	game.run.player.health = game.run.player.max_health
+	game.show_current()
+
+func _trophy_catch(code: String) -> void:
+	var c: Combat = _combat().combat
+	for m in c.lineup:
+		if m.card.code() == code:
+			c.attempts_left = maxi(c.attempts_left, 1)
+			c.select_target(m.id)
+			c.roll(2)
+			var v := m.value(game.run.cfg)
+			c.dice = [1, v - 1] if v <= 7 else [v - 6, 6]
+			_combat()._handle(c.confirm())
+			return
+	push_error("not in lineup: " + code)
+
+func _trophy_scene(lineup: Array, catches: Array, gap: int, tail: int) -> void:
+	game.skip_title = true
+	root.add_child(game)
+	steps[-12] = func(): _trophy_fight(lineup)
+	for i in catches.size():
+		var code: String = catches[i]
+		steps[8 + i * gap] = func(): _trophy_catch(code)
+	length = 8 + (catches.size() - 1) * gap + tail
+
+func _scene_trophy_straight_flush() -> void:
+	_trophy_scene(["5H", "6H", "9S", "2C", "7H"], ["5H", "6H", "7H"], 14, 90)
+	crop = Rect2i(280, 0, 1000, 400)
+
+func _scene_trophy_three() -> void:
+	_trophy_scene(["9S", "2C", "9C", "4D", "9D"], ["9S", "9C", "9D"], 14, 72)
+	crop = Rect2i(280, 0, 1000, 400)
+
+func _scene_trophy_flush() -> void:
+	_trophy_scene(["2D", "6S", "8D", "4C", "KD"], ["2D", "8D", "KD"], 14, 62)
+	crop = Rect2i(280, 0, 1000, 400)
+
+func _scene_trophy_pair() -> void:
+	_trophy_scene(["7S", "3D", "7H", "QC", "2C"], ["7S", "7H", "2C"], 14, 50)
+	crop = Rect2i(280, 0, 1000, 400)
+
+func _scene_trophy_straight() -> void:
+	_trophy_scene(["4C", "9H", "5D", "JS", "6S"], ["4C", "5D", "6S"], 14, 55)
+	crop = Rect2i(280, 0, 1000, 400)
+
+## The HANDS note swings the chart open, it stays a moment, then swings shut.
+func _scene_trophy_drawer() -> void:
+	_trophy_scene(["5H", "6H", "9S", "2C", "7H"], ["5H", "6H"], 10, 70)
+	steps[30] = func(): _combat()._toggle_trophy_chart()
+	steps[66] = func(): _combat()._toggle_trophy_chart()
+	crop = Rect2i(0, 0, 1280, 720)

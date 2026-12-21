@@ -8,34 +8,26 @@
 Status: BACKLOG · Spec: §13 §14  
 Depends on: KAN-069, KAN-072, KAN-073  
 
-## TO DO (2)
+## TO DO (0)
 
-**KAN-128 – QA-003: crowded Elite/Boss reward taller than the screen (needs design decision)**  
-Status: TO DO · Spec: docs/qa/report.md  
-Depends on: KAN-125  
+_empty_
 
-**KAN-129 – QA-004: rules book preview line spacing overflows (needs decision)**  
-Status: TO DO · Spec: docs/qa/report.md  
-Depends on: KAN-125  
-
-## IN PROGRESS (2)
+## IN PROGRESS (1)
 
 **KAN-073 – Bots/simulator + balance pass: Mastery, Trainer perks, Challenge tiers**  
 Status: IN PROGRESS · Spec: §14.4 §12.5  
 Depends on: KAN-070  
 
+## TESTING (1)
+
 **KAN-130 – Trophy row: three-card hands (spec, core, sim, row UI, rules drawer, combo VFX)**  
-Status: IN PROGRESS · Spec: §15  
-
-## TESTING (0)
-
-_empty_
+Status: TESTING · Spec: §15  
 
 ## PR OPEN (0)
 
 _empty_
 
-## COMPLETE (120)
+## COMPLETE (122)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -621,6 +613,16 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/140
 Status: COMPLETE · Spec: docs/qa/report.md  
 Depends on: KAN-125  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/141  
+
+**KAN-128 – QA-003: crowded Elite/Boss reward taller than the screen (needs design decision)**  
+Status: COMPLETE · Spec: docs/qa/report.md  
+Depends on: KAN-125  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/143  
+
+**KAN-129 – QA-004: rules book preview line spacing overflows (needs decision)**  
+Status: COMPLETE · Spec: docs/qa/report.md  
+Depends on: KAN-125  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/144  
 
 ## BLOCKED (5)
 

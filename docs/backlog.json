@@ -1528,9 +1528,9 @@
         "KAN-125"
       ],
       "spec": "docs/qa/report.md",
-      "status": "TO DO",
-      "branch": "",
-      "pr": "",
+      "status": "COMPLETE",
+      "branch": "fix/ui-reward-gold-columns",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/143",
       "blocker": ""
     },
     {
@@ -1540,9 +1540,9 @@
         "KAN-125"
       ],
       "spec": "docs/qa/report.md",
-      "status": "TO DO",
-      "branch": "",
-      "pr": "",
+      "status": "COMPLETE",
+      "branch": "fix/ui-rules-preview-spacing",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/144",
       "blocker": ""
     },
     {
@@ -1550,7 +1550,7 @@
       "title": "Trophy row: three-card hands (spec, core, sim, row UI, rules drawer, combo VFX)",
       "depends_on": [],
       "spec": "§15",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-130-trophy-row",
       "pr": "",
       "blocker": ""

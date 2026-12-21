@@ -8,6 +8,7 @@
       "type": "normal",
       "monsters": ["7C", "6H", "3D", "8S", "7H"],
       "catchAttempts": 3,
+      "trophyRow": false,
       "lineupSize": 3
     }
   ]

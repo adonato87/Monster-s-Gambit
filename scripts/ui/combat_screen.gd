@@ -71,6 +71,13 @@ var hint_frame: Panel
 var hint := {}
 var _hint_t := 0.0
 var dice_views: Array[TextureRect] = []
+## §15 Trophy row (KAN-130): the three slots right of the lineup, and the hand chart it opens.
+var trophy_view: TrophyRowView
+var trophy_drawer: TrophyDrawer
+## Monster id → the row slot its caught card flies to (from this batch's trophy_row events).
+var _row_slot_for := {}
+## Until when the screen waits before leaving, so a winning catch's hand is seen (UI timing only).
+var _trophy_busy_until := 0.0
 ## KAN-049: End Turn stands down briefly after use, so a double-click (or E pressed twice) can't
 ## end the next turn too. The Monsters' attack plays out in that time.
 const END_TURN_LOCK := 0.5
@@ -378,6 +385,10 @@ func _handle(events: Array) -> void:
 		return
 	var roll_anim := false
 	var spin_dice: Array = []  # KAN-081: dice a reroll card changed; they spin on their own
+	_row_slot_for.clear()
+	for e in events:
+		if e.type == "trophy_row" and not e.get("removed", false):
+			_row_slot_for[int(e.monster)] = (e.row as Array).size() - 1
 	for e in events:
 		VFX.combat_events.emit(self, [e])  # KAN-117: visual effects only (vfx/), never game state
 		match e.type:
@@ -472,6 +483,11 @@ func _handle(events: Array) -> void:
 			"regenerate":
 				_float_text("Regenerate!", Vector2(PLAY_X + 330, 300), UITheme.ORANGE, 32)
 				_log("A Monster regenerated and returned to the deck")
+			"trophy_row":
+				if e.get("removed", false):
+					_log("It left the Trophy row too")
+			"trophy_hand":
+				_on_trophy_hand(e)
 			"victory":
 				_sfx("victory")
 				_on_victory()
@@ -503,6 +519,8 @@ func _finish_later() -> void:
 		run.finish_combat()
 		game._update_settings_button()  # a lost run is over: Menu → Settings
 	await get_tree().create_timer(1.1).timeout
+	while Time.get_ticks_msec() / 1000.0 < _trophy_busy_until:  # §15: let the winning hand show
+		await get_tree().process_frame
 	while Modal.any_open(get_tree()):
 		await get_tree().process_frame
 	game.show_current()
@@ -510,6 +528,8 @@ func _finish_later() -> void:
 # ---- rendering ---------------------------------------------------------------------------------------------
 
 func _refresh() -> void:
+	if trophy_view:
+		trophy_view.refresh()
 	_render_stats()
 	_render_lineup()
 	_render_dice()
@@ -1238,6 +1258,65 @@ func _float_text(text: String, pos: Vector2, color: Color, size := 30) -> void:
 	tw.tween_property(l, "modulate:a", 0.0, 0.5).set_delay(0.5)
 	tw.chain().tween_callback(l.queue_free)
 
+## §15: a full Trophy row scored. The hand's name and payout always show as text; with the
+## trophy_combo effect on (vfx/effects/trophy_combo.gd) the effect celebrates it instead.
+func _on_trophy_hand(e: Dictionary) -> void:
+	var hand := str(e.hand)
+	var hold := 1.0
+	if hand == "":
+		_log("Trophy row: %s – no hand" % _codes_label(e.cards))
+		_float_text("No hand", Vector2(TrophyRowView.X - 20, 330), UITheme.UMBER, 22)
+	else:
+		hold = TrophyCombo.duration(hand)
+		var nm := Trophies.hand_name(cfg, hand)
+		var pay := payout_text(e.paid)
+		_log("[color=#ffd35a]%s! %s[/color] (%s)" % [nm, pay, _codes_label(e.cards)])
+		if not VFXSettings.enabled(TrophyCombo.TOGGLE):
+			_float_text("%s!  %s" % [nm.to_upper(), pay], Vector2(PLAY_X + 220, 330), TrophyRowView.TIER_COLORS.get(hand, UITheme.CREAM), 34)
+		_sfx(TrophyCombo.SOUND.get(hand, "coin"))
+	trophy_view.hold(e.cards, hold + 0.55)
+	_trophy_busy_until = Time.get_ticks_msec() / 1000.0 + hold + 0.55
+
+## What a scored hand paid, in words ("+1 catch attempt, +4 Block").
+func payout_text(paid: Dictionary) -> String:
+	var parts := []
+	if int(paid.get("attempts", 0)) > 0:
+		parts.append("+%d catch attempt" % int(paid.attempts))
+	if int(paid.get("block", 0)) > 0:
+		parts.append("+%d Block" % int(paid.block))
+	if int(paid.get("max_health", 0)) > 0:
+		parts.append("+%d max Health" % int(paid.max_health))
+	if int(paid.get("heal", 0)) > 0:
+		parts.append("+%d HP" % int(paid.heal))
+	if int(paid.get("gold", 0)) > 0:
+		parts.append("+%d gold" % int(paid.gold))
+	if str(paid.get("relic", "")) != "":
+		parts.append("relic: %s" % str(Relics.get_def(cfg, paid.relic).get("name", paid.relic)))
+	return ", ".join(parts)
+
+func _codes_label(codes: Array) -> String:
+	return " ".join(codes.map(func(c): return Card.from_code(c).label()))
+
+## The HANDS note: swings the chart open, or shut if it is open.
+func _toggle_trophy_chart() -> void:
+	if is_instance_valid(trophy_drawer) and not trophy_drawer.is_closing():
+		trophy_drawer.close()
+		return
+	trophy_drawer = TrophyDrawer.open(self, cfg, _heading_for())
+
+## The best hand a catch from the lineup could finish now (highlighted in the chart), or "".
+func _heading_for() -> String:
+	var row := combat.trophy_row.map(func(m): return m.card)
+	var order := Trophies.order(cfg)
+	var best := ""
+	for m in combat.lineup:
+		if m.is_boss:
+			continue
+		var h := Trophies.completes(cfg, row, m.card)
+		if h != "" and (best == "" or order.find(h) < order.find(best)):
+			best = h
+	return best
+
 ## A copy of the caught Monster's card arcs to the Points counter and shrinks away.
 func _fly_to_score(monster_id: int) -> void:
 	for slot in lineup_box.get_children():
@@ -1252,6 +1331,11 @@ func _fly_to_score(monster_id: int) -> void:
 				ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
 				fx_layer.add_child(ghost)
 				var dest := lbl_points.global_position + Vector2(60, -40)
+				# §15: a Monster that joins the Trophy row flies to its slot instead
+				if _row_slot_for.has(monster_id) and trophy_view and trophy_view.visible:
+					var si: int = mini(int(_row_slot_for[monster_id]), trophy_view.slots.size() - 1)
+					dest = trophy_view.slots[si].global_position + TrophyRowView.SLOT / 2.0 - v.size * 0.27
+					trophy_view.arrive(si, 0.5)
 				var tw := create_tween().set_parallel(true)
 				tw.tween_property(ghost, "global_position", dest, 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 				tw.tween_property(ghost, "scale", Vector2(0.15, 0.15), 0.55).set_ease(Tween.EASE_IN)
@@ -1470,6 +1554,11 @@ func _build_ui() -> void:
 	lbl_rule.add_theme_font_size_override("font_size", 22)
 	lbl_rule.add_theme_color_override("font_color", Color("ffd35a"))
 	rule_panel.add_child(lbl_rule)
+
+	# §15 Trophy row: the strip right of the lineup, under the ? / Menu buttons (x 1136–1272, y 54–360).
+	trophy_view = TrophyRowView.new().setup(cfg, combat)
+	trophy_view.open_chart.connect(_toggle_trophy_chart)
+	add_child(trophy_view)
 
 	hint_frame = Panel.new()
 	var fs := StyleBoxFlat.new()

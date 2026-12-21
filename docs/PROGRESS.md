@@ -137,9 +137,9 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-125 | Visual QA harness + report (1,000 seeded runs) | COMPLETE | KAN-124 | https://github.com/adonato87/Monster-s-Gambit/pull/142 |
 | KAN-126 | QA-001: node-screen message under the ? / Menu buttons | COMPLETE | KAN-125 | https://github.com/adonato87/Monster-s-Gambit/pull/140 |
 | KAN-127 | QA-002: reward team LEVEL UP note runs off screen | COMPLETE | KAN-125 | https://github.com/adonato87/Monster-s-Gambit/pull/141 |
-| KAN-128 | QA-003: crowded Elite/Boss reward taller than the screen (needs design decision) | TO DO | KAN-125 | – |
-| KAN-129 | QA-004: rules book preview line spacing overflows (needs decision) | TO DO | KAN-125 | – |
-| KAN-130 | Trophy row: three-card hands (spec, core, sim, row UI, rules drawer, combo VFX) | IN PROGRESS | – | – |
+| KAN-128 | QA-003: crowded Elite/Boss reward taller than the screen (needs design decision) | COMPLETE | KAN-125 | https://github.com/adonato87/Monster-s-Gambit/pull/143 |
+| KAN-129 | QA-004: rules book preview line spacing overflows (needs decision) | COMPLETE | KAN-125 | https://github.com/adonato87/Monster-s-Gambit/pull/144 |
+| KAN-130 | Trophy row: three-card hands (spec, core, sim, row UI, rules drawer, combo VFX) | TESTING | – | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
@@ -221,6 +221,11 @@ _none_
 ### 2026-12-18 – KAN-124 (VFX)
 - A Boss fight opens with the Boss card slamming down: a fall from off-screen, a landing squash, one short screen shake and a dust puff (toggle `boss_intro`). It replaces the planned dim + zoom, which would have covered the seal banner. With the toggle off, the Boss flies in like any Monster (KAN-123).
 - Test fixes: the Boss caption layout test runs with VFX off (it measures the settled layout); the KAN-121 treasure test no longer depends on the random map having a treasure room.
+
+### 2026-12-21 – KAN-130 (Trophy row)
+- Every non-boss catch fills a row of 3 (from Act 1 floor 4); a full row pays its best 3-card hand: Straight Flush, Three of a Kind, Flush, Straight, Pair (§15). The row empties each fight. Essence (P-07 Part A) is on hold; KAN-076/078/079/080 are BLOCKED and KAN-077 is replaced by this task.
+- UI: the TROPHY ROW panel (top right) with a "next card makes…" hint, the HANDS chart drawer, and the combo VFX (toggle `trophy_combo`). Simulator: per-hand counts and share of rows, `hands=0`. QA: `--qa-mode`. `./play.sh act2|act3` for playtesting later Acts.
+- Balance: 40% → ~47.5% wins for the strong bot; Flush trimmed to +3 Block, Straight Flush relic works at once (`docs/BALANCE.md`).
 
 ## Next available task
 See the TO DO column of `docs/KANBAN.md`.

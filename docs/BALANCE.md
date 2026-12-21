@@ -329,3 +329,30 @@ The owner beat the 3-catch Witch Queen in one turn and found the Joker easy. Tar
 The card + relic seal on its own changes little (D vs E): the old single random seal sometimes took a whole suit or the best companion. Act 1 is unchanged (King: 0% deaths).
 
 Relic-pair check on H (strong bot, every pair given at the start, 153 × 10 = 1,530 runs, `tools/relic_sim.gd`, which now records `died_in`): the Witch Queen kills 26.2% of the runs that reach her, the Joker 26.4%; 52.5% win (two relics from the start is stronger than finding them). Per relic, when held from the start: Steady Hand 85% wins, Hourglass 68%, Leech Fang 66%; Glass Charm 32%, Near Miss 39%. No pair makes the Joker harmless except Steady Hand pairs (rare; KAN-107 keeps strong pairs to ~20% of runs).
+
+## KAN-130: Trophy row (§15)
+Every non-boss catch fills a row of 3; a full row pays its best hand. Owner goal: something to go for that adds to winning without breaking it open; the hardest combos should add the most, the common ones barely move it. Strong bot, `./simulate.sh 200 strong {1,2} [overrides]`; `hands=0` makes the bot ignore the row. ~4,400 runs in total.
+
+**First payouts** (Flush +5 Block, Straight Flush relic from the next fight), 1,200 runs:
+
+| Setup | Wins |
+|---|---|
+| No row (`trophies.enabled=false`) | 40.0% |
+| Row, bot ignores it (`hands=0`) | 45.3% |
+| Row, bot plans its catch order | 49.3% |
+
+Planning the order is worth about 4 points, so the row rewards reading the lineup. Each hand's payout removed in turn (2,000 runs): Flush added ~3.3 points, Three of a Kind ~2.8, Straight Flush ~0.8, Straight ~0.5, Pair ~0. Flush (1 row in 10) paid too much for how often it comes.
+
+**Chosen payouts** (Flush **+3 Block**; the Straight Flush relic **works at once**), 2,000 runs:
+
+| Setup | Wins | What the hand adds |
+|---|---|---|
+| All hands | **47.5%** | |
+| Without Three of a Kind | 43.5% | ~+4 |
+| Without Flush | 44.5% | ~+3 |
+| Without Straight Flush | 48.8% | not measurable |
+| Without Straight | 49.0% | not measurable |
+
+400 runs per setup is about ±3 points, so this is a ranking, not exact values; Straight Flush comes once every ~3 runs, too rarely to show at this size. No hand comes near "nearly guarantees a win". The owner treats the ~40% figure from KAN-107 as a general guide and playtested the row before any further trim (kept as is).
+
+How often each hand comes with a planning bot (7,671 rows): Straight Flush 1.9%, Three of a Kind 1.9%, Flush 10.0%, Straight 15.5%, Pair 27.9%, no hand 42.7%. The rules drawer shows these as "about 1 row in N".

@@ -127,14 +127,16 @@ func test_companion_actives_data() -> void:
 	for b in ["low", "mid", "high"]:
 		assert_true(int(brace.amount[b]) > 0, "Brace " + b)
 
-## §15.3 / KAN-075: every Trophy hand in the order has a payout definition.
-func test_trophy_hands_data() -> void:
+## §15 / KAN-130: the Trophy row data: every hand in the order has a name, a chart line and a payout,
+## and a Straight Flush's `also` names real hands.
+func test_trophy_row_data() -> void:
 	var cfg := GameConfig.default_config()
-	var th: Dictionary = cfg.get_value("essence.trophy_hands")
-	assert_eq(int(th.size), 3)
-	assert_eq(th.order, ["straight_flush", "three_of_a_kind", "straight", "flush", "pair", "suited_pair"])
-	for h in th.order:
-		assert_true(th.hands.has(h), h)
-		assert_true(str(th.hands[h].name) != "", h)
-	for h in th.hands.straight_flush.pays_as:
-		assert_true(th.hands.has(h), "pays_as " + h)
+	assert_eq(Trophies.row_size(cfg), 3)
+	assert_eq(Trophies.order(cfg), ["straight_flush", "three_of_a_kind", "flush", "straight", "pair"])
+	for h in Trophies.order(cfg):
+		var d := Trophies.def(cfg, h)
+		assert_true(str(d.get("name", "")) != "" and str(d.get("text", "")) != "" and str(d.get("needs", "")) != "", h)
+		var p := Trophies.payout(cfg, h)
+		assert_true(p.values().any(func(v): return int(v) > 0), "pays something: " + h)
+	for h in Trophies.def(cfg, "straight_flush").also:
+		assert_true(Trophies.order(cfg).has(h), "also " + h)
