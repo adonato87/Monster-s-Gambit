@@ -143,7 +143,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-131 | Trophy combo test fights: ./play.sh combo <hand> [auto] | COMPLETE | KAN-130 | https://github.com/adonato87/Monster-s-Gambit/pull/146 |
 | KAN-132 | Spec: Card Vault (§16) – 3 cosmetic decks, leftover gold → Vault, per-card prices, equip rules | COMPLETE | – | https://github.com/adonato87/Monster-s-Gambit/pull/149 |
 | KAN-133 | Tool: deck variant generator (palette swap, border, overlay, shader) from the base card + Monster art | COMPLETE | KAN-132 | https://github.com/adonato87/Monster-s-Gambit/pull/149 |
-| KAN-134 | Art: Frostbite deck – 52 cards + card back (starter tier) | TO DO | KAN-133 | – |
+| KAN-134 | Art: Frostbite deck – 52 cards + card back (starter tier) | IN PROGRESS | KAN-133 | – |
 | KAN-135 | Art: Ember deck – 52 cards + card back (middle tier) | TO DO | KAN-133 | – |
 | KAN-136 | Art: Spectral deck – 52 cards + card back (prestige tier) | TO DO | KAN-133 | – |
 | KAN-137 | Core: Vault in profile – bank leftover gold, buy/own/equip per card, save migration, tests | PR OPEN | KAN-132 | https://github.com/adonato87/Monster-s-Gambit/pull/150 |
