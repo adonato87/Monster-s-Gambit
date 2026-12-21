@@ -243,7 +243,7 @@ static func record_run(cfg: GameConfig, profile: Dictionary, summary: Dictionary
 		unlocked = ch + 1
 	if not profile.has("vault"):
 		profile.vault = Vault.empty()
-	var banked := Vault.bank(cfg, profile.vault, int(summary.get("gold_left", 0)))
+	var banked := Vault.bank(cfg, profile.vault, int(summary.get("gold_left", 0)), ch)
 	var level_after := level_for(cfg, int(profile.trainer_xp))
 	var new_perks := []
 	for i in range(level_before, level_after):

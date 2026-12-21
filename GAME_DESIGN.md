@@ -500,7 +500,7 @@ Every Monster you catch goes into a **row of 3 slots**. When the row is full, th
 Gold left at the end of a run goes into the **Vault**, where it buys new looks for the 52 cards. Looks are cosmetic only: rank, suit and every rule stay the same. Numbers marked [T] are in `data/vault.json`.
 
 ### §16.1 Banking
-- When a run ends, won or lost, its leftover gold is added to the Vault **1:1** [T `bank_rate`]. The run summary shows a "+N banked" line.
+- When a run ends, won or lost, its leftover gold is added to the Vault **1:1** [T `bank_rate`], **+15% per Challenge level** of that run [T `challenge_bonus`], rounded down. At Challenge 5 that's +75%. It makes up for the gold that harder runs and Price Hike cost (KAN-138). The run summary shows a "+N banked" line.
 - Gold spent during a run is gone as before, so every shop asks the player to choose between spending now and banking for later.
 - Debug starts, test fights (`./play.sh combo`, `act2`, `act3`) and tests never bank. The Vault lives in the profile (§14.1), and **Reset progress** clears it.
 
@@ -519,15 +519,15 @@ There are three decks. Each one is a full set of the 52 cards (the card face and
 ### §16.3 Buying
 - Cards are bought **one at a time**, so the price depends on the card [T `prices`]:
 
-| Deck | 2–10 | J, Q, K | Whole deck (48 buyable) | Runs to finish it (Challenge 0 / climbing) |
+| Deck | 2–10 | J, Q, K | Whole deck (48 buyable) | Runs to finish it (Challenge 0 and climbing, with the §16.1 bonus) |
 |---|---|---|---|---|
-| Frostbite | 80 | 160 | 4,800 | 9 / 9–10 |
-| Ember | 160 | 320 | 9,600 | 13–16 / 18–28 more |
-| Spectral | 260 | 520 | 15,600 | 23–26 / 33–41 more |
+| Frostbite | 80 | 160 | 4,800 | 9 |
+| Ember | 160 | 320 | 9,600 | 13–16 more |
+| Spectral | 260 | 520 | 15,600 | 23–26 more |
 
 - **Aces and the card back of each deck can't be bought.** They are achievement rewards (§17).
 - **Deck gates** [T `gates`]: Ember opens once the player owns 12 Frostbite cards, and Spectral once they own 12 Ember cards. Until then the deck shows as locked, with the requirement on it.
-- **Price check (KAN-138):** `tools/vault_sim.gd` plays whole careers, buying one deck at a time. At Challenge 0 a run banks about 600–700 gold (median), and the best run in about 2,800 was 1,167. The whole collection takes about 45–50 runs at Challenge 0. No run bought more than 13 cards, so no deck can be finished in one run. Players who climb Challenge levels bank less (median ~370–480) and take longer.
+- **Price check (KAN-138):** `tools/vault_sim.gd` plays whole careers, buying one deck at a time. At Challenge 0 a run banks about 600–700 gold (median), and the best run in about 2,800 was 1,167. The whole collection takes about 45–50 runs at Challenge 0. Players who climb Challenge levels bank less per run (median ~370–500), but the §16.1 bonus brings them level (46–49 runs). No run bought more than 15 cards, so no deck can be finished in one run.
 - The Vault total can't go below 0, and there are no refunds.
 
 ### §16.4 Showing a look

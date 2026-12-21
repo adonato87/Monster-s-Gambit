@@ -37,6 +37,17 @@ func test_bank_adds_leftover_gold() -> void:
 	assert_eq(v.gold, 437)
 	assert_eq(v.banked_total, 437)
 
+func test_challenge_bonus_banks_more() -> void:
+	var bonus := float(cfg.get_value("vault.challenge_bonus"))
+	assert_true(bonus > 0.0)
+	var v := Vault.empty()
+	assert_eq(Vault.bank(cfg, v, 400, 0), 400)
+	assert_eq(Vault.bank(cfg, v, 400, 5), int(floor(400 * (1.0 + bonus * 5) + 0.0001)))
+	var p := Meta.empty_profile()
+	var s := {"result": "defeat", "caught_codes": [], "kept_codes": [], "family_best": {}, "bosses_beaten": [],
+		"setup": {"challenge": 2, "starter": ""}, "gold_left": 100}
+	assert_eq(Meta.record_run(cfg, p, s).banked, int(floor(100 * (1.0 + bonus * 2) + 0.0001)))
+
 func test_buy_spends_gold_once() -> void:
 	var v := Vault.empty()
 	var p := _price("frostbite", "number")

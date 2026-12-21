@@ -81,9 +81,10 @@ static func is_open(cfg: GameConfig, v: Dictionary, deck: String) -> bool:
 		return deck in deck_ids(cfg)
 	return owned_cards(v, str(g.deck)) >= int(g.count)
 
-## Adds a finished run's leftover gold (§16.1). Returns the amount banked.
-static func bank(cfg: GameConfig, v: Dictionary, leftover_gold: int) -> int:
-	var n := int(floor(maxi(0, leftover_gold) * float(cfg.get_value("vault.bank_rate", 1.0))))
+## Adds a finished run's leftover gold (§16.1), with the Challenge bonus. Returns the amount banked.
+static func bank(cfg: GameConfig, v: Dictionary, leftover_gold: int, challenge := 0) -> int:
+	var rate := float(cfg.get_value("vault.bank_rate", 1.0)) * (1.0 + float(cfg.get_value("vault.challenge_bonus", 0.0)) * maxi(0, challenge))
+	var n := int(floor(maxi(0, leftover_gold) * rate + 0.0001))
 	v.gold = int(v.gold) + n
 	v.banked_total = int(v.banked_total) + n
 	return n
