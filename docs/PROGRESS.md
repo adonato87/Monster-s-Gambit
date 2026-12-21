@@ -150,8 +150,8 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-138 | Sim: leftover-gold distribution per bot/Challenge level → price table (no deck in one run; runs-to-complete per deck) | PR OPEN | KAN-137 | https://github.com/adonato87/Monster-s-Gambit/pull/154 |
 | KAN-139 | UI: Collection screen – browse decks, preview, buy, equip per card or whole deck; end-of-run 'banked' line | PR OPEN | KAN-137, KAN-134 | https://github.com/adonato87/Monster-s-Gambit/pull/155 |
 | KAN-140 | UI: render equipped variants everywhere a card shows (lineup, row, Bestiary, rules book) | PR OPEN | KAN-139 | https://github.com/adonato87/Monster-s-Gambit/pull/156 |
-| KAN-141 | Spec: Achievements (§17) – full list generated from combo scripts (relics, Trophy hands, bosses, Challenge, Bestiary) with Vault rewards | TESTING | KAN-132 | – |
-| KAN-142 | Core: achievement tracking from run log + rewards into the Vault (earn-only cosmetics), tests | BACKLOG | KAN-141, KAN-137 | – |
+| KAN-141 | Spec: Achievements (§17) – full list generated from combo scripts (relics, Trophy hands, bosses, Challenge, Bestiary) with Vault rewards | PR OPEN | KAN-132 | https://github.com/adonato87/Monster-s-Gambit/pull/157 |
+| KAN-142 | Core: achievement tracking from run log + rewards into the Vault (earn-only cosmetics), tests | TO DO | KAN-141, KAN-137 | – |
 | KAN-143 | Sim: achievement reachability and rarity – every one reachable, none trivial; tune list | BACKLOG | KAN-142 | – |
 | KAN-144 | UI: Achievements page + unlock toast + reward preview | BACKLOG | KAN-142, KAN-139 | – |
 | KAN-145 | Playtest round 7: Vault prices and achievements (bugs → own tasks) | BACKLOG | KAN-138, KAN-140, KAN-143, KAN-144 | – |
@@ -191,6 +191,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 - KAN-138 – Sim: leftover-gold distribution per bot/Challenge level → price table (no deck in one run; runs-to-complete per deck): https://github.com/adonato87/Monster-s-Gambit/pull/154 (branch `feature/KAN-138-vault-pricing`)
 - KAN-139 – UI: Collection screen – browse decks, preview, buy, equip per card or whole deck; end-of-run 'banked' line: https://github.com/adonato87/Monster-s-Gambit/pull/155 (branch `feature/KAN-139-collection-screen`)
 - KAN-140 – UI: render equipped variants everywhere a card shows (lineup, row, Bestiary, rules book): https://github.com/adonato87/Monster-s-Gambit/pull/156 (branch `feature/KAN-140-vault-looks`)
+- KAN-141 – Spec: Achievements (§17) – full list generated from combo scripts (relics, Trophy hands, bosses, Challenge, Bestiary) with Vault rewards: https://github.com/adonato87/Monster-s-Gambit/pull/157 (branch `feature/KAN-141-achievements-spec`)
 <!-- PRS:END -->
 
 ## Session log

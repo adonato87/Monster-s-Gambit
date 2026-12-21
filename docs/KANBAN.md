@@ -2,11 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (20)
-
-**KAN-142 – Core: achievement tracking from run log + rewards into the Vault (earn-only cosmetics), tests**  
-Status: BACKLOG · Spec: §17  
-Depends on: KAN-141, KAN-137  
+## BACKLOG (19)
 
 **KAN-143 – Sim: achievement reachability and rarity – every one reachable, none trivial; tune list**  
 Status: BACKLOG · Spec: §17 §12.5  
@@ -84,11 +80,15 @@ Depends on: KAN-146, KAN-148, KAN-149, KAN-164, KAN-165
 Status: BACKLOG · Spec: §18  
 Depends on: KAN-169, KAN-168  
 
-## TO DO (10)
+## TO DO (11)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: TO DO · Spec: §13 §14  
 Depends on: KAN-069, KAN-072, KAN-073  
+
+**KAN-142 – Core: achievement tracking from run log + rewards into the Vault (earn-only cosmetics), tests**  
+Status: TO DO · Spec: §17  
+Depends on: KAN-141, KAN-137  
 
 **KAN-147 – Release: asset license audit – fonts (Jersey10 OFL), every music track incl. build/music_preview, SFX, art, shaders**  
 Status: TO DO · Spec: §18  
@@ -122,13 +122,11 @@ Status: TO DO · Spec: §18
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-141 – Spec: Achievements (§17) – full list generated from combo scripts (relics, Trophy hands, bosses, Challenge, Bestiary) with Vault rewards**  
-Status: TESTING · Spec: §17  
-Depends on: KAN-132  
+_empty_
 
-## PR OPEN (7)
+## PR OPEN (8)
 
 **KAN-134 – Art: Frostbite deck – 52 cards + card back (starter tier)**  
 Status: PR OPEN · Spec: §16  
@@ -164,6 +162,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/155
 Status: PR OPEN · Spec: §16  
 Depends on: KAN-139  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/156  
+
+**KAN-141 – Spec: Achievements (§17) – full list generated from combo scripts (relics, Trophy hands, bosses, Challenge, Bestiary) with Vault rewards**  
+Status: PR OPEN · Spec: §17  
+Depends on: KAN-132  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/157  
 
 ## COMPLETE (127)
 
