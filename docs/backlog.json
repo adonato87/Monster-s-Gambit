@@ -1550,9 +1550,9 @@
       "title": "Trophy row: three-card hands (spec, core, sim, row UI, rules drawer, combo VFX)",
       "depends_on": [],
       "spec": "§15",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-130-trophy-row",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/145",
       "blocker": ""
     }
   ]
