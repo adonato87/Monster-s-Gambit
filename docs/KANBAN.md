@@ -2,7 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (13)
+## BACKLOG (19)
 
 **KAN-146 – Outside playtest: 5–10 new players, 20-run content check (is there still new stuff?), findings → tasks**  
 Status: BACKLOG · Spec: §12.5  
@@ -52,9 +52,33 @@ Depends on: KAN-146, KAN-148, KAN-149, KAN-164, KAN-165
 Status: BACKLOG · Spec: §18  
 Depends on: KAN-169, KAN-168  
 
-**KAN-176 – Trailer end screen script: in-engine end card scene (logo, tagline, Wishlist on Steam, platform marks, release date slot) recorded to the trailer spec; final title from name vetting**  
+**KAN-176 – Release: Trailer end screen script: in-engine end card scene (logo, tagline, Wishlist on Steam, platform marks, release date slot) recorded to the trailer spec; final title from name vetting**  
 Status: BACKLOG · Spec: §18  
 Depends on: KAN-153, KAN-150  
+
+**KAN-178 – Release: Steamworks setup (owner) – app fee, tax/bank forms, app + demo app IDs, store page lead time, SteamPipe depot upload in export.sh**  
+Status: BACKLOG · Spec: §18  
+Depends on: KAN-150  
+
+**KAN-179 – Release: Steam demo – separate demo app with its own page, Act 1 build uploaded via SteamPipe, Valve build review, wishlist button in the demo's end screen**  
+Status: BACKLOG · Spec: §18  
+Depends on: KAN-167, KAN-178, KAN-177, KAN-166  
+
+**KAN-180 – Release: Steam Next Fest – pick the festival, register before its deadline, demo live in time, livestream/broadcast plan, demo update during the fest**  
+Status: BACKLOG · Spec: §18  
+Depends on: KAN-179  
+
+**KAN-181 – Release: creator outreach with the demo – list of YouTube/Twitch creators who cover Balatro-likes and dice/deckbuilders, email template, Steam Curator Connect + Keymailer/Lurkit listing**  
+Status: BACKLOG · Spec: §18  
+Depends on: KAN-179, KAN-158  
+
+**KAN-182 – Release: launch key campaign – Steam keys to creators near release ('you liked X, my game is Y'), reseller vetting, key tracking sheet**  
+Status: BACKLOG · Spec: §18  
+Depends on: KAN-181, KAN-168  
+
+**KAN-183 – Release (optional): private itch.io test build for a few friends before the public Steam demo**  
+Status: BACKLOG · Spec: §18  
+Depends on: KAN-177, KAN-166  
 
 ## TO DO (14)
 
@@ -101,7 +125,7 @@ Status: TO DO · Spec: §18
 **KAN-172 – Clean up stray playtest output (qa_out: full, verify_base, pilot, kan130b/c, trophy_playtest) and keep it tidy**  
 Status: TO DO · Spec: -  
 
-**KAN-177 – Display options: window size presets up to 4K (fit to monitor, remembered), Windowed/Borderless/Fullscreen + VSync, optional pixel-perfect scaling, CRT scanlines tied to the game canvas (not screen pixels); verify at 720p/1080p/1440p/4K (Xvfb captures + NVIDIA DSR)**  
+**KAN-177 – Release: Display options: window size presets up to 4K (fit to monitor, remembered), Windowed/Borderless/Fullscreen + VSync, optional pixel-perfect scaling, CRT scanlines tied to the game canvas (not screen pixels); verify at 720p/1080p/1440p/4K (Xvfb captures + NVIDIA DSR)**  
 Status: TO DO · Spec: §12  
 
 ## IN PROGRESS (0)

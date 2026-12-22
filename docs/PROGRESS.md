@@ -185,8 +185,14 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-173 | Stress playtest: 10 windows x loops of 3 runs (Vault looks, purchases, achievements, layout, Trophy row); fix what it finds | COMPLETE | KAN-171 | https://github.com/adonato87/Monster-s-Gambit/pull/162 |
 | KAN-174 | Stress fixes: title stale after the Vault (gold, Monster fan); summary Trainer column fit by real layout | COMPLETE | KAN-173 | https://github.com/adonato87/Monster-s-Gambit/pull/163 |
 | KAN-175 | Stress playtest round 2 (overnight to 06:00): save/continue, overlays, shop/rest choices, weak + strong bots; fix what it finds | COMPLETE | KAN-174 | https://github.com/adonato87/Monster-s-Gambit/pull/164 |
-| KAN-176 | Trailer end screen script: in-engine end card scene (logo, tagline, Wishlist on Steam, platform marks, release date slot) recorded to the trailer spec; final title from name vetting | BACKLOG | KAN-153, KAN-150 | – |
-| KAN-177 | Display options: window size presets up to 4K (fit to monitor, remembered), Windowed/Borderless/Fullscreen + VSync, optional pixel-perfect scaling, CRT scanlines tied to the game canvas (not screen pixels); verify at 720p/1080p/1440p/4K (Xvfb captures + NVIDIA DSR) | TO DO | – | – |
+| KAN-176 | Release: Trailer end screen script: in-engine end card scene (logo, tagline, Wishlist on Steam, platform marks, release date slot) recorded to the trailer spec; final title from name vetting | BACKLOG | KAN-153, KAN-150 | – |
+| KAN-177 | Release: Display options: window size presets up to 4K (fit to monitor, remembered), Windowed/Borderless/Fullscreen + VSync, optional pixel-perfect scaling, CRT scanlines tied to the game canvas (not screen pixels); verify at 720p/1080p/1440p/4K (Xvfb captures + NVIDIA DSR) | TO DO | – | – |
+| KAN-178 | Release: Steamworks setup (owner) – app fee, tax/bank forms, app + demo app IDs, store page lead time, SteamPipe depot upload in export.sh | BACKLOG | KAN-150 | – |
+| KAN-179 | Release: Steam demo – separate demo app with its own page, Act 1 build uploaded via SteamPipe, Valve build review, wishlist button in the demo's end screen | BACKLOG | KAN-167, KAN-178, KAN-177, KAN-166 | – |
+| KAN-180 | Release: Steam Next Fest – pick the festival, register before its deadline, demo live in time, livestream/broadcast plan, demo update during the fest | BACKLOG | KAN-179 | – |
+| KAN-181 | Release: creator outreach with the demo – list of YouTube/Twitch creators who cover Balatro-likes and dice/deckbuilders, email template, Steam Curator Connect + Keymailer/Lurkit listing | BACKLOG | KAN-179, KAN-158 | – |
+| KAN-182 | Release: launch key campaign – Steam keys to creators near release ('you liked X, my game is Y'), reseller vetting, key tracking sheet | BACKLOG | KAN-181, KAN-168 | – |
+| KAN-183 | Release (optional): private itch.io test build for a few friends before the public Steam demo | BACKLOG | KAN-177, KAN-166 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests

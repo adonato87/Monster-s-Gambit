@@ -2091,7 +2091,7 @@
     },
     {
       "id": "KAN-176",
-      "title": "Trailer end screen script: in-engine end card scene (logo, tagline, Wishlist on Steam, platform marks, release date slot) recorded to the trailer spec; final title from name vetting",
+      "title": "Release: Trailer end screen script: in-engine end card scene (logo, tagline, Wishlist on Steam, platform marks, release date slot) recorded to the trailer spec; final title from name vetting",
       "depends_on": [
         "KAN-153",
         "KAN-150"
@@ -2104,10 +2104,88 @@
     },
     {
       "id": "KAN-177",
-      "title": "Display options: window size presets up to 4K (fit to monitor, remembered), Windowed/Borderless/Fullscreen + VSync, optional pixel-perfect scaling, CRT scanlines tied to the game canvas (not screen pixels); verify at 720p/1080p/1440p/4K (Xvfb captures + NVIDIA DSR)",
+      "title": "Release: Display options: window size presets up to 4K (fit to monitor, remembered), Windowed/Borderless/Fullscreen + VSync, optional pixel-perfect scaling, CRT scanlines tied to the game canvas (not screen pixels); verify at 720p/1080p/1440p/4K (Xvfb captures + NVIDIA DSR)",
       "depends_on": [],
       "spec": "§12",
       "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-178",
+      "title": "Release: Steamworks setup (owner) – app fee, tax/bank forms, app + demo app IDs, store page lead time, SteamPipe depot upload in export.sh",
+      "depends_on": [
+        "KAN-150"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-179",
+      "title": "Release: Steam demo – separate demo app with its own page, Act 1 build uploaded via SteamPipe, Valve build review, wishlist button in the demo's end screen",
+      "depends_on": [
+        "KAN-167",
+        "KAN-178",
+        "KAN-177",
+        "KAN-166"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-180",
+      "title": "Release: Steam Next Fest – pick the festival, register before its deadline, demo live in time, livestream/broadcast plan, demo update during the fest",
+      "depends_on": [
+        "KAN-179"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-181",
+      "title": "Release: creator outreach with the demo – list of YouTube/Twitch creators who cover Balatro-likes and dice/deckbuilders, email template, Steam Curator Connect + Keymailer/Lurkit listing",
+      "depends_on": [
+        "KAN-179",
+        "KAN-158"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-182",
+      "title": "Release: launch key campaign – Steam keys to creators near release ('you liked X, my game is Y'), reseller vetting, key tracking sheet",
+      "depends_on": [
+        "KAN-181",
+        "KAN-168"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-183",
+      "title": "Release (optional): private itch.io test build for a few friends before the public Steam demo",
+      "depends_on": [
+        "KAN-177",
+        "KAN-166"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
       "branch": "",
       "pr": "",
       "blocker": ""
