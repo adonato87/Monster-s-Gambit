@@ -32,6 +32,7 @@ var window := 0
 var loops := 10
 var speed := 6.0
 var bot := "strong"
+var until_unix := 0.0  # stop starting runs after this time (until=HH:MM, local; the next such time)
 var game: Node
 var dir := ""
 var cur := ""
@@ -55,11 +56,27 @@ func _init() -> void:
 			"speed": speed = float(kv[1])
 			"out": out = kv[1]
 			"bot": bot = kv[1]
+			"until": until_unix = _next_time(kv[1])
 	if out == "":
 		out = ProjectSettings.globalize_path("res://qa_out/stress")
 	dir = "%s/w%d" % [out, window]
 	cur = dir + "/current"
 	_main.call_deferred()
+
+## The next local time HH:MM from now, as a Unix time.
+func _next_time(hhmm: String) -> float:
+	var parts := hhmm.split(":")
+	var now := Time.get_unix_time_from_system()
+	var bias: float = float(Time.get_time_zone_from_system().bias) * 60.0
+	var local_now: float = now + bias
+	var day_start := floorf(local_now / 86400.0) * 86400.0
+	var t := day_start + int(parts[0]) * 3600 + int(parts[1]) * 60
+	if t <= local_now:
+		t += 86400.0
+	return t - bias
+
+func _past_deadline() -> bool:
+	return until_unix > 0.0 and Time.get_unix_time_from_system() >= until_unix
 
 func _main() -> void:
 	for d in ["bugs", "issues", "data"]:
@@ -80,6 +97,8 @@ func _main() -> void:
 	root.add_child(game)
 	await _frames(5)
 	for loop in loops:
+		if _past_deadline():
+			break
 		for i in 3:
 			var s := window * 100000 + run_count * 7 + 1
 			var why: String = await _run(s)
@@ -135,15 +154,33 @@ func _run(s: int) -> String:
 			"combat":
 				if path.ends_with("combat_screen.gd") and game.current.combat == r.combat and not r.combat.is_over():
 					why = await _fight_turn(game.current, r)
+					if why == "__continued__":
+						why = ""
+						r = game.run
 				else:
 					await _frames(1)
 			"map":
 				if path.ends_with("map_screen.gd") and not r.available_nodes().is_empty():
+					var roll := rng.randf()
+					if roll < 0.12:
+						why = await _save_and_continue(r)
+						if why != "":
+							break
+						r = game.run
+						continue
+					elif roll < 0.3:
+						await _visit_overlays_in_run()
+						continue
 					var id := Bots._choose_node(r, bot)
 					_note("map → node %d" % id)
 					_press(game.current.buttons[id])
 				await _frames(2)
 			"reward", "shop", "rest", "treasure":
+				if path.ends_with("node_screen.gd") and rng.randf() < 0.06 and not Modal.any_open(self):
+					why = await _save_and_continue(r)
+					r = game.run
+					await _frames(2)
+					continue
 				if path.ends_with("node_screen.gd"):
 					why = await _node_step(r)
 				await _frames(2)
@@ -157,6 +194,8 @@ func _run(s: int) -> String:
 		why = await _check_summary(r, before)
 	if why != "":
 		return _keep_bug(s, why)
+	if rng.randf() < 0.3:
+		await _open_and_check(_find_button(game.current, "View Deck"), "summary_deck")
 	# Back to the title.
 	var menu := _find_button(game.current, "Main Menu")
 	if menu == null:
@@ -190,6 +229,11 @@ func _start_from_title(s: int) -> String:
 		await _check_layout("run_setup")
 		_press(_find_button(game, "Start run"))
 		await _frames(3)
+		# With a saved run, the setup's Start asks "Start a new run? Your saved run will be lost."
+		var yes2 := _find_named(game, "Yes")
+		if yes2:
+			_press(yes2)
+			await _frames(3)
 	if game.run == null or game.run.is_over() or game.current.get("seed_edit") != null:
 		return "New Run did not start a run"
 	_note("run seed %d challenge %d" % [s, int(game.run.setup.challenge)])
@@ -212,6 +256,14 @@ func _fight_turn(screen, r: Run) -> String:
 	await _until(func(): return _gone(wr) or not wr.get_ref().rolling, 20.0)
 	if _gone(wr) or c.is_over():
 		return ""
+	if c.attempts_left > 0 and not c.lineup.is_empty() and not c.has_roll() and rng.randf() < 0.04:
+		await _until(func(): return _gone(wr) or not wr.get_ref().trophy_view.holding(), 10.0)
+		var w2 := await _save_and_continue(r)
+		if w2 != "":
+			return w2
+		model = game.run.combat.trophy_row.map(func(m): return m.card.code()) if game.run.combat else []
+		model_combat = game.run.combat
+		return "__continued__"
 	if c.attempts_left > 0 and not c.lineup.is_empty():
 		if rng.randf() < 0.5:
 			await _until(func(): return _gone(wr) or not wr.get_ref().trophy_view.holding(), 10.0)
@@ -254,6 +306,13 @@ func _fight_turn(screen, r: Run) -> String:
 	_send(screen, ev, "end turn")
 	if why == "":
 		why = _check_core(c)
+	if why == "" and rng.randf() < 0.05 and not _gone(wr):
+		screen._toggle_trophy_chart()
+		await _wait(1.0)
+		await _shot("hands_chart")
+		await _check_layout("hands_chart")
+		if not _gone(wr):
+			screen._toggle_trophy_chart()
 	if why == "" and rng.randf() < 0.15:
 		await _frames(3)
 		why = _check_looks("res://scripts/ui/combat_screen.gd")
@@ -362,16 +421,27 @@ func _node_step(r: Run) -> String:
 			_note("reward: continue")
 			_press(cont)
 		"shop":
-			var buys: Array = s.find_children("*", "Button", true, false).filter(func(b): return b.is_visible_in_tree() and not b.disabled and (b.text == "Buy" or b.text.begins_with("Heal")))
+			var buys: Array = s.find_children("*", "Button", true, false).filter(func(b): return b.is_visible_in_tree() and not b.disabled and (b.text == "Buy" or b.text.begins_with("Heal") or b.text.begins_with("Remove a card") or b.text.begins_with("Upgrade a card")))
 			if not buys.is_empty() and rng.randf() < 0.6:
 				var b: Button = buys[rng.randi_range(0, buys.size() - 1)]
 				_note("shop: %s" % b.text)
 				_press(b)
 				await _frames(3)
 				await _check_layout("node_screen_shop")
+				await _finish_overlay_choice()
 				return ""
 			_press(_find_button(game.current, "Leave shop"))
 		"rest":
+			var others: Array = s.find_children("*", "Button", true, false).filter(func(x): return x.is_visible_in_tree() and not x.disabled and not x.text.begins_with("HEAL") and not x.text.begins_with("Leave") and not x.text.begins_with("View") and x.text.length() > 3 and not (x.text in ["?", "Menu", "Settings"]))
+			if not others.is_empty() and rng.randf() < 0.4:
+				var o: Button = others[rng.randi_range(0, others.size() - 1)]
+				_note("rest: %s" % o.text.replace("\n", " "))
+				_press(o)
+				await _frames(3)
+				await _shot("rest_choice")
+				await _check_layout("rest_choice")
+				await _finish_overlay_choice()
+				return ""
 			var b := _find_button(s, "HEAL")
 			if b == null or b.disabled:
 				b = _find_button(s, "Leave")
@@ -617,6 +687,116 @@ func _audit_menus(tag: String) -> void:
 			await _frames(3)
 	_note(tag)
 
+# ---- round 2: save/continue, overlays ---------------------------------------------------------------
+
+## Leaves the run from the pause menu and continues it from the title: the run must come back exactly
+## as it was (§KAN-034 save after every move).
+func _save_and_continue(r: Run) -> String:
+	var before := _run_state(r)
+	PauseMenu.open(game)
+	await _frames(3)
+	await _shot("pause")
+	await _check_layout("pause_menu")
+	var menu := _find_button(game, "Main Menu")
+	if menu == null:
+		return "pause menu without Main Menu"
+	_press(menu)
+	await _frames(4)
+	var t = game.current
+	if t.get("seed_edit") == null:
+		return "Main Menu from the pause menu did not reach the title"
+	var cont := _find_button(t, "Continue")
+	if cont == null:
+		return "no Continue on the title after leaving a run"
+	_press(cont)
+	await _frames(4)
+	if game.run == null:
+		return "Continue did not bring the run back"
+	var after := _run_state(game.run)
+	_note("save/continue at %s" % r.screen)
+	if after != before:
+		return "the run changed across save/continue:\n  before %s\n  after  %s" % [before, after]
+	return ""
+
+## A seal names its card by label; its id is a card uid, renumbered when a save is loaded.
+func _no_ids(d: Dictionary) -> Dictionary:
+	var out_d := d.duplicate()
+	out_d.erase("id")
+	return out_d
+
+func _run_state(r: Run) -> String:
+	var p := r.player
+	var fight := ""
+	if r.combat != null and r.screen == "combat":
+		var c := r.combat
+		var codes := func(arr): return ",".join(PackedStringArray(arr.map(func(x): return x.card.code() if x is Monster and x.card else (x.code() if x is Card else "boss"))))
+		fight = " | fight turn %d catches %d block %d phase %d lineup %s deck %d caught %s row %s hand %s draw %d discard %d seal %s dice %s rel %s comp %s" % [c.turn, c.attempts_left, c.player.block, c.phase,
+			codes.call(c.lineup), c.encounter_deck.size(), codes.call(c.caught), codes.call(c.trophy_row), codes.call(c.piles.hand),
+			c.piles.draw_pile.size(), c.piles.discard_pile.size(), JSON.stringify(_no_ids(c.seal)), str(c.dice), JSON.stringify(c.relic_uses), str(c.companion_uses)]
+	return fight + " || %s | screen %s act %d node %d | hp %d/%d gold %d deck %d relics %s comps %s" % [r.fingerprint(), r.screen, r.act_index, r.current_node, p.health, p.max_health, p.gold, p.deck.size(), str(p.relics), str(p.companions.map(func(c): return str(c)) if "companions" in p else [])]
+
+## In a run: View Deck, the pause menu's Settings and How to Play; each checked for layout.
+func _visit_overlays_in_run() -> void:
+	var which := rng.randi_range(0, 2)
+	match which:
+		0:
+			await _open_and_check(_find_button(game.current, "View Deck"), "deck_view")
+		1:
+			PauseMenu.open(game)
+			await _frames(3)
+			await _open_and_check(_find_button(game, "Settings"), "settings")
+			await _close_overlays()
+		2:
+			game.open_rules()
+			await _frames(4)
+			await _shot("rules")
+			await _check_layout("rules_book")
+			await _close_overlays()
+
+func _open_and_check(b: Button, tag: String) -> void:
+	if b == null:
+		return
+	_press(b)
+	await _frames(4)
+	await _shot(tag)
+	await _check_layout(tag)
+	if game.find_child("Collection", true, false) == null:
+		var why := _check_looks(tag)
+		if why != "":
+			_report_issue(tag + "_looks", why, tag)
+	await _close_overlays()
+
+## Closes whatever overlays are open, topmost first (as Esc does).
+func _close_overlays() -> void:
+	for i in 6:
+		if not Modal.any_open(self):
+			break
+		Modal.close_top(self)
+		await _frames(2)
+
+## A shop or rest choice may open a card picker: pick a card (or the first option), else cancel.
+func _finish_overlay_choice() -> void:
+	await _frames(2)
+	for i in 3:
+		if not Modal.any_open(self):
+			return
+		var views := _card_views(game).filter(func(v): return v.get_parent() != null and _layer(v) != game)
+		if not views.is_empty() and rng.randf() < 0.7:
+			var v: CardView = views[rng.randi_range(0, views.size() - 1)]
+			v.clicked.emit(v)
+			await _frames(3)
+			await _check_layout("card_picker")
+			continue
+		var opt := _find_button(game, "+1 rank")
+		if opt == null:
+			opt = _find_button(game, "Change suit")
+		if opt and rng.randf() < 0.7:
+			_press(opt)
+			await _frames(3)
+			continue
+		await _close_overlays()
+	await _close_overlays()
+
 # ---- looks: no base art for a card whose Vault look is in use ----------------------------------------
 
 const BASE_MONSTER := "res://Assets/Monsters/cards/monster-"
@@ -726,6 +906,11 @@ func _layer(c: Node) -> Node:
 	var n := c.get_parent()
 	while n != null and n != game:
 		if n is CanvasItem and (n as CanvasItem).z_index != 0:
+			return n
+		# A full-screen shade (deck view, card pickers, menus) or the HANDS drawer covers what's under it.
+		if n is Control and n != game.current and (n as Control).size.x >= 1200 and (n as Control).size.y >= 680:
+			return n
+		if n.get_script() != null and str(n.get_script().resource_path).ends_with("trophy_drawer.gd"):
 			return n
 		n = n.get_parent()
 	return game
