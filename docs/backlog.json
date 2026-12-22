@@ -1837,9 +1837,9 @@
         "KAN-153"
       ],
       "spec": "§18",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-154-trailer-edit",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/167",
       "blocker": ""
     },
     {

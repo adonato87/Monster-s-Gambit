@@ -105,13 +105,11 @@ Status: TO DO · Spec: -
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-154 – Release: trailer edit, music, end card**  
-Status: TESTING · Spec: §18  
-Depends on: KAN-153  
+_empty_
 
-## PR OPEN (2)
+## PR OPEN (3)
 
 **KAN-152 – Release: trailer – script and storyboard (hook, Trophy row, bosses, Vault)**  
 Status: PR OPEN · Spec: §18  
@@ -121,6 +119,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/165
 Status: PR OPEN · Spec: §18  
 Depends on: KAN-152  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/166  
+
+**KAN-154 – Release: trailer edit, music, end card**  
+Status: PR OPEN · Spec: §18  
+Depends on: KAN-153  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/167  
 
 ## COMPLETE (142)
 
