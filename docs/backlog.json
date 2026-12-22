@@ -2075,8 +2075,8 @@
         "KAN-173"
       ],
       "spec": "§16 §17",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-174-stress-fixes-1",
       "pr": "",
       "blocker": ""
     }
