@@ -67,6 +67,8 @@ func _act() -> void:
 		var c: Control = ts[rng.randi_range(0, ts.size() - 1)]
 		var r := c.get_global_rect()
 		var at := r.position + Vector2(rng.randf_range(0.2, 0.8) * r.size.x, rng.randf_range(0.2, 0.8) * r.size.y)
+		if _on_forbidden(at):  # a covered target: the click would land on Quit Game on top of it
+			return
 		_note("click %s '%s' at %s" % [c.get_class(), _text(c), at])
 		_click(at)
 	elif roll < 0.85:
