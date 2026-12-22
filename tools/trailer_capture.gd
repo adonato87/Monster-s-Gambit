@@ -41,6 +41,7 @@ var keep_frames := false
 var cfg: GameConfig
 var game: Node
 var bot := "strong"
+var title_shot := false  # title=1: also record the title screen into a new run (trailer C)
 
 # Recording
 var rec_dir := ""   # keep_frames: PNGs go here
@@ -70,6 +71,7 @@ func _init() -> void:
 			"tags": only_tags = Array(kv[1].split(",", false))
 			"mode": mode = kv[1]
 			"keep_frames": keep_frames = kv[1] == "1"
+			"title": title_shot = kv[1] == "1"
 	if out == "":
 		out = ProjectSettings.globalize_path("res://qa_out/trailer")
 	process_frame.connect(_on_frame)
@@ -89,6 +91,10 @@ func _main() -> void:
 	Settings.path = out + "/data/settings.json"
 	cfg = GameConfig.default_config()
 	_setup_profile()
+	# No first-run tips in trailer footage (a fresh scratch profile would show them).
+	Settings.load_settings()
+	Settings.set_value("hints", false)
+	Settings.save_settings()
 	game = load("res://scenes/main.tscn").instantiate()
 	root.add_child(game)
 	await _frames(5)
@@ -103,8 +109,29 @@ func _main() -> void:
 		Engine.time_scale = 1.0
 		if beats.is_empty():
 			beats = _read_json(out + "/beats.json")
+		if title_shot:
+			await _record_title()
 		await _record_all()
 	quit(0)
+
+## The title screen with its Monster fan, then New Run, the setup panel and the first map.
+func _record_title() -> void:
+	SaveGame.clear()
+	game.show_title()
+	await _wait(SETTLE)
+	var name := "000_title" + ("_" + look if look != "" else "")
+	_rec_start(name)
+	await _wait(3.0)
+	_press(_find_button(game.current, "New Run"))
+	await _wait(1.4)
+	var start := _find_button(game, "Start run")
+	if start:
+		_press(start)
+	await _until(func(): return _screen_path().ends_with("map_screen.gd"), 5.0)
+	await _wait(2.0)
+	var secs := _rec_stop(name)
+	print("TRAILER clip %s (title) %.1fs" % [name, secs])
+	SaveGame.clear()
 
 ## A scratch profile; with look=<deck>, every card and the card back wear that Vault deck.
 func _setup_profile() -> void:
@@ -529,17 +556,24 @@ func _record_beat(b: Dictionary, name: String) -> float:
 	if _beat_kind(game.run) != kind:
 		return 0.0
 	await _wait(SETTLE)
-	var mp4 := out + "/clips/" + name + ".mp4"
-	var d := out + "/clips/" + name + "_frames"
+	_rec_start(name)
+	await _play_beat(kind)
+	await _wait(TAIL)
+	return _rec_stop(name)
+
+func _rec_start(name: String) -> void:
 	rec_n = 0
 	if keep_frames:
+		var d := out + "/clips/" + name + "_frames"
 		_clear(d)
 		DirAccess.make_dir_recursive_absolute(d)
 		rec_dir = d
 	else:
-		rec_mp4 = mp4
-	await _play_beat(kind)
-	await _wait(TAIL)
+		rec_mp4 = out + "/clips/" + name + ".mp4"
+
+func _rec_stop(name: String) -> float:
+	var mp4 := out + "/clips/" + name + ".mp4"
+	var d := out + "/clips/" + name + "_frames"
 	rec_dir = ""
 	rec_mp4 = ""
 	var frames := rec_n

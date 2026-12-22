@@ -120,6 +120,7 @@ xvfb-run -a -s "-screen 0 1920x1080x24" godot4 --resolution 1920x1080 --fixed-fp
 godot4 --resolution 1920x1080 --fixed-fps 60 --path . --script tools/trailer_capture.gd -- mode=record look=ember out=$PWD/qa_out/trailer_ember
 
 # Only some tags:   ... -- mode=record tags=trophy_straight_flush,rule_break per_tag=5
+# The title screen into a new run (trailer C): add title=1
 ```
 
 - **Scan:** plays each seed fast through the real screens, paced like a person, using the strong bot's choices. It writes `beats.json`, one entry per beat with its tags and a save from just before it.
