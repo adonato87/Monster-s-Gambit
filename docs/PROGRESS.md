@@ -162,7 +162,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-150 | Release: name vetting for 'Cavaldo' (stores, trademarks, domains, sound-alikes) → final title | TO DO | – | – |
 | KAN-151 | Release: logo, key art and store capsule images (all Steam/itch sizes) | BACKLOG | KAN-150 | – |
 | KAN-152 | Release: trailer – script and storyboard (hook, Trophy row, bosses, Vault) | PR OPEN | – | https://github.com/adonato87/Monster-s-Gambit/pull/165 |
-| KAN-153 | Release: trailer capture tooling – scripted seeds/replays recorded at 1080p/4K | TESTING | KAN-152 | – |
+| KAN-153 | Release: trailer capture tooling – scripted seeds/replays recorded at 1080p/4K | PR OPEN | KAN-152 | https://github.com/adonato87/Monster-s-Gambit/pull/166 |
 | KAN-154 | Release: trailer edit, music, end card | BACKLOG | KAN-153, KAN-148 | – |
 | KAN-155 | Release: store screenshots and GIFs from scripted scenes | BACKLOG | KAN-140, KAN-151 | – |
 | KAN-156 | Release: store page copy – short/long description, tags, feature list | BACKLOG | KAN-150 | – |
@@ -191,6 +191,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 ## Open pull requests
 <!-- PRS:BEGIN -->
 - KAN-152 – Release: trailer – script and storyboard (hook, Trophy row, bosses, Vault): https://github.com/adonato87/Monster-s-Gambit/pull/165 (branch `feature/KAN-152-trailer-script`)
+- KAN-153 – Release: trailer capture tooling – scripted seeds/replays recorded at 1080p/4K: https://github.com/adonato87/Monster-s-Gambit/pull/166 (branch `feature/KAN-153-trailer-capture`)
 <!-- PRS:END -->
 
 ## Session log

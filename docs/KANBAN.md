@@ -109,17 +109,20 @@ Status: TO DO · Spec: -
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-153 – Release: trailer capture tooling – scripted seeds/replays recorded at 1080p/4K**  
-Status: TESTING · Spec: §18  
-Depends on: KAN-152  
+_empty_
 
-## PR OPEN (1)
+## PR OPEN (2)
 
 **KAN-152 – Release: trailer – script and storyboard (hook, Trophy row, bosses, Vault)**  
 Status: PR OPEN · Spec: §18  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/165  
+
+**KAN-153 – Release: trailer capture tooling – scripted seeds/replays recorded at 1080p/4K**  
+Status: PR OPEN · Spec: §18  
+Depends on: KAN-152  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/166  
 
 ## COMPLETE (142)
 
