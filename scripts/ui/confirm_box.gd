@@ -2,7 +2,8 @@
 class_name ConfirmBox
 extends RefCounted
 
-static func open(parent: Node, question: String, yes_text: String, on_yes: Callable) -> Control:
+## `no_text` names the way out ("Cancel"; the new-run question says "Keep my run", KAN-171).
+static func open(parent: Node, question: String, yes_text: String, on_yes: Callable, no_text := "Cancel") -> Control:
 	var shade := ColorRect.new()
 	shade.color = Color(0.05, 0.02, 0.02, 0.85)
 	shade.size = Vector2(1280, 720)
@@ -38,7 +39,7 @@ static func open(parent: Node, question: String, yes_text: String, on_yes: Calla
 	row.add_child(yes)
 	var no := Button.new()
 	no.name = "No"
-	no.text = "Keep my run"
+	no.text = no_text
 	no.custom_minimum_size = Vector2(220, 48)
 	no.pressed.connect(shade.queue_free)
 	row.add_child(no)

@@ -169,37 +169,12 @@ func _trainer() -> void:
 	var parts: Array = rep.run_xp.parts.map(func(p): return "%s +%d" % [p[0], int(p[1])])
 	var why := _small(trainer_box, ("+%d Trainer XP" % gained) + ((": " + ", ".join(PackedStringArray(parts))) if not parts.is_empty() else ""), 18, UITheme.CREAM)
 	why.autowrap_mode = TextServer.AUTOWRAP_WORD
-	var lines := []  # [text, color]
-	# Kept short so a big first win still fits above the deck: one level-up shows its perk in full,
-	# several show their perk names.
-	if lv_after - lv_before == 1:
-		lines.append(["LEVEL UP! Lv %d: %s" % [lv_after, rep.new_perks[0]], Color("ffd35a")])
-	elif lv_after > lv_before:
-		var names := range(lv_before, lv_after).map(func(i): return str(Meta.levels(cfg)[i].get("name", "Lv %d" % (i + 1))))
-		lines.append(["LEVEL UP! Lv %d → %d. New: %s" % [lv_before, lv_after, ", ".join(PackedStringArray(names))], Color("ffd35a")])
-	var ms: Array = rep.milestones
-	for i in mini(ms.size(), 2):
-		lines.append(["⭑ %s  +%d" % [ms[i].text, int(ms[i].xp)], Color("8fd18f")])
-	if ms.size() > 2:
-		lines.append(["⭑ …and %d more milestones" % (ms.size() - 2), Color("8fd18f")])
-	if not rep.new_caught.is_empty():
-		lines.append(["Bestiary: %d new (%d/52)" % [rep.new_caught.size(), _caught_total(rep)], UITheme.CREAM])
-	if rep.has("banked"):  # §16.1
-		lines.append([("Vault: +%d gold banked (%d)" % [int(rep.banked), int(rep.vault_gold)]) if game.autosave
-			else "Vault: test run, nothing banked", Color("ffd35a")])
 	var achs: Array = rep.get("achievements", [])  # §17: new achievements and their rewards
-	for i in mini(achs.size(), 3):
-		lines.append(["⭑ %s: %s" % [achs[i].name, Achievements.reward_text(achs[i].reward)], Color("ffd35a")])
-	if achs.size() > 3:
-		lines.append(["⭑ …and %d more achievements" % (achs.size() - 3), Color("ffd35a")])
 	if not achs.is_empty():
 		_achievement_toasts(achs)
-	if int(rep.challenge_unlocked) > 0:
-		var ch: Dictionary = Meta.challenge_levels(cfg)[int(rep.challenge_unlocked) - 1]
-		lines.append(["Challenge %d unlocked: %s" % [int(rep.challenge_unlocked), ch.name], UITheme.RED])
-	for l in lines:
-		var lab := _small(trainer_box, l[0], 18, l[1])
-		lab.autowrap_mode = TextServer.AUTOWRAP_WORD
+	# KAN-173: the column must end above the highlight boxes. A big run (level-up, milestones,
+	# achievements) tries smaller text, then shorter lists ("…and N more"), until it fits.
+	_fit_trainer(cfg, rep, lv_before, lv_after, why)
 	# The bar fills from the old total to the new one, wrapping at each level.
 	var show := func(xp: int) -> void:
 		var lv := Meta.level_for(cfg, xp)
@@ -213,6 +188,66 @@ func _trainer() -> void:
 	var tw := create_tween()
 	tw.tween_interval(0.4)
 	tw.tween_method(func(x: float): show.call(int(x)), float(rep.xp_before), float(rep.xp_after), clampf(gained / 40.0, 0.4, 2.0))
+
+const TRAINER_BOTTOM := 516
+const TRAINER_FITS := [[18, 2, 3], [16, 2, 3], [14, 2, 3], [14, 1, 2], [14, 1, 1], [14, 0, 1], [14, 0, 0]]
+var _trainer_lines_shown: Array[Label] = []
+
+## Lays the lines out at each size in TRAINER_FITS until the column, as actually laid out, ends above
+## the highlight boxes. (Wrapped text only knows its height once the container has placed it.)
+func _fit_trainer(cfg: GameConfig, rep: Dictionary, lv_before: int, lv_after: int, why: Label) -> void:
+	for fit in TRAINER_FITS:
+		for l in _trainer_lines_shown:
+			trainer_box.remove_child(l)
+			l.queue_free()
+		_trainer_lines_shown.clear()
+		why.add_theme_font_size_override("font_size", fit[0])
+		for l in _trainer_lines(cfg, rep, lv_before, lv_after, fit[1], fit[2]):
+			var lab := _small(trainer_box, l[0], fit[0], l[1])
+			lab.autowrap_mode = TextServer.AUTOWRAP_WORD
+			_trainer_lines_shown.append(lab)
+		if not is_inside_tree():
+			return
+		await get_tree().process_frame
+		if not is_instance_valid(trainer_box):
+			return
+		var lowest := 0.0
+		for l in trainer_box.get_children():
+			if l is Control and not l.is_queued_for_deletion():
+				lowest = maxf(lowest, (l as Control).get_global_rect().end.y)
+		if lowest <= TRAINER_BOTTOM:
+			return
+
+## The Trainer column's lines ([text, color]) with at most max_ms milestones and max_ach achievements
+## spelled out; the rest are counted.
+func _trainer_lines(cfg: GameConfig, rep: Dictionary, lv_before: int, lv_after: int, max_ms: int, max_ach: int) -> Array:
+	var lines := []
+	# Kept short so a big first win still fits above the deck: one level-up shows its perk in full,
+	# several show their perk names.
+	if lv_after - lv_before == 1:
+		lines.append(["LEVEL UP! Lv %d: %s" % [lv_after, rep.new_perks[0]], Color("ffd35a")])
+	elif lv_after > lv_before:
+		var names := range(lv_before, lv_after).map(func(i): return str(Meta.levels(cfg)[i].get("name", "Lv %d" % (i + 1))))
+		lines.append(["LEVEL UP! Lv %d → %d. New: %s" % [lv_before, lv_after, ", ".join(PackedStringArray(names))], Color("ffd35a")])
+	var ms: Array = rep.milestones
+	for i in mini(ms.size(), max_ms):
+		lines.append(["⭑ %s  +%d" % [ms[i].text, int(ms[i].xp)], Color("8fd18f")])
+	if ms.size() > max_ms:
+		lines.append(["⭑ %s%d more milestones" % ["…and " if max_ms > 0 else "", ms.size() - max_ms], Color("8fd18f")])
+	if not rep.new_caught.is_empty():
+		lines.append(["Bestiary: %d new (%d/52)" % [rep.new_caught.size(), _caught_total(rep)], UITheme.CREAM])
+	if rep.has("banked"):  # §16.1
+		lines.append([("Vault: +%d gold banked (%d)" % [int(rep.banked), int(rep.vault_gold)]) if game.autosave
+			else "Vault: test run, nothing banked", Color("ffd35a")])
+	var achs: Array = rep.get("achievements", [])
+	for i in mini(achs.size(), max_ach):
+		lines.append(["⭑ %s: %s" % [achs[i].name, Achievements.reward_text(achs[i].reward)], Color("ffd35a")])
+	if achs.size() > max_ach:
+		lines.append(["⭑ %s%d more achievement%s" % ["…and " if max_ach > 0 else "", achs.size() - max_ach, "" if achs.size() - max_ach == 1 else "s"], Color("ffd35a")])
+	if int(rep.challenge_unlocked) > 0:
+		var ch: Dictionary = Meta.challenge_levels(cfg)[int(rep.challenge_unlocked) - 1]
+		lines.append(["Challenge %d unlocked: %s" % [int(rep.challenge_unlocked), ch.name], UITheme.RED])
+	return lines
 
 ## §17: a pop-up per new achievement, top right, sliding in one after another and fading out.
 var toasts: Array[Control] = []
@@ -239,11 +274,14 @@ func _achievement_toasts(achs: Array) -> void:
 		var t := VBoxContainer.new()
 		t.add_theme_constant_override("separation", 0)
 		row.add_child(t)
-		_small(t, "ACHIEVEMENT: " + str(a.name), 20, Color("ffd35a"))
-		_small(t, "Reward: " + Achievements.reward_text(a.reward) + ("" if game.autosave else " (test run)"), 16, UITheme.CREAM)
+		# KAN-173: sized by their own text (not the Trainer column's 340 px lines), so the pop-up
+		# ends inside the screen.
+		_small(t, "ACHIEVEMENT: " + str(a.name), 20, Color("ffd35a")).custom_minimum_size = Vector2.ZERO
+		_small(t, "Reward: " + Achievements.reward_text(a.reward) + ("" if game.autosave else " (test run)"), 16, UITheme.CREAM).custom_minimum_size = Vector2.ZERO
+		var w := maxf(box.get_combined_minimum_size().x, 370.0)
 		var tw := create_tween()
 		tw.tween_interval(0.6 + i * 0.5)
-		tw.tween_property(box, "position:x", 1280 - 392.0, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.tween_property(box, "position:x", 1280 - w - 12.0, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		tw.tween_interval(4.0)
 		tw.tween_property(box, "modulate:a", 0.0, 0.6)
 

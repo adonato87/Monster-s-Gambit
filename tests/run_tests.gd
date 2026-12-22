@@ -48,6 +48,13 @@ func _run_all() -> void:
 			var name: String = m["name"]
 			if not name.begins_with("test_"):
 				continue
+			# KAN-174: games an earlier test left in the tree keep running (and autosaving) under later
+			# tests; each test starts with none, and with no saved run.
+			for n in root.get_children():
+				if n.get_script() != null and str(n.get_script().resource_path).ends_with("ui/game.gd"):
+					root.remove_child(n)
+					n.free()
+			SaveGame.clear()
 			Profile.reset()  # each test starts with no progress, so Trainer perks never leak between tests
 			Art.use_vault({})  # §16.4: chosen Vault looks never leak between tests
 			var inst: TestCase = script.new()

@@ -1596,7 +1596,7 @@
         "KAN-133"
       ],
       "spec": "§16",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-134-frostbite-deck",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/151",
       "blocker": ""
@@ -1608,7 +1608,7 @@
         "KAN-133"
       ],
       "spec": "§16",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-135-ember-deck",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/152",
       "blocker": ""
@@ -1620,7 +1620,7 @@
         "KAN-133"
       ],
       "spec": "§16",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-136-spectral-deck",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/153",
       "blocker": ""
@@ -1632,7 +1632,7 @@
         "KAN-132"
       ],
       "spec": "§16 §14.1",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-137-vault-core",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/150",
       "blocker": ""
@@ -1644,7 +1644,7 @@
         "KAN-137"
       ],
       "spec": "§16 §12.5",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-138-vault-pricing",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/154",
       "blocker": ""
@@ -1657,7 +1657,7 @@
         "KAN-134"
       ],
       "spec": "§16",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-139-collection-screen",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/155",
       "blocker": ""
@@ -1669,7 +1669,7 @@
         "KAN-139"
       ],
       "spec": "§16",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-140-vault-looks",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/156",
       "blocker": ""
@@ -1681,7 +1681,7 @@
         "KAN-132"
       ],
       "spec": "§17",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-141-achievements-spec",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/157",
       "blocker": ""
@@ -1694,7 +1694,7 @@
         "KAN-137"
       ],
       "spec": "§17",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-142-achievements-core",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/158",
       "blocker": ""
@@ -1706,7 +1706,7 @@
         "KAN-142"
       ],
       "spec": "§17 §12.5",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-143-achievement-rarity",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/159",
       "blocker": ""
@@ -1719,7 +1719,7 @@
         "KAN-139"
       ],
       "spec": "§17",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-144-achievements-ui",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/160",
       "blocker": ""
@@ -2032,6 +2032,64 @@
       "status": "BACKLOG",
       "branch": "",
       "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-171",
+      "title": "Playtest 7 fixes: Trophy row stuck after a hand; Vault confirm says 'Keep my run'",
+      "depends_on": [
+        "KAN-144"
+      ],
+      "spec": "§15 §16",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-171-playtest7-fixes",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/161",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-172",
+      "title": "Clean up stray playtest output (qa_out: full, verify_base, pilot, kan130b/c, trophy_playtest) and keep it tidy",
+      "depends_on": [],
+      "spec": "-",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-173",
+      "title": "Stress playtest: 10 windows x loops of 3 runs (Vault looks, purchases, achievements, layout, Trophy row); fix what it finds",
+      "depends_on": [
+        "KAN-171"
+      ],
+      "spec": "§15 §16 §17",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-173-stress-playtest",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/162",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-174",
+      "title": "Stress fixes: title stale after the Vault (gold, Monster fan); summary Trainer column fit by real layout",
+      "depends_on": [
+        "KAN-173"
+      ],
+      "spec": "§16 §17",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-174-stress-fixes-1",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/163",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-175",
+      "title": "Stress playtest round 2 (overnight to 06:00): save/continue, overlays, shop/rest choices, weak + strong bots; fix what it finds",
+      "depends_on": [
+        "KAN-174"
+      ],
+      "spec": "§15 §16 §17",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-175-stress-round2",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/164",
       "blocker": ""
     }
   ]

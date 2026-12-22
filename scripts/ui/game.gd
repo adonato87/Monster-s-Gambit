@@ -141,7 +141,7 @@ func default_setup() -> Dictionary:
 func confirm_new_run(seed_value: int, setup = null) -> Control:
 	if autosave and SaveGame.exists():
 		return ConfirmBox.open(self, "Start a new run?\nYour saved run will be lost.", "Start new run",
-			func(): new_run(seed_value, setup))
+			func(): new_run(seed_value, setup), "Keep my run")
 	new_run(seed_value, setup)
 	return null
 
@@ -192,6 +192,9 @@ func progress_report() -> Dictionary:
 		if autosave:
 			RunHistory.record(s, cfg.act_count())
 			_report = Profile.record(cfg, s)
+			# KAN-173: an achievement may have granted a card look or back (§17.1) and put it in use;
+			# show it from now on, not only after a restart or a Vault visit.
+			Art.use_vault(Profile.load_profile().vault)
 		else:
 			_report = Profile.preview(cfg, s)
 	return _report

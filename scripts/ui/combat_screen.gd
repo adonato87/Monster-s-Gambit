@@ -1318,6 +1318,9 @@ func _heading_for() -> String:
 	return best
 
 ## A copy of the caught Monster's card arcs to the Points counter and shrinks away.
+## A caught card's flight to the Trophy row (or the points), in seconds.
+const FLY_TIME := 0.55
+
 func _fly_to_score(monster_id: int) -> void:
 	for slot in lineup_box.get_children():
 		for v in slot.get_children():
@@ -1331,15 +1334,23 @@ func _fly_to_score(monster_id: int) -> void:
 				ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
 				fx_layer.add_child(ghost)
 				var dest := lbl_points.global_position + Vector2(60, -40)
-				# §15: a Monster that joins the Trophy row flies to its slot instead
+				var end_scale := Vector2(0.15, 0.15)
+				var end_rot := -0.6
+				# §15: a Monster that joins the Trophy row flies to its slot instead, shrinking to exactly
+				# the slot's size and straightening, so it lands inside the dashed outline (KAN-171).
+				# The outline stays until it lands; then the slot's own card takes its place.
 				if _row_slot_for.has(monster_id) and trophy_view and trophy_view.visible:
 					var si: int = mini(int(_row_slot_for[monster_id]), trophy_view.slots.size() - 1)
-					dest = trophy_view.slots[si].global_position + TrophyRowView.SLOT / 2.0 - v.size * 0.27
-					trophy_view.arrive(si, 0.5)
+					var slot_ctl: Control = trophy_view.slots[si]
+					end_scale = TrophyRowView.SLOT / v.size
+					# The ghost scales about its centre, so its centre must end on the slot's centre.
+					dest = slot_ctl.global_position + TrophyRowView.SLOT / 2.0 - v.size / 2.0
+					end_rot = 0.0
+					trophy_view.arrive(si, FLY_TIME)
 				var tw := create_tween().set_parallel(true)
-				tw.tween_property(ghost, "global_position", dest, 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-				tw.tween_property(ghost, "scale", Vector2(0.15, 0.15), 0.55).set_ease(Tween.EASE_IN)
-				tw.tween_property(ghost, "rotation", -0.6, 0.55)
+				tw.tween_property(ghost, "global_position", dest, FLY_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+				tw.tween_property(ghost, "scale", end_scale, FLY_TIME).set_ease(Tween.EASE_IN)
+				tw.tween_property(ghost, "rotation", end_rot, FLY_TIME)
 				tw.chain().tween_callback(ghost.queue_free)
 				tw.chain().tween_callback(func(): _pulse(lbl_points))
 				return
