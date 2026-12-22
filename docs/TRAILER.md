@@ -111,8 +111,10 @@ A light story told by the bosses, like Luck be a Landlord's emails.
 ## 7. Capturing the clips (KAN-153)
 
 ```
-# Scan 5 seeds and record up to 3 clips of every tag (1080p60, H.264 High, no sound):
-godot4 --resolution 1920x1080 --fixed-fps 60 --path . --script tools/trailer_capture.gd -- seed=7 seeds=5
+# Scan 5 seeds and record up to 3 clips of every tag (1080p60, H.264 High, no sound).
+# xvfb-run gives an invisible 1920x1080 screen (still GPU-rendered), so no window pops up and
+# Windows can't shrink it; without it, the tool makes its window borderless at 1920x1080.
+xvfb-run -a -s "-screen 0 1920x1080x24" godot4 --resolution 1920x1080 --fixed-fps 60 --path . --script tools/trailer_capture.gd -- seed=7 seeds=5
 
 # The same beats again in the Ember deck (runs replay exactly):
 godot4 --resolution 1920x1080 --fixed-fps 60 --path . --script tools/trailer_capture.gd -- mode=record look=ember out=$PWD/qa_out/trailer_ember

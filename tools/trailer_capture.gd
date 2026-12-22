@@ -27,6 +27,7 @@ const CAPS := {"catch": 2, "miss": 2, "map": 2, "enemy_hit": 2, "suit_power": 3}
 const SETTLE := 1.2      # seconds a reloaded screen settles before recording starts
 const TAIL := 0.6        # seconds kept after a beat ends
 const FPS := 60
+const SIZE := Vector2i(1920, 1080)
 
 var out := ""
 var seed0 := 7
@@ -44,8 +45,11 @@ var bot := "strong"
 # Recording
 var rec_dir := ""   # keep_frames: PNGs go here
 var rec_mp4 := ""   # otherwise frames stream straight into ffmpeg (no files: much faster)
+## Frames stream into ffmpeg's stdin. Each clip waits for its ffmpeg to finish (checked in /proc:
+## OS.is_process_running reports a piped process as gone too early, so encoders piled up).
 var rec_pipe: Dictionary = {}
 var rec_n := 0
+var resized := 0  # frames the window had been shrunk for (scaled back up; should stay 0)
 
 # Scan
 var beats: Array = []
@@ -69,6 +73,11 @@ func _init() -> void:
 	if out == "":
 		out = ProjectSettings.globalize_path("res://qa_out/trailer")
 	process_frame.connect(_on_frame)
+	# A titled 1920x1080 window doesn't fit a 1080p screen, so Windows shrinks it (to 1776x999): use a
+	# borderless window at the corner of the screen, exactly the clip size.
+	root.borderless = true
+	root.position = Vector2i.ZERO
+	root.size = SIZE
 	_main.call_deferred()
 
 func _main() -> void:
@@ -499,6 +508,8 @@ func _record_all() -> void:
 	var f := FileAccess.open(out + "/clips.csv", FileAccess.WRITE)
 	f.store_string("\n".join(csv) + "\n")
 	print("TRAILER done: %d clips in %s/clips" % [n, out])
+	if resized > 0:
+		print("TRAILER warning: the window was not %dx%d for %d frames; they were scaled up (less sharp)" % [SIZE.x, SIZE.y, resized])
 
 func _record_beat(b: Dictionary, name: String) -> float:
 	var f := FileAccess.open(SaveGame.path, FileAccess.WRITE)
@@ -536,11 +547,13 @@ func _record_beat(b: Dictionary, name: String) -> float:
 		var o: Array = []
 		OS.execute("ffmpeg", ["-y", "-loglevel", "error", "-framerate", str(FPS), "-i", d + "/f_%06d.png"] + ENCODE + [mp4], o, true)
 	elif not rec_pipe.is_empty():
-		(rec_pipe.stdio as FileAccess).close()
 		var pid := int(rec_pipe.pid)
+		(rec_pipe.stdio as FileAccess).close()  # the end of ffmpeg's input
+		(rec_pipe.stderr as FileAccess).close()
 		rec_pipe = {}
-		while OS.is_process_running(pid):
-			await _frames(1)
+		var t0 := Time.get_ticks_msec()
+		while _alive(pid) and Time.get_ticks_msec() - t0 < 300000:
+			OS.delay_msec(50)
 	return frames / float(FPS)
 
 const ENCODE := ["-c:v", "libx264", "-profile:v", "high", "-pix_fmt", "yuv420p", "-b:v", "20M", "-maxrate", "24M",
@@ -550,20 +563,28 @@ func _on_frame() -> void:
 	if rec_dir == "" and rec_mp4 == "":
 		return
 	var img := root.get_texture().get_image()
+	if img.get_size() != SIZE:
+		resized += 1
+		img.resize(SIZE.x, SIZE.y, Image.INTERPOLATE_LANCZOS)
 	if rec_dir != "":
 		img.save_png("%s/f_%06d.png" % [rec_dir, rec_n])
 	else:
-		if rec_pipe.is_empty():  # start ffmpeg on the first frame, now the frame size and format are known
-			var fmt := "rgba" if img.get_format() == Image.FORMAT_RGBA8 else "rgb24"
-			if img.get_format() != Image.FORMAT_RGBA8 and img.get_format() != Image.FORMAT_RGB8:
-				img.convert(Image.FORMAT_RGB8)
-				fmt = "rgb24"
-			rec_pipe = OS.execute_with_pipe("ffmpeg", ["-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", fmt,
-				"-s", "%dx%d" % [img.get_width(), img.get_height()], "-framerate", str(FPS), "-i", "-"] + ENCODE + [rec_mp4], true)
-		elif img.get_format() != Image.FORMAT_RGBA8 and img.get_format() != Image.FORMAT_RGB8:
+		if img.get_format() != Image.FORMAT_RGBA8 and img.get_format() != Image.FORMAT_RGB8:
 			img.convert(Image.FORMAT_RGB8)
+		if rec_pipe.is_empty():  # start ffmpeg on the first frame, now the frame format is known
+			var fmt := "rgba" if img.get_format() == Image.FORMAT_RGBA8 else "rgb24"
+			rec_pipe = OS.execute_with_pipe("ffmpeg", ["-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", fmt,
+				"-s", "%dx%d" % [SIZE.x, SIZE.y], "-framerate", str(FPS), "-i", "-"] + ENCODE + [rec_mp4], true)
 		(rec_pipe.stdio as FileAccess).store_buffer(img.get_data())
 	rec_n += 1
+
+## True while the process exists and isn't a zombie (Linux /proc).
+func _alive(pid: int) -> bool:
+	var f := FileAccess.open("/proc/%d/stat" % pid, FileAccess.READ)
+	if f == null:
+		return false
+	var parts := f.get_as_text().split(") ")
+	return parts.size() > 1 and not parts[1].begins_with("Z")
 
 ## Closes any popup left open (a safety net: a beat must end on a screen the next beat can use).
 func _close_popups() -> void:
