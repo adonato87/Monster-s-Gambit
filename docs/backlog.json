@@ -1825,8 +1825,8 @@
         "KAN-152"
       ],
       "spec": "§18",
-      "status": "TO DO",
-      "branch": "",
+      "status": "IN PROGRESS",
+      "branch": "feature/KAN-153-trailer-capture",
       "pr": "",
       "blocker": ""
     },

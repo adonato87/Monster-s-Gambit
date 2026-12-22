@@ -60,7 +60,7 @@ Depends on: KAN-169, KAN-168
 Status: BACKLOG · Spec: §18  
 Depends on: KAN-153, KAN-150  
 
-## TO DO (14)
+## TO DO (13)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: TO DO · Spec: §13 §14  
@@ -75,10 +75,6 @@ Status: TO DO · Spec: §18
 
 **KAN-150 – Release: name vetting for 'Cavaldo' (stores, trademarks, domains, sound-alikes) → final title**  
 Status: TO DO · Spec: §18  
-
-**KAN-153 – Release: trailer capture tooling – scripted seeds/replays recorded at 1080p/4K**  
-Status: TO DO · Spec: §18  
-Depends on: KAN-152  
 
 **KAN-159 – Release: gamepad support and Steam Deck verification pass**  
 Status: TO DO · Spec: §18  
@@ -109,9 +105,11 @@ Status: TO DO · Spec: §18
 **KAN-172 – Clean up stray playtest output (qa_out: full, verify_base, pilot, kan130b/c, trophy_playtest) and keep it tidy**  
 Status: TO DO · Spec: -  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-153 – Release: trailer capture tooling – scripted seeds/replays recorded at 1080p/4K**  
+Status: IN PROGRESS · Spec: §18  
+Depends on: KAN-152  
 
 ## TESTING (0)
 
