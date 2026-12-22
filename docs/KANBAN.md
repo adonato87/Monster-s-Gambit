@@ -109,15 +109,15 @@ Status: TO DO · Spec: §18
 **KAN-172 – Clean up stray playtest output (qa_out: full, verify_base, pilot, kan130b/c, trophy_playtest) and keep it tidy**  
 Status: TO DO · Spec: -  
 
-## IN PROGRESS (1)
-
-**KAN-173 – Stress playtest: 10 windows x loops of 3 runs (Vault looks, purchases, achievements, layout, Trophy row); fix what it finds**  
-Status: IN PROGRESS · Spec: §15 §16 §17  
-Depends on: KAN-171  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-173 – Stress playtest: 10 windows x loops of 3 runs (Vault looks, purchases, achievements, layout, Trophy row); fix what it finds**  
+Status: TESTING · Spec: §15 §16 §17  
+Depends on: KAN-171  
 
 ## PR OPEN (1)
 

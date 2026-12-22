@@ -63,6 +63,7 @@ In the game, press **?** (top right) or **How to Play** on the title screen for 
 - **Achievements:** the title screen's **Achievements** page lists all 26 with their conditions. They give the Aces and card backs, which can't be bought, plus Vault gold. New ones pop up on the run summary.
 - **Balance tools:** `tools/vault_sim.gd` (prices) and `tools/achievement_sim.gd` (rarity). See `docs/BALANCE.md`.
 - **Trophy row playtest:** `tools/trophy_playtest.gd` plays full runs through the real combat screen and checks the row after every action. It screenshots every catch and moves each failing run, with a re-run command, to `qa_out/trophy_playtest/bugs/`. Usage is in the file's header.
+- **Stress playtest:** `tools/stress_playtest.gd` plays loops of 3 runs per window on a growing profile, through the real screens. It checks Vault purchases and looks, achievements and their rewards, the Trophy row, and layout (text off screen, out of its panel, or overlapping) on every screen. Bugs go to `qa_out/stress/w<k>/bugs/` and layout issues to `issues/`.
 
 ## Building
 

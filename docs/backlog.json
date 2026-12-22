@@ -2063,7 +2063,7 @@
         "KAN-171"
       ],
       "spec": "§15 §16 §17",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-173-stress-playtest",
       "pr": "",
       "blocker": ""

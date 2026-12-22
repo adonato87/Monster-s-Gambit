@@ -123,3 +123,40 @@ func test_vault_buy_and_reset_progress_say_cancel() -> void:
 	assert_true(no != null, "the buy question opened")
 	assert_eq(no.text, "Cancel")
 	game.queue_free()
+
+## KAN-173 (stress playtest): a big first win (level-ups, achievements, milestones) used to run the
+## Trainer column under the highlight boxes, and the achievement pop-ups ran off the right edge.
+func test_big_summary_fits_above_the_highlights_and_on_screen() -> void:
+	pending = true
+	tree = Engine.get_main_loop() as SceneTree
+	var game = load("res://scenes/main.tscn").instantiate()
+	game.skip_title = true
+	game.autosave = true
+	tree.root.add_child(game)
+	var r: Run = game.run
+	r.stats.trophy_hands = {"flush": 1, "straight": 2, "three_of_a_kind": 1, "straight_flush": 2}
+	r.stats.exact_catches = 60
+	r.stats.critical_catches = 90
+	r.player.gold = 900
+	r.screen = "victory"
+	game.show_current()
+	var s = game.current
+	Engine.time_scale = 4.0
+	await tree.create_timer(4.0).timeout  # the pop-ups have slid in
+	Engine.time_scale = 1.0
+	var report: Dictionary = game.progress_report()
+	assert_true((report.achievements as Array).size() >= 6, "a big run: %d achievements" % (report.achievements as Array).size())
+	var lowest := 0.0
+	for l in s.trainer_box.find_children("*", "Label", true, false):
+		if not l.is_queued_for_deletion():
+			lowest = maxf(lowest, l.get_global_rect().end.y)
+	assert_true(lowest <= 524.0, "the Trainer column ends at y %.0f, above the highlights (524)" % lowest)
+	var all := "\n".join(PackedStringArray(s.trainer_box.find_children("*", "Label", true, false).filter(func(l): return not l.is_queued_for_deletion()).map(func(l): return l.text)))
+	assert_true(all.contains("more achievement") or all.count("⭑") >= (report.achievements as Array).size(), "every achievement is named or counted:\n" + all)
+	for t in s.toasts:
+		if is_instance_valid(t):
+			assert_true(t.get_global_rect().end.x <= 1280.0, "%s ends at x %.0f" % [t.name, t.get_global_rect().end.x])
+			for l in t.find_children("*", "Label", true, false):
+				assert_true(l.get_global_rect().end.x <= 1280.0, "%s text ends at x %.0f" % [t.name, l.get_global_rect().end.x])
+	game.queue_free()
+	done()

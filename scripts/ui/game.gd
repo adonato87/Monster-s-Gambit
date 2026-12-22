@@ -192,6 +192,9 @@ func progress_report() -> Dictionary:
 		if autosave:
 			RunHistory.record(s, cfg.act_count())
 			_report = Profile.record(cfg, s)
+			# KAN-173: an achievement may have granted a card look or back (§17.1) and put it in use;
+			# show it from now on, not only after a restart or a Vault visit.
+			Art.use_vault(Profile.load_profile().vault)
 		else:
 			_report = Profile.preview(cfg, s)
 	return _report
