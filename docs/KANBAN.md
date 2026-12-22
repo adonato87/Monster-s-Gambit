@@ -109,15 +109,15 @@ Status: TO DO · Spec: §18
 **KAN-172 – Clean up stray playtest output (qa_out: full, verify_base, pilot, kan130b/c, trophy_playtest) and keep it tidy**  
 Status: TO DO · Spec: -  
 
-## IN PROGRESS (1)
-
-**KAN-174 – Stress fixes: title stale after the Vault (gold, Monster fan); summary Trainer column fit by real layout**  
-Status: IN PROGRESS · Spec: §16 §17  
-Depends on: KAN-173  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-174 – Stress fixes: title stale after the Vault (gold, Monster fan); summary Trainer column fit by real layout**  
+Status: TESTING · Spec: §16 §17  
+Depends on: KAN-173  
 
 ## PR OPEN (2)
 

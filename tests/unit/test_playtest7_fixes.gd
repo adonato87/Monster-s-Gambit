@@ -160,3 +160,38 @@ func test_big_summary_fits_above_the_highlights_and_on_screen() -> void:
 				assert_true(l.get_global_rect().end.x <= 1280.0, "%s text ends at x %.0f" % [t.name, l.get_global_rect().end.x])
 	game.queue_free()
 	done()
+
+## KAN-173: the title under the Vault kept the gold and Monster fan it was built with.
+func test_title_shows_new_gold_and_looks_after_the_vault() -> void:
+	pending = true
+	tree = Engine.get_main_loop() as SceneTree
+	var p := Meta.empty_profile()
+	p.vault.gold = 500
+	Profile.save_profile(p)
+	var game = load("res://scenes/main.tscn").instantiate()
+	game.autosave = false  # nothing of this test may be saved for later tests
+	tree.root.add_child(game)
+	await tree.process_frame
+	var panel := CollectionPanel.open(game)
+	panel.buy("8H")
+	assert_eq(str(Art.looks.get("8H", "")), "frostbite")
+	panel.find_child("Close", true, false).pressed.emit()
+	await tree.process_frame
+	await tree.process_frame
+	var t = game.current
+	assert_true(t.get("seed_edit") != null, "back on the title")
+	var gold := int(Profile.load_profile().vault.gold)
+	var vb: Button = null
+	for b in t.find_children("*", "Button", true, false):
+		if b.text.begins_with("Vault") and not b.is_queued_for_deletion():
+			vb = b
+	assert_eq(vb.text, "Vault %d" % gold, "the Vault button shows the gold left")
+	for r in t.find_children("*", "TextureRect", true, false):
+		if r.texture and not r.is_queued_for_deletion():
+			assert_ne(r.texture.resource_path, "res://Assets/Monsters/cards/monster-hearts-8.png", "no base 8♥ on the title")
+	# Gone at once (not at the end of the frame), with nothing left on the title for later tests.
+	tree.root.remove_child(game)
+	game.free()
+	await tree.process_frame
+	SaveGame.clear()
+	done()

@@ -73,6 +73,11 @@ func _ready() -> void:
 	back_button.name = "BackButton"
 	var close := _button(row, "Close", queue_free)
 	close.name = "Close"
+	# KAN-173: the title under the Vault was built before any purchase: its Vault gold and its fan of
+	# Monster cards were stale until you left it. Closing the Vault (button or Esc) rebuilds it.
+	tree_exiting.connect(func():
+		if is_instance_valid(game) and not game.is_queued_for_deletion() and game.current != null and game.current.get("seed_edit") != null:
+			game.show_title.call_deferred())
 	_label(v, "Click a card to buy it, or to switch an owned look on or off. Looks never change the rules.", 16, UITheme.TAN)
 	show_deck(Vault.deck_ids(cfg)[0])
 

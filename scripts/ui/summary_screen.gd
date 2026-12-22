@@ -174,22 +174,7 @@ func _trainer() -> void:
 		_achievement_toasts(achs)
 	# KAN-173: the column must end above the highlight boxes. A big run (level-up, milestones,
 	# achievements) tries smaller text, then shorter lists ("…and N more"), until it fits.
-	var room := TRAINER_BOTTOM - trainer_box.position.y
-	var line_labels: Array[Label] = []
-	for fit in [[18, 2, 3], [16, 2, 3], [14, 2, 3], [14, 1, 2], [14, 1, 1], [14, 0, 1], [14, 0, 0]]:
-		for l in line_labels:
-			trainer_box.remove_child(l)
-			l.queue_free()
-		line_labels.clear()
-		why.add_theme_font_size_override("font_size", fit[0])
-		why.size = Vector2(340, 0)
-		for l in _trainer_lines(cfg, rep, lv_before, lv_after, fit[1], fit[2]):
-			var lab := _small(trainer_box, l[0], fit[0], l[1])
-			lab.autowrap_mode = TextServer.AUTOWRAP_WORD
-			lab.size = Vector2(340, 0)  # wrapped text measures its height at its real width
-			line_labels.append(lab)
-		if trainer_box.get_combined_minimum_size().y <= room:
-			break
+	_fit_trainer(cfg, rep, lv_before, lv_after, why)
 	# The bar fills from the old total to the new one, wrapping at each level.
 	var show := func(xp: int) -> void:
 		var lv := Meta.level_for(cfg, xp)
@@ -205,6 +190,33 @@ func _trainer() -> void:
 	tw.tween_method(func(x: float): show.call(int(x)), float(rep.xp_before), float(rep.xp_after), clampf(gained / 40.0, 0.4, 2.0))
 
 const TRAINER_BOTTOM := 516
+const TRAINER_FITS := [[18, 2, 3], [16, 2, 3], [14, 2, 3], [14, 1, 2], [14, 1, 1], [14, 0, 1], [14, 0, 0]]
+var _trainer_lines_shown: Array[Label] = []
+
+## Lays the lines out at each size in TRAINER_FITS until the column, as actually laid out, ends above
+## the highlight boxes. (Wrapped text only knows its height once the container has placed it.)
+func _fit_trainer(cfg: GameConfig, rep: Dictionary, lv_before: int, lv_after: int, why: Label) -> void:
+	for fit in TRAINER_FITS:
+		for l in _trainer_lines_shown:
+			trainer_box.remove_child(l)
+			l.queue_free()
+		_trainer_lines_shown.clear()
+		why.add_theme_font_size_override("font_size", fit[0])
+		for l in _trainer_lines(cfg, rep, lv_before, lv_after, fit[1], fit[2]):
+			var lab := _small(trainer_box, l[0], fit[0], l[1])
+			lab.autowrap_mode = TextServer.AUTOWRAP_WORD
+			_trainer_lines_shown.append(lab)
+		if not is_inside_tree():
+			return
+		await get_tree().process_frame
+		if not is_instance_valid(trainer_box):
+			return
+		var lowest := 0.0
+		for l in trainer_box.get_children():
+			if l is Control and not l.is_queued_for_deletion():
+				lowest = maxf(lowest, (l as Control).get_global_rect().end.y)
+		if lowest <= TRAINER_BOTTOM:
+			return
 
 ## The Trainer column's lines ([text, color]) with at most max_ms milestones and max_ach achievements
 ## spelled out; the rest are counted.
