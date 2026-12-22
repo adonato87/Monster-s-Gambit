@@ -42,7 +42,9 @@ var game: Node
 var bot := "strong"
 
 # Recording
-var rec_dir := ""
+var rec_dir := ""   # keep_frames: PNGs go here
+var rec_mp4 := ""   # otherwise frames stream straight into ffmpeg (no files: much faster)
+var rec_pipe: Dictionary = {}
 var rec_n := 0
 
 # Scan
@@ -516,32 +518,51 @@ func _record_beat(b: Dictionary, name: String) -> float:
 	if _beat_kind(game.run) != kind:
 		return 0.0
 	await _wait(SETTLE)
-	var d := out + "/tmp/" + name
-	_clear(d)
-	DirAccess.make_dir_recursive_absolute(d)
+	var mp4 := out + "/clips/" + name + ".mp4"
+	var d := out + "/clips/" + name + "_frames"
 	rec_n = 0
-	rec_dir = d
+	if keep_frames:
+		_clear(d)
+		DirAccess.make_dir_recursive_absolute(d)
+		rec_dir = d
+	else:
+		rec_mp4 = mp4
 	await _play_beat(kind)
 	await _wait(TAIL)
 	rec_dir = ""
+	rec_mp4 = ""
 	var frames := rec_n
-	var mp4 := out + "/clips/" + name + ".mp4"
-	var args := ["-y", "-loglevel", "error", "-framerate", str(FPS), "-i", d + "/f_%06d.png",
-		"-c:v", "libx264", "-profile:v", "high", "-pix_fmt", "yuv420p", "-b:v", "20M", "-maxrate", "24M",
-		"-bufsize", "40M", "-movflags", "+faststart", "-an", mp4]
-	var o: Array = []
-	OS.execute("ffmpeg", args, o, true)
 	if keep_frames:
-		DirAccess.rename_absolute(d, out + "/clips/" + name + "_frames")
-	else:
-		_clear(d)
+		var o: Array = []
+		OS.execute("ffmpeg", ["-y", "-loglevel", "error", "-framerate", str(FPS), "-i", d + "/f_%06d.png"] + ENCODE + [mp4], o, true)
+	elif not rec_pipe.is_empty():
+		(rec_pipe.stdio as FileAccess).close()
+		var pid := int(rec_pipe.pid)
+		rec_pipe = {}
+		while OS.is_process_running(pid):
+			await _frames(1)
 	return frames / float(FPS)
 
+const ENCODE := ["-c:v", "libx264", "-profile:v", "high", "-pix_fmt", "yuv420p", "-b:v", "20M", "-maxrate", "24M",
+	"-bufsize", "40M", "-movflags", "+faststart", "-an"]
+
 func _on_frame() -> void:
-	if rec_dir == "":
+	if rec_dir == "" and rec_mp4 == "":
 		return
 	var img := root.get_texture().get_image()
-	img.save_png("%s/f_%06d.png" % [rec_dir, rec_n])
+	if rec_dir != "":
+		img.save_png("%s/f_%06d.png" % [rec_dir, rec_n])
+	else:
+		if rec_pipe.is_empty():  # start ffmpeg on the first frame, now the frame size and format are known
+			var fmt := "rgba" if img.get_format() == Image.FORMAT_RGBA8 else "rgb24"
+			if img.get_format() != Image.FORMAT_RGBA8 and img.get_format() != Image.FORMAT_RGB8:
+				img.convert(Image.FORMAT_RGB8)
+				fmt = "rgb24"
+			rec_pipe = OS.execute_with_pipe("ffmpeg", ["-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", fmt,
+				"-s", "%dx%d" % [img.get_width(), img.get_height()], "-framerate", str(FPS), "-i", "-"] + ENCODE + [rec_mp4], true)
+		elif img.get_format() != Image.FORMAT_RGBA8 and img.get_format() != Image.FORMAT_RGB8:
+			img.convert(Image.FORMAT_RGB8)
+		(rec_pipe.stdio as FileAccess).store_buffer(img.get_data())
 	rec_n += 1
 
 ## Closes any popup left open (a safety net: a beat must end on a screen the next beat can use).
