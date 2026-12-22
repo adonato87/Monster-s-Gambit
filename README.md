@@ -63,7 +63,8 @@ In the game, press **?** (top right) or **How to Play** on the title screen for 
 - **Achievements:** the title screen's **Achievements** page lists all 26 with their conditions. They give the Aces and card backs, which can't be bought, plus Vault gold. New ones pop up on the run summary.
 - **Balance tools:** `tools/vault_sim.gd` (prices) and `tools/achievement_sim.gd` (rarity). See `docs/BALANCE.md`.
 - **Trophy row playtest:** `tools/trophy_playtest.gd` plays full runs through the real combat screen and checks the row after every action. It screenshots every catch and moves each failing run, with a re-run command, to `qa_out/trophy_playtest/bugs/`. Usage is in the file's header.
-- **Stress playtest:** `tools/stress_playtest.gd` plays loops of 3 runs per window on a growing profile, through the real screens. It checks Vault purchases and looks, achievements and their rewards, the Trophy row, and layout (text off screen, out of its panel, or overlapping) on every screen. Bugs go to `qa_out/stress/w<k>/bugs/` and layout issues to `issues/`.
+- **Stress playtest:** `tools/stress_playtest.gd` plays loops of 3 runs per window on a growing profile, through the real screens. It checks Vault purchases and looks, achievements and their rewards, the Trophy row, and layout (text off screen, out of its panel, or overlapping) on every screen. Bugs go to `qa_out/stress/w<k>/bugs/` and layout issues to `issues/`. It also saves and continues (on the map, mid-fight, and on reward/shop/rest screens) and checks the run is unchanged, opens View Deck, Settings and the rules mid-run, and takes shop and rest choices. Pass `until=HH:MM` to stop at a set time.
+- **Monkey playtest:** `tools/monkey_playtest.gd` clicks random buttons, cards and spots and presses random keys at 3× speed, never Quit, Reset or Fullscreen. It prints each action as an `M` line, so a crash or script error shows what came just before it.
 
 ## Building
 
