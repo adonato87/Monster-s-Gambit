@@ -1813,9 +1813,9 @@
       "title": "Release: trailer – script and storyboard (hook, Trophy row, bosses, Vault)",
       "depends_on": [],
       "spec": "§18",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-152-trailer-script",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/165",
       "blocker": ""
     },
     {
@@ -1825,7 +1825,7 @@
         "KAN-152"
       ],
       "spec": "§18",
-      "status": "BACKLOG",
+      "status": "TO DO",
       "branch": "",
       "pr": "",
       "blocker": ""

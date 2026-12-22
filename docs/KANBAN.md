@@ -2,7 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (15)
+## BACKLOG (14)
 
 **KAN-146 – Outside playtest: 5–10 new players, 20-run content check (is there still new stuff?), findings → tasks**  
 Status: BACKLOG · Spec: §12.5  
@@ -19,10 +19,6 @@ Depends on: KAN-147
 **KAN-151 – Release: logo, key art and store capsule images (all Steam/itch sizes)**  
 Status: BACKLOG · Spec: §18  
 Depends on: KAN-150  
-
-**KAN-153 – Release: trailer capture tooling – scripted seeds/replays recorded at 1080p/4K**  
-Status: BACKLOG · Spec: §18  
-Depends on: KAN-152  
 
 **KAN-154 – Release: trailer edit, music, end card**  
 Status: BACKLOG · Spec: §18  
@@ -64,7 +60,7 @@ Depends on: KAN-169, KAN-168
 Status: BACKLOG · Spec: §18  
 Depends on: KAN-153, KAN-150  
 
-## TO DO (13)
+## TO DO (14)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: TO DO · Spec: §13 §14  
@@ -79,6 +75,10 @@ Status: TO DO · Spec: §18
 
 **KAN-150 – Release: name vetting for 'Cavaldo' (stores, trademarks, domains, sound-alikes) → final title**  
 Status: TO DO · Spec: §18  
+
+**KAN-153 – Release: trailer capture tooling – scripted seeds/replays recorded at 1080p/4K**  
+Status: TO DO · Spec: §18  
+Depends on: KAN-152  
 
 **KAN-159 – Release: gamepad support and Steam Deck verification pass**  
 Status: TO DO · Spec: §18  
@@ -113,14 +113,15 @@ Status: TO DO · Spec: -
 
 _empty_
 
-## TESTING (1)
-
-**KAN-152 – Release: trailer – script and storyboard (hook, Trophy row, bosses, Vault)**  
-Status: TESTING · Spec: §18  
-
-## PR OPEN (0)
+## TESTING (0)
 
 _empty_
+
+## PR OPEN (1)
+
+**KAN-152 – Release: trailer – script and storyboard (hook, Trophy row, bosses, Vault)**  
+Status: PR OPEN · Spec: §18  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/165  
 
 ## COMPLETE (142)
 
