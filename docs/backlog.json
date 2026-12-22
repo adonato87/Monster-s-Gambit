@@ -2101,6 +2101,16 @@
       "branch": "",
       "pr": "",
       "blocker": ""
+    },
+    {
+      "id": "KAN-177",
+      "title": "Display options: window size presets up to 4K (fit to monitor, remembered), Windowed/Borderless/Fullscreen + VSync, optional pixel-perfect scaling, CRT scanlines tied to the game canvas (not screen pixels); verify at 720p/1080p/1440p/4K (Xvfb captures + NVIDIA DSR)",
+      "depends_on": [],
+      "spec": "§12",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }

@@ -186,6 +186,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-174 | Stress fixes: title stale after the Vault (gold, Monster fan); summary Trainer column fit by real layout | COMPLETE | KAN-173 | https://github.com/adonato87/Monster-s-Gambit/pull/163 |
 | KAN-175 | Stress playtest round 2 (overnight to 06:00): save/continue, overlays, shop/rest choices, weak + strong bots; fix what it finds | COMPLETE | KAN-174 | https://github.com/adonato87/Monster-s-Gambit/pull/164 |
 | KAN-176 | Trailer end screen script: in-engine end card scene (logo, tagline, Wishlist on Steam, platform marks, release date slot) recorded to the trailer spec; final title from name vetting | BACKLOG | KAN-153, KAN-150 | – |
+| KAN-177 | Display options: window size presets up to 4K (fit to monitor, remembered), Windowed/Borderless/Fullscreen + VSync, optional pixel-perfect scaling, CRT scanlines tied to the game canvas (not screen pixels); verify at 720p/1080p/1440p/4K (Xvfb captures + NVIDIA DSR) | TO DO | – | – |
 <!-- TASKS:END -->
 
 ## Open pull requests

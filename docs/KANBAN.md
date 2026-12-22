@@ -56,7 +56,7 @@ Depends on: KAN-169, KAN-168
 Status: BACKLOG · Spec: §18  
 Depends on: KAN-153, KAN-150  
 
-## TO DO (13)
+## TO DO (14)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: TO DO · Spec: §13 §14  
@@ -100,6 +100,9 @@ Status: TO DO · Spec: §18
 
 **KAN-172 – Clean up stray playtest output (qa_out: full, verify_base, pilot, kan130b/c, trophy_playtest) and keep it tidy**  
 Status: TO DO · Spec: -  
+
+**KAN-177 – Display options: window size presets up to 4K (fit to monitor, remembered), Windowed/Borderless/Fullscreen + VSync, optional pixel-perfect scaling, CRT scanlines tied to the game canvas (not screen pixels); verify at 720p/1080p/1440p/4K (Xvfb captures + NVIDIA DSR)**  
+Status: TO DO · Spec: §12  
 
 ## IN PROGRESS (0)
 
