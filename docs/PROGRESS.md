@@ -161,7 +161,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-149 | Release: credits screen + third-party licenses file shipped in every build | BACKLOG | KAN-147 | – |
 | KAN-150 | Release: name vetting for 'Cavaldo' (stores, trademarks, domains, sound-alikes) → final title | TO DO | – | – |
 | KAN-151 | Release: logo, key art and store capsule images (all Steam/itch sizes) | BACKLOG | KAN-150 | – |
-| KAN-152 | Release: trailer – script and storyboard (hook, Trophy row, bosses, Vault) | IN PROGRESS | – | – |
+| KAN-152 | Release: trailer – script and storyboard (hook, Trophy row, bosses, Vault) | TESTING | – | – |
 | KAN-153 | Release: trailer capture tooling – scripted seeds/replays recorded at 1080p/4K | BACKLOG | KAN-152 | – |
 | KAN-154 | Release: trailer edit, music, end card | BACKLOG | KAN-153, KAN-148 | – |
 | KAN-155 | Release: store screenshots and GIFs from scripted scenes | BACKLOG | KAN-140, KAN-151 | – |

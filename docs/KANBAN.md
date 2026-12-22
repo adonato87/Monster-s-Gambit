@@ -109,14 +109,14 @@ Status: TO DO · Spec: §18
 **KAN-172 – Clean up stray playtest output (qa_out: full, verify_base, pilot, kan130b/c, trophy_playtest) and keep it tidy**  
 Status: TO DO · Spec: -  
 
-## IN PROGRESS (1)
-
-**KAN-152 – Release: trailer – script and storyboard (hook, Trophy row, bosses, Vault)**  
-Status: IN PROGRESS · Spec: §18  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-152 – Release: trailer – script and storyboard (hook, Trophy row, bosses, Vault)**  
+Status: TESTING · Spec: §18  
 
 ## PR OPEN (0)
 

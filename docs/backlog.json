@@ -1813,7 +1813,7 @@
       "title": "Release: trailer – script and storyboard (hook, Trophy row, bosses, Vault)",
       "depends_on": [],
       "spec": "§18",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-152-trailer-script",
       "pr": "",
       "blocker": ""
