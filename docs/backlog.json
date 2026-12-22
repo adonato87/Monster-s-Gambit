@@ -2055,6 +2055,18 @@
       "branch": "",
       "pr": "",
       "blocker": ""
+    },
+    {
+      "id": "KAN-173",
+      "title": "Stress playtest: 10 windows x loops of 3 runs (Vault looks, purchases, achievements, layout, Trophy row); fix what it finds",
+      "depends_on": [
+        "KAN-171"
+      ],
+      "spec": "§15 §16 §17",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }
