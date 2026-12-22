@@ -129,7 +129,18 @@ godot4 --resolution 1920x1080 --fixed-fps 60 --path . --script tools/trailer_cap
 - **Speed:** about 10 minutes to scan a seed, and about a minute to record each clip.
 - **Music:** `python3 tools/audio/generate_music.py --trailer A B C` writes `build/trailer_music/trailer_X.wav` (48 kHz) and a cue sheet of the bar-snapped cut times.
 
-## 8. Open points
+## 8. The edit (KAN-154)
+
+```
+python3 tools/trailer_edit.py A B C --sheet   # -> build/trailers/cavaldo_trailer_X.mp4 (+ sheet_X.png)
+```
+
+- **Edit lists:** `tools/trailer_edit.py` holds one edit list per trailer: shot start (in bars of its music cut), clip, in-point, and the captions. Cuts land on bar lines, so they hit the beat and the music's section changes. A shot shorter than its slot holds on its last frame.
+- **Captions:** Jersey10, cream with an ink outline, on a soft dark band in the lower third. That keeps them clear of the game's own payout banners in the middle of the screen.
+- **End card:** a stand-in until KAN-176. The wordmark is rendered alone by `tools/trailer_logo.gd`, then the game's tagline and "WISHLIST ON STEAM" on the title's dark purple.
+- **Output:** each file is checked against the spec (H.264 High, 1920×1080, 60 fps, ~17 Mbps, AAC-LC 48 kHz stereo 192 kbps, faststart). Lengths are exactly 75, 40 and 60 s.
+
+## 9. Open points
 
 - **Title:** the end card waits on name vetting (KAN-150). That's why KAN-176 depends on it and the scripts don't.
 - **Art at 1.5×:** check card textures in a 1080p frame before the edit.

@@ -101,15 +101,15 @@ Status: TO DO · Spec: §18
 **KAN-172 – Clean up stray playtest output (qa_out: full, verify_base, pilot, kan130b/c, trophy_playtest) and keep it tidy**  
 Status: TO DO · Spec: -  
 
-## IN PROGRESS (1)
-
-**KAN-154 – Release: trailer edit, music, end card**  
-Status: IN PROGRESS · Spec: §18  
-Depends on: KAN-153  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-154 – Release: trailer edit, music, end card**  
+Status: TESTING · Spec: §18  
+Depends on: KAN-153  
 
 ## PR OPEN (2)
 

@@ -1837,7 +1837,7 @@
         "KAN-153"
       ],
       "spec": "§18",
-      "status": "IN PROGRESS",
+      "status": "TESTING",
       "branch": "feature/KAN-154-trailer-edit",
       "pr": "",
       "blocker": ""

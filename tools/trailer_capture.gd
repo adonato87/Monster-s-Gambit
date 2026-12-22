@@ -532,6 +532,8 @@ func _record_all() -> void:
 		csv.append("%d,%s.mp4,%s,%.2f,%d,%d,%d,%s,%d,%s" % [n, name, " ".join(PackedStringArray(tags)), secs,
 			int(i.seed), int(i.act), int(i.node), i.screen, int(i.turn), look if look != "" else "base"])
 		print("TRAILER clip %s (%s) %.1fs" % [name, " ".join(PackedStringArray(tags)), secs])
+	if n == 0:  # e.g. only the title shot: keep the existing clip list
+		return
 	var f := FileAccess.open(out + "/clips.csv", FileAccess.WRITE)
 	f.store_string("\n".join(csv) + "\n")
 	print("TRAILER done: %d clips in %s/clips" % [n, out])
