@@ -2079,6 +2079,18 @@
       "branch": "feature/KAN-174-stress-fixes-1",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/163",
       "blocker": ""
+    },
+    {
+      "id": "KAN-175",
+      "title": "Stress playtest round 2 (overnight to 06:00): save/continue, overlays, shop/rest choices, weak + strong bots; fix what it finds",
+      "depends_on": [
+        "KAN-174"
+      ],
+      "spec": "§15 §16 §17",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }
