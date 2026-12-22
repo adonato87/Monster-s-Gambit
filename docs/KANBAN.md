@@ -113,13 +113,11 @@ Status: TO DO · Spec: -
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-174 – Stress fixes: title stale after the Vault (gold, Monster fan); summary Trainer column fit by real layout**  
-Status: TESTING · Spec: §16 §17  
-Depends on: KAN-173  
+_empty_
 
-## PR OPEN (2)
+## PR OPEN (3)
 
 **KAN-171 – Playtest 7 fixes: Trophy row stuck after a hand; Vault confirm says 'Keep my run'**  
 Status: PR OPEN · Spec: §15 §16  
@@ -130,6 +128,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/161
 Status: PR OPEN · Spec: §15 §16 §17  
 Depends on: KAN-171  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/162  
+
+**KAN-174 – Stress fixes: title stale after the Vault (gold, Monster fan); summary Trainer column fit by real layout**  
+Status: PR OPEN · Spec: §16 §17  
+Depends on: KAN-173  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/163  
 
 ## COMPLETE (138)
 

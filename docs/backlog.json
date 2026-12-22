@@ -2075,9 +2075,9 @@
         "KAN-173"
       ],
       "spec": "§16 §17",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-174-stress-fixes-1",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/163",
       "blocker": ""
     }
   ]
