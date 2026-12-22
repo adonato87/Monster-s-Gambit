@@ -182,7 +182,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-170 | Release: launch checklist and day-one patch plan | BACKLOG | KAN-169, KAN-168 | – |
 | KAN-171 | Playtest 7 fixes: Trophy row stuck after a hand; Vault confirm says 'Keep my run' | PR OPEN | KAN-144 | https://github.com/adonato87/Monster-s-Gambit/pull/161 |
 | KAN-172 | Clean up stray playtest output (qa_out: full, verify_base, pilot, kan130b/c, trophy_playtest) and keep it tidy | TO DO | – | – |
-| KAN-173 | Stress playtest: 10 windows x loops of 3 runs (Vault looks, purchases, achievements, layout, Trophy row); fix what it finds | TO DO | KAN-171 | – |
+| KAN-173 | Stress playtest: 10 windows x loops of 3 runs (Vault looks, purchases, achievements, layout, Trophy row); fix what it finds | IN PROGRESS | KAN-171 | – |
 <!-- TASKS:END -->
 
 ## Open pull requests
