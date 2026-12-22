@@ -109,17 +109,15 @@ Status: TO DO · Spec: §18
 **KAN-172 – Clean up stray playtest output (qa_out: full, verify_base, pilot, kan130b/c, trophy_playtest) and keep it tidy**  
 Status: TO DO · Spec: -  
 
-## IN PROGRESS (1)
+## IN PROGRESS (0)
 
-**KAN-175 – Stress playtest round 2 (overnight to 06:00): save/continue, overlays, shop/rest choices, weak + strong bots; fix what it finds**  
-Status: IN PROGRESS · Spec: §15 §16 §17  
-Depends on: KAN-174  
+_empty_
 
 ## TESTING (0)
 
 _empty_
 
-## PR OPEN (3)
+## PR OPEN (4)
 
 **KAN-171 – Playtest 7 fixes: Trophy row stuck after a hand; Vault confirm says 'Keep my run'**  
 Status: PR OPEN · Spec: §15 §16  
@@ -135,6 +133,11 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/162
 Status: PR OPEN · Spec: §16 §17  
 Depends on: KAN-173  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/163  
+
+**KAN-175 – Stress playtest round 2 (overnight to 06:00): save/continue, overlays, shop/rest choices, weak + strong bots; fix what it finds**  
+Status: PR OPEN · Spec: §15 §16 §17  
+Depends on: KAN-174  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/164  
 
 ## COMPLETE (138)
 

@@ -2087,9 +2087,9 @@
         "KAN-174"
       ],
       "spec": "§15 §16 §17",
-      "status": "IN PROGRESS",
+      "status": "PR OPEN",
       "branch": "feature/KAN-175-stress-round2",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/164",
       "blocker": ""
     }
   ]

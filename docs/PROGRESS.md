@@ -184,7 +184,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 | KAN-172 | Clean up stray playtest output (qa_out: full, verify_base, pilot, kan130b/c, trophy_playtest) and keep it tidy | TO DO | – | – |
 | KAN-173 | Stress playtest: 10 windows x loops of 3 runs (Vault looks, purchases, achievements, layout, Trophy row); fix what it finds | PR OPEN | KAN-171 | https://github.com/adonato87/Monster-s-Gambit/pull/162 |
 | KAN-174 | Stress fixes: title stale after the Vault (gold, Monster fan); summary Trainer column fit by real layout | PR OPEN | KAN-173 | https://github.com/adonato87/Monster-s-Gambit/pull/163 |
-| KAN-175 | Stress playtest round 2 (overnight to 06:00): save/continue, overlays, shop/rest choices, weak + strong bots; fix what it finds | IN PROGRESS | KAN-174 | – |
+| KAN-175 | Stress playtest round 2 (overnight to 06:00): save/continue, overlays, shop/rest choices, weak + strong bots; fix what it finds | PR OPEN | KAN-174 | https://github.com/adonato87/Monster-s-Gambit/pull/164 |
 <!-- TASKS:END -->
 
 ## Open pull requests
@@ -192,6 +192,7 @@ Status values: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTING · PR OPEN �
 - KAN-171 – Playtest 7 fixes: Trophy row stuck after a hand; Vault confirm says 'Keep my run': https://github.com/adonato87/Monster-s-Gambit/pull/161 (branch `feature/KAN-171-playtest7-fixes`)
 - KAN-173 – Stress playtest: 10 windows x loops of 3 runs (Vault looks, purchases, achievements, layout, Trophy row); fix what it finds: https://github.com/adonato87/Monster-s-Gambit/pull/162 (branch `feature/KAN-173-stress-playtest`)
 - KAN-174 – Stress fixes: title stale after the Vault (gold, Monster fan); summary Trainer column fit by real layout: https://github.com/adonato87/Monster-s-Gambit/pull/163 (branch `feature/KAN-174-stress-fixes-1`)
+- KAN-175 – Stress playtest round 2 (overnight to 06:00): save/continue, overlays, shop/rest choices, weak + strong bots; fix what it finds: https://github.com/adonato87/Monster-s-Gambit/pull/164 (branch `feature/KAN-175-stress-round2`)
 <!-- PRS:END -->
 
 ## Session log
