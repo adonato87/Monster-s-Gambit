@@ -2063,9 +2063,9 @@
         "KAN-171"
       ],
       "spec": "§15 §16 §17",
-      "status": "TESTING",
+      "status": "PR OPEN",
       "branch": "feature/KAN-173-stress-playtest",
-      "pr": "",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/162",
       "blocker": ""
     }
   ]

@@ -113,18 +113,21 @@ Status: TO DO · Spec: -
 
 _empty_
 
-## TESTING (1)
+## TESTING (0)
 
-**KAN-173 – Stress playtest: 10 windows x loops of 3 runs (Vault looks, purchases, achievements, layout, Trophy row); fix what it finds**  
-Status: TESTING · Spec: §15 §16 §17  
-Depends on: KAN-171  
+_empty_
 
-## PR OPEN (1)
+## PR OPEN (2)
 
 **KAN-171 – Playtest 7 fixes: Trophy row stuck after a hand; Vault confirm says 'Keep my run'**  
 Status: PR OPEN · Spec: §15 §16  
 Depends on: KAN-144  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/161  
+
+**KAN-173 – Stress playtest: 10 windows x loops of 3 runs (Vault looks, purchases, achievements, layout, Trophy row); fix what it finds**  
+Status: PR OPEN · Spec: §15 §16 §17  
+Depends on: KAN-171  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/162  
 
 ## COMPLETE (138)
 
