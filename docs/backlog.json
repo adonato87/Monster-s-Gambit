@@ -2067,6 +2067,18 @@
       "branch": "feature/KAN-173-stress-playtest",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/162",
       "blocker": ""
+    },
+    {
+      "id": "KAN-174",
+      "title": "Stress fixes: title stale after the Vault (gold, Monster fan); summary Trainer column fit by real layout",
+      "depends_on": [
+        "KAN-173"
+      ],
+      "spec": "§16 §17",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
     }
   ]
 }
