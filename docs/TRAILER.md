@@ -108,7 +108,25 @@ A light story told by the bosses, like Luck be a Landlord's emails.
 | 50–55 | A new run: deck, a Vault card back, Challenge up | **Then you play again.** | `vault_look`, `title` |
 | 55–60 | End card: logo, "the Knight's Die", **Wishlist on Steam** | – | KAN-176 |
 
-## 7. Open points
+## 7. Capturing the clips (KAN-153)
+
+```
+# Scan 5 seeds and record up to 3 clips of every tag (1080p60, H.264 High, no sound):
+godot4 --resolution 1920x1080 --fixed-fps 60 --path . --script tools/trailer_capture.gd -- seed=7 seeds=5
+
+# The same beats again in the Ember deck (runs replay exactly):
+godot4 --resolution 1920x1080 --fixed-fps 60 --path . --script tools/trailer_capture.gd -- mode=record look=ember out=$PWD/qa_out/trailer_ember
+
+# Only some tags:   ... -- mode=record tags=trophy_straight_flush,rule_break per_tag=5
+```
+
+- **Scan:** plays each seed fast through the real screens, paced like a person, using the strong bot's choices. It writes `beats.json`, one entry per beat with its tags and a save from just before it.
+- **Record:** reloads each wanted beat (title → Continue), plays it again at normal speed and encodes `clips/NNN_<tag>.mp4`. `clips.csv` lists each clip's tags, length, seed, Act and node.
+- **Clips are silent:** frames render at a fixed rate, not real time. The edit lays the trailer music and the SFX from `Assets/Audio/sfx` under them.
+- **Speed:** about 10 minutes to scan a seed, and about a minute to record each clip.
+- **Music:** `python3 tools/audio/generate_music.py --trailer A B C` writes `build/trailer_music/trailer_X.wav` (48 kHz) and a cue sheet of the bar-snapped cut times.
+
+## 8. Open points
 
 - **Title:** the end card waits on name vetting (KAN-150). That's why KAN-176 depends on it and the scripts don't.
 - **Art at 1.5×:** check card textures in a 1080p frame before the edit.

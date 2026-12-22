@@ -105,15 +105,15 @@ Status: TO DO · Spec: §18
 **KAN-172 – Clean up stray playtest output (qa_out: full, verify_base, pilot, kan130b/c, trophy_playtest) and keep it tidy**  
 Status: TO DO · Spec: -  
 
-## IN PROGRESS (1)
-
-**KAN-153 – Release: trailer capture tooling – scripted seeds/replays recorded at 1080p/4K**  
-Status: IN PROGRESS · Spec: §18  
-Depends on: KAN-152  
-
-## TESTING (0)
+## IN PROGRESS (0)
 
 _empty_
+
+## TESTING (1)
+
+**KAN-153 – Release: trailer capture tooling – scripted seeds/replays recorded at 1080p/4K**  
+Status: TESTING · Spec: §18  
+Depends on: KAN-152  
 
 ## PR OPEN (1)
 
