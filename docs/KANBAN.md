@@ -2,7 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (14)
+## BACKLOG (13)
 
 **KAN-146 – Outside playtest: 5–10 new players, 20-run content check (is there still new stuff?), findings → tasks**  
 Status: BACKLOG · Spec: §12.5  
@@ -19,10 +19,6 @@ Depends on: KAN-147
 **KAN-151 – Release: logo, key art and store capsule images (all Steam/itch sizes)**  
 Status: BACKLOG · Spec: §18  
 Depends on: KAN-150  
-
-**KAN-154 – Release: trailer edit, music, end card**  
-Status: BACKLOG · Spec: §18  
-Depends on: KAN-153, KAN-148  
 
 **KAN-155 – Release: store screenshots and GIFs from scripted scenes**  
 Status: BACKLOG · Spec: §18  
@@ -105,9 +101,11 @@ Status: TO DO · Spec: §18
 **KAN-172 – Clean up stray playtest output (qa_out: full, verify_base, pilot, kan130b/c, trophy_playtest) and keep it tidy**  
 Status: TO DO · Spec: -  
 
-## IN PROGRESS (0)
+## IN PROGRESS (1)
 
-_empty_
+**KAN-154 – Release: trailer edit, music, end card**  
+Status: IN PROGRESS · Spec: §18  
+Depends on: KAN-153  
 
 ## TESTING (0)
 
