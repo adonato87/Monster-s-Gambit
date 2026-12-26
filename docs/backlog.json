@@ -1811,13 +1811,11 @@
     {
       "id": "KAN-152",
       "title": "Release: trailer – script and storyboard (hook, Trophy row, bosses, Vault)",
-      "depends_on": [
-        "KAN-150"
-      ],
+      "depends_on": [],
       "spec": "§18",
-      "status": "BACKLOG",
-      "branch": "",
-      "pr": "",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-152-trailer-script",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/165",
       "blocker": ""
     },
     {
@@ -1827,22 +1825,21 @@
         "KAN-152"
       ],
       "spec": "§18",
-      "status": "BACKLOG",
-      "branch": "",
-      "pr": "",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-153-trailer-capture",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/166",
       "blocker": ""
     },
     {
       "id": "KAN-154",
       "title": "Release: trailer edit, music, end card",
       "depends_on": [
-        "KAN-153",
-        "KAN-148"
+        "KAN-153"
       ],
       "spec": "§18",
-      "status": "BACKLOG",
-      "branch": "",
-      "pr": "",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-154-trailer-edit",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/167",
       "blocker": ""
     },
     {
@@ -2041,7 +2038,7 @@
         "KAN-144"
       ],
       "spec": "§15 §16",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-171-playtest7-fixes",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/161",
       "blocker": ""
@@ -2063,7 +2060,7 @@
         "KAN-171"
       ],
       "spec": "§15 §16 §17",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-173-stress-playtest",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/162",
       "blocker": ""
@@ -2075,7 +2072,7 @@
         "KAN-173"
       ],
       "spec": "§16 §17",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-174-stress-fixes-1",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/163",
       "blocker": ""
@@ -2087,9 +2084,110 @@
         "KAN-174"
       ],
       "spec": "§15 §16 §17",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-175-stress-round2",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/164",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-176",
+      "title": "Release: Trailer end screen script: in-engine end card scene (logo, tagline, Wishlist on Steam, platform marks, release date slot) recorded to the trailer spec; final title from name vetting",
+      "depends_on": [
+        "KAN-153",
+        "KAN-150"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-177",
+      "title": "Release: Display options: window size presets up to 4K (fit to monitor, remembered), Windowed/Borderless/Fullscreen + VSync, optional pixel-perfect scaling, CRT scanlines tied to the game canvas (not screen pixels); verify at 720p/1080p/1440p/4K (Xvfb captures + NVIDIA DSR)",
+      "depends_on": [],
+      "spec": "§12",
+      "status": "TO DO",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-178",
+      "title": "Release: Steamworks setup (owner) – app fee, tax/bank forms, app + demo app IDs, store page lead time, SteamPipe depot upload in export.sh",
+      "depends_on": [
+        "KAN-150"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-179",
+      "title": "Release: Steam demo – separate demo app with its own page, Act 1 build uploaded via SteamPipe, Valve build review, wishlist button in the demo's end screen",
+      "depends_on": [
+        "KAN-167",
+        "KAN-178",
+        "KAN-177",
+        "KAN-166"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-180",
+      "title": "Release: Steam Next Fest – pick the festival, register before its deadline, demo live in time, livestream/broadcast plan, demo update during the fest",
+      "depends_on": [
+        "KAN-179"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-181",
+      "title": "Release: creator outreach with the demo – list of YouTube/Twitch creators who cover Balatro-likes and dice/deckbuilders, email template, Steam Curator Connect + Keymailer/Lurkit listing",
+      "depends_on": [
+        "KAN-179",
+        "KAN-158"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-182",
+      "title": "Release: launch key campaign – Steam keys to creators near release ('you liked X, my game is Y'), reseller vetting, key tracking sheet",
+      "depends_on": [
+        "KAN-181",
+        "KAN-168"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-183",
+      "title": "Release (optional): private itch.io test build for a few friends before the public Steam demo",
+      "depends_on": [
+        "KAN-177",
+        "KAN-166"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
       "blocker": ""
     }
   ]

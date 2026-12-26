@@ -16,6 +16,10 @@ Themes (KAN-094): lounge (the KAN-093 piece), velvet, drift, jackpot. Each rende
 Assets/Audio/music/<theme>/<mix>.ogg; data/music.json picks which file each screen plays.
 
 Usage: python3 tools/audio/generate_music.py [--theme NAME ...] [--out Assets/Audio/music] [--wav]
+       python3 tools/audio/generate_music.py --trailer A|B|C [--out build/trailer_music]
+
+Trailer cuts (KAN-153, docs/TRAILER.md): one theme's mixes switched on bar lines, with hits, as one
+48 kHz WAV per trailer plus a cue sheet of the bar-snapped times for the edit.
 Deterministic: same script, same files. Needs numpy + scipy, and ffmpeg for .ogg.
 """
 import argparse, os, subprocess, wave
@@ -551,6 +555,101 @@ def render():
     return out
 
 
+# ---- trailer cuts (KAN-153) ----------------------------------------------------------------------
+# Each plan: a theme, a length in seconds, sections (start second, mix) and hits (seconds). Times snap
+# to the nearest bar so cuts land on the beat. "end" starts the final hit and a fade under the end card.
+TRAILERS = {
+    "A": {"theme": "drift", "length": 75, "sections": [(0, "calm"), (9, "combat"), (42, "boss")],
+          "hits": [9, 42], "end": 66, "title": "Roll. Bend. Catch."},
+    "B": {"theme": "jackpot", "length": 40, "sections": [(0, "combat"), (24, "boss")],
+          "hits": [0, 24], "end": 35, "title": "Numbers go up"},
+    "C": {"theme": "lounge", "length": 60, "sections": [(0, "calm"), (20, "main"), (35, "combat"), (50, "main")],
+          "hits": [5, 20, 35, 50], "end": 55, "title": "The Knight's Die"},
+}
+TRAILER_SR = 48000
+XFADE_BEATS = 0.5  # crossfade between mixes
+
+
+def snap_bar(t):
+    return round(t / BAR) * BAR
+
+
+def hit():
+    """A cinematic hit: kick, snare crack and a low boom, with a long room tail."""
+    n = int(2.5 * SR)
+    x = np.arange(n) / SR
+    boom = np.sin(2 * np.pi * np.cumsum(38 + 40 * np.exp(-x / 0.08)) / SR) * np.exp(-x / 0.7)
+    y = boom * 0.9
+    k = kick(); y[:len(k)] += k * 1.2
+    sn = snare(); y[:len(sn)] += sn * 0.7
+    noise = lowpass(rng.uniform(-1, 1, n), 2500) * np.exp(-x / 0.35) * 0.25
+    y += noise
+    st = np.stack([y, y])
+    tail = np.zeros((2, n))
+    for ch, spread in ((0, 0), (1, 211)):
+        z = np.zeros(n)
+        for d, g in ((1557, .84), (1617, .83), (1491, .82), (1422, .81)):
+            d += spread
+            a = np.zeros(d + 1); a[0] = 1; a[d] = -g
+            b = np.zeros(d + 1); b[d] = 1
+            z += signal.lfilter(b, a, st[ch])
+        tail[ch] = lowpass(z, 5000) * 0.12
+    return st + tail
+
+
+def render_trailer(key, out_dir):
+    plan = TRAILERS[key]
+    configure(THEMES[plan["theme"]])
+    mixes = render()
+    total = int(plan["length"] * SR)
+    idx = np.arange(total) % N
+    end = snap_bar(plan["end"])
+    cuts = [(snap_bar(t0), m) for t0, m in plan["sections"]]
+    xf = max(1, int(XFADE_BEATS * BEAT * SR))
+    kernel = np.ones(xf) / xf
+    out = np.zeros((2, total))
+    for name in mixes:
+        g = np.zeros(total)
+        for i, (t0, m) in enumerate(cuts):
+            if m != name:
+                continue
+            t1 = cuts[i + 1][0] if i + 1 < len(cuts) else plan["length"]
+            g[int(t0 * SR):int(t1 * SR)] = 1.0
+        if g.any():
+            g = np.convolve(g, kernel, mode="same")
+            out += mixes[name][:, idx] * g
+    # The end: the music drops out over one bar after the final hit, and a quiet calm tail holds the
+    # end card, fading to silence on the last frame.
+    e = int(end * SR)
+    fade = np.ones(total)
+    fl = min(total - e, int(BAR * SR))
+    fade[e:e + fl] = np.linspace(1, 0, fl) ** 2
+    fade[e + fl:] = 0
+    out *= fade
+    tail = np.zeros(total)
+    tail[e:] = 0.45 * np.minimum(1, np.linspace(0, 4, total - e)) * np.linspace(1, 0, total - e) ** 1.5
+    out += mixes["calm"][:, idx] * tail
+    h = hit()
+    for t in [snap_bar(t) for t in plan["hits"]] + [end]:
+        i = int(t * SR)
+        j = min(total, i + h.shape[1])
+        out[:, i:j] += h[:, :j - i] * 0.6
+    out *= 10 ** (-1 / 20) / max(1e-9, np.abs(out).max())  # peak -1 dBFS
+    os.makedirs(out_dir, exist_ok=True)
+    wav44 = os.path.join(out_dir, f"trailer_{key}_44k.wav")
+    write_wav(wav44, out)
+    wav = os.path.join(out_dir, f"trailer_{key}.wav")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav44, "-ar", str(TRAILER_SR), wav], check=True)
+    os.remove(wav44)
+    cues = [f"Trailer {key} - {plan['title']} - theme {plan['theme']} {BPM} bpm, bar {BAR:.3f}s, {plan['length']}s",
+            "Cuts (bar-snapped):"] + [f"  {t:6.2f}s  {m}" for t, m in cuts] + \
+           ["Hits:"] + [f"  {snap_bar(t):6.2f}s" for t in plan["hits"]] + [f"End card hit and fade: {end:.2f}s"]
+    with open(os.path.join(out_dir, f"trailer_{key}_cues.txt"), "w") as f:
+        f.write("\n".join(cues) + "\n")
+    print("\n".join(cues))
+    print(f"-> {wav}")
+
+
 def write_wav(path, x):
     pcm = (np.clip(x, -1, 1).T * 32767).astype(np.int16)
     with wave.open(path, "wb") as w:
@@ -565,7 +664,13 @@ def main():
     ap.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "..", "..", "Assets", "Audio", "music"))
     ap.add_argument("--wav", action="store_true", help="also keep the .wav files")
     ap.add_argument("--theme", nargs="*", default=list(THEMES), help="themes to render (default: all)")
+    ap.add_argument("--trailer", nargs="*", choices=list(TRAILERS), help="render trailer cuts instead (docs/TRAILER.md)")
     a = ap.parse_args()
+    if a.trailer is not None:
+        out = a.out if "--out" in os.sys.argv else os.path.join(os.path.dirname(__file__), "..", "..", "build", "trailer_music")
+        for key in a.trailer or list(TRAILERS):
+            render_trailer(key, out)
+        return
     for theme in a.theme:
         configure(THEMES[theme])
         out_dir = os.path.join(a.out, theme)

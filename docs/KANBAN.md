@@ -2,7 +2,7 @@
 
 > Generated from `docs/backlog.json` by `tools/update_board.py`. Do not edit by hand.
 
-## BACKLOG (15)
+## BACKLOG (19)
 
 **KAN-146 – Outside playtest: 5–10 new players, 20-run content check (is there still new stuff?), findings → tasks**  
 Status: BACKLOG · Spec: §12.5  
@@ -19,18 +19,6 @@ Depends on: KAN-147
 **KAN-151 – Release: logo, key art and store capsule images (all Steam/itch sizes)**  
 Status: BACKLOG · Spec: §18  
 Depends on: KAN-150  
-
-**KAN-152 – Release: trailer – script and storyboard (hook, Trophy row, bosses, Vault)**  
-Status: BACKLOG · Spec: §18  
-Depends on: KAN-150  
-
-**KAN-153 – Release: trailer capture tooling – scripted seeds/replays recorded at 1080p/4K**  
-Status: BACKLOG · Spec: §18  
-Depends on: KAN-152  
-
-**KAN-154 – Release: trailer edit, music, end card**  
-Status: BACKLOG · Spec: §18  
-Depends on: KAN-153, KAN-148  
 
 **KAN-155 – Release: store screenshots and GIFs from scripted scenes**  
 Status: BACKLOG · Spec: §18  
@@ -64,7 +52,35 @@ Depends on: KAN-146, KAN-148, KAN-149, KAN-164, KAN-165
 Status: BACKLOG · Spec: §18  
 Depends on: KAN-169, KAN-168  
 
-## TO DO (13)
+**KAN-176 – Release: Trailer end screen script: in-engine end card scene (logo, tagline, Wishlist on Steam, platform marks, release date slot) recorded to the trailer spec; final title from name vetting**  
+Status: BACKLOG · Spec: §18  
+Depends on: KAN-153, KAN-150  
+
+**KAN-178 – Release: Steamworks setup (owner) – app fee, tax/bank forms, app + demo app IDs, store page lead time, SteamPipe depot upload in export.sh**  
+Status: BACKLOG · Spec: §18  
+Depends on: KAN-150  
+
+**KAN-179 – Release: Steam demo – separate demo app with its own page, Act 1 build uploaded via SteamPipe, Valve build review, wishlist button in the demo's end screen**  
+Status: BACKLOG · Spec: §18  
+Depends on: KAN-167, KAN-178, KAN-177, KAN-166  
+
+**KAN-180 – Release: Steam Next Fest – pick the festival, register before its deadline, demo live in time, livestream/broadcast plan, demo update during the fest**  
+Status: BACKLOG · Spec: §18  
+Depends on: KAN-179  
+
+**KAN-181 – Release: creator outreach with the demo – list of YouTube/Twitch creators who cover Balatro-likes and dice/deckbuilders, email template, Steam Curator Connect + Keymailer/Lurkit listing**  
+Status: BACKLOG · Spec: §18  
+Depends on: KAN-179, KAN-158  
+
+**KAN-182 – Release: launch key campaign – Steam keys to creators near release ('you liked X, my game is Y'), reseller vetting, key tracking sheet**  
+Status: BACKLOG · Spec: §18  
+Depends on: KAN-181, KAN-168  
+
+**KAN-183 – Release (optional): private itch.io test build for a few friends before the public Steam demo**  
+Status: BACKLOG · Spec: §18  
+Depends on: KAN-177, KAN-166  
+
+## TO DO (14)
 
 **KAN-074 – Playtest round 5: progression systems (bugs → own tasks)**  
 Status: TO DO · Spec: §13 §14  
@@ -109,6 +125,9 @@ Status: TO DO · Spec: §18
 **KAN-172 – Clean up stray playtest output (qa_out: full, verify_base, pilot, kan130b/c, trophy_playtest) and keep it tidy**  
 Status: TO DO · Spec: -  
 
+**KAN-177 – Release: Display options: window size presets up to 4K (fit to monitor, remembered), Windowed/Borderless/Fullscreen + VSync, optional pixel-perfect scaling, CRT scanlines tied to the game canvas (not screen pixels); verify at 720p/1080p/1440p/4K (Xvfb captures + NVIDIA DSR)**  
+Status: TO DO · Spec: §12  
+
 ## IN PROGRESS (0)
 
 _empty_
@@ -117,29 +136,23 @@ _empty_
 
 _empty_
 
-## PR OPEN (4)
+## PR OPEN (3)
 
-**KAN-171 – Playtest 7 fixes: Trophy row stuck after a hand; Vault confirm says 'Keep my run'**  
-Status: PR OPEN · Spec: §15 §16  
-Depends on: KAN-144  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/161  
+**KAN-152 – Release: trailer – script and storyboard (hook, Trophy row, bosses, Vault)**  
+Status: PR OPEN · Spec: §18  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/165  
 
-**KAN-173 – Stress playtest: 10 windows x loops of 3 runs (Vault looks, purchases, achievements, layout, Trophy row); fix what it finds**  
-Status: PR OPEN · Spec: §15 §16 §17  
-Depends on: KAN-171  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/162  
+**KAN-153 – Release: trailer capture tooling – scripted seeds/replays recorded at 1080p/4K**  
+Status: PR OPEN · Spec: §18  
+Depends on: KAN-152  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/166  
 
-**KAN-174 – Stress fixes: title stale after the Vault (gold, Monster fan); summary Trainer column fit by real layout**  
-Status: PR OPEN · Spec: §16 §17  
-Depends on: KAN-173  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/163  
+**KAN-154 – Release: trailer edit, music, end card**  
+Status: PR OPEN · Spec: §18  
+Depends on: KAN-153  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/167  
 
-**KAN-175 – Stress playtest round 2 (overnight to 06:00): save/continue, overlays, shop/rest choices, weak + strong bots; fix what it finds**  
-Status: PR OPEN · Spec: §15 §16 §17  
-Depends on: KAN-174  
-PR: https://github.com/adonato87/Monster-s-Gambit/pull/164  
-
-## COMPLETE (138)
+## COMPLETE (142)
 
 **KAN-001 – Project structure, docs, Kanban, headless test runner**  
 Status: COMPLETE · Spec: §12  
@@ -812,6 +825,26 @@ PR: https://github.com/adonato87/Monster-s-Gambit/pull/159
 Status: COMPLETE · Spec: §17  
 Depends on: KAN-142, KAN-139  
 PR: https://github.com/adonato87/Monster-s-Gambit/pull/160  
+
+**KAN-171 – Playtest 7 fixes: Trophy row stuck after a hand; Vault confirm says 'Keep my run'**  
+Status: COMPLETE · Spec: §15 §16  
+Depends on: KAN-144  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/161  
+
+**KAN-173 – Stress playtest: 10 windows x loops of 3 runs (Vault looks, purchases, achievements, layout, Trophy row); fix what it finds**  
+Status: COMPLETE · Spec: §15 §16 §17  
+Depends on: KAN-171  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/162  
+
+**KAN-174 – Stress fixes: title stale after the Vault (gold, Monster fan); summary Trainer column fit by real layout**  
+Status: COMPLETE · Spec: §16 §17  
+Depends on: KAN-173  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/163  
+
+**KAN-175 – Stress playtest round 2 (overnight to 06:00): save/continue, overlays, shop/rest choices, weak + strong bots; fix what it finds**  
+Status: COMPLETE · Spec: §15 §16 §17  
+Depends on: KAN-174  
+PR: https://github.com/adonato87/Monster-s-Gambit/pull/164  
 
 ## BLOCKED (5)
 
