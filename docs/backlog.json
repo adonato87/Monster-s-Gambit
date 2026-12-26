@@ -1811,13 +1811,11 @@
     {
       "id": "KAN-152",
       "title": "Release: trailer – script and storyboard (hook, Trophy row, bosses, Vault)",
-      "depends_on": [
-        "KAN-150"
-      ],
+      "depends_on": [],
       "spec": "§18",
-      "status": "BACKLOG",
-      "branch": "",
-      "pr": "",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-152-trailer-script",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/165",
       "blocker": ""
     },
     {
@@ -1827,9 +1825,9 @@
         "KAN-152"
       ],
       "spec": "§18",
-      "status": "BACKLOG",
-      "branch": "",
-      "pr": "",
+      "status": "PR OPEN",
+      "branch": "feature/KAN-153-trailer-capture",
+      "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/166",
       "blocker": ""
     },
     {
@@ -2041,7 +2039,7 @@
         "KAN-144"
       ],
       "spec": "§15 §16",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-171-playtest7-fixes",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/161",
       "blocker": ""
@@ -2063,7 +2061,7 @@
         "KAN-171"
       ],
       "spec": "§15 §16 §17",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-173-stress-playtest",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/162",
       "blocker": ""
@@ -2075,7 +2073,7 @@
         "KAN-173"
       ],
       "spec": "§16 §17",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-174-stress-fixes-1",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/163",
       "blocker": ""
@@ -2087,9 +2085,22 @@
         "KAN-174"
       ],
       "spec": "§15 §16 §17",
-      "status": "PR OPEN",
+      "status": "COMPLETE",
       "branch": "feature/KAN-175-stress-round2",
       "pr": "https://github.com/adonato87/Monster-s-Gambit/pull/164",
+      "blocker": ""
+    },
+    {
+      "id": "KAN-176",
+      "title": "Trailer end screen script: in-engine end card scene (logo, tagline, Wishlist on Steam, platform marks, release date slot) recorded to the trailer spec; final title from name vetting",
+      "depends_on": [
+        "KAN-153",
+        "KAN-150"
+      ],
+      "spec": "§18",
+      "status": "BACKLOG",
+      "branch": "",
+      "pr": "",
       "blocker": ""
     }
   ]
